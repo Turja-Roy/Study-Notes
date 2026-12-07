@@ -1,0 +1,181 @@
+\section{The Chemical Potential and Open Systems}
+
+Thus far we have discussed \textbf{closed} systems, in which matter is not exchanged with the surroundings, i.e., the number of particles $N$ in the gas is fixed. When $N$ is allowed to change (an \textbf{open} system), all quantities that are extensive also change.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  The Chemical Potential  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{The Chemical Potential}
+
+From the perspective of $U$, changing the number of particles will change the internal energy. To quantify the change in $U$ with particle number, we introduce the \textbf{chemical potential}.
+
+\Definition{Chemical Potential}{
+    The chemical potential $\mu$ is the change in internal energy per particle (or per kilomole) added to the system, at constant entropy and volume:
+    \begin{equation}
+        \mu = \left( \pdv{U}{N} \right)_{S,V}
+        \label{eq:chemical-potential}
+    \end{equation}
+}
+
+For a \textbf{non-interacting} system, $\mu$ takes on the form of the ``energy per particle'', i.e., $U$ is simply the average kinetic energy of each particle multiplied by the total number of particles $N$. \\[0.2cm]
+
+For \textbf{interacting} particles this is no longer the case: $\mu$ also captures the potential energy associated with the interactions (dipole-dipole, van der Waals forces). These interactions can be captured using the \textbf{Lennard-Jones potential}:
+\begin{equation}
+    \boxed{ V(r) = 4 (\Delta E) \left[ \left( \frac{d}{r} \right)^{12} - \left( \frac{d}{r} \right)^{6} \right] }
+    \label{eq:lennard-jones}
+\end{equation}
+where $r$ is the distance between the molecules, $\Delta E$ is the depth of the potential well, and $d$ is a characteristic distance at which the electron orbitals of the two molecules start overlapping ($V(d) = 0$).
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines=middle,
+            xlabel={$r/d$}, ylabel={$V(r)/\Delta E$},
+            xlabel style={at={(ticklabel* cs:1)}, anchor=west},
+            ylabel style={at={(ticklabel* cs:1)}, anchor=south},
+            xmin=0, xmax=3.2, ymin=-1.4, ymax=3,
+            xtick={1}, ytick={-1},
+            samples=200, domain=0.9:3,
+        ]
+        \addplot[red, thick] {4*((1/x)^12 - (1/x)^6)};
+        \node[red, right, font=\small] at (axis cs:1.05,2.4) {repulsive ($e^-$-$e^-$ overlap)};
+        \node[blue, font=\small] at (axis cs:2.2,-0.75) {attractive};
+        \draw[->, blue] (axis cs:2.2,-0.6) -- (axis cs:1.9,-0.25);
+        \draw[dashed, gray] (axis cs:1.122,0) -- (axis cs:1.122,-1);
+        \node[below, font=\small] at (axis cs:1.35,-1.0) {$r = 2^{1/6} d$};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{The Lennard-Jones potential. The $r^{-12}$ term describes the short-range repulsion when electron orbitals overlap; the $r^{-6}$ term describes the long-range (van der Waals) attraction. The force is $F = -\dv{V}{r}$.}
+    \label{fig:lennard-jones}
+\end{figure}
+
+To capture the dependence of $U$ on the number of particles, we need to rewrite the first law (the combined first and second laws, equation~\ref{eq:combined-first-second-law}):
+
+\Theorem{First Law for Open Systems}{
+    \begin{equation}
+        \dd{U} = T \dd{S} - P \dd{V} + \mu \dd{N}
+        \label{eq:first-law-open}
+    \end{equation}
+    i.e., we can add or remove particles. Equivalently, in terms of the number of kilomoles $n$,
+    \begin{equation}
+        \dd{U} = T \dd{S} - P \dd{V} + \mu \dd{n}
+        \label{eq:first-law-open-kmol}
+    \end{equation}
+    where $\mu$ is now the energy per kilomole.
+}
+
+\Example{(Carter, Section 9.1) Estimate the chemical potential of sulfuric acid in water: $\qty{1e-5}{kmol}$ of acid at room temperature is added to one liter of water ($\qty{5.56e-2}{kmol}$), and the temperature rises by \qty{0.1}{\celsius}. ($c_P = \qty{7.52e4}{\joule/(kmol.K)}$ for water)}{
+    Ignoring the heat capacity of the acid (the water is $10^3$ times more massive), the heat gained by the water is
+    \[
+        Q = n c_P \Delta T = (5.56 \times 10^{-2})(7.52 \times 10^4)(0.1) = \qty{418}{\joule}
+    \]
+    This heat is released by the acid as it is added, so
+    \[
+        \boxed{ \mu = - \frac{Q}{\Delta n} = - \frac{\qty{418}{\joule}}{\qty{1e-5}{kmol}} = \qty{-4.18e7}{\joule/kmol} }
+    \]
+    The sign is negative because heat is transferred \emph{from} the acid to the water. Per molecule (dividing by $\qty{6.02e26}{molecules/kmol}$), this is $\qty{-6.94e-20}{\joule} \approx \qty{-0.43}{eV}$, essentially the depth of the potential well. Most chemical potentials are of this order of magnitude.
+}
+
+\subsubsection{The Chemical Potential and the Other Potentials}
+
+Applying the same Legendre transformations as in Section~6 to equation~\ref{eq:first-law-open-kmol}, each potential picks up the same $\mu \dd{n}$ term:
+\begin{align}
+    \dd{H} &= T \dd{S} + V \dd{P} + \mu \dd{n} \nonumber \\
+    \dd{F} &= -S \dd{T} - P \dd{V} + \mu \dd{n} \nonumber \\
+    \dd{G} &= -S \dd{T} + V \dd{P} + \mu \dd{n} \label{eq:gibbs-diff-open}
+\end{align}
+so that
+\begin{equation}
+    \mu = \left( \pdv{U}{n} \right)_{S,V} = \left( \pdv{H}{n} \right)_{S,P} = \left( \pdv{F}{n} \right)_{T,V} = \left( \pdv{G}{n} \right)_{T,P}
+    \label{eq:mu-all-potentials}
+\end{equation}
+
+Following Carter (Section 9.1), $U(S,V,n)$ is a homogeneous function of its extensive variables: scaling the amount of substance by $\lambda$ scales $S$, $V$, $n$ and $U$ by $\lambda$. Euler's theorem for homogeneous functions then gives
+\[
+    U = \left( \pdv{U}{S} \right)_{V,n} S + \left( \pdv{U}{V} \right)_{S,n} V + \left( \pdv{U}{n} \right)_{S,V} n = TS - PV + \mu n
+\]
+Since $G = U - TS + PV$,
+\begin{equation}
+    \boxed{ G = \mu n \implies \mu = \frac{G}{n} = g }
+    \label{eq:mu-equals-g}
+\end{equation}
+That is, for a single substance, the chemical potential is simply the specific Gibbs function (Gibbs function per kilomole). Taking the differential of $U = TS - PV + \mu n$ and comparing with equation~\ref{eq:first-law-open-kmol} gives the \textbf{Gibbs-Duhem equation}:
+\begin{equation}
+    \boxed{ S \dd{T} - V \dd{P} + n \dd{\mu} = 0 }
+    \label{eq:gibbs-duhem}
+\end{equation}
+so $T$, $P$ and $\mu$ cannot all be varied independently.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Phase Equilibrium  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Phase Equilibrium}
+
+With the chemical potential defined, we can now revisit the equilibrium between two phases of a substance, for example, the coexistence of liquid and vapor phases.
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \draw[thick, double, double distance=2pt] (0,0) rectangle (4,2.4);
+        \fill[cyan!15] (0.05,0.05) rectangle (3.95,1.1);
+        \draw[cyan!60!black, thick] (0.05,1.1) -- (3.95,1.1);
+        \foreach \p in {(0.4,1.5),(0.7,2.1),(3.3,2.1),(3.6,1.5),(1.0,1.35),(3.0,1.35)}
+            \fill[blue] \p circle (0.05);
+        \node at (2,1.8) {Phase A (gas)};
+        \node at (2,0.55) {Phase B (liquid)};
+        \node[right, font=\small] at (4.2,1.2) {adiabatic, rigid walls};
+    \end{tikzpicture}
+    \caption{Two phases of a substance in an isolated container. Heat, volume and particles can be exchanged across the phase boundary.}
+    \label{fig:phase-equilibrium}
+\end{figure}
+
+Since the walls are adiabatic and rigid, $\dbar{W} = 0$ and $\dbar{Q} = 0$. Hence the total $U$ is fixed, i.e., $\dd{U} = 0$. The following constraints result:
+\begin{align*}
+    n_A + n_B &= n \quad \text{(constant)} \\
+    V_A + V_B &= V \quad \text{(constant)} \\
+    U_A + U_B &= U \quad \text{(constant)} \\
+    S_A + S_B &= S
+\end{align*}
+For equilibrium to be established, the total entropy $S$ is at a \textbf{maximum}:
+\[
+    \dd{S} = \dd{S_A} + \dd{S_B} = 0
+\]
+For phase A (gas), $\dd{U_A} = T_A \dd{S_A} - P_A \dd{V_A} + \mu_A \dd{n_A}$. Solving for $\dd{S_A}$, and doing the same for phase B (liquid):
+\[
+    \dd{S_A} = \frac{1}{T_A} \left( \dd{U_A} + P_A \dd{V_A} - \mu_A \dd{n_A} \right), \qquad
+    \dd{S_B} = \frac{1}{T_B} \left( \dd{U_B} + P_B \dd{V_B} - \mu_B \dd{n_B} \right)
+\]
+Hence
+\[
+    \dd{S} = \frac{1}{T_A} \left( \dd{U_A} + P_A \dd{V_A} - \mu_A \dd{n_A} \right) + \frac{1}{T_B} \left( \dd{U_B} + P_B \dd{V_B} - \mu_B \dd{n_B} \right) = 0
+\]
+But the constraints give
+\[
+    \dd{n_A} = - \dd{n_B}, \qquad \dd{V_A} = - \dd{V_B}, \qquad \dd{U_A} = - \dd{U_B}
+\]
+Substituting these constraints into the equation for $\dd{S}$:
+\begin{align*}
+    \dd{S} &= \frac{1}{T_A} \left( \dd{U_A} + P_A \dd{V_A} - \mu_A \dd{n_A} \right) + \frac{1}{T_B} \left( - \dd{U_A} - P_B \dd{V_A} + \mu_B \dd{n_A} \right) = 0
+\end{align*}
+\begin{equation}
+    \dd{S} = \dd{U_A} \left( \frac{1}{T_A} - \frac{1}{T_B} \right) + \dd{V_A} \left( \frac{P_A}{T_A} - \frac{P_B}{T_B} \right) - \dd{n_A} \left( \frac{\mu_A}{T_A} - \frac{\mu_B}{T_B} \right) = 0
+    \label{eq:phase-equilibrium-dS}
+\end{equation}
+Since $\dd{U_A}$, $\dd{V_A}$ and $\dd{n_A}$ are arbitrary and non-zero (e.g., a molecule can jump from the liquid to the gas phase even at equilibrium), in order for $\dd{S} = 0$ all the terms in parentheses must be zero. Hence
+
+\Theorem{Conditions for Phase Equilibrium}{
+    \begin{equation}
+        T_A = T_B, \qquad P_A = P_B, \qquad \mu_A = \mu_B
+        \label{eq:phase-equilibrium-conditions}
+    \end{equation}
+    i.e., there must be \textbf{thermal} equilibrium, \textbf{mechanical} equilibrium, and \textbf{diffusive} equilibrium.
+}
+
+\Note{
+    If the two phases are not yet in diffusive equilibrium (but $T_A = T_B$), the entropy is still increasing, $\dd{S} > 0$. Following Carter (Section 9.2), equation~\ref{eq:phase-equilibrium-dS} then gives $-\frac{\dd{n_A}}{T} (\mu_A - \mu_B) > 0$, so $\dd{n_A} < 0$ when $\mu_A > \mu_B$: mass flows from the phase of \underline{higher} chemical potential to the phase of lower chemical potential, just as heat flows from higher to lower temperature, and volume is gained by the phase at lower pressure.
+}

@@ -1,0 +1,243 @@
+\section{The Classical Statistical Treatment of an Ideal Gas}
+
+In this section we will see that the framework of statistical thermodynamics does indeed describe physically relevant systems. We will apply Maxwell-Boltzmann statistics for identical particles in the dilute limit to describe an \textbf{ideal gas}.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Thermodynamic Quantities in Terms of the Partition Function  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Thermodynamic Quantities in Terms of the Partition Function}
+
+In the previous section, we found that we could write classical thermodynamic quantities in terms of the partition function for the Boltzmann distribution (equations~\ref{eq:S-boltzmann-Z}--\ref{eq:mu-boltzmann-Z}):
+\begin{equation}
+    \boxed{
+    \begin{aligned}
+        S &= \frac{U}{T} + N k_B \ln Z \\
+        F &= -N k_B T \ln Z \\
+        \mu &= -k_B T \ln Z
+    \end{aligned}
+    }
+    \qquad \text{(Boltzmann statistics)}
+    \label{eq:Z-quantities-boltzmann}
+\end{equation}
+If we derive these equations using Maxwell-Boltzmann statistics instead, they look very similar:
+\begin{equation}
+    \boxed{
+    \begin{aligned}
+        S &= \frac{U}{T} + N k_B \left( \ln Z - \ln N + 1 \right) \\
+        F &= -N k_B T \left( \ln Z - \ln N + 1 \right) \\
+        \mu &= -k_B T \left( \ln Z - \ln N \right)
+    \end{aligned}
+    }
+    \qquad \text{(Maxwell-Boltzmann statistics)}
+    \label{eq:Z-quantities-MB}
+\end{equation}
+
+\Note{
+    This is a HW problem. The difference comes entirely from $W_B = N! \, W_{MB}$ (equation~\ref{eq:W-B-W-MB}): $\ln W_{MB} = \ln W_B - \ln N! \approx \ln W_B - N \ln N + N$, so $S_{MB} = S_B - N k_B (\ln N - 1)$. Then $F = U - TS$, and $\mu = \left( \pdv{F}{N} \right)_{T,V} = -k_B T (\ln Z - \ln N + 1) + N k_B T \left( \frac{1}{N} \right) = -k_B T (\ln Z - \ln N)$.
+}
+
+We can also write the internal energy $U$, the Gibbs and Helmholtz free energies, the enthalpy and the pressure in terms of the partition function.
+
+\subsubsection*{1. Internal Energy}
+
+With $U = \sum_j N_j \epsilon_j$, substituting the distribution $N_j = \frac{N}{Z} g_j e^{-\epsilon_j / k_B T}$:
+\[
+    U = \frac{N}{Z} \sum_j g_j \epsilon_j e^{-\epsilon_j / k_B T}
+\]
+Recall $Z = \sum_j g_j e^{-\epsilon_j / k_B T}$. Taking the derivative of $Z$ with respect to $T$:
+\[
+    \pdv{Z}{T} = \pdv{T} \left( \sum_j g_j e^{-\epsilon_j / k_B T} \right) = \sum_j g_j e^{-\epsilon_j / k_B T} \left( \frac{-\epsilon_j T^{-2}}{k_B} \right) (-1) = \frac{1}{k_B T^2} \sum_j g_j \epsilon_j e^{-\epsilon_j / k_B T}
+\]
+Substituting the sum above:
+\[
+    U = \frac{N k_B T^2}{Z} \left( \pdv{Z}{T} \right)_V = N k_B T^2 \left( \frac{1}{Z} \pdv{Z}{T} \right)_V
+\]
+\begin{equation}
+    \boxed{ U = N k_B T^2 \left( \pdv{\ln Z}{T} \right)_V }
+    \label{eq:U-Z}
+\end{equation}
+
+\subsubsection*{2. Gibbs Free Energy}
+
+Recall $\dd{U} = T \dd{S} - P \dd{V} + \mu \dd{N}$, i.e., $U = U(S, V, N)$. Note that $U$, $V$, $S$ and $N$ scale proportionally with the size of the system (i.e., they are extensive). It can be said that $U$ obeys \textbf{Euler's theorem}: let $f = f(x,y,z)$ and $\lambda$ be a scalar. If
+\[
+    \lambda f(x,y,z) = f(\lambda x, \lambda y, \lambda z), \qquad \text{then} \qquad f = x \pdv{f}{x} + y \pdv{f}{y} + z \pdv{f}{z}
+\]
+Hence
+\[
+    U = S \left( \pdv{U}{S} \right)_{V,N} + V \left( \pdv{U}{V} \right)_{S,N} + N \left( \pdv{U}{N} \right)_{S,V}
+\]
+Recall from the thermodynamic potentials (Section~6) that $\left( \pdv{U}{S} \right)_{V,N} = T$, $\left( \pdv{U}{V} \right)_{S,N} = -P$ and $\left( \pdv{U}{N} \right)_{S,V} = \mu$. Therefore
+\[
+    U = TS - PV + \mu N
+\]
+Recalling $G = U - TS + PV$, we get $G = \mu N$ (as in Section~7). Using the MB expression for $\mu = \mu(Z)$ in equation~\ref{eq:Z-quantities-MB}, we can thus write
+\begin{equation}
+    \boxed{ G = -N k_B T \left( \ln Z - \ln N \right) }
+    \label{eq:G-Z}
+\end{equation}
+
+\subsubsection*{3. Enthalpy}
+
+$H = U + PV$, but we don't have an expression for $PV$ in terms of $Z$. Let's substitute using $G$ instead, $PV = G - U + TS$:
+\begin{align*}
+    H &= \cancel{U} + \left( G - \cancel{U} + TS \right) = G + TS \\
+    &= -N k_B T \left( \ln Z - \ln N \right) + T \left( \frac{U}{T} + N k_B \left( \ln Z - \ln N + 1 \right) \right) \\
+    &= \cancel{-N k_B T \left( \ln Z - \ln N \right)} + U + \cancel{N k_B T \left( \ln Z - \ln N \right)} + N k_B T \\
+    &= U + N k_B T = N k_B T^2 \left( \pdv{\ln Z}{T} \right)_V + N k_B T
+\end{align*}
+\begin{equation}
+    \boxed{ H = N k_B T \left( 1 + T \left( \pdv{\ln Z}{T} \right)_V \right) }
+    \label{eq:H-Z}
+\end{equation}
+
+\subsubsection*{4. Pressure}
+
+From Section~6, $P = -\left( \pdv{F}{V} \right)_T$:
+\[
+    P = -\pdv{V} \left( -N k_B T \left( \ln Z - \ln N + 1 \right) \right)
+\]
+\begin{equation}
+    \boxed{ P = N k_B T \left( \pdv{\ln Z}{V} \right)_T }
+    \label{eq:P-Z}
+\end{equation}
+
+With the above relations in hand, we can now describe macroscopic thermodynamic quantities and compare them with the predictions of microscopic statistical thermodynamics (obeying Maxwell-Boltzmann statistics).
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  The Partition Function of an Ideal Gas  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{The Partition Function of an Ideal Gas}
+
+Key to deriving and comparing the predictions of statistical thermodynamics with those of classical thermodynamics is finding an explicit form of the partition function, $Z = \sum_j g_j e^{-\epsilon_j / k_B T}$. \\[0.2cm]
+
+Since we are dealing with Maxwell-Boltzmann statistics, which is by definition a gas in the dilute limit, we can assume we are at elevated temperatures far from $T = 0$. In this regime, the quantized nature of the energy levels can be neglected, because the thermal energy $k_B T$ is much greater than the energy separating the levels, $\Delta \epsilon \ll k_B T$, i.e., particles are constantly excited between energy levels. (Recall from Section~10.5 that for He in a box, $\bar{\epsilon} / E_1 \approx 2.5 \times 10^{18}$.) In this regime, we can calculate $Z$ in the ``continuum limit'' (equation~\ref{eq:partition-function-continuum}):
+\[
+    Z = \sum_j g_j e^{-\epsilon_j / k_B T} \quad \longrightarrow \quad Z = \int_0^\infty g(\epsilon) e^{-\epsilon / k_B T} \dd{\epsilon}
+\]
+The density of states (equation~\ref{eq:density-of-states}), written with $\hbar = \frac{h}{2\pi}$, is $g(\epsilon) = \frac{4\sqrt{2}\pi V}{h^3} m^{3/2} \epsilon^{1/2}$. So
+\[
+    Z = \frac{4\sqrt{2}\pi V}{h^3} m^{3/2} \underbrace{\int_0^\infty \epsilon^{1/2} e^{-\epsilon / k_B T} \dd{\epsilon}}_{= \frac{k_B T}{2} \sqrt{\pi k_B T}}
+    = \frac{4\sqrt{2}\pi V}{h^3} m^{3/2} \left( \frac{k_B T}{2} \sqrt{\pi k_B T} \right)
+\]
+where the integral is from a table of integrals (or substitute $\epsilon = x^2$ and use the Gaussian integrals of Section~9.8).
+
+\Theorem{Partition Function of an Ideal Gas}{
+    \begin{equation}
+        Z = V \left( \frac{2\pi m k_B T}{h^2} \right)^{3/2}
+        \label{eq:Z-ideal-gas}
+    \end{equation}
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Comparison with Classical Thermodynamics  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Comparison with Classical Thermodynamics}
+
+Now that we have an explicit expression for $Z = Z(T, V)$, let's use it in the relations for $S$, $U$, $F$, etc.\ and compare with classical thermodynamics.
+\begin{align*}
+    \ln Z &= \ln \left( V \left( \frac{2\pi m k_B T}{h^2} \right)^{3/2} \right) = \ln V + \frac{3}{2} \ln \left( \frac{2\pi m k_B T}{h^2} \right) \\
+    &= \ln V + \frac{3}{2} \ln T + \frac{3}{2} \ln \left( \frac{2\pi m k_B}{h^2} \right)
+\end{align*}
+Recall $F = -N k_B T \left( \ln Z - \ln N + 1 \right)$:
+\[
+    F = -N k_B T \left\{ \ln V + \frac{3}{2} \ln T + \frac{3}{2} \ln \left( \frac{2\pi m k_B}{h^2} \right) - \ln N + 1 \right\}
+\]
+
+\textbf{Equation of state.} Recall $P = -\left( \pdv{F}{V} \right)_T = \frac{N k_B T}{V}$:
+\begin{equation}
+    \boxed{ PV = N k_B T }
+    \label{eq:ideal-gas-statistical}
+\end{equation}
+which is the ideal gas law; recall $k_B = \frac{R}{N_A}$ and $N = n N_A$, where $n$ is the number of kilomoles, so $PV = nRT$.
+
+\textbf{Internal energy.}
+\begin{equation}
+    \boxed{ U = N k_B T^2 \left( \pdv{T} \ln Z \right) = N k_B T^2 \left( \frac{3}{2T} \right) = \frac{3}{2} N k_B T }
+    \label{eq:U-ideal-gas-statistical}
+\end{equation}
+Compare with equipartition theory (equation~\ref{eq:equipartition}), $U = \frac{f}{2} N k_B T$ with $f = 3$ translational degrees of freedom.
+
+\textbf{Entropy.} Recall from classical thermodynamics, $\dd{u} = T \dd{s} - P \dd{v}$, i.e., $\dd{s} = \frac{\dd{u}}{T} + \frac{P \dd{v}}{T}$. For an ideal gas, $c_v = \left( \pdv{u}{T} \right)_v = \dv{u}{T}$ since $u = u(T)$, and $\frac{P}{T} = \frac{R}{v}$:
+\[
+    \int \dd{s} = \int \frac{c_v \dd{T}}{T} + \int \frac{R}{v} \dd{v}
+\]
+\begin{equation}
+    s - s_0 = c_v \ln T + R \ln v \qquad \text{(classical)}
+    \label{eq:entropy-classical}
+\end{equation}
+How does this compare with the expression for entropy from statistical thermodynamics? With $S = \frac{U}{T} + N k_B \left( \ln Z - \ln N + 1 \right)$:
+\begin{align*}
+    S &= \frac{3}{2} N k_B T \left( \frac{1}{T} \right) + N k_B \left( \ln \left[ V \left( \frac{2\pi m k_B T}{h^2} \right)^{3/2} \right] - \ln N + 1 \right) \\
+    &= \frac{5}{2} N k_B + N k_B \ln \left( \frac{V}{N} \left( \frac{2\pi m k_B T}{h^2} \right)^{3/2} \right)
+\end{align*}
+
+\Note{
+    This result, $S = N k_B \left[ \ln \left( \frac{V}{N} \left( \frac{2\pi m k_B T}{h^2} \right)^{3/2} \right) + \frac{5}{2} \right]$, is known as the \textbf{Sackur-Tetrode equation}. Unlike the classical expression, it contains no undetermined constant: the absolute entropy of an ideal gas is fixed, with Planck's constant $h$ setting the scale.
+}
+
+Let's isolate the $V$- and $T$-dependent terms:
+\begin{align*}
+    S &= \frac{5}{2} N k_B + \frac{3}{2} N k_B \ln \left( \frac{2\pi m k_B T}{h^2} \right) + N k_B \ln \left( \frac{V}{N} \right) \\
+    &= \frac{3}{2} N k_B \ln T + N k_B \ln \left( \frac{V}{N} \right) + \underbrace{\frac{5}{2} N k_B + \frac{3}{2} N k_B \ln \left( \frac{2\pi m k_B}{h^2} \right)}_{S_0 \ \to \ \text{``constant''}}
+\end{align*}
+\[
+    S = \frac{3}{2} N k_B \ln T + N k_B \ln \left( \frac{V}{N} \right) + S_0
+\]
+Recall $N = n N_A$ and $k_B = \frac{R}{N_A}$, so $N k_B = nR$:
+\begin{align*}
+    S &= \frac{3}{2} nR \ln T + nR \ln \left( \frac{V}{n N_A} \right) + S_0 \\
+    &= \frac{3}{2} nR \ln T + nR \ln \left( \frac{V}{n} \right) \underbrace{- \, nR \ln N_A + S_0}_{S_0' \ \to \ \text{constant}}
+\end{align*}
+In intensive form ($s = \frac{S}{n}$, $v = \frac{V}{n}$):
+\begin{equation}
+    \boxed{ s - s_0' = \frac{3}{2} R \ln T + R \ln v }
+    \label{eq:entropy-statistical}
+\end{equation}
+Recalling $c_v = \frac{3}{2} R$ for a monoatomic ideal gas (Section~3), this is exactly the classical result, equation~\ref{eq:entropy-classical}.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Distribution of Molecular Speeds  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Distribution of Molecular Speeds}
+
+Recall from Section~9.8 that we derived the distribution of molecular speeds using heuristic (``hand-wavy'') arguments. Here, with MB statistics, we can formally derive the speed distribution. From
+\[
+    \frac{N_j}{g_j} = \frac{N e^{-\epsilon_j / k_B T}}{Z} \quad \longrightarrow \quad N_j = \frac{N g_j e^{-\epsilon_j / k_B T}}{Z}
+\]
+where $N_j$ is the number of particles in the $j$-th level. In the continuum limit, we can write
+\[
+    N(\epsilon) \dd{\epsilon} = \frac{N g(\epsilon) \dd{\epsilon} \, e^{-\epsilon / k_B T}}{Z}
+\]
+where $N(\epsilon) \dd{\epsilon}$ is the number of molecules with energy between $\epsilon$ and $\epsilon + \dd{\epsilon}$. Substituting $g(\epsilon)$ and $Z$ (equation~\ref{eq:Z-ideal-gas}):
+\[
+    N(\epsilon) \dd{\epsilon} = \frac{N \left( \frac{4\sqrt{2}\pi V}{h^3} m^{3/2} \epsilon^{1/2} \right) e^{-\epsilon / k_B T} \dd{\epsilon}}{V \left( \frac{2\pi m k_B T}{h^2} \right)^{3/2}}
+\]
+\begin{equation}
+    \boxed{ N(\epsilon) \dd{\epsilon} = \frac{2\pi N}{(\pi k_B T)^{3/2}} \epsilon^{1/2} e^{-\epsilon / k_B T} \dd{\epsilon} }
+    \label{eq:maxwell-boltzmann-energy}
+\end{equation}
+
+We want to write this expression in terms of the speed $v$. With $\epsilon = \frac{1}{2} m v^2$,
+\[
+    \epsilon^{1/2} = \sqrt{\frac{1}{2} m} \, v, \qquad \dv{\epsilon}{v} = m v \implies \dd{\epsilon} = m v \dd{v}
+\]
+so
+\begin{align*}
+    N(v) \dd{v} &= \frac{2\pi N}{(\pi k_B T)^{3/2}} \left( \frac{1}{2} m \right)^{1/2} v \, e^{-m v^2 / 2 k_B T} (m v \dd{v}) \\
+    &= \frac{2\pi N}{\sqrt{2}} \left( \frac{m}{\pi k_B T} \right)^{3/2} v^2 e^{-m v^2 / 2 k_B T} \dd{v}
+\end{align*}
+Since $\frac{2\pi}{\sqrt{2}} \left( \frac{1}{\pi} \right)^{3/2} = 4\pi \left( \frac{1}{2\pi} \right)^{3/2}$, this is
+\begin{equation}
+    \boxed{ N(v) \dd{v} = 4\pi N \left( \frac{m}{2\pi k_B T} \right)^{3/2} v^2 e^{-m v^2 / 2 k_B T} \dd{v} }
+    \label{eq:maxwell-boltzmann-speed-statistical}
+\end{equation}
+exactly the Maxwell-Boltzmann speed distribution of equation~\ref{eq:maxwell-boltzmann-speed}, now derived formally from statistical thermodynamics.

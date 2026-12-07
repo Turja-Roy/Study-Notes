@@ -1,0 +1,616 @@
+\section{Kinetic Theory of Gases}
+
+Thus far, we have not discussed the details of the microscopic behavior of the molecules/atoms constituting the system, or how their aggregate behavior gives rise to macroscopic measurable quantities, such as temperature, pressure, etc. \\[0.2cm]
+
+\textbf{Statistical thermodynamics} seeks to establish a theory starting from the microscopic behavior of individual molecules/atoms. Ultimately, statistical thermodynamics will need to account for the quantum characteristics of individual particles. \\[0.2cm]
+
+\textbf{Kinetic theory} provides an intuitive ``first stab'' approach, which treats particles as classical objects described by Newton's equations. We will see that kinetic theory ultimately fails, but it has a regime of applicability: it is especially suitable for describing gases at relatively low pressures.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Assumptions of Kinetic Theory  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Assumptions of Kinetic Theory}
+
+The fundamental assumptions of the kinetic theory of gases are:
+\begin{enumerate}
+    \item A macroscopic volume contains a large number of molecules ($N_A = \qty{6.02e26}{molecules/kmol}$).
+    \item The separation of molecules is large relative to the size of the molecules (non-interacting molecules).
+    \item No forces exist between molecules except at collisions, i.e., molecules follow straight-line paths at constant velocities before and after collisions.
+    \item Collisions are \textbf{elastic}: momentum and kinetic energy are conserved.
+    \item Molecules are uniformly distributed throughout the container (i.e., the system is in equilibrium).
+    \item All directions of molecular velocities are equally represented (i.e., the system is in equilibrium).
+\end{enumerate}
+
+\Note{
+    To get a sense of assumption 1: at standard temperature and pressure, one kilomole of a gas occupies \qty{22.4}{m^3}, giving a molecular density of about $\qty{3e25}{molecules/m^3}$. Even at high vacuums of $10^{-11}$ atmospheres, there are still many millions of molecules in each cubic centimeter (Carter, Section 11.1).
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Distribution of Velocity Directions  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Distribution of Velocity Directions}
+
+Let's represent the velocity of each molecule with a vector. The length of each vector is proportional to the magnitude of the velocity (i.e., the speed).
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}{0.4\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.8]
+            \draw[->, thick] (-0.5,0) -- (-2,1) node[below] {$\vec{v}_1$};
+            \draw[->, thick] (1,0) -- (2.5,1) node[above right] {$\vec{v}_2$};
+            \draw[->, thick] (0,2) -- (-3,1) node[left] {$\vec{v}_3$};
+            \draw[->, thick] (1,1) -- (-1,-1) node[left] {$\vec{v}_4$};
+        \end{tikzpicture}
+        \caption{}
+    \end{subfigure}
+    \begin{subfigure}{0.4\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \draw[dashed, thick] (0,0) circle (2cm);
+            \foreach \angle in {0, 22.5, ..., 337.5}
+                \draw[->, thick] (0,0) -- (\angle:2cm);
+        \end{tikzpicture}
+        \caption{}
+    \end{subfigure}
+    \caption{(a) Velocity vectors of molecules in a gas. (b) Velocity vectors of molecules with the same speed but different directions, placed at a common origin. Their tips lie on a sphere of radius $r$.}
+    \label{fig:velocity_vectors}
+\end{figure}
+
+For the moment, let's just deal with molecules with the same speed $v$, but allow all directions to be present. If the tails of these vectors are placed at a common origin, their tips form a sphere (Figure~\ref{fig:velocity_vectors}b). The number of points on the sphere equals the total number of molecules $N$ of speed $v$. \\[0.2cm]
+
+Since all directions are equally represented (assumption 6), the points are uniformly spread over the sphere. The ``density'' of points, i.e., the number of points per unit area, is
+\begin{equation}
+    \frac{\text{Total number of points}}{\text{Total area}} = \frac{N}{4\pi r^2}
+    \label{eq:point-density-sphere}
+\end{equation}
+
+We are interested in quantifying the number of molecules that strike a certain area of the container, since these collisions produce ``pressure''. For this, we need the number of molecules moving in a particular range of directions, i.e., the number of points on a small patch $\Delta A$ of the sphere:
+\[
+    \Delta N = \frac{N}{4\pi r^2} \Delta A
+\]
+where $\Delta N$ is the number of molecules within a spread of directions, and $\Delta A$ is the corresponding area on the surface of the sphere. In spherical coordinates,
+\begin{equation}
+    \Delta A = (r \sin\theta \, \Delta\phi)(r \, \Delta\theta) = r^2 \sin\theta \, \Delta\theta \, \Delta\phi
+    \label{eq:sphere-area-element}
+\end{equation}
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[scale=1.1]
+        \draw[->] (0,0) -- (0,3) node[above] {$z$};
+        \draw[->] (0,0) -- (3,0) node[right] {$y$};
+        \draw[->] (0,0) -- (-1.4,-1.2) node[below left] {$x$};
+        \draw[dashed, gray] (0,0) circle (2.4);
+        % direction vector
+        \draw[->, thick, blue] (0,0) -- (1.2,1.9) node[above right] {$\vec{v}$};
+        \draw (0,0.7) arc (90:58:0.7);
+        \node at (0.25,0.9) {$\theta$};
+        % patch on sphere
+        \fill[red!40] (1.05,2.05) -- (1.45,1.85) -- (1.6,1.55) -- (1.2,1.75) -- cycle;
+        \node[red!70!black, right] at (1.65,1.75) {$\Delta A = r^2 \sin\theta \, \Delta\theta \, \Delta\phi$};
+        % projection for phi
+        \draw[dashed] (1.2,1.9) -- (1.2,-0.35);
+        \draw[dashed] (0,0) -- (1.2,-0.35);
+        \draw (-0.45,-0.39) arc (220:345:0.6);
+        \node at (0.1,-0.75) {$\phi$};
+    \end{tikzpicture}
+    \caption{The patch $\Delta A$ on the velocity sphere containing the tips of all velocity vectors with directions between $\theta \to \theta + \Delta\theta$ and $\phi \to \phi + \Delta\phi$.}
+    \label{fig:sphere-patch}
+\end{figure}
+
+So, the number of molecules having directions between $\theta \to \theta + \Delta\theta$ and $\phi \to \phi + \Delta\phi$ is
+\[
+    \Delta N_{\theta\phi} = \frac{N}{4\pi r^2} \, r^2 \sin\theta \, \Delta\theta \, \Delta\phi = \frac{N}{4\pi} \sin\theta \, \Delta\theta \, \Delta\phi
+\]
+Dividing both sides by the volume $V$ of the gas, with the number density $n = \frac{N}{V}$:
+\begin{equation}
+    \boxed{ \Delta n_{\theta\phi} = \frac{n}{4\pi} \sin\theta \, \Delta\theta \, \Delta\phi }
+    \label{eq:n-theta-phi}
+\end{equation}
+
+\Note{
+    The factor $\frac{1}{4\pi}$ reflects that all directions are equally likely: integrating $\sin\theta \, \Delta\theta \, \Delta\phi$ over $0 \leq \theta \leq \pi$ and $0 \leq \phi \leq 2\pi$ gives the full solid angle $4\pi$, so summing $\Delta n_{\theta\phi}$ over all directions recovers $n$.
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Molecular Flux  %
+%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Molecular Flux}
+
+We would like to calculate the pressure that such a gas exerts on the walls of a container. Pressure is induced as molecules strike the walls of the container and impart momentum. In order to calculate the momentum transfer, let's first define the ``molecular flux''.
+
+\Definition{Molecular Flux}{
+    The molecular flux $\Phi$ is the number of molecules striking a unit area per unit time.
+}
+
+Now let's relax the restriction to a single speed. Let $\Delta n_v$ be the number of molecules per unit volume with speeds between $v$ and $v + \Delta v$. Applying equation~\ref{eq:n-theta-phi} to just these molecules, the number per unit volume of ``$\theta\phi v$-molecules'' (speed in $v \to v + \Delta v$, direction in $\theta \to \theta + \Delta\theta$, $\phi \to \phi + \Delta\phi$) is
+\begin{equation}
+    \Delta n_{\theta\phi v} = \frac{1}{4\pi} \Delta n_v \sin\theta \, \Delta\theta \, \Delta\phi
+    \label{eq:n-theta-phi-v}
+\end{equation}
+
+Imagine a surface of area $\Delta A$ that could represent, for example, the wall of the container. How many $\theta\phi v$-molecules arrive at the surface $\Delta A$ within the time $\Delta t$? These are exactly the molecules contained within the \textbf{slant cylinder} of Figure~\ref{fig:slant-cylinder}: a cylinder with base $\Delta A$, axis along the direction $(\theta, \phi)$, and slant height $v \Delta t$. Any $\theta\phi v$-molecule inside it reaches $\Delta A$ within $\Delta t$; any outside it does not.
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[scale=1.1]
+        % wall
+        \fill[gray!20] (-2.2,-0.25) rectangle (3.4,0);
+        \draw[thick] (-2.2,0) -- (3.4,0);
+        \node[below] at (3.0,-0.25) {wall};
+        % normal
+        \draw[->, dashed] (0,0) -- (0,3) node[above] {normal};
+        % slant cylinder
+        \coordinate (s) at (1.7,2.6);
+        \draw[thick] (-0.8,0) -- ($(-0.8,0)+(s)$);
+        \draw[thick] (0.8,0) -- ($(0.8,0)+(s)$);
+        \draw[thick, fill=red!30] (0,0) ellipse (0.8 and 0.2);
+        \draw[thick] (s) ellipse (0.8 and 0.2);
+        \node[red!70!black, below] at (0,-0.25) {$\Delta A$};
+        % axis and angle
+        \draw[dashed] (0,0) -- (s);
+        \draw (0,1.0) arc (90:56.8:1.0);
+        \node at (0.25,1.25) {$\theta$};
+        % velocity arrow
+        \draw[->, very thick, blue] ($(s)+(0.15,-0.05)$) -- ($(0.5*1.7,0.5*2.6)+(0.15,-0.05)$) node[right, blue] {$\vec{v}$};
+        % slant height
+        \draw[<->] ($(0.8,0)+(0.35,-0.15)$) -- ($(0.8,0)+(s)+(0.35,-0.15)$) node[midway, right] {$v \Delta t$};
+    \end{tikzpicture}
+    \caption{Slant cylinder of base $\Delta A$ and slant height $v \Delta t$, inclined at angle $\theta$ to the normal of the wall. All $\theta\phi v$-molecules inside it strike $\Delta A$ within the time $\Delta t$.}
+    \label{fig:slant-cylinder}
+\end{figure}
+
+The volume of the slant cylinder is its base times its perpendicular height:
+\begin{equation}
+    \Delta V = (\Delta A)(v \Delta t \cos\theta)
+    \label{eq:slant-cylinder-volume}
+\end{equation}
+The number of $\theta\phi v$-molecules striking $\Delta A$ in time $\Delta t$ is therefore
+\begin{align*}
+    \Delta N_{\theta\phi v} &= \Delta n_{\theta\phi v} \, \Delta V
+\end{align*}
+\begin{equation}
+    \boxed{ \Delta N_{\theta\phi v} = \frac{1}{4\pi} \Delta n_v \sin\theta \, \Delta\theta \, \Delta\phi \, (\Delta A \cos\theta)(v \Delta t) }
+    \label{eq:N-theta-phi-v}
+\end{equation}
+
+We can now define the flux of $\theta\phi v$-molecules as the number that arrive per unit area per unit time:
+\begin{equation}
+    \Delta \Phi_{\theta\phi v} = \frac{\Delta N_{\theta\phi v}}{\Delta A \, \Delta t} = \frac{1}{4\pi} v \Delta n_v \sin\theta \cos\theta \, \Delta\theta \, \Delta\phi
+    \label{eq:flux-theta-phi-v}
+\end{equation}
+
+From here we can define the flux from a few perspectives. If we are interested in all molecules arriving at angle $\theta$ with speed $v$, but from all angles $\phi$, we integrate $\phi$ from $0$ to $2\pi$:
+\begin{equation}
+    \Delta \Phi_{\theta v} = \int_0^{2\pi} \Delta \Phi_{\theta\phi v} \dd{\phi} = \frac{1}{2} v \Delta n_v \sin\theta \cos\theta \, \Delta\theta
+    \label{eq:flux-theta-v}
+\end{equation}
+i.e., integrating with respect to $\phi$ yields the incoming molecules within a ``cone'' of half-angle $\theta$ about the normal. \\[0.2cm]
+
+To capture the flux of molecules coming in at all angles $\theta$, we integrate again with respect to $\theta$, between $0$ and $\frac{\pi}{2}$:
+\[
+    \Delta \Phi_v = \int_0^{\pi/2} \Delta \Phi_{\theta v} \dd{\theta} = \frac{1}{2} v \Delta n_v \underbrace{\int_0^{\pi/2} \sin\theta \cos\theta \dd{\theta}}_{= \frac{1}{2}}
+\]
+\begin{equation}
+    \boxed{ \Delta \Phi_v = \frac{1}{4} v \Delta n_v }
+    \label{eq:flux-v}
+\end{equation}
+Integrating over $\theta$ yields all molecules of speed $v$ incoming from the half-sphere above the surface. Note the units: $v$ is in \unit{m/s} and $\Delta n_v$ is in \unit{m^{-3}}, so $\Delta \Phi_v$ is in \unit{m^{-2}.s^{-1}}, as required. \\[0.2cm]
+
+The total flux, including \textbf{all} speeds, requires us to sum over all the possible speeds in the gas:
+\begin{equation}
+    \Phi = \sum_v \Delta \Phi_v = \frac{1}{4} \sum_v v \Delta n_v
+    \label{eq:flux-total-sum}
+\end{equation}
+To calculate the total flux requires us to know the number density $\Delta n_v$ of each possible speed of molecule. This is non-trivial to figure out, and in fact represents the central problem of statistical thermodynamics. For now, we will ``punt'' and instead define an ``average speed''.
+
+\Definition{Average Speed}{
+    The average (mean) speed $\bar{v}$ of the molecules of a gas is
+    \begin{equation}
+        \bar{v} = \frac{\sum v}{N} = \frac{v_1 \Delta N_1 + v_2 \Delta N_2 + \cdots}{N}
+        \label{eq:average-speed}
+    \end{equation}
+    where $\Delta N_1$ is the number of molecules of speed $v_1$, $\Delta N_2$ the number of speed $v_2$, etc., and $N$ is the total number of molecules.
+}
+
+Dividing the numerator and denominator by the volume $V$ of the gas:
+\[
+    \bar{v} = \frac{v_1 \Delta n_1 + v_2 \Delta n_2 + \cdots}{n} = \frac{1}{n} \sum_v v \Delta n_v
+    \quad \implies \quad
+    n \bar{v} = \sum_v v \Delta n_v
+\]
+where $n$ is the number density of the gas. Substituting into equation~\ref{eq:flux-total-sum}:
+\begin{equation}
+    \boxed{ \Phi = \frac{1}{4} n \bar{v} }
+    \label{eq:flux-total}
+\end{equation}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Pressure of an Ideal Gas  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Pressure of an Ideal Gas}
+
+How do we find the average speed of the gas? Let's first see if we can relate the flux $\Phi$ to the pressure $P$, which is something we can measure in a lab. Consider a single molecule striking the wall of a container:
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[scale=1.1]
+        % wall
+        \fill[gray!20] (-3,-0.25) rectangle (3,0);
+        \draw[thick] (-3,0) -- (3,0);
+        \node[below] at (2.6,-0.25) {wall};
+        % normal
+        \draw[dashed] (0,0) -- (0,2.6) node[above] {normal};
+        % incoming and outgoing paths
+        \draw[->, thick, blue] (-2,2) -- (-1,1);
+        \draw[thick, blue] (-1,1) -- (0,0);
+        \draw[->, thick, blue] (0,0) -- (1,1);
+        \draw[thick, blue] (1,1) -- (2,2);
+        \fill[blue] (-2,2) circle (0.06);
+        \fill[blue] (2,2) circle (0.06);
+        % angles
+        \draw (0,0.7) arc (90:135:0.7);
+        \node at (-0.25,0.95) {$\theta$};
+        \draw (0,0.7) arc (90:45:0.7);
+        \node at (0.25,0.95) {$\theta$};
+        % components before
+        \draw[->, red, thick] (-2,2) -- (-1.3,2) node[above] {$v_\parallel$};
+        \draw[->, red, thick] (-2,2) -- (-2,1.3) node[left] {$v_\perp$};
+        % components after
+        \draw[->, red, thick] (2,2) -- (2.7,2) node[above] {$v_\parallel'$};
+        \draw[->, red, thick] (2,2) -- (2,2.7) node[left] {$v_\perp'$};
+        \node[right, font=\small] at (3.2,1.6) {$v_\parallel' = v_\parallel$};
+        \node[right, font=\small] at (3.2,1.1) {$v_\perp' = -v_\perp$};
+    \end{tikzpicture}
+    \caption{Elastic collision of a molecule with the wall. The component of velocity parallel to the wall is unchanged; the perpendicular component is reversed.}
+    \label{fig:wall-collision}
+\end{figure}
+
+Recall that in kinetic theory we assume collisions are elastic, i.e., kinetic energy is conserved, meaning the magnitude of $\vec{v}$ is invariant. Hence, for a given approach angle $\theta$, the component of $\vec{v}$ parallel to the wall remains unchanged, while the component perpendicular to the wall is reversed by \ang{180}. The perpendicular component imparts momentum to the wall:
+\begin{equation}
+    m v \cos\theta - (- m v \cos\theta) = 2 m v \cos\theta
+    \label{eq:momentum-transfer}
+\end{equation}
+
+Recall that pressure is force per unit area, or ``change in momentum with time'' per unit area. Hence we can multiply the change in momentum by the flux to obtain the pressure imparted by all molecules. The change in momentum depends on $\theta$, but not on $\phi$, so we need to take a step back and start with the flux as a function of $\theta$ (equation~\ref{eq:flux-theta-v}):
+\[
+    \Delta \Phi_{\theta v} = \frac{1}{2} v \Delta n_v \sin\theta \cos\theta \, \Delta\theta
+\]
+The ``pressure'' due to molecules of speed $v$ with incoming direction $\theta$ is then
+\[
+    \Delta P_{\theta v} = (\Delta \Phi_{\theta v}) (2 m v \cos\theta)
+\]
+and the ``pressure'' due to all molecules of speed $v$, for all $\theta$, is
+\begin{align*}
+    \Delta P_v = \int_0^{\pi/2} \Delta P_{\theta v} &= \int_0^{\pi/2} \left( \frac{1}{2} v \Delta n_v \sin\theta \cos\theta \dd{\theta} \right) (2 m v \cos\theta) \\
+    &= m v^2 \Delta n_v \underbrace{\int_0^{\pi/2} \sin\theta \cos^2\theta \dd{\theta}}_{= \frac{1}{3}} \\
+    &= \frac{1}{3} m v^2 \Delta n_v
+\end{align*}
+Hence, to find the total pressure:
+\begin{equation}
+    P = \sum_v \Delta P_v = \frac{1}{3} m \sum_v v^2 \Delta n_v
+    \label{eq:pressure-sum}
+\end{equation}
+
+Again, we need to do a non-trivial summation involving the number densities of each possible speed, which we do not know. Again, we will ``punt'' and define an average square speed.
+
+\Definition{Average Square Speed}{
+    The average square speed $\overline{v^2}$ of the molecules of a gas is
+    \begin{equation}
+        \overline{v^2} = \frac{\sum v^2}{N} = \frac{\sum_v v^2 \Delta N_v}{N} = \frac{\sum_v v^2 \Delta n_v}{n}
+        \label{eq:average-square-speed}
+    \end{equation}
+    where $\Delta n_v$ is the number density of molecules of speed $v$. The \textbf{root-mean-square speed} is $v_{\text{rms}} = \sqrt{\overline{v^2}}$.
+}
+
+Hence $n \overline{v^2} = \sum_v v^2 \Delta n_v$. Substituting into equation~\ref{eq:pressure-sum}:
+\begin{equation}
+    \boxed{ P = \frac{1}{3} n m \overline{v^2} }
+    \label{eq:pressure-kinetic}
+\end{equation}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Kinetic Interpretation of Temperature  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Kinetic Interpretation of Temperature}
+
+With equation~\ref{eq:pressure-kinetic}, we could in principle measure the pressure of a gas and calculate the average square speed of its molecules. But recall that temperature $T$ is some form of measurement of the kinetic energy of the molecules. \\[0.2cm]
+
+Let's take a leap of faith and multiply both sides of equation~\ref{eq:pressure-kinetic} by the volume $V$. Recalling $n = \frac{N}{V}$:
+\[
+    PV = \frac{1}{3} n m \overline{v^2} \, V = \frac{1}{3} N m \overline{v^2}
+\]
+where $N$ is the total number of molecules. This looks like the \textbf{ideal gas law}, $PV = n_R R T$, where $n_R$ is the number of kilomoles.
+
+\Note{
+    In this section $n$ denotes the \textbf{number density} of molecules (\unit{m^{-3}}), so we write $n_R$ for the number of kilomoles to avoid confusion with the $n$ of Section~2.
+}
+
+Normally we write the ideal gas law in terms of the number of kilomoles $n_R$. Let's write a version in terms of the total number of molecules $N$. Recall $n_R = \frac{N}{N_A}$, where $N_A$ is Avogadro's number:
+\[
+    PV = \frac{N}{N_A} R T = N k_B T
+\]
+where
+\begin{equation}
+    k_B = \frac{R}{N_A} = \qty{1.38e-23}{\joule/\kelvin}
+    \label{eq:boltzmann-constant}
+\end{equation}
+is \textbf{Boltzmann's constant}. Comparing with the expression above:
+\[
+    PV = \frac{1}{3} N m \overline{v^2} = N k_B T \implies \overline{v^2} = \frac{3 k_B T}{m}
+\]
+Multiplying by $\frac{1}{2} m$ yields the kinetic energy of a molecule in terms of $T$:
+
+\Theorem{Mean Kinetic Energy of a Molecule}{
+    \begin{equation}
+        \frac{1}{2} m \overline{v^2} = \frac{3}{2} k_B T
+        \label{eq:mean-kinetic-energy}
+    \end{equation}
+}
+
+Thus, using the ideal gas law, we can connect a microscopic quantity (the average square speed) to a macroscopic thermodynamic quantity $T$ that can be measured. The implication of this result: the mean kinetic energy of each molecule depends only on $T$, irrespective of the type of molecule.
+
+\Example{Calculate the root-mean-square speed of $\text{O}_2$ molecules at $T = \qty{300}{\kelvin}$.}{
+    The molar mass of $\text{O}_2$ is \qty{32}{kg/kmol}, so the mass of one molecule is
+    \[
+        m = \frac{\qty{32}{kg/kmol}}{\qty{6.02e26}{molecules/kmol}} = \qty{5.31e-26}{kg/molecule}
+    \]
+    Then
+    \[
+        \overline{v^2} = \frac{3 k_B T}{m} = \frac{3 (1.38 \times 10^{-23})(300)}{5.31 \times 10^{-26}} = \qty{2.34e5}{m^2/s^2}
+    \]
+    \[
+        \boxed{ v_{\text{rms}} = \sqrt{\overline{v^2}} \approx \qty{484}{m/s} }
+    \]
+    i.e., about \qty{1100}{mi/hr}, or \qty{1590}{ft/s}. Compare to a 0.30 caliber bullet at about \qty{2700}{ft/s}.
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Principle of Equipartition of Energy  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Principle of Equipartition of Energy}
+
+In reference to a Cartesian coordinate system, the average square speed can be broken into components along the $x$, $y$ and $z$ directions:
+\[
+    \overline{v^2} = \overline{v_x^2} + \overline{v_y^2} + \overline{v_z^2}
+\]
+But since all directions are equally represented at equilibrium, and furthermore the choice of $x$, $y$ and $z$ directions is arbitrary, on average each component is equal:
+\[
+    \overline{v_x^2} = \overline{v_y^2} = \overline{v_z^2} = \frac{1}{3} \overline{v^2}
+\]
+Therefore, the kinetic energy of a molecule associated with motion in one dimension, $x$, is
+\[
+    \frac{1}{2} m \overline{v_x^2} = \frac{1}{2} m \left( \frac{1}{3} \overline{v^2} \right) = \frac{1}{6} m \overline{v^2} = \frac{1}{2} k_B T
+\]
+
+\Theorem{Equipartition Theorem}{
+    Each degree of freedom contributes $\frac{1}{2} k_B T$ to the total kinetic energy of a molecule. For $f$ degrees of freedom, the average kinetic energy is
+    \begin{equation}
+        \bar{\epsilon} = \frac{f}{2} k_B T
+        \label{eq:equipartition}
+    \end{equation}
+    and for a gas of $N$ molecules, $N \bar{\epsilon} = \frac{f}{2} N k_B T$.
+}
+
+For example, a monoatomic gas moving in 3D has 3 translational degrees of freedom, hence $\bar{\epsilon} = 3 \left( \frac{1}{2} k_B T \right) = \frac{3}{2} k_B T$, in agreement with equation~\ref{eq:mean-kinetic-energy}. \\[0.2cm]
+
+The equipartition theorem applies not only to translational degrees of freedom, but to any degree of freedom. For example, a diatomic molecule can also have rotational and vibrational degrees of freedom; each additional degree of freedom contributes $\frac{1}{2} k_B T$. While the equipartition theorem oversimplifies the dynamics of molecules (rotations, vibrations, etc.), it gives a good ``back-of-the-envelope'' estimate.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Classical Theory of Specific Heat Capacity  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Classical Theory of Specific Heat Capacity}
+
+How do we know that the equipartition theorem works? We can experimentally measure the heat capacity of a gas and compare it to what the equipartition theorem predicts. For $f$ degrees of freedom,
+\[
+    U = N \bar{\epsilon} = N \left( \frac{f}{2} k_B T \right) = n_R \frac{f}{2} R T
+\]
+since $N k_B = n_R R$. In intensive form, $u = \frac{U}{n_R} = \frac{f}{2} R T$. Recall $c_V = \left( \pdv{u}{T} \right)_v$:
+\[
+    c_V = \pdv{T} \left( \frac{f}{2} R T \right) = \frac{f}{2} R
+\]
+Using Mayer's equation (Section~3), $c_P = c_V + R$:
+\[
+    c_P = \frac{f + 2}{2} R
+\]
+Finally,
+\begin{equation}
+    \boxed{ c_V = \frac{f}{2} R, \qquad c_P = \frac{f+2}{2} R, \qquad \gamma = \frac{c_P}{c_V} = \frac{f+2}{f} }
+    \label{eq:equipartition-heat-capacity}
+\end{equation}
+For a monoatomic gas, there are only 3 translational degrees of freedom ($f = 3$):
+\[
+    c_V = \frac{3}{2} R = 1.5 R, \qquad c_P = 2.5 R, \qquad \gamma = \frac{5}{3} \approx 1.67
+\]
+
+Let's compare these predictions from equipartition theory with experiment:
+
+\begin{table}[h]
+    \centering
+    \begin{tabular}{c|c|c|c}
+        Gas & $\gamma$ & $c_P / R$ & $c_V / R$ \\
+        \hline
+        He & 1.66 & 2.50 & 1.506 \\
+        Ne & 1.64 & 2.50 & 1.52 \\
+        Ar & 1.67 & 2.51 & 1.507 \\
+        Kr & 1.69 & 2.49 & 1.48 \\
+        \hline
+        Theory ($f = 3$) & 1.67 & 2.50 & 1.50
+    \end{tabular}
+    \caption{Measured $\gamma$, $c_P$ and $c_V$ for monoatomic gases, compared with the equipartition prediction.}
+    \label{tab:monoatomic-heat-capacity}
+\end{table}
+
+Predictions from equipartition theory match rather well with experiment for monoatomic gases. However, for more complicated molecules, which have additional rotational and vibrational degrees of freedom, the predicted $c_P$ and $c_V$ do not match as well.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Distribution of Molecular Speeds  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Distribution of Molecular Speeds}
+
+Recall that earlier we encountered ``summations'' (equations~\ref{eq:flux-total-sum} and \ref{eq:pressure-sum}) that required knowledge of the number densities of molecules at various speeds. We will formally derive these quantities later. For now, we can determine the distribution of molecular speeds in an ad hoc, heuristic manner. \\[0.2cm]
+
+Let's analyze collisions between molecules:
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \draw[thick] (-0.3,0) circle (0.2);
+        \draw[thick] (0.3,0) circle (0.2);
+        \draw[->, thick, blue] (-1.8,1.6) -- (-0.45,0.25) node[pos=0, above left] {$\vec{v}_1$};
+        \draw[->, thick, blue] (1.8,1.4) -- (0.45,0.2) node[pos=0, above right] {$\vec{v}_2$};
+        \draw[->, thick, red] (-0.45,-0.25) -- (-1.4,-1.7) node[below left] {$\vec{v}_1'$};
+        \draw[->, thick, red] (0.45,-0.25) -- (1.6,-1.5) node[below right] {$\vec{v}_2'$};
+        \node[blue, font=\small] at (0,1.6) {(incoming)};
+        \node[red, font=\small] at (0,-1.6) {(outgoing)};
+    \end{tikzpicture}
+    \caption{Collision between two molecules with incoming velocities $\vec{v}_1$, $\vec{v}_2$ and outgoing velocities $\vec{v}_1'$, $\vec{v}_2'$.}
+    \label{fig:molecular-collision}
+\end{figure}
+
+Conservation of momentum requires
+\[
+    \vec{v}_1 + \vec{v}_2 = \vec{v}_1' + \vec{v}_2'
+\]
+and assuming elastic collisions (kinetic energy is conserved) requires
+\begin{equation}
+    \frac{1}{2} m v_1^2 + \frac{1}{2} m v_2^2 = \frac{1}{2} m v_1'^2 + \frac{1}{2} m v_2'^2
+    \implies
+    v_1^2 + v_2^2 = v_1'^2 + v_2'^2
+    \label{eq:collision-energy}
+\end{equation}
+
+Let $F(\vec{v}) \dd{\vec{v}}$ be the number of molecules with velocity between $\vec{v}$ and $\vec{v} + \dd{\vec{v}}$. The number of collisions between molecules 1 and 2 per unit time is then proportional to $F(\vec{v}_1) F(\vec{v}_2)$. Since time-reversed (inverse) collisions are equally probable,
+\[
+    F(\vec{v}_1) F(\vec{v}_2) = F(\vec{v}_1') F(\vec{v}_2')
+\]
+or
+\begin{equation}
+    \ln F(\vec{v}_1) + \ln F(\vec{v}_2) = \ln F(\vec{v}_1') + \ln F(\vec{v}_2')
+    \label{eq:collision-log}
+\end{equation}
+
+We want to find a function $F(\vec{v})$ that satisfies both equations~\ref{eq:collision-energy} and \ref{eq:collision-log}. If we let
+\begin{equation}
+    F(\vec{v}) = A e^{-\alpha \vec{v} \cdot \vec{v}} = A e^{-\alpha v^2}
+    \label{eq:velocity-distribution}
+\end{equation}
+then $\ln F = \ln A - \alpha v^2$, and equation~\ref{eq:collision-log} reduces to equation~\ref{eq:collision-energy}, so both are satisfied. $F(\vec{v})$ is our velocity distribution function, known as the \textbf{Maxwell-Boltzmann distribution}. \\[0.2cm]
+
+Note that $F(\vec{v})$ counts molecules with \textbf{velocity} $\vec{v}$. How do we convert this to the number of molecules with \textbf{speed} $v$, i.e., the same magnitude but different directions? Speed $v$ includes all directions, and therefore all velocity vectors whose tips lie on a sphere of radius $v$ in velocity space (as in Figure~\ref{fig:velocity_vectors}b). The volume of velocity space between speeds $v$ and $v + \dd{v}$ is a spherical shell of volume $4\pi v^2 \dd{v}$. Let $N(v) \dd{v}$ be the number of molecules with speed between $v$ and $v + \dd{v}$:
+\begin{equation}
+    N(v) \dd{v} = (4\pi v^2 \dd{v}) F(\vec{v}) = 4\pi A v^2 e^{-\alpha v^2} \dd{v}
+    \label{eq:speed-distribution-A}
+\end{equation}
+
+The factor $A$ out front is a normalization constant. We can determine $A$ by integrating $N(v) \dd{v}$ over all possible speeds, which should yield the total number of molecules $N$ in the gas:
+\[
+    \int_0^\infty N(v) \dd{v} = N \implies N = 4\pi A \int_0^\infty v^2 e^{-\alpha v^2} \dd{v} = 4\pi A \left( \frac{\sqrt{\pi}}{4 \alpha^{3/2}} \right)
+\]
+hence
+\begin{equation}
+    A = \left( \frac{\alpha}{\pi} \right)^{3/2} N
+    \label{eq:normalization-A}
+\end{equation}
+
+\Note{
+    The integrals in this section are Gaussian integrals of the form
+    \[
+        2 \int_0^\infty x^{2n} e^{-a x^2} \dd{x} = \frac{1 \cdot 3 \cdot 5 \cdots (2n - 1)}{2^n a^n} \left( \frac{\pi}{a} \right)^{1/2}
+    \]
+    so that $\displaystyle \int_0^\infty v^2 e^{-\alpha v^2} \dd{v} = \frac{\sqrt{\pi}}{4 \alpha^{3/2}}$ and $\displaystyle \int_0^\infty v^4 e^{-\alpha v^2} \dd{v} = \frac{3\sqrt{\pi}}{8 \alpha^{5/2}}$. For odd powers, $\displaystyle \int_0^\infty v^3 e^{-\alpha v^2} \dd{v} = \frac{1}{2\alpha^2}$.
+}
+
+What about $\alpha$? Let's use equipartition theory to determine $\alpha$. This will introduce a temperature dependence into $N(v) \dd{v}$, as we would intuitively expect. According to equipartition theory, the total energy of a gas of $N$ molecules with 3 translational degrees of freedom is
+\[
+    U = \frac{3}{2} N k_B T = \frac{1}{2} m \int_0^\infty v^2 N(v) \dd{v}
+    \implies
+    \frac{3 k_B T}{m} = \frac{1}{N} \int_0^\infty v^2 N(v) \dd{v}
+\]
+Substituting equation~\ref{eq:speed-distribution-A} and $N = 4\pi A \int_0^\infty v^2 e^{-\alpha v^2} \dd{v}$:
+\[
+    \frac{3 k_B T}{m} = \frac{\int_0^\infty v^4 e^{-\alpha v^2} \dd{v}}{\int_0^\infty v^2 e^{-\alpha v^2} \dd{v}} = \frac{3\sqrt{\pi} / (8 \alpha^{5/2})}{\sqrt{\pi} / (4 \alpha^{3/2})} = \frac{3}{2\alpha}
+\]
+or
+\begin{equation}
+    \boxed{ \alpha = \frac{m}{2 k_B T} }
+    \label{eq:alpha}
+\end{equation}
+
+\Theorem{Maxwell-Boltzmann Speed Distribution}{
+    The number of molecules with speed between $v$ and $v + \dd{v}$ is $N(v) \dd{v}$, where
+    \begin{equation}
+        N(v) = 4\pi N \left( \frac{m}{2\pi k_B T} \right)^{3/2} v^2 e^{-\frac{m v^2}{2 k_B T}}
+        \label{eq:maxwell-boltzmann-speed}
+    \end{equation}
+}
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines=left,
+            xlabel={$v$}, ylabel={$\frac{N(v)}{N}$},
+            xmin=0, xmax=4.2, ymin=0, ymax=1.0,
+            xtick=\empty, ytick=\empty,
+            samples=150, domain=0:4,
+        ]
+        \addplot[blue, thick] {4/sqrt(pi)*x^2*exp(-x^2)} node[pos=0.22, above left] {$T_1$};
+        \addplot[red, thick] {4/sqrt(pi)*(1/2)^(3/2)*x^2*exp(-x^2/2)} node[pos=0.5, above right] {$T_2$};
+        \node[anchor=west] at (axis cs:2.8,0.85) {$T_2 > T_1$};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{The Maxwell-Boltzmann speed distribution at two temperatures. At higher temperature, the peak shifts to higher speeds and the distribution broadens; the area under each curve is the same (normalized).}
+    \label{fig:maxwell-boltzmann}
+\end{figure}
+
+\subsubsection{Averages of the Speed Distribution}
+
+With the speed distribution, we can now calculate the various useful averages that we previously had to ``punt'' on.
+
+\textbf{Mean speed:}
+\begin{equation}
+    \bar{v} = \frac{1}{N} \int_0^\infty v N(v) \dd{v} = \boxed{ \left( \frac{8 k_B T}{\pi m} \right)^{1/2} }
+    \label{eq:mean-speed-mb}
+\end{equation}
+
+\textbf{Root-mean-square speed:}
+\[
+    \overline{v^2} = \frac{1}{N} \int_0^\infty v^2 N(v) \dd{v} = \frac{3 k_B T}{m}
+\]
+\begin{equation}
+    v_{\text{rms}} = \sqrt{\overline{v^2}} = \boxed{ \left( \frac{3 k_B T}{m} \right)^{1/2} }
+    \label{eq:rms-speed-mb}
+\end{equation}
+
+\textbf{Most probable speed:} where $\frac{N(v)}{N}$ is a maximum,
+\begin{align*}
+    \dv{v} \left( v^2 e^{-\alpha v^2} \right) &= 0 \\
+    2v e^{-\alpha v^2} + v^2 e^{-\alpha v^2} (-2\alpha v) &= 0 \\
+    1 - \alpha v^2 &= 0
+\end{align*}
+\begin{equation}
+    v_{\text{mp}} = \left( \frac{1}{\alpha} \right)^{1/2} = \boxed{ \left( \frac{2 k_B T}{m} \right)^{1/2} }
+    \label{eq:most-probable-speed}
+\end{equation}
+
+\Note{
+    Comparing the three, $v_{\text{mp}} : \bar{v} : v_{\text{rms}} = \sqrt{2} : \sqrt{8/\pi} : \sqrt{3} \approx 1 : 1.13 : 1.22$, so $v_{\text{mp}} < \bar{v} < v_{\text{rms}}$. The distribution is not symmetric: its long tail toward high speeds pulls the averages above the peak.
+}

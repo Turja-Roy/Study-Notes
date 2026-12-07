@@ -1,0 +1,159 @@
+\section{Nature of Thermodynamics}
+
+
+%%%%%%%%%%%%%%%%%%%%
+%  Thermodynamics  %
+%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Thermodynamics}
+
+\Definition{Thermodynamics}{
+    The study of heat in physics as parameterized by the variable temperature $T$. \\[0.5cm]
+
+    \textbf{Temperature:} Quantifies the average kinetic energy of a group/ensemble of many particles (i.e., captures the concept of aggregate behavior amongst many particles).
+}
+
+\Definition{Classical Thermodynamics}{
+    ``Phenomenological theory'' describing relationships between macroscopic quantities that can be measured (for the most part) in a lab. Essentially no discussion on microscopic degrees of freedom that lead up to the macro scale behavior.
+}
+\Definition{Statistical Thermodynamics}{
+    Beginning point is a microscopic description of the molecular behavior of matter. Tries to connect microscopic behavior to macroscopic measurable quantities, such as Pressure, Temperature, etc. by treating the ensemble in a ``statistical'' manner.
+}
+
+
+%%%%%%%%%%%%%%%%%
+%  Definitions  %
+%%%%%%%%%%%%%%%%%
+
+\subsection{Definitions}
+
+\Definition{System and Surroundings}{
+    \textbf{System:} some portion or subset of the physical world (e.g., a glass of water, a container of gas, etc.) \\
+    \textbf{Surroundings:} everything else that is outside the system. \\[0.5cm]
+    \[ \boxed{ \text{``System''} + \text{``Surroundings''} = \text{``Universe''} } \]
+}
+
+\Definition{Systems}{
+    \textbf{Open System:} can exchange both energy and matter with its surroundings. \\
+    \textbf{Closed System:} can exchange energy but not matter with its surroundings. \\
+    \textbf{Isolated System:} cannot exchange either energy or matter with its surroundings.
+}
+
+\begin{figure}[htpb]
+    \centering
+    \pgfmathsetseed{1}
+    \begin{subfigure}{0.3\textwidth}
+        \begin{tikzpicture}[scale=0.8]
+            \draw[thick] (0,0) rectangle (4,3);
+            \draw[thick] (4,1) -- (5,1); \draw[thick] (5,2) -- (4,2);
+            \draw[very thick, white] (4,1) -- (4,2);
+            \foreach \x in {0.5, 1, 1.5, 2, 2.5, 3, 3.5} {
+                \foreach \y in {0.5, 1, 1.5, 2, 2.5} {
+                    \fill[blue] (\x + rand*0.5, \y + rand*0.5) circle (0.05);
+                }
+            }
+            \draw[<->, red, thick] (3.5, 1.8) -- (5, 1.8) node[midway, above] {Energy};
+            \draw[<->, blue, thick] (3.5, 1.2) -- (5, 1.2) node[midway, below] {Matter};
+        \end{tikzpicture}
+        \caption{Open System}
+    \end{subfigure}
+    \begin{subfigure}{0.3\textwidth}
+        \begin{tikzpicture}[scale=0.8]
+            \draw[thick] (0,0) rectangle (4,3);
+            \node at (4.5, 0.5) {Diathermal Wall};
+            \foreach \x in {0.5, 1, 1.5, 2, 2.5, 3, 3.5} {
+                \foreach \y in {0.5, 1, 1.5, 2, 2.5} {
+                    \fill[blue] (\x + rand*0.5, \y + rand*0.5) circle (0.05);
+                }
+            }
+            \draw[<->, red, thick] (3.5, 1.8) -- (5, 1.8) node[midway, above] {Energy};
+        \end{tikzpicture}
+        \caption{Closed System}
+    \end{subfigure}
+    \begin{subfigure}{0.3\textwidth}
+        \begin{tikzpicture}[scale=0.8]
+            \draw[thick] (0,0) rectangle (4,3);
+            \node at (4.5, 2.5) {Adiabatic Wall};
+            \foreach \x in {0.5, 1, 1.5, 2, 2.5, 3, 3.5} {
+                \foreach \y in {0.5, 1, 1.5, 2, 2.5} {
+                    \fill[blue] (\x + rand*0.5, \y + rand*0.5) circle (0.05);
+                }
+            }
+        \end{tikzpicture}
+        \caption{Isolated System}
+    \end{subfigure}
+    \caption{Types of Systems}
+\end{figure}
+
+\Note{
+    Adiabatic is not equivalent to isolated. A system could be surrounded by adiabatic walls but still allow energy exchange with the surroundings in the form of ``work''. \\
+    An isolated system must be surrounded by adiabatic walls, but the converse is not necessarily true.
+}
+
+\Definition{Properties}{
+    \textbf{Property:} observable characteristic of a system that quantifies macro-scale behavior (e.g., pressure, temperature, volume, etc.). \\
+    \textbf{Extensive Property:} a quantity that is proportional to the size or mass of the system (e.g., volume of a gas or liquid). \\
+    \textbf{Intensive Property:} a quantity that is independent of mass or size of the system (e.g., temperature).
+}
+\Note{
+    Extensive properties can be converted to intensive form by normalizing by the mass or size of the system. When done so, we attach the word ``specific'' at the front. Specific quantities are usually denoted by a lowercase letter. For example, specific volume: \[ 
+        v = \frac{V}{\text{\# of moles}}
+    \]
+}
+
+\Definition{State}{
+    \textbf{State:} the state of a system is defined by a set of properties ($P$, $V$, $T$) \\
+    \textbf{Equilibrium State:} the properties of the system are static (not evolving in time). The system is also spatially uniform (e.g., no gradients in system properties). \\
+    \textbf{Non-Equilibrium State:} gradients in the properties exist; properties may change with time. \\
+    \textbf{State Variables:} properties that describe the equilibrium state. \\
+    \textbf{Equation of State:} functional relationship between state variables for a system in equilibrium.
+}
+
+\begin{figure}[htpb]
+    \centering
+    \includegraphics[width=0.4\textwidth]{P-V-T-surface.png}
+    \caption{$P$-$V$-$T$ surface for an equilibrium system. The surface is a 2D manifold in 3D space.}
+    \label{fig:P-V-T-surface}
+\end{figure}
+
+\Definition{Process}{
+    \textbf{Process:} involves inducing a change in the system from one state to another. \\
+    \textbf{Reversible Process:} subject the system to infinitesimally small changes to a property, such that the system always remains on the $P$-$V$-$T$ surface, i.e., we traverse between points of the $P$-$V$-$T$ surface via a series of equilibrium states. No dissipation occurs during a reversible process, i.e., no friction. \\
+    \textbf{Irreversible Process:} finite change in the properties of a system. The process does not need to traverse a path on the $P$-$V$-$T$ surface. Dissipation can be present. \\[0.5cm]
+
+    Processes can be classified based on the properties that are held constant during the process. \\
+    \textbf{Isobaric Process:} constant pressure. \\
+    \textbf{Isochoric Process:} constant volume. \\
+    \textbf{Isothermal Process:} constant temperature.
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Temperature and The Zeroth Law of Thermodynamics  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{The Zeroth Law of Thermodynamics}
+
+\Theorem{Temperature and The Zeroth Law of Thermodynamics}{
+    If two systems are each in thermal equilibrium with a third system, then they are in thermal equilibrium with each other.
+}
+This law allows us to define temperature as a property of a system.
+
+\Definition{Temperature Scales}{
+    \textbf{Celsius Scale:} defined by the freezing and boiling points of water at 1 atm. \\
+    \textbf{Kelvin Scale:} defined by the triple point of water, which is \qty{273.16}{\kelvin}. \\
+    \textbf{Rankine Scale:} an absolute scale with Fahrenheit-sized degrees; the triple point of water is 491.69 R. \\
+    \textbf{Fahrenheit Scale:} defined by the freezing and boiling points of water at 1 atm. \\
+    \textbf{Absolute Zero:} the lowest possible temperature, at which the system is in its lowest-energy (ground) state. It is \qty{0}{\kelvin}, \qty{-273.15}{\celsius}, and $-459.67\,^{\circ}\mathrm{F}$.
+}
+
+\subsubsection*{Relationship Between Temperature Scales}
+\begin{align*}
+    T_{C} &= T_{K} - 273.15 \\
+    T_{F} &= \frac{9}{5} T_{C} + 32 \\
+    T_{R} &= T_{F} + 459.67
+\end{align*}
+\begin{equation}
+    \boxed{ T_{K} = \frac{5}{9} T_{R} = T_{C} + 273.15 = \frac{5}{9} (T_{F} + 459.67) }
+    \label{eq:temperature-scales}
+\end{equation}

@@ -1,0 +1,1998 @@
+\section{Time-Independent Schrödinger Equation}
+
+%%%%%%%%%%%%%%%%%%%%%%%
+%  Stationary States  %
+%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Stationary States}
+
+In order to get $\Psi(x,t)$, we need to solve the time-dependent Schrodinger equation:
+\begin{equation}
+    i\hbar \pdv{}{t} \Psi(x,t) = - \frac{\hbar^2}{2m} \pdv[2]{\Psi(x,t)}{x} + V(x,t) \Psi(x,t)
+    \label{eq:time-dep-schrodinger}
+\end{equation}
+
+We'll assume $V = V(x)$, independent of time. Then we can look for solutions by the method of \textbf{separation of variables} of the form:
+\begin{equation}
+    \Psi(x,t) = \psi(x) \varphi(t)
+\end{equation}
+\begin{equation} 
+    \pdv{\Psi}{t} = \psi \dv{\varphi}{t}, \qquad \pdv[2]{\Psi}{x} = \varphi \dv[2]{\psi}{x}
+\end{equation}
+
+Substitute into \cref{eq:time-dep-schrodinger} and dividing by $\psi\varphi$
+\begin{equation}
+    \underbrace{i\hbar \frac{1}{\varphi} \dv{\varphi}{t}}_{\text{function of $t$ alone}} = \underbrace{- \frac{\hbar^2}{2m} \frac{1}{\psi} \dv[2]{\psi}{x} + V(x)}_{\text{function of $x$ alone}} = \underbrace{E}_\text{(separation constant)}
+\end{equation}
+
+From here, we get two ordinary differential equations:
+\begin{equation}
+    \dv{\varphi}{t} = - \frac{iE}{\hbar} \varphi \implies \boxed{ \varphi(t) = e^{-iEt/\hbar} }
+\end{equation}
+\begin{equation}
+    \boxed{ - \frac{\hbar^2}{2m} \dv[2]{\psi}{x} + V\psi = E\psi }
+    \label{eq:time-indep-schrodinger}
+\end{equation}
+(absorb the integration constant into $\psi$). Here, \cref{eq:time-indep-schrodinger} is the \textbf{time-independent Schrodinger equation}; need to specify $V(x)$ to solve it.
+
+What is so great about separable solutions?
+\begin{enumerate}
+    \item They are states of definite total energy. \\ \[
+            \text{Classical mechanics, } H(x,p) = \frac{p^2}{2m} + V(x) , \qquad p \to \frac{\hbar}{i} \pdv{}{x}
+            \] \[
+            \text{Quantum mechanics, } \hat{\HH} = - \frac{\hbar^2}{2m} \pdv[2]{}{x} + V(x) , \qquad \hat{\HH} \psi = E \psi
+        \]
+        Thus the \cref{eq:time-indep-schrodinger} can be written as \[ 
+            \hat{\HH} \psi = E \psi
+        \]
+        which is the eigenvalue problem for the Hamiltonian operator.
+        \begin{equation}
+            \langle \HH \rangle = \int \psi^{*} \hat{\HH} \psi \dd{x} = E \int \lvert \psi \rvert^2 \dd{x} = E
+        \end{equation}
+        Also, \[
+            \hat{\HH}^2 \psi = \hat{\HH} (\hat{\HH} \psi) = \hat{\HH} (E \psi) = E (\hat{\HH} \psi) = E^2 \psi
+            \] \[
+            \langle \HH^2 \rangle = \int \psi^{*}\hat{\HH}^2\psi \dd{x} = E^2 \int \lvert \psi \rvert^2 \dd{x} = E^2
+        \]
+        \[
+            \therefore \sigma_{\HH}^2 = \langle \HH^2 \rangle - \langle \HH \rangle^2 = E^2 - E^2 = 0
+        \]
+        The distribution has zero spread. Every measurement of total energy returns to $E$.
+
+    \item Stationary states: \[
+            \Psi(x,t) = \psi(x) e^{-iEt/\hbar}
+        \]
+        Probability density,
+        \begin{align*}
+            \rho(x,t) &= \Psi^{*} \Psi = \psi^{*} e^{iEt/\hbar} \psi e^{-iEt/\hbar} = \psi^{*} \psi \\
+            \rho(x,t) &= \lvert \psi(x) \rvert^2
+        \end{align*}
+        which is time-independent (this works only because $E$ is real). \\
+        In general, \[
+            \langle Q(x,p) \rangle = \int \Psi^{*} \hat{Q} \left( x, \frac{\hbar}{i} \pdv{}{x} \right) \Psi \dd{x}
+        \]
+        Every expectation value is constant in time: the phase factors $e^{\pm iEt/\hbar}$ cancel, since $\hat{Q}$ does not act on $t$.
+
+    \item The general solution is a superposition (linear combination) of separable solutions.
+        \begin{align*}
+            \text{Time indep. solns}: \psi_1(x), \psi_2(x), \psi_3(x), \dots \\
+            \text{Separation constant}: E_1, E_2, E_3, \dots
+        \end{align*}
+        \begin{align*}
+            \Psi_1(x,t) &= \psi_1(x) e^{-iE_1t/\hbar}, \quad \Psi_2(x,t) = \psi_2(x) e^{-iE_2t/\hbar}, \quad \dots
+        \end{align*}
+        Any linear combination of solutions of the time-dependent Schrodinger equation is itself a solution, so
+        \begin{equation}
+            \Psi(x,t) = \sum_{n=1}^{\infty} c_n \psi_n(x) e^{-iE_nt/\hbar}
+            \label{eq:general_solution}
+        \end{equation}
+\end{enumerate}
+
+\Example{Two Stationary States (Griffiths 2.1)}{
+    A particle starts out in a linear combination of two stationary states (with $c_n$ and $\psi_n$ real): \[
+        \Psi(x,0) = c_1 \psi_1(x) + c_2 \psi_2(x)
+    \]
+    Attach to each term its characteristic time dependence: \[
+        \Psi(x,t) = c_1 \psi_1(x) e^{-iE_1t/\hbar} + c_2 \psi_2(x) e^{-iE_2t/\hbar}
+    \]
+    Probability density:
+    \begin{align*}
+        \lvert \Psi(x,t) \rvert^2 &= \left( c_1 \psi_1 e^{iE_1t/\hbar} + c_2 \psi_2 e^{iE_2t/\hbar} \right) \left( c_1 \psi_1 e^{-iE_1t/\hbar} + c_2 \psi_2 e^{-iE_2t/\hbar} \right) \\
+                                  &= c_1^2 \psi_1^2 + c_2^2 \psi_2^2 + 2 c_1 c_2 \psi_1 \psi_2 \cos \left[ (E_2 - E_1) t/\hbar \right]
+    \end{align*}
+    The probability density oscillates sinusoidally at angular frequency $\omega = (E_2 - E_1)/\hbar$ --- not a stationary state.
+}
+
+General recipe, given $\Psi(x,0)$: first, find the stationary states $\{ \psi_n(x) \}$ and energies $\{ E_n \}$ by solving the time-independent Schrodinger equation.
+
+To fit $\Psi(x,0)$, we write down the general superposition of these \[
+    \Psi(x,0) = \sum_{n=1}^{\infty} c_n \psi_n(x)
+\]
+Construct $\Psi(x,t)$ by adding on each term its characteristic time dependence. \[
+    \Psi(x,t) = \sum_{n=1}^{\infty} c_n \psi_n(x) e^{-iE_nt/\hbar} = \sum_{n=1}^{\infty} c_n \Psi_n(x,t)
+\]
+What do the coefficients $c_n$ represent physically?
+
+$\lvert c_n \rvert^2$ is the probability that a measurement of the energy would return the value $E_n$ (justified below, after \cref{eq:isw_general}).
+
+Of course
+\begin{align*}
+    \sum_{n=1}^{\infty} \lvert c_n \rvert^2 &= 1, \qquad \text{and} \\
+    \langle \HH \rangle &= \sum_{n=1}^{\infty} {\lvert c_n \rvert^2 E_n}
+\end{align*}
+
+$\{ c_n \}$ are independent of time.
+
+Probability of getting $E_n$ is independent of time. So is $\langle \HH \rangle$
+
+Energy conservation in QM.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  The Infinite Square Well  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{The Infinite Square Well}
+
+The unsymmetric square well \[
+    V(x) = \begin{cases}
+        +\infty, &\text{ if } x<0\\
+        0, &\text{ if } 0 \leq x \leq a\\
+        +\infty, &\text{ if } x>a
+    \end{cases}
+\]
+
+Inside the well, $V=0$, $\displaystyle - \frac{\hbar^2}{2m} \dv[2]{\psi}{x} = E\psi$
+
+\begin{align*}
+    \dv[2]{\psi(x)}{x} + k^2 \psi(x) &= 0, \qquad k^2 = \frac{2mE}{\hbar^2} \\
+    \dv[2]{\psi(x)}{x} &= -k^2 \psi(x)
+\end{align*}
+Solutions, \[
+    \psi(x) = A \sin(kx) + B \cos(kx)
+\]
+Boundary conditions ($\psi$ must vanish at the walls, where $V = \infty$): \[
+    \psi(0) = 0 \implies B = 0, \qquad \psi(a) = A \sin(ka) = 0 \implies k_n a = n\pi, \qquad n=1,2,3,\dots
+\]
+($A = 0$ gives the trivial solution; $n = 0$ gives $\psi = 0$; negative $n$ give the same states up to a sign, since $\sin(-\theta) = -\sin\theta$.)
+
+This condition determines the energy
+\begin{equation}
+    \boxed{ E_n = \frac{\hbar^2 k_n^2}{2m} = \frac{\hbar^2 \pi^2}{2ma^2} n^2 }, \qquad n=1,2,3,\dots
+    \label{eq:inf-sq-well-E_n}
+\end{equation}
+Discrete bound states!
+\begin{align*}
+    \psi_n(x) &= A \sin \left( \frac{n\pi x}{a} \right) \\
+    1 &= \int_{0}^{a} \psi_n^{*} \psi_n \dd{x} = \lvert A \rvert^2 \int_{0}^{a} \sin^2 \left( \frac{n\pi x}{a} \right) \dd{x} \\
+    1 &= \lvert A \rvert^2 \frac{a}{2} \implies A = \sqrt{ \frac{2}{a} }
+\end{align*}
+\begin{equation}
+    \boxed{ \psi_n(x) = \sqrt{ \frac{2}{a} } \sin \left( \frac{n \pi x}{a} \right) }, \qquad n=1,2,3,\dots
+    \label{eq:inf-sq-well-psi_n}
+\end{equation}
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}{0.3\textwidth}
+        \begin{tikzpicture}[scale=0.8]
+            \draw[->] (-0.5,0) -- (5,0) node[right] {$x$};
+            \draw[->] (0,-1.5) -- (0,2) node[above] {$\psi$};
+            \node at (0,0) [below left] {$0$};
+
+            \draw[domain=0:4.5,smooth,variable=\x,blue] plot ({\x},{sin(180*\x/4.5)});
+            \node at (4.5,-0.3) {$a$};
+            \node at (2.25,1.5) {$\psi_1(x)$};
+        \end{tikzpicture}
+    \end{subfigure}
+    \begin{subfigure}{0.3\textwidth}
+        \begin{tikzpicture}[scale=0.8]
+            \draw[->] (-0.5,0) -- (5,0) node[right] {$x$};
+            \draw[->] (0,-1.5) -- (0,2) node[above] {$\psi$};
+            \node at (0,0) [below left] {$0$};
+
+            \draw[domain=0:4.5,smooth,variable=\x,blue] plot ({\x},{sin(360*\x/4.5)});
+            \node at (4.5,-0.3) {$a$};
+            \node at (2.25,1.5) {$\psi_2(x)$};
+        \end{tikzpicture}
+    \end{subfigure}
+    \begin{subfigure}{0.3\textwidth}
+        \begin{tikzpicture}[scale=0.8]
+            \draw[->] (-0.5,0) -- (5,0) node[right] {$x$};
+            \draw[->] (0,-1.5) -- (0,2) node[above] {$\psi$};
+            \node at (0,0) [below left] {$0$};
+
+            \draw[domain=0:4.5,smooth,variable=\x,blue] plot ({\x},{sin(540*\x/4.5)});
+            \node at (4.5,-0.3) {$a$};
+            \node at (2.25,1.5) {$\psi_3(x)$};
+        \end{tikzpicture}
+    \end{subfigure}
+    \caption{The first three stationary states of the infinite square well.}
+    \label{fig:infinite_square_well}
+\end{figure}
+$n=1$, Ground state, \[
+    E_1 = \frac{\pi^2 \hbar^2}{2ma^2} , \qquad \psi_1(x) = \sqrt{ \frac{2}{a} } \sin \left( \frac{\pi}{a} x \right)
+\]
+Zero point energy, $E_1 > 0$. \\
+$n=2$, first excited state, \[
+    E_2 = \frac{4 \pi^2 \hbar^2}{2ma^2} , \qquad \psi_2(x) = \sqrt{ \frac{2}{a} } \sin \left( \frac{2\pi}{a} x \right)
+\]
+
+So, the stationary states are
+\begin{equation}
+    \Psi_n(x,t) = \psi_n(x) e^{-iE_nt/\hbar}
+    \label{eq:inf-sq-well-Psi_n}
+\end{equation}
+Probability density,
+\begin{equation}
+    \rho_n(x,t) = \lvert \Psi_n(x,t) \rvert^2 = \frac{2}{a} \sin^2 \left( \frac{n\pi x}{a} \right)
+    \label{eq:inf-sq-well-rho_n}
+\end{equation}
+no time dependence, stationary states. \\
+
+Superposition:
+\begin{equation}
+    \displaystyle \Psi(x,t) = \sqrt{ \frac{1}{2} } \left[ \Psi_{n'}(x,t) + \Psi_{n''}(x,t) \right], \qquad [n' \neq n'']
+    \label{eq:inf-sq-well-superposition}
+\end{equation}
+\begin{equation}
+    \rho(x,t) = \frac{1}{a} \Bigl[ \sin^2  \frac{n'\pi x}{a}  + \sin^2  \frac{n''\pi x}{a}  + 2 \sin  \frac{n'\pi x}{a}  \sin  \frac{n''\pi x}{a}  \cos \left( (E_{n'} - E_{n''}) \frac{t}{\hbar} \right) \Bigr]
+    \label{eq:inf-sq-well-superposition-rho}
+\end{equation}
+
+\textbf{Proof:} with $\psi_n$ real,
+\begin{align*}
+    \lvert \Psi \rvert^2 &= \lvert \Psi(x,t) \rvert^2 = \Psi^{*}(x,t) \Psi(x,t) \\
+                         &= \frac{1}{2} \left( \psi_{n'} e^{iE_{n'}t/\hbar} + \psi_{n''} e^{iE_{n''}t/\hbar} \right) \left( \psi_{n'} e^{-iE_{n'}t/\hbar} + \psi_{n''} e^{-iE_{n''}t/\hbar} \right) \\
+                         &= \frac{1}{2} \left[ \psi_{n'}^2 + \psi_{n''}^2 + \psi_{n'} \psi_{n''} \left( e^{i(E_{n'} - E_{n''})t/\hbar} + e^{-i(E_{n'} - E_{n''})t/\hbar} \right) \right] \\
+                         &= \frac{1}{2} \left[ \psi_{n'}^2 + \psi_{n''}^2 + 2 \psi_{n'} \psi_{n''} \cos \left[ (E_{n'} - E_{n''}) \frac{t}{\hbar} \right] \right]
+    \intertext{Substituting $\psi_n^2 = \frac{2}{a} \sin^2 \left( \frac{n\pi x}{a} \right)$:}
+    \lvert \Psi \rvert^2 &= \frac{2}{a} \left[ \sin^2 \left( \frac{n'\pi x}{a} \right) + \sin^2 \left( \frac{n''\pi x}{a} \right) + 2 \sin \left( \frac{n'\pi x}{a} \right) \sin \left( \frac{n''\pi x}{a} \right) \cos \left[ (E_{n'} - E_{n''}) \frac{t}{\hbar} \right] \right] \qed
+\end{align*}
+Oscillatory behavior, not stationary: the cross term oscillates at angular frequency $\omega = \lvert E_{n'} - E_{n''} \rvert / \hbar$.
+
+
+%%%  Symmetric Potential Well  %%%
+
+\subsubsection{Symmetric Potential Well}
+What happens if we shift the well by $a/2$ so that it is centered at the origin?
+\[
+    V(x) = \begin{cases}
+        +\infty, &\text{ if } x < -\frac{a}{2}\\
+        0, &\text{ if } -\frac{a}{2} \leq x \leq \frac{a}{2}\\
+        +\infty, &\text{ if } x > \frac{a}{2}
+    \end{cases}
+\]
+
+\begin{figure}[htpb]
+    \centering
+    \begin{tikzpicture}
+        \draw[->] (-3,0) -- (3,0) node[right] {$x$};
+        \draw[->] (0,-0.3) -- (0,2.5) node[above] {$V(x)$};
+        \draw[very thick] (-1.5,0) -- (-1.5,2.2) node[above] {$\infty$};
+        \draw[very thick] (1.5,0) -- (1.5,2.2) node[above] {$\infty$};
+        \draw[very thick] (-1.5,0) -- (1.5,0);
+        \node[below] at (-1.5,0) {$-\frac{a}{2}$} node[below] at (1.5,0) {$+\frac{a}{2}$} node[below left] at (0,0) {$0$};
+    \end{tikzpicture}
+\end{figure}
+
+Moving the origin can't change the physics, so we expect the energy spectrum \cref{eq:inf-sq-well-E_n} to remain unaffected. The wave functions are just shifted, $x \to x + \frac{a}{2}$:
+\[
+    \psi_n(x) = \sqrt{ \frac{2}{a} } \sin \left( \frac{n\pi}{a} \left( x + \frac{a}{2} \right) \right) = \sqrt{ \frac{2}{a} } \sin \left( \frac{n\pi x}{a} + \frac{n\pi}{2} \right)
+\]
+For $n$ odd, $\sin \left( \theta + \frac{n\pi}{2} \right) = \pm\cos\theta$; for $n$ even, $\sin \left( \theta + \frac{n\pi}{2} \right) = \pm\sin\theta$. Dropping the irrelevant overall sign gives the $\psi_n$ below:
+
+
+%%% Some properties of psi_n(x) %%%
+
+\subsubsection*{Some properties of $\psi_n(x)$}
+For a symmetric potential, $V(-x) = V(x)$, the $\psi_n(x)$ of bound states must be either even or odd.
+\begin{equation}
+    \psi_n(x) = \begin{cases}
+        \sqrt{ \frac{2}{a} } \cos \left( \frac{n\pi}{a} x \right) , &\text{ if } n = 1,3,5,\dots\\
+        \sqrt{ \frac{2}{a} } \sin \left( \frac{n\pi}{a} x \right) , &\text{ if } n = 2,4,6,\dots
+    \end{cases}
+    \label{eq:inf-sq-well-psi_n-symmetric}
+\end{equation}
+\begin{align*}
+    \text{ For $n$ odd, } \psi_n(-x) &= \psi_n(x), \text{ Symmetric (even) case } \\
+    \text{ For $n$ even, } \psi_n(-x) &= -\psi_n(x), \text{ Anti-symmetric (odd) case }
+\end{align*}
+The unsymmetric well is symmetric too, about its center $x = a/2$: $\psi_n(a-x) = \psi_n(x)$ for $n$ odd, $\psi_n(a-x) = -\psi_n(x)$ for $n$ even.
+
+As $n \to n+1$, the \# of nodes increases:
+\begin{itemize}
+    \item $n=1$ has zero nodes, \\
+    \item $n=2$ has one node, \\
+    \item $n=3$ has two nodes
+\end{itemize}
+
+The $\psi_n(x)$ are mutually orthogonal: \[
+    \int \psi_m^{*}(x) \cdot \psi_n(x) \dd{x} = 0
+\]
+whenever $m \neq n$. And for $m = n$, \[
+    \int \psi_n^{*}(x) \cdot \psi_n(x) \dd{x} = 1
+\]
+\textbf{Proof} (for $0 \leq x \leq a$, $m \neq n$):
+\begin{align*}
+    \int_{0}^{a} \psi_m^{*} \psi_n \dd{x} &= \frac{2}{a} \int_{0}^{a} \sin \left( \frac{m\pi x}{a} \right) \sin \left( \frac{n\pi x}{a} \right) \dd{x} \\
+                                          &= \frac{1}{a} \int_{0}^{a} \left[ \cos \left( \frac{(m-n)\pi x}{a} \right) - \cos \left( \frac{(m+n)\pi x}{a} \right) \right] \dd{x} \\
+                                          &= \left\{ \frac{1}{(m-n)\pi} \sin \left( \frac{(m-n)\pi x}{a} \right) - \frac{1}{(m+n)\pi} \sin \left( \frac{(m+n)\pi x}{a} \right) \right\} \Bigg|_{0}^{a} = 0 \qed
+\end{align*}
+
+Combining orthogonality and normalization:
+\begin{equation}
+    \int \psi_m^{*}(x) \cdot \psi_n(x) \dd{x} = \delta_{mn}
+    \label{eq:inf-sq-well-orthonormality}
+\end{equation}
+\[
+    \delta_{mn} = \begin{cases}
+        0, &\text{ if } m \neq n\\
+        1, &\text{ if } m = n
+    \end{cases} \qquad \text{Kronecker delta}
+\]
+
+
+They are complete (in a sence that it's mathematically well-defined), that an arbitrary function $f(x)$ (with $f(0) = f(a) = 0$) can be expressed in terms of $\psi_n(x)$.
+\begin{equation}
+    f(x) = \sum_{n=1}^{\infty} c_n \psi_n(x) = \sqrt{ \frac{2}{a} } \sum_{n=1}^{\infty} c_n \sin \left( \frac{n\pi}{a} x \right)
+    \label{eq:inf-sq-well-fourier-series}
+\end{equation}
+This is a Fourier sine series. The coefficients $c_n$ can be evaluated using the orthonormality of $\psi_n$
+\begin{align*}
+    \int \psi_m^{*}(x) f(x) \dd{x} &= \int \psi_m^{*}(x) \left[ \sum_{n=1}^{\infty} c_n \psi_n(x) \right] \dd{x} \\
+                                   &= \sum_{n=1}^{\infty} c_n \int \psi_m^{*}(x) \psi_n(x) \dd{x} \\
+                                   &= \sum_{n=1}^{\infty} c_n \delta_{mn} = c_m
+\end{align*}
+Thus,
+\begin{equation}
+    c_m = \int \psi_m^{*}(x) f(x) \dd{x}
+    \label{eq:inf-sq-well-fourier-coeffs}
+\end{equation}
+
+The most general solution to the infinite square well problem is
+\begin{equation}
+    \Psi(x,t) = \sum_{n=1}^{\infty} c_n \sqrt{ \frac{2}{a} } \sin \left( \frac{n\pi}{a} x \right) e^{-iE_nt/\hbar}
+    \label{eq:isw_general}
+\end{equation}
+Assume you are given an initial $\Psi(x,0)$, \[
+    \Psi(x,0) = \sum_{n=1}^{\infty} c_n \psi_n(x) , \qquad c_n = \sqrt{ \frac{2}{a} } \int_{0}^{a} \sin \left( \frac{n\pi}{a} x \right) \Psi(x,0) \dd{x}
+\]
+After determining $c_n$ you can plug them into \ref{eq:isw_general} to obtain $\Psi(x,t)$.
+
+Require $\Psi(x,0)$ to be normalized,
+\begin{align*}
+    1 &= \int_{0}^{a} \Psi^{*}(x,0) \Psi(x,0) \dd{x} = \int_{0}^{a} \left( \sum_{m=1}^{\infty} c_m \psi_m(x) \right)^{*} \left( \sum_{n=1}^{\infty} c_n \psi_n(x) \right) \dd{x} \\
+      &= \sum_{m=1}^{\infty} \sum_{n=1}^{\infty} c_m^{*} c_n \int_{0}^{a} \psi_m^{*}(x) \psi_n(x) \dd{x} = \sum_{m=1}^{\infty} \sum_{n=1}^{\infty} c_m^{*} c_n \delta_{mn} = \sum_{n=1}^{\infty} \lvert c_n \rvert^2
+\end{align*}
+If $\lvert c_n \rvert^2$ is the probability of getting a particular value of $E_n$, the sum of all probabilities should be 1.
+
+Going back to the eigenvalue problem $\hat{\HH}\psi_n = E_n \psi_n$,
+\begin{align*}
+    \langle \HH \rangle &= \int \Psi^{*} \hat{\HH} \Psi \dd{x} = \int \left( \sum_{m} c_m \psi_m \right)^{*} \hat{\HH} \left( \sum_{n} c_n \psi_n \right) \dd{x} \\
+                        &= \sum_{m} \sum_{n} c_m^{*} c_n E_n \int \psi_m^{*} \psi_n \dd{x} = \sum_{n} \lvert c_n \rvert^2 E_n
+\end{align*}
+$\lvert c_n \rvert^2 \equiv$ prob. of measuring $E_n$ for $\Psi(x,t)$. Note that the $c_n$ and $\lvert c_n \rvert^2$ are independent of time, and so is $\langle \HH \rangle$.
+
+\Example{}{
+    A particle of mass $m$, which moves freely inside an infinite potential well of length $a$, has the following initial wave function at $t=0$: \[
+        \Psi(x,0) = \frac{A}{\sqrt{a}} \sin \left( \frac{\pi x}{a} \right) + \sqrt{ \frac{3}{5a} } \sin \left( \frac{3\pi x}{a} \right) + \frac{1}{\sqrt{5a}} \sin \left( \frac{5\pi x}{a} \right)
+    \]
+    where $A$ is a real constant.
+    \begin{enumerate}[label=(\alph*)]
+        \item Find $A$ so that $\Psi(x,0)$ is normalized.
+        \item If measurements of the energy are carried out, what are the values that will be found and what are the corresponding probabilities? Calculate the average energy.
+        \item Find the wave function $\Psi(x,t)$ at any later time $t$.
+    \end{enumerate}
+
+    With $\displaystyle \psi_n(x) = \sqrt{ \frac{2}{a} } \sin \left( \frac{n\pi x}{a} \right) \implies \sin \left( \frac{n \pi x}{a} \right) = \sqrt{ \frac{a}{2} } \psi_n(x)$, rewrite \[
+        \Psi(x,0) = \frac{A}{\sqrt{2}} \psi_1(x) + \sqrt{ \frac{3}{10} } \psi_3(x) + \frac{1}{\sqrt{10}} \psi_5(x)
+    \]
+
+    (a) Since $\int \psi_n \psi_m \dd{x} = \delta_{nm}$,
+    \[
+        1 = \frac{A^2}{2} + \frac{3}{10} + \frac{1}{10} \implies A = \sqrt{ \frac{6}{5} }
+    \]
+    Hence, \[
+        \Psi(x,0) = \sqrt{ \frac{3}{5} } \psi_1(x) + \sqrt{ \frac{3}{10} } \psi_3(x) + \frac{1}{\sqrt{10}} \psi_5(x)
+    \]
+
+    (b) \[
+        P(E_1) = \frac{3}{5} , \qquad P(E_3) = \frac{3}{10} , \qquad P(E_5) = \frac{1}{10}
+    \]
+    \begin{align*}
+        \langle \HH \rangle &= \sum_n \lvert c_n \rvert^2 E_n = \frac{3}{5} E_1 + \frac{3}{10} E_3 + \frac{1}{10} E_5 \\
+                            &= \frac{3}{5} \frac{(1)^2 \pi^2 \hbar^2}{2ma^2} + \frac{3}{10} \frac{(3)^2 \pi^2 \hbar^2}{2ma^2} + \frac{1}{10} \frac{(5)^2 \pi^2 \hbar^2}{2ma^2} \\
+                            &= \frac{29}{10} \frac{\pi^2 \hbar^2}{ma^2}
+    \end{align*}
+
+    (c) \[
+        \Psi(x,t) = \sqrt{ \frac{3}{5} } \psi_1(x) e^{-iE_1t/\hbar} + \sqrt{ \frac{3}{10} } \psi_3(x) e^{-iE_3t/\hbar} + \frac{1}{\sqrt{10}} \psi_5(x) e^{-iE_5t/\hbar}
+    \]
+}
+
+
+%%%  Zero-point Energy  %%%
+
+\subsubsection{Zero-point Energy}
+
+There's no state with zero energy for a square well potential.
+
+Spatial localization: \[
+    0 \leq x \leq a \implies \Delta x \sim a
+\]
+
+Uncertainty principle give:
+\[
+    \Delta x \cdot \Delta p \sim \frac{\hbar}{2} \implies
+    \Delta p \sim \frac{\hbar}{2a}
+\]
+
+So, the minimum kinetic energy is \[
+    E_K \sim \frac{1}{2m} \left( \frac{\hbar}{2a} \right)^2
+\]
+This is comparable to ground state $(n=1)$, $\displaystyle E_1 = \frac{\pi^2 \hbar^2}{2ma^2}$: same $\hbar^2/ma^2$ dependence, differing only by a numerical factor ($4\pi^2$), which is all a rough uncertainty estimate can give
+
+Zero-point energy therefore reflects the necessity of a minimum motion of a particle due to localization.
+
+\Example{}{
+    Zero-point energy gets larger by going from macroscopic to microscopic. Calculate the zero-point energy for a particle in an infinite potential well for the following three cases.
+
+    (a) A $100$ g ball confined on a $5$ m long line. \[
+        E_1 = \frac{\pi^2 \hbar^2}{2ma^2} \approx \frac{10 \times 10^{-68} \, \text{J}}{2 \times 0.1 \, \text{kg} \times 25 \, \text{m}^2} \approx 2 \times 10^{-68} \, \text{J} \approx 1.25 \times 10^{-49} \, \text{eV}
+    \]
+
+    (b) An oxygen atom confined to a $2 \times 10^{-10}$ m lattice, $m \approx 16 \times 1.6 \times 10^{-27} \, \text{kg} \approx 26 \times 10^{-27}$ kg. \[
+        E_1 = \frac{\pi^2 \hbar^2}{2ma^2} \approx \frac{10 \times 10^{-68} \, \text{J}}{2 \times 26 \times 10^{-27} \, \text{kg} \times 4 \times 10^{-20} \, \text{m}^2} \approx 0.5 \times 10^{-22} \, \text{J} \approx 3 \times 10^{-4} \, \text{eV}
+    \]
+
+    (c) An electron confined to a $10^{-10}$ m atom, $m \sim 10^{-30}$ kg, $a \sim 1 \times 10^{-10}$ m. \[
+        E_1 = \frac{10^{-67} \, \text{J}}{2 \times 10^{-30} \, \text{kg} \times 10^{-20} \, \text{m}^2} \approx 5 \times 10^{-18} \, \text{J} \approx 30 \, \text{eV}
+    \]
+    Cases (a) and (b) are negligible compared to, e.g., thermal energy at room temperature ($k_B T \approx 0.025$ eV). Case (c) is important at the atomic scale, for the binding energy of a hydrogen electron is $13.6$ eV.
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  The Harmonic Oscillator  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{The Harmonic Oscillator}
+
+Model for collective excitation of many-body systems. Any potential is approximately parabolic near a local minimum, so the harmonic oscillator shows up everywhere.
+
+\textbf{Classically:} mass $m$ on a spring of constant $k$,
+\[
+    m \dv[2]{x}{t} = -kx \implies \dv[2]{x}{t} + \omega^2 x = 0, \qquad \omega^2 = \frac{k}{m}
+\]
+\[
+    E = \frac{1}{2} m \dot{x}^2 + \frac{1}{2} k x^2, \qquad V(x) = \frac{1}{2} k x^2 = \frac{1}{2} m \omega^2 x^2
+\]
+The particle oscillates between the turning points where $E = V(x)$.
+
+Classical Hamiltonian: \[
+    \HH = \frac{p^2}{2m} + \frac{1}{2} m \omega^2 x^2
+\]
+Hamiltonian operator (quantum version): \[
+    \hat{\HH} = - \frac{\hbar^2}{2m} \dv[2]{}{x} + \frac{1}{2} m \omega^2 x^2
+\]
+Schrodinger equation, $\hat{\HH}\psi = E\psi$:
+\begin{equation}
+    - \frac{\hbar^2}{2m} \dv[2]{\psi}{x} + \frac{1}{2} m \omega^2 x^2 \psi = E \psi
+    \label{eq:schrodinger_harmonic_oscillator}
+\end{equation}
+Not an easy job to solve this equation. Two approaches: algebraic and analytic.
+
+\subsubsection{Algebraic Method}
+
+Rewrite \cref{eq:schrodinger_harmonic_oscillator} in a more suggestive way:
+\[
+    \frac{1}{2m} \left[ \hat{p}^2 + (m\omega\hat{x})^2 \right] \psi = E\psi, \qquad \hat{p} = \frac{\hbar}{i} \dv{}{x} = -i\hbar \dv{}{x}
+\]
+$\hat{p}$ and $\hat{x}$ are operators, they do not ``commute''. Introduce the operators:
+\begin{equation}
+    \boxed{ \hat{a}_\pm = \frac{1}{\sqrt{2\hbar m\omega}} \left( \mp i\hat{p} + m\omega\hat{x} \right) }
+    \label{eq:ladder_ops}
+\end{equation}
+
+Idea: for numbers, $u^2 + v^2 = (iu + v)(-iu + v)$. Try to factor the Hamiltonian the same way; since $\hat{x}$ and $\hat{p}$ don't commute, we have to check what the product actually gives. Look at $\hat{a}_- \hat{a}_+$:
+\begin{align*}
+    \hat{a}_- \hat{a}_+ &= \frac{1}{2\hbar m\omega} \left( i\hat{p} + m\omega\hat{x} \right) \left( -i\hat{p} + m\omega\hat{x} \right) \\
+                        &= \frac{1}{2\hbar m\omega} \left[ \hat{p}^2 + (m\omega\hat{x})^2 - im\omega \left( \hat{x}\hat{p} - \hat{p}\hat{x} \right) \right]
+\end{align*}
+
+For any two operators $\hat{A}$ and $\hat{B}$, the \textbf{commutator} is defined as:
+\[
+    \left[ \hat{A}, \hat{B} \right] = \hat{A}\hat{B} - \hat{B}\hat{A}
+\]
+So,
+\begin{equation}
+    \hat{a}_- \hat{a}_+ = \frac{1}{2\hbar m\omega} \left[ \hat{p}^2 + (m\omega\hat{x})^2 \right] - \frac{i}{2\hbar} \left[ \hat{x}, \hat{p} \right]
+    \label{eq:am_ap}
+\end{equation}
+
+A commutator only has a meaning when it is acting on a function:
+\begin{align*}
+    \left[ \hat{x}, \hat{p} \right] f(x) &= \hat{x}\hat{p} f(x) - \hat{p}\hat{x} f(x) \\
+                                         &= x \frac{\hbar}{i} \dv{f}{x} - \frac{\hbar}{i} \dv{}{x} \left( x f \right) \\
+                                         &= \frac{\hbar}{i} \left( x \dv{f}{x} - x \dv{f}{x} - f \right) = i\hbar f(x)
+\end{align*}
+canonical commutation relation:
+\begin{equation}
+    \boxed{ \left[ \hat{x}, \hat{p} \right] = i\hbar }
+\end{equation}
+
+With this, \cref{eq:am_ap} becomes
+\[
+    \hat{a}_- \hat{a}_+ = \frac{1}{2\hbar m\omega} \left[ \hat{p}^2 + (m\omega\hat{x})^2 \right] + \frac{1}{2} = \frac{1}{\hbar\omega} \hat{\HH} + \frac{1}{2}
+    \implies \boxed{ \hat{\HH} = \hbar\omega \left( \hat{a}_- \hat{a}_+ - \frac{1}{2} \right) }
+\]
+Similarly, the other order:
+\begin{align*}
+    \hat{a}_+ \hat{a}_- &= \frac{1}{2\hbar m\omega} \left( -i\hat{p} + m\omega\hat{x} \right) \left( i\hat{p} + m\omega\hat{x} \right) = \frac{1}{2\hbar m\omega} \left[ \hat{p}^2 + (m\omega\hat{x})^2 + im\omega \left[ \hat{x}, \hat{p} \right] \right] \\
+                        &= \frac{1}{2\hbar m\omega} \left[ \hat{p}^2 + (m\omega\hat{x})^2 \right] - \frac{1}{2}
+\end{align*}
+\[
+    \hat{a}_+ \hat{a}_- = \frac{1}{\hbar\omega} \hat{\HH} - \frac{1}{2}
+    \implies \boxed{ \hat{\HH} = \hbar\omega \left( \hat{a}_+ \hat{a}_- + \frac{1}{2} \right) }
+\]
+Subtracting the two expressions, \[
+    \left[ \hat{a}_-, \hat{a}_+ \right] = \hat{a}_- \hat{a}_+ - \hat{a}_+ \hat{a}_- = \left( \frac{1}{\hbar\omega} \hat{\HH} + \frac{1}{2} \right) - \left( \frac{1}{\hbar\omega} \hat{\HH} - \frac{1}{2} \right) = 1
+\]
+
+The Schrodinger equation becomes
+\begin{equation}
+    \boxed{ \hbar\omega \left( \hat{a}_\pm \hat{a}_\mp \pm \frac{1}{2} \right) \psi = E\psi }
+    \label{eq:ho_ladder_schrodinger}
+\end{equation}
+
+\Theorem{}{
+    If $\psi$ satisfies the Schrodinger equation with energy $E$ (i.e., $\hat{\HH}\psi = E\psi$), then $\hat{a_+}\psi$ satisfies the Schrodinger equation with energy ($E + \hbar\omega$): \[ 
+        \hat{\HH} (\hat{a}_+ \psi) = (E + \hbar\omega) (\hat{a}_+ \psi)
+    \]
+}
+
+\Proof{
+    If $\hat{\HH}\psi = E\psi$,
+    \begin{align*}
+        \hat{\HH} (\hat{a}_+ \psi) &= \hbar\omega \left( \hat{a}_+ \hat{a}_- + \frac{1}{2} \right) (\hat{a}_+ \psi) = \hbar\omega \left( \hat{a}_+ \hat{a}_- \hat{a}_+ + \frac{1}{2} \hat{a}_+ \right) \psi \\
+                                   &= \hbar\omega \, \hat{a}_+ \left( \hat{a}_- \hat{a}_+ + \frac{1}{2} \right) \psi = \hbar\omega \, \hat{a}_+ \left( \hat{a}_+ \hat{a}_- + 1 + \frac{1}{2} \right) \psi \\
+                                   &= \hat{a}_+ \left[ \hbar\omega \left( \hat{a}_+ \hat{a}_- + \frac{1}{2} \right) + \hbar\omega \right] \psi = \hat{a}_+ \left( \hat{\HH} + \hbar\omega \right) \psi = \hat{a}_+ \left( E + \hbar\omega \right) \psi \\
+        \hat{\HH} (\hat{a}_+ \psi) &= (E + \hbar\omega) (\hat{a}_+ \psi)
+    \end{align*}
+    If $\psi$ is an eigenfunction with eigenvalue $E$, $\hat{a}_+\psi$ is an eigenfunction with eigenvalue $(E + \hbar\omega)$. In the same manner,
+    \begin{align*}
+        \hat{\HH} (\hat{a}_- \psi) &= \hbar\omega \left( \hat{a}_- \hat{a}_+ - \frac{1}{2} \right) (\hat{a}_- \psi) = \hbar\omega \, \hat{a}_- \left( \hat{a}_+ \hat{a}_- - \frac{1}{2} \right) \psi \\
+                                   &= \hat{a}_- \left[ \hbar\omega \left( \hat{a}_- \hat{a}_+ - 1 - \frac{1}{2} \right) \psi \right] = \hat{a}_- \left( \hat{\HH} - \hbar\omega \right) \psi \\
+        \hat{\HH} (\hat{a}_- \psi) &= (E - \hbar\omega) (\hat{a}_- \psi)
+    \end{align*}
+}
+
+So,
+\begin{itemize}
+    \item $\hat{a}_+ \equiv$ \textbf{raising operator}
+    \item $\hat{a}_- \equiv$ \textbf{lowering operator}
+\end{itemize}
+They create a ``ladder'' of states, evenly spaced by $\hbar\omega$.
+
+$\hat{a}_-$ can only be applied a finite number of times, since the bound states of the harmonic oscillator must have positive energies ($E$ can't be less than the minimum of $V(x)$). If the ground state wave function is $\psi_0$,
+\begin{align*}
+    \hat{a}_- \psi_0 = 0 &\implies \frac{1}{\sqrt{2\hbar m\omega}} \left( \hbar \dv{}{x} + m\omega x \right) \psi_0 = 0 \\
+    \dv{\psi_0}{x} = - \frac{m\omega}{\hbar} x \psi_0 &\implies \int \frac{\dd{\psi_0}}{\psi_0} = - \frac{m\omega}{\hbar} \int x \dd{x} \\
+    \ln \psi_0 = - \frac{m\omega}{2\hbar} x^2 + \underbracket{\ln A}_\text{constant} &\implies \psi_0(x) = A e^{-\frac{m\omega}{2\hbar} x^2}
+\end{align*}
+Normalizing:
+\[
+    1 = \lvert A \rvert^2 \int_{-\infty}^{\infty} e^{-\frac{m\omega}{\hbar} x^2} \dd{x} = \lvert A \rvert^2 \sqrt{ \frac{\pi\hbar}{m\omega} } \implies A = \left( \frac{m\omega}{\pi\hbar} \right)^{1/4}
+\]
+\begin{equation}
+    \boxed{ \psi_0(x) = \left( \frac{m\omega}{\pi\hbar} \right)^{1/4} e^{-\frac{m\omega}{2\hbar} x^2} }
+\end{equation}
+To find the energy, substitute into \cref{eq:ho_ladder_schrodinger} (with $\hat{a}_-\psi_0 = 0$):
+\[
+    \hbar\omega \left( \hat{a}_+ \hat{a}_- + \frac{1}{2} \right) \psi_0 = \frac{\hbar\omega}{2} \psi_0 = E_0 \psi_0 \implies \boxed{ E_0 = \frac{\hbar\omega}{2} }, \qquad \text{ground state}
+\]
+Then each successive state can be generated by using $\hat{a}_+$:
+\begin{equation}
+    \psi_n(x) = A_n \left( \hat{a}_+ \right)^n \psi_0(x), \qquad \boxed{ E_n = \left( n + \frac{1}{2} \right) \hbar\omega }, \qquad n = 0, 1, 2, \dots
+\end{equation}
+where $A_n$ is the normalization constant.
+
+\Example{First Excited State (Griffiths 2.4)}{\vspace{-0.5cm}
+    \begin{align*}
+        \psi_1(x) &= A_1 \hat{a}_+ \psi_0 = \frac{A_1}{\sqrt{2\hbar m\omega}} \left( -\hbar \dv{}{x} + m\omega x \right) \left( \frac{m\omega}{\pi\hbar} \right)^{1/4} e^{-\frac{m\omega}{2\hbar} x^2} \\
+                  &= \frac{A_1}{\sqrt{2\hbar m\omega}} \left( \frac{m\omega}{\pi\hbar} \right)^{1/4} \left( \hbar \frac{m\omega}{\hbar} x + m\omega x \right) e^{-\frac{m\omega}{2\hbar} x^2} \\
+                  &= A_1 \left( \frac{m\omega}{\pi\hbar} \right)^{1/4} \sqrt{ \frac{2m\omega}{\hbar} } \, x \, e^{-\frac{m\omega}{2\hbar} x^2}
+    \end{align*}
+    Normalizing by hand, using $\int_{-\infty}^{\infty} x^2 e^{-bx^2} \dd{x} = \frac{1}{2b} \sqrt{ \frac{\pi}{b} }$ with $b = \frac{m\omega}{\hbar}$: \[
+        1 = \lvert A_1 \rvert^2 \sqrt{ \frac{m\omega}{\pi\hbar} } \, \frac{2m\omega}{\hbar} \cdot \frac{\hbar}{2m\omega} \sqrt{ \frac{\pi\hbar}{m\omega} } = \lvert A_1 \rvert^2 \implies A_1 = 1
+    \]
+}
+
+We can get the normalization algebraically. We know \[
+    \hat{a}_+ \psi_n = c_n \psi_{n+1}, \quad \hat{a}_- \psi_n = d_n \psi_{n-1}
+\]
+But what are $c_n$ and $d_n$?
+
+\Theorem{}{
+    An observable $\hat{Q}$ (like $\hat{x}$, $\hat{p}$, $\hat{\HH}$) must have real expectation values. This makes it \textbf{hermitian}:
+    \begin{equation}
+        \int f^* (\hat{Q} g) \dd{x} = \int (\hat{Q} f)^* g \dd{x}
+        \label{eq:hermitian}
+    \end{equation}
+    $\hat{a}_\pm$ are not hermitian (not observables), but they are \textbf{hermitian conjugates} of each other.
+}
+
+\Proof{
+    First, for any functions $f(x)$ and $g(x)$,
+    \begin{equation}
+        \int_{-\infty}^{\infty} f^* (\hat{a}_\pm g) \dd{x} = \int_{-\infty}^{\infty} (\hat{a}_\mp f)^* g \dd{x}
+        \label{eq:hermitian_conjugate}
+    \end{equation}
+    \[
+        \int_{-\infty}^{\infty} f^* (\hat{a}_\pm g) \dd{x} = \frac{1}{\sqrt{2\hbar m\omega}} \int_{-\infty}^{\infty} f^* \left( \mp \hbar \dv{}{x} + m\omega x \right) g \dd{x}
+    \]
+    Integration by parts takes $\displaystyle \int f^* \dv{g}{x} \dd{x} \to - \int \left( \dv{f}{x} \right)^* g \dd{x}$ (the boundary terms vanish as $f, g \to 0$ at $x \to \pm\infty$). So,
+    \[
+        \int_{-\infty}^{\infty} f^* (\hat{a}_\pm g) \dd{x} = \frac{1}{\sqrt{2\hbar m\omega}} \int_{-\infty}^{\infty} \left[ \left( \pm \hbar \dv{}{x} + m\omega x \right) f \right]^* g \dd{x} = \int_{-\infty}^{\infty} (\hat{a}_\mp f)^* g \dd{x}
+    \]
+    $\hat{a}_+$ and $\hat{a}_-$ are ``hermitian conjugates'' of each other.
+}
+
+Using \cref{eq:ho_ladder_schrodinger} with $E_n = (n + \frac{1}{2})\hbar\omega$:
+\[
+    \hat{a}_+ \hat{a}_- \psi_n = \left( \frac{E_n}{\hbar\omega} - \frac{1}{2} \right) \psi_n = n \psi_n, \qquad \hat{a}_- \hat{a}_+ \psi_n = \left( \frac{E_n}{\hbar\omega} + \frac{1}{2} \right) \psi_n = (n+1) \psi_n
+\]
+Then,
+\begin{align*}
+    \int_{-\infty}^{\infty} (\hat{a}_+ \psi_n)^* (\hat{a}_+ \psi_n) \dd{x} &= \lvert c_n \rvert^2 \int_{-\infty}^{\infty} \lvert \psi_{n+1} \rvert^2 \dd{x} = \lvert c_n \rvert^2 \\
+                                                                           &= \int_{-\infty}^{\infty} (\hat{a}_- \hat{a}_+ \psi_n)^* \psi_n \dd{x} = (n+1) \int_{-\infty}^{\infty} \lvert \psi_n \rvert^2 \dd{x} = n + 1
+\end{align*}
+means $\lvert c_n \rvert^2 = n + 1$.
+\begin{align*}
+    \int_{-\infty}^{\infty} (\hat{a}_- \psi_n)^* (\hat{a}_- \psi_n) \dd{x} &= \lvert d_n \rvert^2 \int_{-\infty}^{\infty} \lvert \psi_{n-1} \rvert^2 \dd{x} = \lvert d_n \rvert^2 \\
+                                                                           &= \int_{-\infty}^{\infty} (\hat{a}_+ \hat{a}_- \psi_n)^* \psi_n \dd{x} = n \int_{-\infty}^{\infty} \lvert \psi_n \rvert^2 \dd{x} = n
+\end{align*}
+means $\lvert d_n \rvert^2 = n$. Hence,
+\begin{equation}
+    \boxed{ \hat{a}_+ \psi_n = \sqrt{n+1} \, \psi_{n+1} }, \qquad \boxed{ \hat{a}_- \psi_n = \sqrt{n} \, \psi_{n-1} }
+\end{equation}
+Thus,
+\begin{align*}
+    \psi_1 &= \hat{a}_+ \psi_0, & \psi_2 &= \frac{1}{\sqrt{2}} \hat{a}_+ \psi_1 = \frac{1}{\sqrt{2}} (\hat{a}_+)^2 \psi_0, \\
+    \psi_3 &= \frac{1}{\sqrt{3}} \hat{a}_+ \psi_2 = \frac{1}{\sqrt{3 \cdot 2}} (\hat{a}_+)^3 \psi_0, & \psi_4 &= \frac{1}{\sqrt{4}} \hat{a}_+ \psi_3 = \frac{1}{\sqrt{4 \cdot 3 \cdot 2}} (\hat{a}_+)^4 \psi_0
+\end{align*}
+\begin{equation}
+    \boxed{ \psi_n = \frac{1}{\sqrt{n!}} (\hat{a}_+)^n \psi_0 }, \qquad A_n = \frac{1}{\sqrt{n!}}
+\end{equation}
+
+Are these eigenfunctions orthonormal? Using $\hat{a}_+ \hat{a}_- \psi_n = n\psi_n$ and \cref{eq:hermitian_conjugate},
+\begin{align*}
+    \int_{-\infty}^{\infty} \psi_m^* (\hat{a}_+ \hat{a}_-) \psi_n \dd{x} &= n \int_{-\infty}^{\infty} \psi_m^* \psi_n \dd{x} \\
+                                                                         &= \int_{-\infty}^{\infty} (\hat{a}_- \psi_m)^* (\hat{a}_- \psi_n) \dd{x} \\
+                                                                         &= \int_{-\infty}^{\infty} (\hat{a}_+ \hat{a}_- \psi_m)^* \psi_n \dd{x} \\
+                                                                         &= m \int_{-\infty}^{\infty} \psi_m^* \psi_n \dd{x}
+\end{align*}
+Unless $m = n$, $\int \psi_m^* \psi_n \dd{x} = 0$. In other words,
+\[
+    \int_{-\infty}^{\infty} \psi_m^* \psi_n \dd{x} = \delta_{mn}
+\]
+
+\Example{Kinetic and Potential Energy of the Oscillator}{
+    Find the expectation values of the kinetic and potential energy in the stationary state $\psi_n$.
+
+    Since $\psi_{n \pm 1}$ are orthogonal to $\psi_n$,
+    \begin{align*}
+        \langle \hat{a}_- \rangle &= \int_{-\infty}^{\infty} \psi_n^* \hat{a}_- \psi_n \dd{x} = \sqrt{n} \int_{-\infty}^{\infty} \psi_n^* \psi_{n-1} \dd{x} = 0 \\
+        \langle \hat{a}_+ \rangle &= \int_{-\infty}^{\infty} \psi_n^* \hat{a}_+ \psi_n \dd{x} = \sqrt{n+1} \int_{-\infty}^{\infty} \psi_n^* \psi_{n+1} \dd{x} = 0 \\
+        \langle \hat{a}_- \hat{a}_+ \rangle &= \int_{-\infty}^{\infty} \psi_n^* (\hat{a}_- \hat{a}_+) \psi_n \dd{x} = n + 1 \\
+        \langle \hat{a}_+ \hat{a}_- \rangle &= \int_{-\infty}^{\infty} \psi_n^* (\hat{a}_+ \hat{a}_-) \psi_n \dd{x} = n
+    \end{align*}
+    Invert \cref{eq:ladder_ops},
+    \[
+        \hat{x} = \sqrt{ \frac{\hbar}{2m\omega} } \left( \hat{a}_+ + \hat{a}_- \right), \qquad \hat{p} = i \sqrt{ \frac{\hbar m\omega}{2} } \left( \hat{a}_+ - \hat{a}_- \right)
+    \]
+    Kinetic energy:
+    \[
+        \hat{p}^2 = - \frac{\hbar m\omega}{2} \left( \hat{a}_+^2 + \hat{a}_-^2 - \hat{a}_+ \hat{a}_- - \hat{a}_- \hat{a}_+ \right)
+    \]
+    $\hat{a}_\pm^2 \psi_n \propto \psi_{n \pm 2}$ is orthogonal to $\psi_n$, so those terms drop:
+    \[
+        \langle K \rangle = \frac{\langle p^2 \rangle}{2m} = - \frac{\hbar m\omega}{(2m) 2} \left[ -n - (n+1) \right] = \frac{\hbar\omega}{4} (2n+1) \implies \boxed{ \langle K \rangle = \frac{1}{2} \left( n + \frac{1}{2} \right) \hbar\omega }
+    \]
+    Potential energy:
+    \[
+        \hat{x}^2 = \frac{\hbar}{2m\omega} \left( \hat{a}_+^2 + \hat{a}_-^2 + \hat{a}_- \hat{a}_+ + \hat{a}_+ \hat{a}_- \right)
+    \]
+    \[
+        \langle V \rangle = \left\langle \frac{1}{2} m\omega^2 x^2 \right\rangle = \frac{\hbar\omega}{4} \left( n + 1 + n \right) \implies \boxed{ \langle V \rangle = \frac{1}{2} \left( n + \frac{1}{2} \right) \hbar\omega }
+    \]
+    \[
+        \langle E_n \rangle = \langle K_n \rangle + \langle V_n \rangle = \left( n + \frac{1}{2} \right) \hbar\omega
+    \]
+}
+
+\textbf{Number operator:} $\hat{N} = \hat{a}_+ \hat{a}_-$, \[
+    \hat{a}_+ \hat{a}_- \psi_n = \hat{a}_+ \sqrt{n} \, \psi_{n-1} = \sqrt{n} \sqrt{n} \, \psi_n = n \psi_n
+\]
+with integer eigenvalue $n$.
+
+\subsubsection{Analytic Method (Polynomial Solution)}
+
+Start from \cref{eq:schrodinger_harmonic_oscillator} and introduce the dimensionless variable and the dimensionless eigenvalue \[
+    \xi = \sqrt{ \frac{m\omega}{\hbar} } \, x, \qquad K = \frac{2E}{\hbar\omega}
+\]
+Since \[
+    \dv[2]{}{x} = \frac{m\omega}{\hbar} \dv[2]{}{\xi}, \quad \text{and} \quad
+    x^2 = \frac{\hbar}{m\omega} \xi^2
+\]
+\cref{eq:schrodinger_harmonic_oscillator} becomes \[
+    \displaystyle - \frac{\hbar\omega}{2} \dv[2]{\psi}{\xi} + \frac{\hbar\omega}{2} \xi^2 \psi = E\psi
+\]
+That is:
+\begin{equation}
+    \dv[2]{\psi}{\xi} = \left( \xi^2 - K \right) \psi
+    \label{eq:ho_xi}
+\end{equation}
+Need to solve \cref{eq:ho_xi}. All eigenfunctions of the system belong to bound states of positive energy, and $\psi \to 0$ as $\lvert x \rvert \to \infty$.
+
+Asymptotic solutions, large $\xi$ (large $x$), $\lvert \xi \rvert \gg \sqrt{K}$:
+\[
+    \dv[2]{\psi}{\xi} \approx \xi^2 \psi \implies \psi(\xi) \approx A e^{-\xi^2/2} + B e^{+\xi^2/2}
+\]
+Check: $\dv[2]{}{\xi} e^{\mp\xi^2/2} = \left( \xi^2 \mp 1 \right) e^{\mp\xi^2/2} \approx \xi^2 e^{\mp\xi^2/2}$ for $\lvert \xi \rvert \gg 1$. Set $B = 0$ so that $\psi \to 0$ as $\lvert x \rvert \to \infty$, leaving the physically acceptable asymptotic solution $\psi(\xi) \approx A e^{-\xi^2/2}$. So \cref{eq:ho_xi} has a solution of the form
+\[
+    \psi(\xi) = h(\xi) \, e^{-\xi^2/2}
+\]
+where $h(\xi)$ is a power series to be terminated in a polynomial. Differentiating, \[
+    \dv{\psi}{\xi} = \left( \dv{h}{\xi} - \xi h \right) e^{-\xi^2/2}, \qquad \dv[2]{\psi}{\xi} = \left( \dv[2]{h}{\xi} - 2\xi \dv{h}{\xi} + (\xi^2 - 1) h \right) e^{-\xi^2/2}
+\]
+Substituting into \cref{eq:ho_xi}, the $\xi^2 h$ terms cancel:
+\begin{equation}
+    \boxed{ \dv[2]{h}{\xi} - 2\xi \dv{h}{\xi} + (K-1) h = 0 }, \qquad \text{Hermite equation}
+    \label{eq:hermite}
+\end{equation}
+
+Can be solved by assuming a power series solution:
+\[
+    h(\xi) = a_0 + a_1 \xi + a_2 \xi^2 + \cdots = \sum_{j=0}^{\infty} a_j \xi^j
+\]
+Differentiating the series term by term:
+\[
+    \dv{h}{\xi} = a_1 + 2a_2 \xi + 3a_3 \xi^2 + \cdots = \sum_{j=0}^{\infty} j a_j \xi^{j-1}
+\] \[
+    \dv[2]{h}{\xi} = 2a_2 + 2 \cdot 3 a_3 \xi + 3 \cdot 4 a_4 \xi^2 + \cdots = \sum_{j=0}^{\infty} (j+1)(j+2) a_{j+2} \xi^j
+\]
+Substituting into \cref{eq:hermite}:
+\[
+    \sum_{j=0}^{\infty} \left[ (j+1)(j+2) a_{j+2} - 2j a_j + (K-1) a_j \right] \xi^j = 0
+\]
+The coefficient of each power of $\xi$ must vanish (uniqueness of power series expansion):
+\[
+    (j+1)(j+2) a_{j+2} - 2j a_j + (K-1) a_j = 0
+\]
+\begin{equation}
+    \boxed{ a_{j+2} = \frac{(2j + 1 - K)}{(j+1)(j+2)} a_j } \qquad \text{recursion relation}
+    \label{eq:recursion}
+\end{equation}
+All of the coefficients can be determined from $a_0$ and $a_1$. The solutions to \cref{eq:hermite} can be written as, one for $a_1 = 0$:
+\begin{align*}
+    h_{\text{even}}(\xi) &= a_0 + a_2 \xi^2 + a_4 \xi^4 + \cdots \\
+    a_2 &= \frac{(1-K)}{2} a_0, \quad a_4 = \frac{(5-K)}{12} a_2 = \frac{(5-K)(1-K)}{24} a_0, \quad \dots
+\end{align*}
+one for $a_0 = 0$:
+\begin{align*}
+    h_{\text{odd}}(\xi) &= a_1 \xi + a_3 \xi^3 + a_5 \xi^5 + \cdots \\
+    a_3 &= \frac{(3-K)}{6} a_1, \quad a_5 = \frac{(7-K)}{20} a_3 = \frac{(7-K)(3-K)}{120} a_1, \quad \dots
+\end{align*}
+Of course, $h(\xi) = h_{\text{even}}(\xi) + h_{\text{odd}}(\xi)$ is also a solution.
+
+However, if the series does not terminate, $h(\xi)$ grows too fast at large $\xi$. For very large $j$, the recursion relation becomes
+\[
+    \frac{a_{j+2}}{a_j} \approx \frac{2}{j}
+\]
+Note that for the power series
+\[
+    e^{\xi^2} = 1 + \xi^2 + \frac{1}{2!} \xi^4 + \cdots + \frac{1}{(j/2)!} \xi^j + \frac{1}{(j/2 + 1)!} \xi^{j+2} + \cdots
+\]
+the ratio of two consecutive coefficients as $j$ gets large is
+\[
+    \frac{(j/2)!}{(j/2 + 1)!} = \frac{1}{j/2 + 1} \xrightarrow{j \text{ large}} \frac{2}{j}
+\]
+Evidently, both $h_{\text{even}}$ and $h_{\text{odd}}$ behave as $e^{\xi^2}$ for large $\xi$. This means the wave function behaves asymptotically as
+\[
+    \psi \sim e^{-\xi^2/2} e^{\xi^2} \sim e^{\xi^2/2} \to \infty \quad \text{as } x, \xi \to \infty
+\]
+This is unacceptable! So we cannot find a well-behaved solution for $\psi$ (even or odd parity) for any arbitrary value of the energy $E$. Are there specific values of $E$ for which we can find the well-behaved solutions that Q.M. demands? The answer is yes, and it leads to the quantization of energy that we anticipate.
+
+Look at \cref{eq:recursion}. If
+\begin{equation}
+    K - 1 - 2n = 0 \qquad \text{for some } j = n = 0, 1, 2, \dots
+    \label{eq:quantization}
+\end{equation}
+then $a_{n+2}$ vanishes and the series terminates at $a_n$, irrespective of whether $n$ is even or odd. For the allowed values of $K$, the recursion formula reads
+\begin{equation}
+    a_{j+2} = \frac{-2(n-j)}{(j+1)(j+2)} a_j
+    \label{eq:recursion_allowed}
+\end{equation}
+\begin{itemize}
+    \item If $n = 0$, there is only one term in the series (we must pick $a_1 = 0$ to kill $h_{\text{odd}}$), and $j = 0$ yields $a_2 = 0$:
+        \[
+            h_0(\xi) = a_0 \implies \psi_0(\xi) = a_0 e^{-\xi^2/2}
+        \]
+    \item If $n = 1$, we take $a_0 = 0$, and \cref{eq:recursion_allowed} with $j = 1$ yields $a_3 = 0$:
+        \[
+            h_1(\xi) = a_1 \xi \implies \psi_1(\xi) = a_1 \xi e^{-\xi^2/2}
+        \]
+\end{itemize}
+and so on! If the series terminates, the solution is a polynomial in $\xi$ times $e^{-\xi^2/2}$, which is satisfactory. \Cref{eq:quantization} requires
+\[
+    K = 2n + 1 = \frac{2E}{\hbar\omega}
+\]
+\begin{equation}
+    \boxed{ E_n = \left( n + \frac{1}{2} \right) \hbar\omega }, \qquad n = 0, 1, 2
+    \label{eq:ho_poly_energy_levels}
+\end{equation}
+Same as the algebraic method. For $n$ even the solution is an even polynomial, for $n$ odd an odd polynomial --- the \textbf{Hermite polynomials} $H_n(\xi)$.
+
+Note that for $n = 0$ (ground state), $E_0 = \frac{1}{2}\hbar\omega \neq 0$ --- zero-point energy! The spacing between the energy levels is uniform,
+\[
+    E_{n+1} - E_n = \hbar\omega
+\]
+unlike the infinite square well, where $E_n \propto n^2$.
+
+The normalized eigenfunctions:
+\begin{equation}
+    \boxed{ \psi_n(\xi) = \left( \frac{m\omega}{\pi\hbar} \right)^{1/4} \frac{1}{\sqrt{2^n n!}} H_n(\xi) \, e^{-\xi^2/2} }
+    \label{eq:ho_poly_eigenfunctions}
+\end{equation}
+where $a_0$ or $a_1$ is chosen such that the coefficient of the highest power of $\xi$ in $H_n$ is $2^n$. The first few:
+\[
+    H_0 = 1, \quad H_1 = 2\xi, \quad H_2 = 4\xi^2 - 2, \quad H_3 = 8\xi^3 - 12\xi, \quad H_4 = 16\xi^4 - 48\xi^2 + 12
+\]
+
+\Example{Constructing $H_4$}{
+    Construct $H_4(\xi)$ from the recursion relation. For $n = 4$, $K = 2(4) + 1 = 9$. From the recursion relation,
+    \[
+        a_4 = - \frac{9 - 1 - 2(2)}{(3)(4)} a_2 = - \frac{4}{12} a_2, \qquad a_2 = - \frac{9 - 1}{2} a_0 = -4 a_0 \implies a_4 = \frac{16}{12} a_0
+    \]
+    \[
+        H_4(\xi) = a_0 - 4a_0 \xi^2 + \frac{16}{12} a_0 \xi^4
+    \]
+    Choose $a_0$ so that $a_4 = 2^4 = 16 \implies a_0 = 12$:
+    \[
+        H_4(\xi) = 16\xi^4 - 48\xi^2 + 12
+    \]
+}
+
+$H_n(\xi)$ is odd for $n$ odd and even for $n$ even. Since $e^{-\xi^2/2}$ is an even function, $\psi_n(\xi)$ has odd parity for $n$ odd and even parity for $n$ even.
+
+\begin{figure}[htpb]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines = middle,
+            xlabel = $\xi$, ylabel = {$V(\xi)$},
+            ymin = 0, ymax = 4.2,
+            xmin = -3.6, xmax = 3.6,
+            xtick = \empty,
+            ytick = {0.5, 1.5, 2.5, 3.5},
+            yticklabels = {$\frac{1}{2}\hbar\omega$, $\frac{3}{2}\hbar\omega$, $\frac{5}{2}\hbar\omega$, $\frac{7}{2}\hbar\omega$},
+            width = 0.75\textwidth, height = 0.55\textwidth,
+            ]
+            \addplot[black, thick, domain=-2.85:2.85, samples=100] {0.5*x*x};
+            \draw[dashed, gray] (axis cs:-1,0.5) -- (axis cs:1,0.5);
+            \draw[dashed, gray] (axis cs:-1.732,1.5) -- (axis cs:1.732,1.5);
+            \draw[dashed, gray] (axis cs:-2.236,2.5) -- (axis cs:2.236,2.5);
+            \draw[dashed, gray] (axis cs:-2.646,3.5) -- (axis cs:2.646,3.5);
+            \addplot[blue, thick, domain=-3.3:3.3, samples=120] {0.5 + 0.45*exp(-0.5*x*x)};
+            \addplot[blue, thick, domain=-3.3:3.3, samples=120] {1.5 + 0.45*sqrt(2)*x*exp(-0.5*x*x)};
+            \addplot[blue, thick, domain=-3.3:3.3, samples=120] {2.5 + 0.3*(2*x*x-1)*exp(-0.5*x*x)};
+            \node[blue] at (axis cs:3.35,0.75) {$\psi_0$};
+            \node[blue] at (axis cs:3.35,1.75) {$\psi_1$};
+            \node[blue] at (axis cs:3.35,2.75) {$\psi_2$};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Harmonic oscillator potential, energy levels $E_{n+1} - E_n = \hbar\omega$, and the first few $\psi_n$.}
+    \label{fig:ho}
+\end{figure}
+
+$\lvert \psi_n \rvert^2$ is non-zero even where $V(x) > E_n$: the particle can be found in the classically forbidden region. For large $n$, $\lvert \psi_n \rvert^2$ piles up near the classical turning points, just like a classical oscillator that spends most of its time there.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%
+%  The Free Particle  %
+%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{The Free Particle}
+\label{sec:free_particle}
+
+$V(x) = 0$ everywhere:
+\[
+    - \frac{\hbar^2}{2m} \dv[2]{\psi}{x} = E\psi \implies \dv[2]{\psi}{x} = -k^2 \psi, \qquad k^2 = \frac{2mE}{\hbar^2}
+\]
+This is the classical simple harmonic oscillator equation. Solutions:
+\[
+    \psi(x) = A e^{ikx} + B e^{-ikx}
+\]
+No boundary conditions to restrict the possible values of $E$.
+\begin{equation}
+    \Psi(x,t) = \underbrace{A e^{i(kx - \omega t)}}_{\text{right travelling}} + \underbrace{B e^{i(-kx - \omega t)}}_{\text{left travelling}}, \qquad \omega = \frac{E}{\hbar} = \frac{\hbar k^2}{2m}
+\end{equation}
+i.e. $\Psi(x,t) = c_1 \Psi_R + c_2 \Psi_L$.
+
+Consider $\langle p \rangle$ for the free particle, $\hat{p} = -i\hbar \pdv{}{x}$. For $\Psi_R$,
+\[
+    \hat{p} \Psi_R = -i\hbar \pdv{}{x} A e^{i(kx - \omega t)} = +\hbar k \Psi_R = +\sqrt{2mE} \, \Psi_R
+\]
+\[
+    \langle p \rangle_R = \int_{-\infty}^{\infty} \Psi_R^* \left( +\sqrt{2mE} \right) \Psi_R \dd{x} = \sqrt{2mE} \underbrace{\int_{-\infty}^{\infty} \Psi_R^* \Psi_R \dd{x}}_{1 \, ?} \implies \boxed{ \langle p \rangle_R = +\sqrt{2mE} }
+\]
+For $\Psi_L$, $\hat{p}\Psi_L = -\hbar k \Psi_L = -\sqrt{2mE} \, \Psi_L$, so $\langle p \rangle_L = -\sqrt{2mE}$.
+
+\Note{
+    It is not easy to normalize plane waves: $\int \lvert A e^{i(kx - \omega t)} \rvert^2 \dd{x} = \lvert A \rvert^2 \int \dd{x} = \infty$. A single plane wave is not a physical state (delta-function normalization).
+}
+
+\[
+    \langle p \rangle_{R,L} = \pm \hbar k, \qquad E_{R,L} = \frac{\hbar^2 k^2}{2m}, \qquad \text{continuum states}
+\]
+Also, a plane wave travels at the \textbf{phase velocity}
+\[
+    v_{\text{phase}} = \frac{\omega}{k} = \frac{\hbar k}{2m} = \frac{v_{\text{classical}}}{2}
+\]
+only half the speed of the classical particle, $v_{\text{classical}} = p/m = \hbar k/m$. Both problems (plane waves are not normalizable, and $v_{\text{phase}} \neq v_{\text{classical}}$) are fixed by wave packets.
+
+\subsubsection{Wave Packets}
+
+A single plane wave is not normalizable, but a superposition of them can be. Let $k$ run over negative values too, so a single exponential covers both $\Psi_R$ and $\Psi_L$:
+\[
+    \Psi_k(x,t) = e^{i(kx - \omega t)}, \qquad k = \pm \frac{\sqrt{2mE}}{\hbar}, \qquad \begin{cases}
+        k > 0, &\text{right travelling} \\
+        k < 0, &\text{left travelling}
+    \end{cases}
+\]
+The general solution is still a superposition of separable solutions, \cref{eq:general_solution}. This time $k$ is a continuous variable, so the sum over $n$ becomes an integral over $k$, with some weight $A(k)$ in place of $c_n$:
+\[
+    \Psi(x,t) = \int_{-\infty}^{\infty} A(k) e^{i(kx - \omega t)} \dd{k}, \qquad \Psi(x,0) = \int_{-\infty}^{\infty} A(k) e^{ikx} \dd{k}
+\]
+In the generic quantum problem, we are given $\Psi(x,0)$. How to find $A(k)$? For the infinite square well, Fourier's trick gave the $c_n$, \cref{eq:inf-sq-well-fourier-coeffs}. Do the same on a finite interval $[-a, +a]$, then let $a \to \infty$ (Griffiths Problem 2.19).
+
+\subsubsection*{Fourier Series $\to$ Fourier Transform}
+
+On $[-a, +a]$, any $f(x)$ is a Fourier series. Its sines and cosines combine into $e^{\pm in\pi x/a}$, so with $k_n = n\pi/a$,
+\[
+    f(x) = \sum_{n=-\infty}^{\infty} c_n e^{ik_n x}
+\]
+The exponentials are orthogonal, $\int_{-a}^{+a} e^{-ik_m x} e^{ik_n x} \dd{x} = 2a \, \delta_{mn}$, so Fourier's trick gives
+\[
+    c_n = \frac{1}{2a} \int_{-a}^{+a} f(x') e^{-ik_n x'} \dd{x'}
+\]
+Neighbouring $k_n$ are spaced $\Delta k = \pi/a$ apart, so $1/2a = \Delta k/2\pi$. Substitute $c_n$ back into the series:
+\[
+    f(x) = \frac{1}{2\pi} \sum_{n=-\infty}^{\infty} \left[ \int_{-a}^{+a} f(x') e^{-ik_n x'} \dd{x'} \right] e^{ik_n x} \Delta k
+\]
+Let $a \to \infty$: $\Delta k \to \dd{k}$ and the sum becomes an integral,
+\[
+    f(x) = \frac{1}{2\pi} \int_{-\infty}^{\infty} \left[ \int_{-\infty}^{\infty} f(x') e^{-ikx'} \dd{x'} \right] e^{ikx} \dd{k}
+\]
+The $1/2\pi$ can be shared between the two integrals any way we like. Split it evenly, $1/2\pi = (1/\sqrt{2\pi})(1/\sqrt{2\pi})$, and call $1/\sqrt{2\pi}$ times the bracket $F(k)$:
+\begin{equation}
+    \boxed{ f(x) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} F(k) e^{ikx} \dd{k} \iff F(k) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} f(x) e^{-ikx} \dd{x} }
+    \label{eq:fourier_transform}
+\end{equation}
+$F(k)$ is the \textbf{Fourier transform} of $f(x)$.
+
+Why split evenly? It keeps normalization free of extra factors. On $[-a, +a]$, orthogonality kills the cross terms, and $c_n = F(k_n) \Delta k / \sqrt{2\pi}$:
+\[
+    \int_{-a}^{+a} \lvert f(x) \rvert^2 \dd{x} = 2a \sum_{n} \lvert c_n \rvert^2 = \frac{2a \, \Delta k}{2\pi} \sum_{n} \lvert F(k_n) \rvert^2 \Delta k = \sum_{n} \lvert F(k_n) \rvert^2 \Delta k
+\]
+Let $a \to \infty$ (\textbf{Plancherel's theorem}, proved again in Ch.~3, \cref{eq:parseval}):
+\begin{equation}
+    \boxed{ \int_{-\infty}^{\infty} \lvert f(x) \rvert^2 \dd{x} = \int_{-\infty}^{\infty} \lvert F(k) \rvert^2 \dd{k} }
+\end{equation}
+
+Back to the free particle. Matching $\Psi(x,0)$ to \cref{eq:fourier_transform} gives $A(k) = \phi(k)/\sqrt{2\pi}$, with
+\[
+    \phi(k) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \Psi(x,0) e^{-ikx} \dd{x}
+\]
+$\phi(k)$ does not depend on time, so each $k$ just carries its own $e^{-i\omega t}$:
+\begin{equation}
+    \boxed{ \Psi(x,t) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \phi(k) e^{i(kx - \omega t)} \dd{k} }, \qquad \omega = \frac{E}{\hbar} = \frac{\hbar k^2}{2m}
+    \label{eq:wave_packet}
+\end{equation}
+Call this a \textbf{wave packet}! Compared with \cref{eq:general_solution}, $\phi(k) \dd{k} / \sqrt{2\pi}$ plays the role of $c_n$. By Plancherel, a normalized $\Psi(x,0)$ gives a normalized $\phi(k)$. It necessarily carries a range of $k$s, hence a range of energies and speeds.
+
+Now resolve the velocity puzzle. For a packet with $\phi(k)$ sharply peaked around $k_0$, expand $\omega(k) \approx \omega_0 + \omega'(k_0) (k - k_0)$. With $k' = k - k_0$:
+\[
+    \Psi(x,t) \approx e^{i(k_0 x - \omega_0 t)} \, \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \phi(k_0 + k') e^{ik' \left( x - \omega'(k_0) t \right)} \dd{k'} = e^{i(k_0 x - \omega_0 t)} \, f \left( x - v_{\text{group}} t \right)
+\]
+The ripples move at $v_{\text{phase}}$, but the envelope $f$ (where the particle actually is) moves at the \textbf{group velocity}
+\begin{equation}
+    v_{\text{group}} = \dv{\omega}{k} \bigg|_{k_0} = \frac{\hbar k_0}{m} = v_{\text{classical}}
+    \label{eq:group_velocity}
+\end{equation}
+
+\Example{A free particle has the initial wave function \[
+        \Psi(x,0) = A e^{-ax^2}
+    \]
+    where $A$ and $a$ are (real and positive) constants.
+    \begin{enumerate}[label=(\alph*)]
+        \item Normalize $\Psi(x,0)$.
+        \item Find $\Psi(x,t)$.
+        \item Find $\lvert \Psi(x,t) \rvert^2$. Express your answer in terms of the quantity \[
+            w = \sqrt{ a / \left[ 1 + (2\hbar a t/m)^2 \right] }
+        \] Sketch $\lvert \Psi \rvert^2$ at $t = 0$ and again for some very large $t$. What happens to $\lvert \Psi \rvert^2$?
+        \item Find $\langle x \rangle$, $\langle p \rangle$, $\langle x^2 \rangle$, $\langle p^2 \rangle$, $\sigma_x$ and $\sigma_p$.
+        \item Does the uncertainty principle hold? At what time $t$ does the system come closest to the uncertainty limit?
+    \end{enumerate}
+}{
+
+    (a) \[
+        1 = \lvert A \rvert^2 \int_{-\infty}^{\infty} e^{-2ax^2} \dd{x} = \lvert A \rvert^2 \sqrt{ \frac{\pi}{2a} } \implies A = \left( \frac{2a}{\pi} \right)^{1/4}
+    \]
+
+    (b) \[
+        \phi(k) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \Psi(x,0) e^{-ikx} \dd{x} = \frac{1}{\sqrt{2\pi}} \left( \frac{2a}{\pi} \right)^{1/4} \int_{-\infty}^{\infty} e^{-ax^2} e^{-ikx} \dd{x}
+    \]
+    How to do these integrals? Complete the square. In general, with $y = \sqrt{a} \left( x + \frac{b}{2a} \right)$, $ax^2 + bx = y^2 - \frac{b^2}{4a}$:
+    \begin{equation}
+        \int_{-\infty}^{\infty} e^{-(ax^2 + bx)} \dd{x} = \frac{1}{\sqrt{a}} e^{b^2/4a} \int_{-\infty}^{\infty} e^{-y^2} \dd{y} = \sqrt{ \frac{\pi}{a} } \, e^{b^2/4a}
+        \label{eq:gaussian_integral}
+    \end{equation}
+    With $b = ik$:
+    \begin{equation}
+        \phi(k) = \frac{1}{\sqrt{2\pi}} \left( \frac{2a}{\pi} \right)^{1/4} \sqrt{ \frac{\pi}{a} } \, e^{-k^2/4a} = \frac{1}{(2\pi a)^{1/4}} e^{-k^2/4a}
+        \label{eq:gauss_phi}
+    \end{equation}
+    \begin{align*}
+        \Psi(x,t) &= \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \phi(k) e^{i(kx - \omega t)} \dd{k} = \frac{1}{\sqrt{2\pi}} \frac{1}{(2\pi a)^{1/4}} \int_{-\infty}^{\infty} e^{-k^2/4a} e^{i \left( kx - \frac{\hbar k^2 t}{2m} \right)} \dd{k} \\
+                  &= \frac{1}{\sqrt{2\pi}} \frac{1}{(2\pi a)^{1/4}} \int_{-\infty}^{\infty} e^{- \left[ \left( \frac{1}{4a} + \frac{i\hbar t}{2m} \right) k^2 - ixk \right]} \dd{k}
+    \end{align*}
+    Using \cref{eq:gaussian_integral} with $a \to \frac{1}{4a} + \frac{i\hbar t}{2m}$ and $b \to -ix$:
+    \[
+        \Psi(x,t) = \frac{1}{\sqrt{2\pi}} \frac{1}{(2\pi a)^{1/4}} \frac{\sqrt{\pi}}{\sqrt{ \frac{1}{4a} + \frac{i\hbar t}{2m} }} \, e^{-x^2 / 4 \left( \frac{1}{4a} + \frac{i\hbar t}{2m} \right)}
+    \]
+    Simplify using $4 \left( \frac{1}{4a} + \frac{i\hbar t}{2m} \right) = \frac{1 + 2i\hbar a t/m}{a}$:
+    \[
+        \boxed{ \Psi(x,t) = \left( \frac{2a}{\pi} \right)^{1/4} \frac{e^{-ax^2 / (1 + 2i\hbar a t/m)}}{\sqrt{1 + 2i\hbar a t/m}} }
+    \]
+
+    (c) Let $\theta = \frac{2\hbar a t}{m}$:
+    \[
+        \lvert \Psi(x,t) \rvert^2 = \left( \frac{2a}{\pi} \right)^{1/2} \frac{e^{-ax^2/(1+i\theta)} e^{-ax^2/(1-i\theta)}}{\sqrt{1+i\theta} \sqrt{1-i\theta}}
+    \]
+    The exponent:
+    \[
+        - \frac{ax^2}{1+i\theta} - \frac{ax^2}{1-i\theta} = \frac{-ax^2 (1 - i\theta + 1 + i\theta)}{(1+i\theta)(1-i\theta)} = \frac{-2ax^2}{1+\theta^2}
+    \]
+    \[
+        \lvert \Psi \rvert^2 = \left( \frac{2a}{\pi} \right)^{1/2} \frac{e^{-2ax^2/(1+\theta^2)}}{\sqrt{1+\theta^2}}, \qquad w = \sqrt{ \frac{a}{1+\theta^2} } = \sqrt{ \frac{a}{1 + (2\hbar a t/m)^2} }
+    \]
+    Hence,
+    \begin{equation}
+        \boxed{ \lvert \Psi(x,t) \rvert^2 = \sqrt{ \frac{2}{\pi} } \, w \, e^{-2w^2 x^2} }
+        \label{eq:gauss_rho_t}
+    \end{equation}
+    This is a gaussian function. What happens to $\lvert \Psi \rvert^2$? As $t$ grows, $w$ decreases: the peak height ($\propto w$) drops and the width ($\propto 1/w$) grows, with the area fixed at 1. The gaussian starts with width $\Delta x(t=0)$ and spreads out and flattens (see \cref{fig:packet_spreading} and the spreading below).
+
+    (d) \[
+        \langle x \rangle = \int_{-\infty}^{\infty} x \lvert \Psi \rvert^2 \dd{x} = 0 \quad \text{(odd integrand)}, \qquad \langle p \rangle = m \dv{\langle x \rangle}{t} = 0
+    \]
+    \[
+        \langle x^2 \rangle = \sqrt{ \frac{2}{\pi} } \, w \int_{-\infty}^{\infty} x^2 e^{-2w^2 x^2} \dd{x} = \sqrt{ \frac{2}{\pi} } \, w \cdot \frac{1}{4w^2} \sqrt{ \frac{\pi}{2w^2} } = \frac{1}{4w^2}
+    \]
+    \[
+        \langle p^2 \rangle = -\hbar^2 \int_{-\infty}^{\infty} \Psi^* \dv[2]{\Psi}{x} \dd{x}
+    \]
+    Write $\Psi = B e^{-bx^2}$, where $B = \left( \frac{2a}{\pi} \right)^{1/4} \frac{1}{\sqrt{1+i\theta}}$ and $b = \frac{a}{1+i\theta}$:
+    \[
+        \dv[2]{\Psi}{x} = B \dv{}{x} \left( -2bx e^{-bx^2} \right) = -2bB \left( 1 - 2bx^2 \right) e^{-bx^2}
+    \]
+    \[
+        \Psi^* \dv[2]{\Psi}{x} = -2b \lvert B \rvert^2 \left( 1 - 2bx^2 \right) e^{-(b + b^*)x^2}
+    \]
+    with $\displaystyle b + b^* = \frac{a}{1+i\theta} + \frac{a}{1-i\theta} = \frac{2a}{1+\theta^2} = 2w^2$ and $\displaystyle \lvert B \rvert^2 = \sqrt{ \frac{2a}{\pi} } \frac{1}{\sqrt{1+\theta^2}} = \sqrt{ \frac{2}{\pi} } \, w$. So,
+    \begin{align*}
+        \langle p^2 \rangle &= 2b\hbar^2 \sqrt{ \frac{2}{\pi} } \, w \int_{-\infty}^{\infty} \left( 1 - 2bx^2 \right) e^{-2w^2 x^2} \dd{x} \\
+                            &= 2b\hbar^2 \sqrt{ \frac{2}{\pi} } \, w \left( \sqrt{ \frac{\pi}{2w^2} } - 2b \frac{1}{4w^2} \sqrt{ \frac{\pi}{2w^2} } \right) = 2b\hbar^2 \left( 1 - \frac{b}{2w^2} \right)
+    \end{align*}
+    But
+    \[
+        1 - \frac{b}{2w^2} = 1 - \left( \frac{a}{1+i\theta} \right) \left( \frac{1+\theta^2}{2a} \right) = 1 - \frac{1-i\theta}{2} = \frac{1+i\theta}{2} = \frac{a}{2b}
+    \]
+    So,
+    \[
+        \langle p^2 \rangle = 2b\hbar^2 \frac{a}{2b} = \hbar^2 a
+    \]
+    \[
+        \sigma_x^2 = \langle x^2 \rangle - \langle x \rangle^2 = \frac{1}{4w^2} \implies \sigma_x = \frac{1}{2w}, \qquad \sigma_p^2 = \langle p^2 \rangle - \langle p \rangle^2 = \hbar^2 a \implies \sigma_p = \hbar\sqrt{a}
+    \]
+
+    (e) \[
+        \sigma_x \sigma_p = \frac{\hbar\sqrt{a}}{2w} = \frac{\hbar}{2} \sqrt{1 + \theta^2} = \frac{\hbar}{2} \sqrt{ 1 + \left( \frac{2\hbar a t}{m} \right)^2 } \geq \frac{\hbar}{2}
+    \]
+    Closest to the uncertainty limit at $t = 0$; after that it expands.
+}
+
+\subsubsection*{Spreading of the Wave Packet}
+
+The example above showed that the gaussian stays a gaussian but flattens out. Why does it spread at all, and how fast?
+
+Each $k$-component of the packet travels at its own speed, $v = \hbar k/m$ (\cref{eq:group_velocity}), because $\omega = \hbar k^2/2m$ is not linear in $k$. A packet built from a spread $\Delta k$ of wave numbers therefore has a spread of speeds
+\[
+    \Delta v = \frac{\hbar \, \Delta k}{m}
+\]
+and its components drift apart. Expect the width to grow roughly as $\Delta v \, t$. Now check this against the exact result.
+
+\textbf{Width at $t = 0$.} Define $\Delta x$ as the half-width where the gaussian $\lvert \Psi \rvert^2$ drops to $1/e$ of its peak. From part (a) of the example,
+\[
+    \lvert \Psi(x,0) \rvert^2 = \left( \frac{2a}{\pi} \right)^{1/2} e^{-2ax^2} \implies 2a \, \Delta x(0)^2 = 1 \implies \Delta x(0) = \frac{1}{\sqrt{2a}}
+\]
+Define $\Delta k$ the same way in $k$-space. From \cref{eq:gauss_phi},
+\[
+    \lvert \phi(k) \rvert^2 \propto e^{-k^2/2a} \implies \Delta k = \sqrt{2a}
+\]
+So $\Delta x(0) \, \Delta k = 1$: narrow in $x$ means wide in $k$.
+
+\textbf{Width at time $t$.} $\lvert \Psi(x,t) \rvert^2$ in \cref{eq:gauss_rho_t} drops to $1/e$ at $2w^2 \Delta x^2 = 1$. Using the definition of $w$,
+\[
+    \Delta x(t) = \frac{1}{\sqrt{2} \, w} = \frac{1}{\sqrt{2a}} \left[ 1 + \left( \frac{2\hbar a t}{m} \right)^2 \right]^{1/2}
+\]
+The prefactor is $\Delta x(0)$, and the bracket has a natural time scale. Call it $T$:
+\begin{equation}
+    \boxed{ \Delta x(t) = \Delta x(0) \left[ 1 + \left( \frac{t}{T} \right)^2 \right]^{1/2} }, \qquad T = \frac{m}{2\hbar a} = \frac{m \, \Delta x(0)^2}{\hbar}
+\end{equation}
+Units check:
+\[
+    \left[ T \right] = \frac{\text{kg} \cdot \text{m}^2}{\text{J} \cdot \text{s}} = \frac{\text{kg} \cdot \text{m}^2}{\text{kg} \cdot \frac{\text{m}}{\text{s}^2} \cdot \text{m} \cdot \text{s}} = \text{s}
+\]
+
+\textbf{Two regimes.} For $t \ll T$, $\Delta x(t) \approx \Delta x(0)$: no noticeable growth. For $t \gg T$, the packet is considerably bloated:
+\[
+    \Delta x(t) \approx \Delta x(0) \frac{t}{T} = \frac{\hbar}{m \, \Delta x(0)} \, t = \frac{\hbar \, \Delta k}{m} \, t = \Delta v \, t
+\]
+exactly the velocity-spread estimate. So $T = \Delta x(0)/\Delta v$ is the time it takes the velocity spread to cover the initial width. The narrower the packet initially, the larger $\Delta k$, and the quicker it spreads.
+
+\begin{figure}[htpb]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \begin{axis}[
+                axis lines = middle,
+                xlabel = $x$, ylabel = {$\lvert \Psi \rvert^2$},
+                ymin = 0, ymax = 1.05,
+                xmin = -5, xmax = 5,
+                xtick = \empty, ytick = \empty,
+                width = \textwidth,
+                legend style = {draw=none, font=\small},
+                ]
+                \addplot[blue, thick, domain=-5:5, samples=150] {sqrt(2/pi)*exp(-2*x*x)};
+                \addlegendentry{$t = 0$}
+                \addplot[red, thick, domain=-5:5, samples=150] {sqrt(2/pi)*0.316*exp(-0.2*x*x)};
+                \addlegendentry{$t \gg T$}
+            \end{axis}
+        \end{tikzpicture}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \begin{axis}[
+                axis lines = middle,
+                xlabel = $t/T$, ylabel = {$\frac{\Delta x(t)}{\Delta x(0)}$},
+                ymin = 0, ymax = 4.5,
+                xmin = 0, xmax = 4.2,
+                width = \textwidth,
+                ]
+                \addplot[blue, thick, domain=0:4, samples=100] {sqrt(1+x*x)};
+                \addplot[gray, dashed, domain=0:4] {x};
+            \end{axis}
+        \end{tikzpicture}
+    \end{subfigure}
+    \caption{The gaussian packet spreads; for $t \gg T$, $\Delta x(t) \approx \Delta x(0) \, t/T$.}
+    \label{fig:packet_spreading}
+\end{figure}
+
+\textbf{Momentum spread stays fixed.} $\Delta x$ grows, but what about $\Delta k$? Group the time dependence in \cref{eq:wave_packet} with $\phi$, so $\Psi(x,t)$ is the inverse Fourier transform of a time-dependent $\phi(k,t)$:
+\[
+    \Psi(x,t) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \underbrace{\phi(k,0) e^{-i\omega t}}_{\phi(k,t)} e^{ikx} \dd{k}
+\]
+The phase $e^{-i\omega t}$ has modulus 1, so $\lvert \phi(k,t) \rvert^2 = \lvert \phi(k,0) \rvert^2$, and $\Delta k$ (hence $\Delta p = \hbar \, \Delta k$) stays constant. This matches part (d), where $\sigma_p = \hbar\sqrt{a}$ has no $t$. With $\Delta x$ growing and $\Delta p$ fixed, $\Delta x \, \Delta p$ grows with time, as in part (e).
+
+\Example{}{
+    For an electron with $\Delta x(t=0) = 10^{-10}$ m, $m c^2 \approx 0.5$ MeV, $\hbar c \approx 197 \times 10^{-15}$ MeV$\cdot$m:
+    \[
+        T = \frac{m \left( \Delta x(0) \right)^2}{\hbar} = \frac{mc^2 \left( \Delta x(0) \right)^2}{(\hbar c) c} = \frac{0.5 \times 10^{-20}}{197 \times 10^{-15} \times 3 \times 10^8} \, \text{s} \approx 8.5 \times 10^{-17} \, \text{s}
+    \]
+    For a macroscopic particle of mass $1$ g which has $\Delta x(0) = 1$ mm:
+    \[
+        T = \frac{(0.001 \, \text{kg})(0.001 \, \text{m})^2}{1.05 \times 10^{-34} \, \text{J} \cdot \text{s}} \approx 10^{25} \, \text{s}
+    \]
+    The electron packet spreads essentially instantly, while the macroscopic packet's $T$ is about $10^7$ times the age of the universe ($\sim 4 \times 10^{17}$ s): it never noticeably spreads.
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Bound States and Scattering States  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Bound States and Scattering States}
+
+We have two very different kinds of solutions so far:
+\begin{enumerate}
+    \item Infinite square well and harmonic oscillator: normalizable, labeled by a discrete index $n$, general solution is a \textbf{sum} over $n$.
+    \item Free particle: non-normalizable, labeled by a continuous variable $k$, general solution is an \textbf{integral} over $k$.
+\end{enumerate}
+
+\textbf{Classically:} if $V(x)$ rises higher than the total energy $E$ on either side, the particle is stuck in the well, rocking back and forth between the turning points --- a \textbf{bound state}. If $E$ exceeds $V(x)$ on one side (or both), the particle comes in from infinity, slows down or speeds up under the potential, and returns to infinity --- a \textbf{scattering state}.
+
+\begin{figure}[htpb]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines = middle,
+            xlabel = $x$, ylabel = {$V(x)$},
+            ymin = -1.7, ymax = 1,
+            xmin = -4, xmax = 4,
+            xtick = \empty, ytick = \empty,
+            width = 0.6\textwidth, height = 0.4\textwidth,
+            ]
+            \addplot[black, thick, domain=-4:4, samples=100] {-1.5*exp(-0.5*x*x)};
+            \draw[blue, dashed] (axis cs:-1.0,-0.8) -- (axis cs:1.0,-0.8)
+                node[blue, anchor=west] at (axis cs:1.5,-0.8) {$E < 0$: bound};
+            \draw[red, dashed] (axis cs:-4,0.5) -- (axis cs:4,0.5)
+                node[red, anchor=south west] at (axis cs:1,0.5) {$E > 0$: scattering};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{A potential that goes to zero at infinity admits both bound ($E < 0$) and scattering ($E > 0$) states.}
+    \label{fig:bound_scattering}
+\end{figure}
+
+Quantum mechanically, the particle can ``leak'' through any finite potential barrier (\textbf{tunneling}), so only the potential at infinity matters:
+\begin{equation}
+    \begin{cases}
+        E < V(-\infty) \text{ and } V(+\infty) \implies \text{bound state} \\
+        E > V(-\infty) \text{ or } V(+\infty) \implies \text{scattering state}
+    \end{cases}
+\end{equation}
+In real life most potentials go to zero at infinity, so
+\begin{equation}
+    \begin{cases}
+        E < 0 \implies \text{bound state} \\
+        E > 0 \implies \text{scattering state}
+    \end{cases}
+\end{equation}
+Bound states have discrete energies; scattering states have a continuum of energies. The infinite square well and the harmonic oscillator go to infinity as $x \to \pm\infty$, so they only have bound states. The free particle only has scattering states.
+
+\subsubsection*{Shape of $\psi$}
+
+Write the time-independent Schrodinger equation as
+\[
+    \dv[2]{\psi}{x} = \frac{2m}{\hbar^2} \left[ V(x) - E \right] \psi
+\]
+The sign of $\psi''/\psi$ depends on the sign of $V(x) - E$:
+\begin{itemize}
+    \item \textbf{Classically allowed region} ($E > V$): $\psi$ curves toward the $x$ axis --- oscillates.
+    \item \textbf{Classically forbidden region} ($E < V$): $\psi$ curves away from the $x$ axis --- grows or decays exponentially.
+\end{itemize}
+Boundary conditions (they follow from integrating the time-independent Schrodinger equation across a point; see the derivative jump in \cref{eq:delta_jump} below):
+\begin{equation}
+    \boxed{
+    \begin{aligned}
+        &1. \ \psi \text{ is always continuous} \\
+        &2. \ \dv{\psi}{x} \text{ is continuous except at points where the potential is infinite}
+    \end{aligned}
+    }
+    \label{eq:boundary_conditions}
+\end{equation}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  The Delta-Function Potential  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{The Delta-Function Potential}
+
+\subsubsection{The Dirac Delta Function}
+
+An infinitely high, infinitesimally narrow spike at the origin, whose area is 1:
+\begin{equation}
+    \delta(x) \equiv \begin{cases}
+        0, &\text{ if } x \neq 0 \\
+        \infty, &\text{ if } x = 0
+    \end{cases}, \qquad \text{with} \quad \int_{-\infty}^{\infty} \delta(x) \dd{x} = 1
+\end{equation}
+Technically it isn't a function (a ``generalized function'' or ``distribution''). Think of it as the limit of a very narrow gaussian:
+\[
+    \delta(x) = \lim_{\epsilon \to 0} \frac{1}{\epsilon\sqrt{2\pi}} e^{-x^2/2\epsilon^2}
+\]
+$\delta(x-a)$ is a spike of area 1 at $x = a$. Multiplying by an ordinary function $f(x)$ is the same as multiplying by $f(a)$, since the product is zero except at $a$:
+\[
+    f(x) \delta(x-a) = f(a) \delta(x-a)
+\]
+\begin{equation}
+    \boxed{ \int_{-\infty}^{\infty} f(x) \delta(x-a) \dd{x} = f(a) }
+\end{equation}
+The most important property: under the integral sign it ``picks out'' $f(a)$. (The integral only needs to include the point $a$, i.e. $a - \epsilon$ to $a + \epsilon$ will do.)
+
+Fourier transform of $\delta(x)$:
+\[
+    F(k) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \delta(x) e^{-ikx} \dd{x} = \frac{1}{\sqrt{2\pi}}
+\]
+uniform in $k$ --- the narrowest gaussian in $x$ gives the widest gaussian in $k$. The inverse Fourier transform gives the integral form:
+\begin{equation}
+    \delta(x) = \frac{1}{2\pi} \int_{-\infty}^{\infty} e^{ikx} \dd{k}
+\end{equation}
+Handle with care: this integral doesn't converge in the ordinary sense.
+
+\subsubsection*{$\delta$ as a superposition of free-particle wave functions}
+
+The same identity drops out of Fourier inversion. Start from
+\[
+    \Psi(x,0) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \phi(k) e^{ikx} \dd{k}, \qquad \phi(k) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \Psi(x,0) e^{-ikx} \dd{x}
+\]
+and substitute the first into the second, relabelling the dummy variable $k \to k'$ inside to avoid a conflict of notation:
+\[
+    \phi(k) = \frac{1}{2\pi} \int_{-\infty}^{\infty} \dd{x} \int_{-\infty}^{\infty} \dd{k'} \phi(k') e^{i(k'-k)x}
+            = \int_{-\infty}^{\infty} \dd{k'} \phi(k') \left[ \frac{1}{2\pi} \int_{-\infty}^{\infty} e^{i(k'-k)x} \dd{x} \right]
+\]
+For this to hold for every $\phi$, the bracket must vanish for $k' \neq k$ and blow up at $k' = k$ in just the right way:
+\begin{equation}
+    \boxed{ \delta(k'-k) = \frac{1}{2\pi} \int_{-\infty}^{\infty} e^{i(k'-k)x} \dd{x} }, \qquad \int_{-\infty}^{\infty} \phi(k') \delta(k'-k) \dd{k'} = \phi(k)
+    \label{eq:delta_k}
+\end{equation}
+So the plane waves are complete, and ``orthonormal'' in this delta-function sense. Conversely, a delta-function in $k$ gives a single plane wave: with $\phi(k) = \delta(k - k_0)$,
+\[
+    \Psi(x,0) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \delta(k - k_0) e^{ikx} \dd{k} = \frac{1}{\sqrt{2\pi}} e^{ik_0 x}
+\]
+perfectly sharp momentum, completely delocalized in $x$ --- the uncertainty principle again.
+
+\subsubsection*{Other representations of $\delta(x)$}
+
+Any sharply peaked family of unit area will do:
+\begin{align*}
+    \delta(x) &= \lim_{n \to \infty} \frac{\sin(nx)}{\pi x} \\
+    \delta(x - x_0) &= \lim_{b \to 0} \frac{1}{\sqrt{\pi} \, b} e^{-(x-x_0)^2/b^2} \qquad \text{(gaussian of vanishing width)} \\
+    \delta(x - x_0) &= \lim_{b \to 0} \frac{1}{\pi} \frac{b}{(x-x_0)^2 + b^2} \qquad \text{(lorentzian)} \\
+    \delta(x - x_0) &= \frac{1}{\pi} \lim_{\tau \to \infty} \frac{1 - \cos\left[ \tau (x-x_0) \right]}{\tau (x-x_0)^2}
+\end{align*}
+It is also the derivative of Heaviside's step function
+\[
+    \theta(x) = \begin{cases} 1, &\text{ if } x > 0 \\ 0, &\text{ if } x \leq 0 \end{cases}
+\]
+since
+\[
+    \delta(x - x_0) = \lim_{\epsilon \to 0} \frac{\theta(x - x_0 + \epsilon) - \theta(x - x_0)}{\epsilon} = \dv{}{x} \theta(x - x_0), \qquad \theta(x - x_0) = \int_{-\infty}^{x} \delta(x' - x_0) \dd{x'}
+\]
+
+\Example{}{
+    \begin{align*}
+        \int_{-\infty}^{\infty} (x^2 + 3x - 5) \delta(x-1) \dd{x} &= 1^2 + 3 \cdot 1 - 5 = -1 \\
+        \int_{-\infty}^{\infty} (\sin x + \cos x) \delta(x - \pi) \dd{x} &= \sin\pi + \cos\pi = -1 \\
+        \int_{-1}^{+1} \exp(\lvert x \rvert + 3) \delta(x-2) \dd{x} &= 0 \qquad \text{(the domain doesn't include $x = 2$)}
+    \end{align*}
+    Fourier transform of $f(x) = \delta(x-a)$:
+    \[
+        F(k) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \delta(x-a) e^{-ikx} \dd{x} = \frac{1}{\sqrt{2\pi}} e^{-ika}
+    \]
+}
+
+\subsubsection{The Delta-Function Well}
+
+Consider
+\begin{equation}
+    V(x) = -\alpha \delta(x)
+\end{equation}
+where $\alpha > 0$ ($\alpha$ has dimensions energy $\times$ length). The Schrodinger equation:
+\begin{equation}
+    - \frac{\hbar^2}{2m} \dv[2]{\psi}{x} - \alpha \delta(x) \psi = E\psi
+    \label{eq:delta_tise}
+\end{equation}
+It yields both bound states ($E < 0$) and scattering states ($E > 0$).
+
+\textbf{Derivative jump at $x = 0$:} don't ask what happens exactly at $x = 0$, integrate \cref{eq:delta_tise} from $-\epsilon$ to $+\epsilon$ and take $\epsilon \to 0$:
+\[
+    - \frac{\hbar^2}{2m} \int_{-\epsilon}^{+\epsilon} \dv[2]{\psi}{x} \dd{x} + \int_{-\epsilon}^{+\epsilon} V(x) \psi(x) \dd{x} = E \int_{-\epsilon}^{+\epsilon} \psi(x) \dd{x}
+\]
+The first integral is $\dv{\psi}{x}$ at the end points; the last one vanishes as $\epsilon \to 0$ (area of a sliver with vanishing width and finite height). So,
+\[
+    \Delta \left( \dv{\psi}{x} \right) \equiv \lim_{\epsilon \to 0} \left( \pdv{\psi}{x} \bigg|_{+\epsilon} - \pdv{\psi}{x} \bigg|_{-\epsilon} \right) = \frac{2m}{\hbar^2} \lim_{\epsilon \to 0} \int_{-\epsilon}^{+\epsilon} V(x) \psi(x) \dd{x}
+\]
+Ordinarily the right side is zero, which is why $\dv{\psi}{x}$ is ordinarily continuous. But for $V(x) = -\alpha\delta(x)$,
+\begin{equation}
+    \boxed{ \Delta \left( \dv{\psi}{x} \right) = - \frac{2m\alpha}{\hbar^2} \psi(0) }
+    \label{eq:delta_jump}
+\end{equation}
+The wave function has a ``kink'' at $x = 0$.
+
+\subsubsection*{Bound State ($E < 0$)}
+
+For $x \neq 0$, $V = 0$:
+\[
+    \dv[2]{\psi}{x} = - \frac{2mE}{\hbar^2} \psi = \kappa^2 \psi, \qquad \kappa \equiv \frac{\sqrt{-2mE}}{\hbar}
+\]
+($E$ is negative, so $\kappa$ is real and positive.) General solution $\psi = Ae^{-\kappa x} + Be^{\kappa x}$. For $x < 0$, $e^{-\kappa x}$ blows up as $x \to -\infty$; for $x > 0$, $e^{\kappa x}$ blows up as $x \to +\infty$:
+\[
+    \psi(x) = \begin{cases}
+        B e^{\kappa x}, &\text{ if } x < 0 \\
+        F e^{-\kappa x}, &\text{ if } x > 0
+    \end{cases}
+\]
+Continuity of $\psi$ at $x = 0$ gives $F = B$:
+\[
+    \psi(x) = B e^{-\kappa \lvert x \rvert}
+\]
+Derivatives: $\dv{\psi}{x} \big|_{+} = -B\kappa$, $\dv{\psi}{x} \big|_{-} = +B\kappa$, so $\Delta \left( \dv{\psi}{x} \right) = -2B\kappa$, and $\psi(0) = B$. \Cref{eq:delta_jump} says
+\[
+    -2B\kappa = - \frac{2m\alpha}{\hbar^2} B \implies \kappa = \frac{m\alpha}{\hbar^2}
+\]
+and the allowed energy is
+\[
+    E = - \frac{\hbar^2 \kappa^2}{2m} = - \frac{m\alpha^2}{2\hbar^2}
+\]
+Normalizing:
+\[
+    \int_{-\infty}^{\infty} \lvert \psi(x) \rvert^2 \dd{x} = 2 \lvert B \rvert^2 \int_{0}^{\infty} e^{-2\kappa x} \dd{x} = \frac{\lvert B \rvert^2}{\kappa} = 1 \implies B = \sqrt{\kappa} = \frac{\sqrt{m\alpha}}{\hbar}
+\]
+\begin{equation}
+    \boxed{ \psi(x) = \frac{\sqrt{m\alpha}}{\hbar} e^{-m\alpha\lvert x \rvert/\hbar^2}; \qquad E = - \frac{m\alpha^2}{2\hbar^2} }
+\end{equation}
+Regardless of its ``strength'' $\alpha$, the delta-function well has \textbf{exactly one} bound state.
+
+\begin{figure}[htpb]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines = middle,
+            xlabel = $x$, ylabel = {$\psi(x)$},
+            ymin = 0, ymax = 1.3,
+            xmin = -3, xmax = 3,
+            xtick = \empty,
+            ytick = {1}, yticklabels = {$\sqrt{\kappa}$},
+            width = 0.55\textwidth, height = 0.35\textwidth,
+            ]
+            \addplot[blue, thick, domain=-3:3, samples=201] {exp(-1.5*abs(x))};
+            \node at (axis cs:1.6,0.5) {$\sqrt{\kappa} e^{-\kappa\lvert x \rvert}$};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Bound state of the delta-function well.}
+    \label{fig:delta_bound}
+\end{figure}
+
+\subsubsection*{Scattering States ($E > 0$)}
+
+For $x \neq 0$:
+\[
+    \dv[2]{\psi}{x} = -k^2 \psi, \qquad k \equiv \frac{\sqrt{2mE}}{\hbar}
+\]
+\[
+    \psi(x) = \begin{cases}
+        A e^{ikx} + B e^{-ikx}, &\text{ if } x < 0 \\
+        F e^{ikx} + G e^{-ikx}, &\text{ if } x > 0
+    \end{cases}
+\]
+Neither term blows up, so none can be ruled out. With $e^{-iEt/\hbar}$, $e^{ikx}$ travels right and $e^{-ikx}$ travels left:
+\begin{itemize}
+    \item $A$: incident from the left, $B$: reflected back to the left
+    \item $F$: transmitted to the right, $G$: incident from the right
+\end{itemize}
+Continuity of $\psi$ at $x = 0$:
+\[
+    F + G = A + B
+\]
+Derivatives: $\dv{\psi}{x} \big|_{+} = ik(F - G)$, $\dv{\psi}{x} \big|_{-} = ik(A - B)$, so $\Delta \left( \dv{\psi}{x} \right) = ik(F - G - A + B)$. With $\psi(0) = A + B$, \cref{eq:delta_jump} says
+\[
+    ik(F - G - A + B) = - \frac{2m\alpha}{\hbar^2} (A + B)
+\]
+\[
+    F - G = A(1 + 2i\beta) - B(1 - 2i\beta), \qquad \beta \equiv \frac{m\alpha}{\hbar^2 k}
+\]
+Two equations, four unknowns (five, counting $k$) --- normalization won't help, this isn't a normalizable state. For scattering from the left, $G = 0$. Solving for $B$ and $F$:
+\begin{equation}
+    B = \frac{i\beta}{1 - i\beta} A, \qquad F = \frac{1}{1 - i\beta} A
+\end{equation}
+\textbf{Proof:} with $G = 0$, continuity gives $F = A + B$. Substituting into the jump condition, \[
+    A + B = A(1 + 2i\beta) - B(1 - 2i\beta) \implies 2B(1 - i\beta) = 2i\beta A \implies B = \frac{i\beta}{1 - i\beta} A
+\]
+and $F = A + B = \frac{1 - i\beta + i\beta}{1 - i\beta} A = \frac{1}{1 - i\beta} A$.
+
+The relative probability that an incident particle is reflected back is the \textbf{reflection coefficient}, and the probability that it continues through is the \textbf{transmission coefficient}:
+\begin{equation}
+    R \equiv \frac{\lvert B \rvert^2}{\lvert A \rvert^2} = \frac{\beta^2}{1 + \beta^2}, \qquad T \equiv \frac{\lvert F \rvert^2}{\lvert A \rvert^2} = \frac{1}{1 + \beta^2}, \qquad R + T = 1
+\end{equation}
+(For a beam of particles, $R$ is the fraction that bounces back.) In terms of $E$, using $\beta^2 = \frac{m^2\alpha^2}{\hbar^4 k^2} = \frac{m\alpha^2}{2\hbar^2 E}$:
+\begin{equation}
+    \boxed{ R = \frac{1}{1 + \left( 2\hbar^2 E / m\alpha^2 \right)}, \qquad T = \frac{1}{1 + \left( m\alpha^2 / 2\hbar^2 E \right)} }
+\end{equation}
+The higher the energy, the greater the probability of transmission.
+
+\Note{
+    These scattering states are not normalizable, so they don't represent real particles. The real particle is a wave packet, a combination of stationary states with a range of energies. $R$ and $T$ should be read as the approximate reflection and transmission probabilities for particles with energies in the vicinity of $E$.
+}
+
+\textbf{Delta-function barrier:} $V(x) = +\alpha\delta(x)$, i.e. $\alpha \to -\alpha$. This kills the bound state, but $R$ and $T$ depend only on $\alpha^2$, so they are unchanged. The particle is just as likely to pass through the barrier as to cross over the well!
+
+Classically, a particle can't make it over an infinitely high barrier. Classical scattering is dull: $E > V_{\text{max}} \implies T = 1, R = 0$; $E < V_{\text{max}} \implies T = 0, R = 1$. Quantum mechanically, the particle has a nonzero probability of passing through even if $E < V_{\text{max}}$ --- \textbf{tunneling}. Conversely, even if $E > V_{\text{max}}$ it may bounce back.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  The Finite Square Well  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{The Finite Square Well}
+
+\begin{equation}
+    V(x) = \begin{cases}
+        -V_0, &\text{ if } -a \leq x \leq a \\
+        0, &\text{ if } \lvert x \rvert > a
+    \end{cases}
+    \label{eq:finite_well}
+\end{equation}
+where $V_0 > 0$. Like the delta-function well, it admits both bound states ($E < 0$) and scattering states ($E > 0$).
+
+\begin{figure}[htpb]
+    \centering
+    \begin{tikzpicture}
+        \draw[->] (-3,0) -- (3,0) node[right] {$x$};
+        \draw[->] (0,-2) -- (0,1) node[above] {$V(x)$};
+        \draw[very thick] (-3,0) -- (-1.5,0) -- (-1.5,-1.5) -- (1.5,-1.5) -- (1.5,0) -- (3,0);
+        \node at (-1.5,0) [above] {$-a$};
+        \node at (1.5,0) [above] {$a$};
+        \node at (0,-1.5) [below right] {$-V_0$};
+    \end{tikzpicture}
+    \caption{The finite square well.}
+    \label{fig:finite_well}
+\end{figure}
+
+\subsubsection*{Bound States ($E < 0$)}
+
+For $x < -a$, $V = 0$:
+\[
+    \dv[2]{\psi}{x} = \kappa^2 \psi, \qquad \kappa \equiv \frac{\sqrt{-2mE}}{\hbar}
+\]
+$\psi = Ae^{-\kappa x} + Be^{\kappa x}$, but the first term blows up as $x \to -\infty$:
+\[
+    \psi(x) = Be^{\kappa x}, \qquad x < -a
+\]
+For $-a < x < a$, $V = -V_0$:
+\[
+    - \frac{\hbar^2}{2m} \dv[2]{\psi}{x} - V_0 \psi = E\psi \implies \dv[2]{\psi}{x} = -l^2 \psi, \qquad l \equiv \frac{\sqrt{2m(E + V_0)}}{\hbar}
+\]
+Although $E < 0$, it must be greater than $-V_0$ ($E > V_{\text{min}}$), so $l$ is real and positive.
+\[
+    \psi(x) = C\sin(lx) + D\cos(lx), \qquad -a < x < a
+\]
+For $x > a$, $\psi = Fe^{-\kappa x} + Ge^{\kappa x}$, but the second term blows up as $x \to \infty$:
+\[
+    \psi(x) = Fe^{-\kappa x}, \qquad x > a
+\]
+Now impose $\psi$ and $\dv{\psi}{x}$ continuous at $\pm a$. Since the potential is even, the solutions are either even or odd, so we only need the boundary conditions at $+a$ (the other side is automatic, $\psi(-x) = \pm\psi(x)$).
+
+\textbf{Even solutions:}
+\begin{equation}
+    \psi(x) = \begin{cases}
+        Fe^{-\kappa x}, &\text{ if } x > a \\
+        D\cos(lx), &\text{ if } 0 < x < a \\
+        \psi(-x), &\text{ if } x < 0
+    \end{cases}
+\end{equation}
+Continuity of $\psi$ at $x = a$:
+\[
+    Fe^{-\kappa a} = D\cos(la)
+\]
+Continuity of $\dv{\psi}{x}$ at $x = a$:
+\[
+    -\kappa F e^{-\kappa a} = -lD\sin(la)
+\]
+Dividing,
+\begin{equation}
+    \kappa = l \tan(la)
+    \label{eq:finite_well_even}
+\end{equation}
+A formula for the allowed energies, since $\kappa$ and $l$ are both functions of $E$. Nicer notation:
+\begin{equation}
+    z \equiv la, \qquad z_0 \equiv \frac{a}{\hbar} \sqrt{2mV_0}
+\end{equation}
+Since $\kappa^2 + l^2 = 2mV_0/\hbar^2$, $\kappa a = \sqrt{z_0^2 - z^2}$, and \cref{eq:finite_well_even} reads
+\begin{equation}
+    \boxed{ \tan z = \sqrt{ \left( z_0/z \right)^2 - 1 } }
+    \label{eq:transcendental}
+\end{equation}
+A transcendental equation for $z$ (hence $E$) as a function of $z_0$ (a measure of the ``size'' of the well). Solve numerically or graphically: plot $\tan z$ and $\sqrt{(z_0/z)^2 - 1}$ on the same grid and look for intersections.
+
+\begin{figure}[htpb]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines = middle,
+            xlabel = $z$,
+            ymin = 0, ymax = 6,
+            xmin = 0, xmax = 8.6,
+            xtick = {1.5708, 3.1416, 4.7124, 6.2832, 7.854},
+            xticklabels = {$\frac{\pi}{2}$, $\pi$, $\frac{3\pi}{2}$, $2\pi$, $\frac{5\pi}{2}$},
+            ytick = \empty,
+            width = 0.8\textwidth, height = 0.45\textwidth,
+            restrict y to domain = -1:7,
+            ]
+            \addplot[blue, thick, domain=0:1.47, samples=80] {tan(deg(x))};
+            \addplot[blue, thick, domain=3.1416:4.61, samples=80] {tan(deg(x))};
+            \addplot[blue, thick, domain=6.2832:7.75, samples=80] {tan(deg(x))};
+            \addplot[red, thick, domain=1.3:8, samples=150] {sqrt((8/x)^2 - 1)};
+            \draw[dashed, gray] (axis cs:1.5708,0) -- (axis cs:1.5708,6);
+            \draw[dashed, gray] (axis cs:4.7124,0) -- (axis cs:4.7124,6);
+            \draw[dashed, gray] (axis cs:7.854,0) -- (axis cs:7.854,6);
+            \node[blue] at (axis cs:0.75,4.5) {$\tan z$};
+            \node[red] at (axis cs:3,3.2) {$\sqrt{(z_0/z)^2 - 1}$};
+            \node at (axis cs:8,0.3) {$z_0$};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Graphical solution to \cref{eq:transcendental}, for $z_0 = 8$ (even states).}
+    \label{fig:finite_well_graphical}
+\end{figure}
+
+Two limiting cases:
+\begin{enumerate}
+    \item \textbf{Wide, deep well.} If $z_0$ is very large, the intersections occur just slightly below $z_n = n\pi/2$, with $n$ odd:
+        \[
+            E_n + V_0 \approx \frac{n^2 \pi^2 \hbar^2}{2m(2a)^2}, \qquad n = 1, 3, 5, \dots
+        \]
+        $E + V_0$ is the energy above the bottom of the well, and on the right are precisely the infinite square well energies for a well of width $2a$ --- or rather, half of them (the even $n$ come from the odd wave functions). So the finite square well goes over to the infinite square well as $V_0 \to \infty$; however, for any finite $V_0$ there are only a finite number of bound states.
+    \item \textbf{Shallow, narrow well.} As $z_0$ decreases, there are fewer and fewer bound states, until for $z_0 < \pi/2$ only one remains. There is always \textbf{one} bound state, no matter how ``weak'' the well becomes.
+\end{enumerate}
+
+\textbf{Odd solutions:} same steps with $\psi = C\sin(lx)$ inside give $\kappa = -l\cot(la)$, i.e. $-\cot z = \sqrt{(z_0/z)^2 - 1}$. The intersections only start after $z = \pi/2$, so there is no odd bound state if $z_0 < \pi/2$ (Problem 2.29).
+
+\subsubsection*{Same thing in class notation ($\lambda$, $\xi$)}
+
+Writing $\beta \equiv \kappa$ for the decay constant outside and $k' \equiv l$ for the wave number inside, the lecture notation is
+\begin{equation}
+    \xi \equiv k' a, \qquad \lambda \equiv \frac{2m \lvert V_0 \rvert a^2}{\hbar^2} = z_0^2
+\end{equation}
+so $\beta a = \sqrt{\lambda - \xi^2}$, and the two conditions read
+\begin{equation}
+    \boxed{ \frac{\sqrt{\lambda - \xi^2}}{\xi} = \tan\xi \quad \text{(even)}, \qquad \frac{\sqrt{\lambda - \xi^2}}{\xi} = -\cot\xi \quad \text{(odd)} }
+\end{equation}
+identical to \cref{eq:transcendental}. They can also be reached without splitting into parities first: matching $\psi$ and $\dv{\psi}{x}$ at $x = \pm a$ with $\psi_{\text{II}} = A\cos(k'x) + B\sin(k'x)$ inside gives four linear homogeneous equations for $A$, $B$, $C$, $D$, and a nontrivial solution exists only if the determinant of the coefficients vanishes. That condition factors,
+\[
+    \left( \tan(k'a) - \frac{\beta}{k'} \right) \left( \tan(k'a) + \frac{k'}{\beta} \right) = 0
+\]
+one factor per parity: the first forces $B = 0$ (even), the second $A = 0$ (odd). Summarizing,
+\[
+    \tan(k'a) = \frac{\beta}{k'} : \quad
+    \begin{cases}
+        \psi_{\text{I}} = C e^{\beta x}, & x < -a \\
+        \psi_{\text{II}} = A \cos(k'x), & -a \leq x \leq a \\
+        \psi_{\text{III}} = D e^{-\beta x}, & x > a
+    \end{cases}
+    \qquad \text{even parity}
+\]
+\[
+    \cot(k'a) = -\frac{\beta}{k'} : \quad
+    \begin{cases}
+        \psi_{\text{I}} = C e^{\beta x}, & x < -a \\
+        \psi_{\text{II}} = B \sin(k'x), & -a \leq x \leq a \\
+        \psi_{\text{III}} = D e^{-\beta x}, & x > a
+    \end{cases}
+    \qquad \text{odd parity}
+\]
+with the discrete spectrum
+\begin{equation}
+    E_n = - \frac{\hbar^2 \beta_n^2}{2m}, \qquad n = 1, 2, 3, \dots
+\end{equation}
+measured with respect to the top of the well, taken as the $E = 0$ line. Reading off the graphical solution:
+\begin{enumerate}
+    \item The eigenvalues are discrete, as expected for bound states.
+    \item Larger $\lambda$ (deeper or broader well, $\lambda \propto \lvert V_0 \rvert a^2$) means more of them.
+    \item There is always at least one bound state --- the even one --- no matter how shallow or narrow the well. The odd condition needs $\lambda \geq \pi^2/4$, i.e. $2m\lvert V_0 \rvert a^2/\hbar^2 \geq \pi^2/4$, the same statement as $z_0 \geq \pi/2$. The guaranteed even state is a feature of one-dimensional attractive potentials and does \emph{not} carry over to realistic three-dimensional ones.
+\end{enumerate}
+
+\subsubsection*{Scattering States ($E > 0$)}
+
+\[
+    \psi(x) = \begin{cases}
+        Ae^{ikx} + Be^{-ikx}, &\text{ if } x < -a \\
+        C\sin(lx) + D\cos(lx), &\text{ if } -a < x < a \\
+        Fe^{ikx}, &\text{ if } x > a
+    \end{cases}, \qquad k \equiv \frac{\sqrt{2mE}}{\hbar}, \quad l \equiv \frac{\sqrt{2m(E + V_0)}}{\hbar}
+\]
+assuming no incoming wave from the right. $A$ is the incident amplitude, $B$ the reflected amplitude, $F$ the transmitted amplitude. (The scattering problem is not symmetric, so we don't use even/odd solutions here.) Four boundary conditions:
+\begin{align*}
+    \psi \text{ continuous at } -a: \quad & Ae^{-ika} + Be^{ika} = -C\sin(la) + D\cos(la) \\
+    \dv{\psi}{x} \text{ continuous at } -a: \quad & ik \left[ Ae^{-ika} - Be^{ika} \right] = l \left[ C\cos(la) + D\sin(la) \right] \\
+    \psi \text{ continuous at } +a: \quad & C\sin(la) + D\cos(la) = Fe^{ika} \\
+    \dv{\psi}{x} \text{ continuous at } +a: \quad & l \left[ C\cos(la) - D\sin(la) \right] = ikFe^{ika}
+\end{align*}
+Use the last two to eliminate $C$ and $D$, and solve the remaining two for $B$ and $F$ (Problem 2.32):
+\[
+    B = i \frac{\sin(2la)}{2kl} \left( l^2 - k^2 \right) F, \qquad F = \frac{e^{-2ika} A}{\cos(2la) - i \frac{(k^2 + l^2)}{2kl} \sin(2la)}
+\]
+The transmission coefficient $T = \lvert F \rvert^2 / \lvert A \rvert^2$. From $F$,
+\[
+    T^{-1} = \frac{\lvert A \rvert^2}{\lvert F \rvert^2} = \cos^2(2la) + \left( \frac{k^2 + l^2}{2kl} \right)^2 \sin^2(2la) = 1 + \left( \frac{l^2 - k^2}{2kl} \right)^2 \sin^2(2la)
+\]
+using $\cos^2 = 1 - \sin^2$ and $(k^2 + l^2)^2 - 4k^2l^2 = (l^2 - k^2)^2$. With $l^2 - k^2 = \frac{2mV_0}{\hbar^2}$ and $k^2 l^2 = \frac{4m^2 E(E + V_0)}{\hbar^4}$, $\left( \frac{l^2 - k^2}{2kl} \right)^2 = \frac{V_0^2}{4E(E + V_0)}$:
+\begin{equation}
+    \boxed{ T^{-1} = 1 + \frac{V_0^2}{4E(E + V_0)} \sin^2 \left( \frac{2a}{\hbar} \sqrt{2m(E + V_0)} \right) }
+    \label{eq:finite_well_T}
+\end{equation}
+$T = 1$ (the well becomes ``transparent'') whenever the sine is zero:
+\[
+    \frac{2a}{\hbar} \sqrt{2m(E_n + V_0)} = n\pi \implies E_n + V_0 = \frac{n^2 \pi^2 \hbar^2}{2m(2a)^2}
+\]
+precisely the allowed energies for the infinite square well! Equivalently $2a = n(\lambda/2)$ with $\lambda = 2\pi/l$ the wavelength inside the well: the well is an integral number of half-wavelengths wide, the waves reflected off the two edges interfere destructively, and the well goes transparent. Measured from the bottom of the well ($V_0 = -\lvert V_0 \rvert$), the resonances sit at
+\[
+    E_n = - \lvert V_0 \rvert + \frac{n^2 \pi^2 \hbar^2}{8ma^2}
+\]
+Such an attractive well models the potential an electron sees passing an atom, and the resulting transparency of rare-gas atoms to low-energy electrons is the \textbf{Ramsauer--Townsend effect}.
+
+\begin{figure}[htpb]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines = middle,
+            xlabel = $E$, ylabel = {$T$},
+            ymin = 0, ymax = 1.15,
+            xmin = 0, xmax = 5,
+            xtick = \empty, ytick = {1},
+            width = 0.65\textwidth, height = 0.38\textwidth,
+            ]
+            \addplot[blue, thick, domain=0.005:5, samples=400] {1/(1 + sin(deg(10*sqrt(x+1)))^2/(4*x*(x+1)))};
+            \draw[dashed, gray] (axis cs:0,1) -- (axis cs:5,1);
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Transmission coefficient of the finite square well as a function of energy (\cref{eq:finite_well_T}).}
+    \label{fig:finite_well_T}
+\end{figure}
+
+
+%%%%%%%%%%%%
+%  Parity  %
+%%%%%%%%%%%%
+
+\subsection{Parity}
+
+The even/odd split used for the symmetric wells is worth stating as a symmetry. Take a general Hamiltonian
+\[
+    \hat{\HH} = \frac{\hat{p}^2}{2m} + V(x)
+\]
+with a symmetric potential, $V(-x) = V(x)$. Whenever $\psi(x)$ solves $\hat{\HH}\psi = E\psi$, so does $\psi(-x)$ with the same $E$, and so does either combination
+\[
+    \psi_e(x) = \frac{1}{\sqrt{2}} \left[ \psi(x) + \psi(-x) \right], \qquad \psi_o(x) = \frac{1}{\sqrt{2}} \left[ \psi(x) - \psi(-x) \right]
+\]
+(if $\psi$ is already even then $\psi_o = 0$, and vice versa). Define the \textbf{parity operator} $\hat{P}$:
+\begin{equation}
+    \boxed{ \hat{P} \psi(x) = \psi(-x) }
+\end{equation}
+If $\psi(x)$ describes the state, $\hat{P}\psi(x)$ describes its mirror image; applying it twice gets you back, $\hat{P}^2\psi(x) = \psi(x)$. For its eigenvalues, $\hat{P}\psi = \lambda\psi$ gives
+\[
+    \hat{P}^2 \psi = \lambda^2 \psi = \psi \implies \lambda = \pm 1
+\]
+\[
+    \hat{P} \psi_e = + \psi_e \quad \text{(even parity)}, \qquad \hat{P} \psi_o = - \psi_o \quad \text{(odd parity)}
+\]
+If $V(-x) = V(x)$, then $\hat{\HH}$ itself is reflection symmetric and
+\begin{equation}
+    \left[ \hat{\HH}, \hat{P} \right] = 0
+\end{equation}
+Then $\hat{P} \hat{\HH} \psi = \hat{\HH} \left( \hat{P} \psi \right) = E \left( \hat{P}\psi \right)$: if $\psi$ is an eigenfunction of $\hat{\HH}$, so is $\hat{P}\psi$, and the two operators share eigenfunctions --- the bound states can be labelled by their parity. For the symmetric wells above,
+\[
+    \hat{P} \cos(k'x) = \cos(-k'x) = + \cos(k'x), \qquad \hat{P} \sin(k'x) = \sin(-k'x) = - \sin(k'x)
+\]
+exactly the even and odd solutions already found.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  The Step Potential and Tunneling  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{The Step Potential and Tunneling}
+
+\subsubsection{Step Potential}
+
+\[
+    V(x) = \begin{cases}
+        0, &\text{ if } x \leq 0 \\
+        V_0, &\text{ if } x > 0
+    \end{cases}
+\]
+A particle comes in from $x = -\infty$. $E < 0$ is not allowed ($E$ must exceed $V_{\text{min}} = 0$).
+
+\textbf{Case $0 < E < V_0$:}
+\[
+    \dv[2]{\psi}{x} = \begin{cases}
+        -k^2\psi, &\text{ if } x < 0 \\
+        \kappa^2\psi, &\text{ if } x > 0
+    \end{cases}, \qquad k \equiv \frac{\sqrt{2mE}}{\hbar}, \quad \kappa \equiv \frac{\sqrt{2m(V_0 - E)}}{\hbar}
+\]
+Set the incoming amplitude to 1 and kill $e^{\kappa x}$ (blows up as $x \to \infty$):
+\[
+    \psi(x) = \begin{cases}
+        e^{ikx} + r e^{-ikx}, &\text{ if } x < 0 \\
+        D e^{-\kappa x}, &\text{ if } x > 0
+    \end{cases}
+\]
+$\psi$ continuous: $1 + r = D$. $\dv{\psi}{x}$ continuous: $ik - ikr = -\kappa D$. Solving,
+\[
+    r = \frac{ik + \kappa}{ik - \kappa}, \qquad D = \frac{2ik}{ik - \kappa}
+\]
+\[
+    R = \lvert r \rvert^2 = \frac{k^2 + \kappa^2}{k^2 + \kappa^2} = 1
+\]
+Every particle is reflected (as classically): $T = 0$, since a real, decaying exponential carries no probability current. But $\psi$ still penetrates into the forbidden region $x > 0$, decaying as $e^{-\kappa x}$. The probability density there is
+\[
+    \rho(x) = \lvert \psi(x) \rvert^2 = \lvert D \rvert^2 e^{-2\kappa x} = \frac{4k^2}{k^2 + \kappa^2} e^{-2\kappa x}, \qquad x > 0
+\]
+appreciable just past the step and falling off over the penetration depth $1/2\kappa$.
+
+\textbf{Case $E > V_0$:} plane waves on both sides, $k' \equiv \sqrt{2m(E - V_0)}/\hbar$:
+\[
+    \psi(x) = \begin{cases}
+        e^{ikx} + r e^{-ikx}, &\text{ if } x < 0 \\
+        t e^{ik'x}, &\text{ if } x > 0
+    \end{cases}
+\]
+$\psi$ continuous: $1 + r = t$. $\dv{\psi}{x}$ continuous: $ik(1 - r) = ik't$. Solving,
+\[
+    r = \frac{k - k'}{k + k'}, \qquad t = \frac{2k}{k + k'}
+\]
+\[
+    R = \lvert r \rvert^2 = \left( \frac{k - k'}{k + k'} \right)^2
+\]
+The particle can bounce back even though $E > V_0$! But $T \neq \lvert t \rvert^2$, because the transmitted wave travels at a different speed. Use the probability current (\cref{eq:probability_current}),
+\[
+    J = \frac{\hbar}{2im} \left( \psi^* \dv{\psi}{x} - \dv{\psi^*}{x} \psi \right) \implies J = \frac{\hbar k}{m} \lvert A \rvert^2 \quad \text{for } \psi = Ae^{ikx}
+\]
+The transmission coefficient is the ratio of transmitted to incident current:
+\begin{equation}
+    \boxed{ T = \frac{J_{\text{trans}}}{J_{\text{inc}}} = \frac{k'}{k} \lvert t \rvert^2 = \frac{4kk'}{(k + k')^2} = \sqrt{ \frac{E - V_0}{E} } \lvert t \rvert^2 }
+\end{equation}
+and $R + T = \frac{(k - k')^2 + 4kk'}{(k + k')^2} = 1$. In terms of the ratio $k'/k = \sqrt{1 - V_0/E}$ alone,
+\begin{equation}
+    T = \frac{4 \left( k'/k \right)}{\left[ 1 + \left( k'/k \right) \right]^2}, \qquad R = \left( \frac{1 - k'/k}{1 + k'/k} \right)^2
+\end{equation}
+the same curves whether the step is up ($V_0 > 0$) or down ($V_0 < 0$). At $E = V_0$ ($k' = 0$) nothing gets through; as $E \to \infty$ ($k' \to k$), $T \to 1$ and the step stops mattering. Note also that $\omega$ is the same on both sides (energy is conserved); what changes across the step is $k$, i.e. the momentum and the kinetic energy.
+
+\begin{figure}[htpb]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines = middle,
+            xlabel = {$k'/k = \sqrt{1 - V_0/E}$},
+            ymin = 0, ymax = 1.15,
+            xmin = 0, xmax = 1.15,
+            xtick = {1}, ytick = {1},
+            width = 0.6\textwidth, height = 0.38\textwidth,
+            legend style = {at={(0.5,0.55)}, anchor=west, draw=none, font=\small},
+            ]
+            \addplot[blue, thick, domain=0:1, samples=100] {4*x/(1+x)^2};
+            \addlegendentry{$T$}
+            \addplot[red, thick, domain=0:1, samples=100] {((1-x)/(1+x))^2};
+            \addlegendentry{$R$}
+            \draw[dashed, gray] (axis cs:1,0) -- (axis cs:1,1);
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Step potential with $E > V_0$: transmission and reflection depend only on $k'/k$.}
+    \label{fig:step_TR}
+\end{figure}
+
+\subsubsection{Tunneling Through a Rectangular Barrier}
+
+\[
+    V(x) = \begin{cases}
+        V_0, &\text{ if } 0 < x < a \\
+        0, &\text{ elsewhere}
+    \end{cases}
+\]
+A particle comes in from the left with $0 < E < V_0$. With $k \equiv \sqrt{2mE}/\hbar$, $\kappa \equiv \sqrt{2m(V_0 - E)}/\hbar$:
+\[
+    \psi(x) = \begin{cases}
+        e^{ikx} + r e^{-ikx}, &\text{ if } x < 0 \\
+        A e^{\kappa x} + B e^{-\kappa x}, &\text{ if } 0 < x < a \\
+        t e^{ikx}, &\text{ if } x > a
+    \end{cases}
+\]
+(Inside the barrier both exponentials are allowed since the region is finite.) Boundary conditions:
+\begin{align*}
+    \psi \text{ continuous at } 0: \quad & 1 + r = A + B \\
+    \dv{\psi}{x} \text{ continuous at } 0: \quad & ik - ikr = \kappa A - \kappa B \\
+    \psi \text{ continuous at } a: \quad & Ae^{\kappa a} + Be^{-\kappa a} = te^{ika} \\
+    \dv{\psi}{x} \text{ continuous at } a: \quad & \kappa A e^{\kappa a} - \kappa B e^{-\kappa a} = ikte^{ika}
+\end{align*}
+Four equations fix $r$, $t$, $A$, $B$ (it gets ugly). Adding and subtracting the two conditions at $x = a$: \[
+    A e^{\kappa a} = \frac{\kappa + ik}{2\kappa} t e^{ika}, \qquad B e^{-\kappa a} = \frac{\kappa - ik}{2\kappa} t e^{ika}
+\]
+Multiplying the first condition at $x = 0$ by $ik$ and adding the second eliminates $r$: $2ik = (\kappa + ik) A - (\kappa - ik) B$. Substituting $A$ and $B$,
+\begin{align*}
+    2ik &= \frac{t e^{ika}}{2\kappa} \left[ (\kappa + ik)^2 e^{-\kappa a} - (\kappa - ik)^2 e^{\kappa a} \right] \\
+        &= \frac{t e^{ika}}{2\kappa} \left[ (k^2 - \kappa^2)(e^{\kappa a} - e^{-\kappa a}) + 2ik\kappa (e^{\kappa a} + e^{-\kappa a}) \right]
+\end{align*}
+so
+\[
+    t = \frac{4ik\kappa e^{-ika}}{(k^2 - \kappa^2)(e^{\kappa a} - e^{-\kappa a}) + 2ik\kappa(e^{\kappa a} + e^{-\kappa a})}
+\]
+\[
+    T = \lvert t \rvert^2 = \frac{16k^2\kappa^2}{(k^2 - \kappa^2)^2(e^{\kappa a} - e^{-\kappa a})^2 + 4k^2\kappa^2(e^{\kappa a} + e^{-\kappa a})^2}, \qquad R = 1 - T
+\]
+Using $e^{\kappa a} - e^{-\kappa a} = 2\sinh(\kappa a)$, $e^{\kappa a} + e^{-\kappa a} = 2\cosh(\kappa a)$ and $\cosh^2 = 1 + \sinh^2$, \[
+    T = \frac{4k^2\kappa^2}{(k^2 - \kappa^2)^2 \sinh^2(\kappa a) + 4k^2\kappa^2 \left( 1 + \sinh^2(\kappa a) \right)} = \frac{4k^2\kappa^2}{4k^2\kappa^2 + (k^2 + \kappa^2)^2 \sinh^2(\kappa a)}
+\]
+and with $k^2 + \kappa^2 = \frac{2mV_0}{\hbar^2}$, $k^2\kappa^2 = \frac{4m^2 E(V_0 - E)}{\hbar^4}$, this becomes
+\begin{equation}
+    \boxed{ T^{-1} = 1 + \frac{(k^2 + \kappa^2)^2}{4k^2\kappa^2} \sinh^2(\kappa a) = 1 + \frac{V_0^2}{4E(V_0 - E)} \sinh^2 \left( \frac{a}{\hbar} \sqrt{2m(V_0 - E)} \right) }
+    \label{eq:barrier_T}
+\end{equation}
+(Problem 2.33 in Griffiths uses a barrier of width $2a$, so $a \to 2a$ there.)
+
+$T > 0$ even though $E < V_0$ --- \textbf{tunneling}. For a thick or high barrier ($\kappa a \gg 1$), $\sinh(\kappa a) \approx \frac{1}{2}e^{\kappa a}$:
+\[
+    T \approx \frac{16k^2\kappa^2}{(k^2 + \kappa^2)^2} e^{-2\kappa a}
+\]
+exponentially small in the barrier width. Tunneling is the mechanism behind much of modern electronics, the scanning tunneling microscope, and alpha decay.
+
+For $E > V_0$, $\kappa \to ik'$ with $k' = \sqrt{2m(E - V_0)}/\hbar$, and $\sinh^2(\kappa a) \to -\sin^2(k'a)$:
+\[
+    T^{-1} = 1 + \frac{V_0^2}{4E(E - V_0)} \sin^2(k'a)
+\]
+so the barrier still reflects, except for $k'a = n\pi$ where $T = 1$. That condition is $a = n(\lambda/2)$ with $\lambda = 2\pi/k'$ the wavelength inside the barrier --- the barrier is an integral number of half-wavelengths wide --- or equivalently
+\[
+    E_n - V_0 = \frac{n^2 \pi^2 \hbar^2}{2ma^2}
+\]
+the infinite-square-well levels for a well of width $a$.
+
+\Example{}{
+    Take $E = \frac{1}{2}V_0$, so $k = \kappa$. Then
+    \[
+        R = \frac{(e^{\kappa a} - e^{-\kappa a})^2}{(e^{\kappa a} + e^{-\kappa a})^2} = \tanh^2(\kappa a), \qquad T = \frac{4}{(e^{\kappa a} + e^{-\kappa a})^2} = \frac{1}{\cosh^2(\kappa a)}
+    \]
+    \begin{center}
+        \begin{tabular}{c c c}
+            $\kappa a$ & $R$ & $T$ \\
+            \hline
+            0.5 & 0.2136 & 0.7864 \\
+            2.0 & 0.9293 & 0.0707 \\
+            5.0 & 0.9998 & 0.0002
+        \end{tabular}
+    \end{center}
+    A barrier only a few decay lengths $1/\kappa$ thick is already nearly opaque.
+}
+
+\begin{figure}[htpb]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines = middle,
+            xlabel = $\kappa a$,
+            ymin = 0, ymax = 1.15,
+            xmin = 0, xmax = 4.2,
+            ytick = {1},
+            width = 0.6\textwidth, height = 0.38\textwidth,
+            legend style = {at={(0.97,0.5)}, anchor=east, draw=none, font=\small},
+            ]
+            \addplot[red, thick, domain=0:4, samples=100] {tanh(x)^2};
+            \addlegendentry{$R$}
+            \addplot[blue, thick, domain=0:4, samples=100] {1/cosh(x)^2};
+            \addlegendentry{$T$}
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Reflection and transmission through a rectangular barrier for $E = \frac{1}{2}V_0$.}
+    \label{fig:barrier_RT}
+\end{figure}
+
+\subsubsection*{Summary: elementary barriers}
+
+\begin{center}
+    \small
+    \renewcommand{\arraystretch}{2.4}
+    \begin{tabular}{@{}l@{\qquad}l@{}}
+        \hline
+        Potential & Transmission coefficient \\
+        \hline
+        Step up, $E > V$ & $T = \dfrac{4 k_2/k_1}{\left[ 1 + (k_2/k_1) \right]^2}$, \quad $\left( \dfrac{k_2}{k_1} \right)^2 = 1 - \dfrac{V}{E}$ \\
+        Step up, $E < V$ & $T = 0$, \quad $R = 1$ \\
+        Barrier of width $2a$, $E > V$ & $\dfrac{1}{T} = 1 + \dfrac{1}{4} \dfrac{V^2}{E(E-V)} \sin^2(2k_2 a)$, \quad $\dfrac{\hbar^2 k_2^2}{2m} = E - V$ \\
+        Barrier of width $2a$, $E < V$ & $\dfrac{1}{T} = 1 + \dfrac{1}{4} \dfrac{V^2}{E(V-E)} \sinh^2(2\kappa a)$, \quad $\dfrac{\hbar^2 \kappa^2}{2m} = V - E$ \\
+        Well of width $2a$, depth $-\lvert V \rvert$ & $\dfrac{1}{T} = 1 + \dfrac{1}{4} \dfrac{V^2}{E(E + \lvert V \rvert)} \sin^2(2k_2 a)$, \quad $\dfrac{\hbar^2 k_2^2}{2m} = E + \lvert V \rvert$ \\
+        \hline
+    \end{tabular}
+\end{center}
+(Liboff, Table 7.2. These use a barrier/well of width $2a$, so $a \to 2a$ compared with \cref{eq:barrier_T}.)

@@ -1,0 +1,480 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper, margin=0.75in]{geometry}
+\usepackage[document]{ragged2e}
+\usepackage{graphicx}
+\graphicspath{ {./images/} }
+\usepackage{enumerate,enumitem}
+\usepackage{framed}
+\usepackage{amsmath,amsfonts,amsthm,thmtools,amssymb,mathtools,commath}
+\usepackage{empheq}
+\usepackage{physics,derivative}
+\usepackage{tikz}
+\usetikzlibrary{mindmap}
+\usepackage{caption,subcaption}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{xparse}
+\usepackage{hyperref,cleveref}
+\usepackage{esint}
+\usepackage{multicol}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Particle Physics Specific     %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Feynman diagrams
+\usepackage{tikz-feynman}
+\tikzfeynmanset{compat=1.1.0}
+
+% Dirac slash notation
+\usepackage{slashed}
+
+% Braket notation (if not covered by physics package)
+\usepackage{braket}
+
+% SI units
+\usepackage{siunitx}
+
+% Additional TikZ libraries for diagrams
+\usetikzlibrary{arrows.meta, decorations.markings, decorations.pathmorphing}
+
+\makeatletter
+%% make esint definition in line with amsmath
+\@for\next:={int,iint,iiint,iiiint,dotsint,oint,oiint,sqint,sqiint,
+  ointctrclockwise,ointclockwise,varointclockwise,varointctrclockwise,
+  fint,varoiint,landupint,landdownint}\do{%
+    \expandafter\edef\csname\next\endcsname{%
+      \noexpand\DOTSI
+      \expandafter\noexpand\csname\next op\endcsname
+      \noexpand\ilimits@
+    }%
+  }
+\makeatother
+
+%%%%%%%%%%%%%%%
+%  Numbering  %
+%%%%%%%%%%%%%%%
+
+\numberwithin{equation}{subsection}
+\renewcommand{\thesubsubsection}{\Alph{subsubsection}}
+
+\counterwithin{figure}{subsection}
+\renewcommand{\thefigure}{\thesubsection.\arabic{figure}}
+
+%%%%%%%%%%%%%%%%
+%  Definition  %
+%%%%%%%%%%%%%%%%
+\tcbuselibrary{theorems,skins,hooks}
+\newtcbtheorem[number within=subsection]{definition}{Definition}%
+{
+    % theorem style=definition,
+    enhanced,
+	before skip=2mm,after skip=2mm, colback=cyan!5,colframe=cyan!80!black,boxrule=0.5mm,
+	attach boxed title to top left={xshift=1cm,yshift*=1mm-\tcboxedtitleheight},
+	boxed title style={frame code={
+					\path[fill=cyan]
+					([yshift=-1mm,xshift=-1mm]frame.north west)
+					arc[start angle=0,end angle=180,radius=1mm]
+					([yshift=-1mm,xshift=1mm]frame.north east)
+					arc[start angle=180,end angle=0,radius=1mm];
+					\path[left color=cyan!30!black,right color=cyan!30!black,
+						middle color=cyan!50!black]
+					([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
+					[rounded corners=1mm]-- ([xshift=1mm,yshift=-1mm]frame.north east)
+					-- (frame.south east) -- (frame.south west)
+					-- ([xshift=-1mm,yshift=-1mm]frame.north west)
+					[sharp corners]-- cycle;
+				},interior engine=empty,
+		},
+	fonttitle=\bfseries,
+	title={#2},#1
+}{def}
+
+\NewDocumentCommand\Definition{m+m}{%
+    \begin{definition}{#1}{}
+        #2
+    \end{definition}
+}
+
+%%%%%%%%%%%%%
+%  Theorem  %
+%%%%%%%%%%%%%
+\tcbuselibrary{theorems,skins,hooks}
+\newtcbtheorem[use counter from=definition]{theorem}{Theorem}%
+{
+    theorem style=plain,
+    enhanced,
+    colframe=green,
+    boxrule=1pt,
+    titlerule=0mm,
+    toptitle=1mm,
+    bottomtitle=1mm,
+    fonttitle=\bfseries,
+    fontupper=\mdseries\itshape,
+    coltitle=green!30!black,
+    colbacktitle=cyan!15!white,
+    colback=green!10,
+    description font=\bfseries\sffamily
+}{thrm}
+
+\NewDocumentCommand\Theorem{m+m}{%
+    \begin{theorem}{#1}{}
+        #2
+    \end{theorem}
+}
+
+
+%%%%%%%%%%%%%%
+% Corollary  %
+%%%%%%%%%%%%%%
+ \tcbuselibrary{theorems,skins}
+ \newtcbtheorem[use counter from=theorem]{corollary}{Corollary}%
+ {
+    theorem style=plain,
+    enhanced,
+    colframe=green,
+    frame hidden,
+    titlerule=0mm,
+    toptitle=1mm,
+    bottomtitle=1mm,
+    fonttitle=\bfseries,
+    fontupper=\mdseries\itshape,
+    coltitle=green!30!black,
+    colbacktitle=cyan!15!white,
+    colback=green!10,
+    description font=\bfseries\sffamily
+ }{corl}
+
+\NewDocumentCommand\Corollary{m+m}{%
+    \begin{corollary}{#1}{}
+        #2
+    \end{corollary}
+}
+
+%%%%%%%%%%
+% Lemma  %
+%%%%%%%%%%
+\tcbuselibrary{theorems,skins}
+\newtcbtheorem[use counter from=theorem]{lemma}{Lemma}%
+{
+   theorem style=plain,
+   enhanced,
+   colframe=green,
+   frame hidden,
+   titlerule=0mm,
+   toptitle=1mm,
+   bottomtitle=1mm,
+   fonttitle=\bfseries,
+   fontupper=\mdseries\itshape,
+   coltitle=green!30!black,
+   colbacktitle=cyan!15!white,
+   colback=green!10,
+   description font=\bfseries\sffamily
+}{lem}
+
+\NewDocumentCommand\Lemma{m+m}{%
+   \begin{lemma}{#1}{}
+       #2
+   \end{lemma}
+}
+
+%%%%%%%%%%%%%
+%  Example  %
+%%%%%%%%%%%%%
+\tcbuselibrary{theorems,skins,hooks}
+\newtcbtheorem[number within=section]{example}{Example}%
+{
+	enhanced,
+	breakable,
+	colback = gray!5,
+	frame hidden,
+	boxrule = 0sp,
+	borderline west = {2pt}{0pt}{gray},
+	sharp corners,
+	detach title,
+	before upper = \tcbtitle\par\smallskip,
+    coltitle=gray!70!black,
+	fonttitle = \bfseries\sffamily,
+	description font = \mdseries\bfseries
+}
+{xmp}
+
+\NewDocumentCommand\Example{m+m}{%
+    \begin{example}{#1}{}
+        #2
+    \end{example}
+}
+
+%%%%%%%%%%%%%%
+%  Exercise  %
+%%%%%%%%%%%%%%
+\tcbuselibrary{theorems,skins,hooks}
+\newtcbtheorem[number within=section]{exercise}{Exercise}%
+{
+    enhanced,
+    breakable,
+    colback=black!5,
+    colframe=black!30,
+    left=0.5em,
+    before skip=10pt,
+    after skip=10pt,
+    boxrule=0pt,
+    boxsep=0pt,
+    arc=0pt,
+    outer arc=0pt,
+    borderline west={3pt}{0pt}{black!30},
+}{exc}
+
+\NewDocumentCommand\Exercise{m+m}{%
+    \begin{exercise}{#1}{}
+        #2
+    \end{exercise}
+}
+
+%%%%%%%%%%
+%  Note  %
+%%%%%%%%%%
+\usetikzlibrary{arrows,calc,shadows.blur}
+\tcbuselibrary{skins}
+\newtcbtheorem[]{note}{}%
+{
+	enhanced jigsaw,
+	colback=gray!20!white,%
+	colframe=gray!80!black,
+	size=small,
+	boxrule=1pt,
+	halign title=flush center,
+	coltitle=black,
+	breakable,
+	drop shadow=black!50!white,
+	attach boxed title to top left={xshift=1cm,yshift=-\tcboxedtitleheight/2,yshifttext=-\tcboxedtitleheight/2},
+	boxed title style={%
+			colback=white,
+			size=fbox,
+			boxrule=1pt,
+			boxsep=2pt,
+			underlay={%
+					\coordinate (dotA) at ($(interior.west) + (-0.5pt,0)$);
+					\coordinate (dotB) at ($(interior.east) + (0.5pt,0)$);
+					\begin{scope}
+						\clip (interior.north west) rectangle ([xshift=3ex]interior.east);
+						\filldraw [white, blur shadow={shadow opacity=60, shadow yshift=-.75ex}, rounded corners=2pt] (interior.north west) rectangle (interior.south east);
+					\end{scope}
+					\begin{scope}[gray!80!black]
+						\fill (dotA) circle (2pt);
+						\fill (dotB) circle (2pt);
+					\end{scope}
+				},
+		},
+    fonttitle=\bfseries,
+    title={#2},#1,
+}{nte}
+
+\NewDocumentCommand\Note{O{Note:-}+m}{%
+    \begin{note*}{#1}{}
+        #2
+    \end{note*}
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Mathematical Macros             %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\V}{\mathcal{V}}
+\newcommand{\W}{\mathcal{W}}
+\newcommand{\X}{\mathcal{X}}
+\newcommand{\Y}{\mathcal{Y}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\I}{\mathcal{I}}
+\newcommand{\J}{\mathcal{J}}
+\newcommand{\K}{\mathcal{K}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\PP}{\mathcal{P}}
+\newcommand{\EE}{\mathcal{E}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Particle Physics Macros         %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Four-vectors (contravariant and covariant)
+\newcommand{\four}[1]{#1^\mu}
+\newcommand{\fourdown}[1]{#1_\mu}
+\newcommand{\xfour}{x^\mu}
+\newcommand{\pfour}{p^\mu}
+\newcommand{\kfour}{k^\mu}
+\newcommand{\Afour}{A^\mu}
+
+% Dirac matrices and spinors
+\newcommand{\gam}[1]{\gamma^{#1}}
+\newcommand{\gamdown}[1]{\gamma_{#1}}
+\newcommand{\gamfive}{\gamma^5}
+\newcommand{\gamzero}{\gamma^0}
+
+% Feynman slash notation (already provided by slashed package)
+% Usage: \slashed{p} for p̸
+
+% Pauli matrices
+\newcommand{\sigvec}{\vec{\sigma}}
+\newcommand{\sigi}{\sigma^i}
+
+% Common operators
+\newcommand{\dAlembertian}{\Box}
+\newcommand{\Dslash}{\slashed{D}}
+\newcommand{\pslash}{\slashed{p}}
+\newcommand{\kslash}{\slashed{k}}
+\newcommand{\Aslash}{\slashed{A}}
+
+% Adjoint and conjugate
+\newcommand{\hc}{\text{h.c.}}
+\newcommand{\cc}{\text{c.c.}}
+% \dagger already defined by physics package
+
+% Bra-ket notation (enhanced beyond physics package)
+\newcommand{\bk}[2]{\braket{#1|#2}}
+% \matrixel already defined by physics package
+
+% Natural units and constants
+% \hbar already defined
+\newcommand{\clight}{c}
+
+% Particle names (upright)
+\newcommand{\electron}{\text{e}^-}
+\newcommand{\positron}{\text{e}^+}
+\newcommand{\muon}{\mu^-}
+\newcommand{\antimuon}{\mu^+}
+\newcommand{\tauon}{\tau^-}
+\newcommand{\antitau}{\tau^+}
+\newcommand{\neutrino}[1]{\nu_{#1}}
+\newcommand{\antineutrino}[1]{\bar{\nu}_{#1}}
+\newcommand{\photon}{\gamma}
+\newcommand{\gluon}{g}
+\newcommand{\Wplus}{W^+}
+\newcommand{\Wminus}{W^-}
+\newcommand{\Wzero}{W^0}
+\newcommand{\Zboson}{Z^0}
+\newcommand{\Higgs}{H}
+
+% Quarks
+\newcommand{\uquark}{u}
+\newcommand{\dquark}{d}
+\newcommand{\squark}{s}
+\newcommand{\cquark}{c}
+\newcommand{\bquark}{b}
+\newcommand{\tquark}{t}
+\newcommand{\antiquark}[1]{\bar{#1}}
+
+% Mesons
+\newcommand{\pion}{\pi}
+\newcommand{\pizero}{\pi^0}
+\newcommand{\piplus}{\pi^+}
+\newcommand{\piminus}{\pi^-}
+\newcommand{\kaon}{K}
+\newcommand{\Kzero}{K^0}
+\newcommand{\Kplus}{K^+}
+\newcommand{\Kminus}{K^-}
+
+% Baryons
+\newcommand{\proton}{p}
+\newcommand{\neutron}{n}
+\newcommand{\antiproton}{\bar{p}}
+\newcommand{\antineutron}{\bar{n}}
+% \Lambda already defined
+
+% Coupling constants
+\newcommand{\alphaem}{\alpha_{\text{em}}}
+\newcommand{\alphas}{\alpha_s}
+\newcommand{\alphaw}{\alpha_w}
+
+% Cross sections and rates
+\newcommand{\xsec}{\sigma}
+% \Gamma already defined as Greek letter
+\newcommand{\DecayRate}{\Gamma}
+\newcommand{\lum}{\mathcal{L}}
+
+% Feynman rules and propagators
+\newcommand{\prop}[1]{\frac{1}{#1}}
+\newcommand{\Torder}{\mathcal{T}}
+\newcommand{\Smatrix}{\mathcal{S}}
+\newcommand{\Mamp}{\mathcal{M}}
+
+% Special relativity
+\newcommand{\lorentz}{\Lambda}
+\newcommand{\boost}{\beta}
+\newcommand{\gammafactor}{\gamma}
+\newcommand{\rapidity}{y}
+
+% Group theory for particle physics
+\newcommand{\SU}[1]{\text{SU}(#1)}
+\newcommand{\SO}[1]{\text{SO}(#1)}
+\newcommand{\Ugroup}[1]{\text{U}(#1)}
+
+% QCD and color
+\newcommand{\Nc}{N_c}
+\newcommand{\Nf}{N_f}
+\newcommand{\Ta}{T^a}
+\newcommand{\fa}{f^{abc}}
+
+% Indices
+\newcommand{\idx}[1]{_{#1}}
+\newcommand{\superidx}[1]{^{#1}}
+
+% Derivatives in physics notation (enhancing physics package)
+\newcommand{\pderiv}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\ppderiv}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+
+% Commutators and anticommutators (from physics package but can redefine)
+% \comm{A}{B} and \acomm{A}{B} already in physics package
+
+% Trace (Tr already defined by physics)
+% Use \Tr from physics package or \trace
+
+% Dirac spinor notation
+\newcommand{\spinor}[1]{\psi_{#1}}
+\newcommand{\aspinor}[1]{\bar{\psi}_{#1}}
+\newcommand{\ubar}{\bar{u}}
+\newcommand{\vbar}{\bar{v}}
+
+% Field operators
+\newcommand{\phifield}{\phi}
+\newcommand{\psifield}{\psi}
+\newcommand{\Afield}{A}
+
+% Vacuum state
+\newcommand{\vac}{\ket{0}}
+\newcommand{\vacbra}{\bra{0}}
+
+% Sum over spins and polarizations
+\newcommand{\sumspin}{\sum_{\text{spins}}}
+\newcommand{\sumpol}{\sum_{\text{pol}}}
+
+% Mandelstam variables
+\newcommand{\svar}{s}
+\newcommand{\tvar}{t}
+\newcommand{\uvar}{u}
+
+% Units (using siunitx)
+\newcommand{\GeV}{\si{\giga\electronvolt}}
+\newcommand{\MeV}{\si{\mega\electronvolt}}
+\newcommand{\TeV}{\si{\tera\electronvolt}}
+\newcommand{\keV}{\si{\kilo\electronvolt}}
+\newcommand{\eV}{\si{\electronvolt}}
+\newcommand{\fm}{\si{\femto\meter}}
+\newcommand{\picobarn}{\si{\pico\barn}}
+\newcommand{\fb}{\si{\femto\barn}}
+\newcommand{\nb}{\si{\nano\barn}}
+\newcommand{\invGeV}{\si{\per\giga\electronvolt}}
+\newcommand{\invGeVsq}{\si{\per\giga\electronvolt\squared}}

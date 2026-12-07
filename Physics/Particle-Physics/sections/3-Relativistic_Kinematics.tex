@@ -1,0 +1,459 @@
+\section{Relativistic Kinematics}
+
+This chapter summarizes the principles, notation, and terminology of relativistic kinematics essential for understanding particle physics dynamics. The treatment builds on special relativity to develop four-vector formalism and apply conservation laws to particle collisions and decays.
+
+\subsection{Lorentz Transformations}
+
+\subsubsection{Basic Formulation}
+
+The special theory of relativity states that the laws of physics are equally valid in all \textbf{inertial reference systems}—frames in which Newton's first law (law of inertia) is obeyed. Consider two inertial frames $S$ and $S'$, with $S'$ moving at velocity $v$ (magnitude $v$) along the common $x/x'$ axis. The \textbf{Lorentz transformations} relate coordinates of an event:
+
+\begin{empheq}[box=\fbox]{align}
+x' &= \gamma (x - vt) \nonumber \\
+y' &= y \nonumber \\
+z' &= z \nonumber \\
+t' &= \gamma \left(t - \frac{v}{c^2}x\right)
+\end{empheq}
+
+where the \textbf{Lorentz factor} is:
+\begin{equation}
+\gamma = \frac{1}{\sqrt{1 - v^2/c^2}}
+\end{equation}
+
+The inverse transformations (changing sign of $v$):
+\begin{equation}
+\begin{aligned}
+x &= \gamma(x' + vt') \\
+y &= y' \\
+z &= z' \\
+t &= \gamma \left(t' + \frac{v}{c^2}x'\right)
+\end{aligned}
+\end{equation}
+
+\subsubsection{Immediate Consequences}
+
+\begin{enumerate}
+\item \textbf{Relativity of Simultaneity}: Events simultaneous in $S$ ($t_A = t_B$) are not simultaneous in $S'$:
+\begin{equation}
+t'_B - t'_A = -\gamma \frac{v}{c^2}(x_B - x_A)
+\end{equation}
+
+\item \textbf{Lorentz Contraction}: A stick of length $L'$ at rest in $S'$ has length $L = L'/\gamma$ in $S$. Moving objects are shortened by factor $\gamma$ along the direction of motion.
+
+\item \textbf{Time Dilation}: A clock at rest in $S'$ ticking interval $T'$ corresponds to $T = \gamma T'$ in $S$. Moving clocks run slow by factor $\gamma$. This is crucial in particle physics: a moving particle lasts longer (by factor $\gamma$) than at rest.
+
+\item \textbf{Velocity Addition}: If a particle moves at speed $u'$ in $S'$, its speed in $S$ is:
+\begin{equation}
+u = \frac{u' + v}{1 + (u'v/c^2)}
+\end{equation}
+Note: if $u' = c$, then $u = c$ (speed of light is invariant).
+\end{enumerate}
+
+\textbf{Practical Rules}:
+\begin{itemize}
+\item Moving sticks are short (by factor $\gamma$)
+\item Moving clocks are slow (by factor $\gamma$)
+\item $v_{AC} = \frac{v_{AB} + v_{BC}}{1 + (v_{AB}v_{BC}/c^2)}$
+\end{itemize}
+
+\subsection{Four-Vectors}
+
+\subsubsection{Position-Time Four-Vector}
+
+We define the four-vector $x^\mu$ with $\mu = 0, 1, 2, 3$:
+\begin{equation}
+x^0 = ct, \quad x^1 = x, \quad x^2 = y, \quad x^3 = z
+\end{equation}
+
+The Lorentz transformations become:
+\begin{equation}
+\begin{aligned}
+x^{0'} &= \gamma(x^0 - \beta x^1) \\
+x^{1'} &= \gamma(x^1 - \beta x^0) \\
+x^{2'} &= x^2 \\
+x^{3'} &= x^3
+\end{aligned}
+\end{equation}
+where $\beta = v/c$.
+
+More compactly (using \textbf{Einstein summation convention}):
+\begin{equation}
+x^{\mu'} = \Lambda^\mu_\nu x^\nu
+\end{equation}
+
+The matrix $\Lambda$ for boosts along $x$:
+\begin{equation}
+\Lambda = \begin{pmatrix}
+\gamma & -\gamma\beta & 0 & 0 \\
+-\gamma\beta & \gamma & 0 & 0 \\
+0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 1
+\end{pmatrix}
+\end{equation}
+
+\subsubsection{Metric and Scalar Products}
+
+The \textbf{metric tensor} $g_{\mu\nu}$:
+\begin{equation}
+g = \begin{pmatrix}
+1 & 0 & 0 & 0 \\
+0 & -1 & 0 & 0 \\
+0 & 0 & -1 & 0 \\
+0 & 0 & 0 & -1
+\end{pmatrix}
+\end{equation}
+
+The invariant quantity:
+\begin{equation}
+I = (ct)^2 - x^2 - y^2 - z^2 = g_{\mu\nu}x^\mu x^\nu
+\end{equation}
+
+\textbf{Covariant} four-vector (index down):
+\begin{equation}
+x_\mu = g_{\mu\nu}x^\nu
+\end{equation}
+i.e., $x_0 = x^0$, $x_1 = -x^1$, $x_2 = -x^2$, $x_3 = -x^3$.
+
+The invariant can be written:
+\begin{equation}
+I = x_\mu x^\mu = x \cdot x
+\end{equation}
+
+\subsubsection{General Four-Vectors}
+
+A four-vector $a^\mu$ transforms as:
+\begin{equation}
+a^{\mu'} = \Lambda^\mu_\nu a^\nu
+\end{equation}
+
+The \textbf{scalar product} of two four-vectors:
+\begin{equation}
+a \cdot b = a_\mu b^\mu = a^0b^0 - \mathbf{a} \cdot \mathbf{b}
+\end{equation}
+is invariant (same in all inertial frames).
+
+For $a^2 = a_\mu a^\mu$:
+\begin{itemize}
+\item If $a^2 > 0$: $a^\mu$ is \textbf{timelike}
+\item If $a^2 < 0$: $a^\mu$ is \textbf{spacelike}
+\item If $a^2 = 0$: $a^\mu$ is \textbf{lightlike}
+\end{itemize}
+
+\subsubsection{Tensors}
+
+Second-rank tensor:
+\begin{equation}
+s^{\mu'\nu'} = \Lambda^\mu_\rho \Lambda^\nu_\sigma s^{\rho\sigma}
+\end{equation}
+
+Contraction reduces rank: $s^\mu_\mu$ is a scalar; $t^\mu_{\mu\nu}$ is a vector.
+
+\subsection{Energy and Momentum}
+
+\subsubsection{Proper Time and Proper Velocity}
+
+\textbf{Proper time} $\tau$ is the time measured in the particle's rest frame:
+\begin{equation}
+d\tau = \frac{dt}{\gamma}
+\end{equation}
+
+Proper time is \textit{invariant}—all observers agree on what the particle's watch reads.
+
+\textbf{Ordinary velocity} (lab frame):
+\begin{equation}
+\mathbf{v} = \frac{d\mathbf{x}}{dt}
+\end{equation}
+
+\textbf{Proper velocity}:
+\begin{equation}
+\boldsymbol{\eta} = \frac{d\mathbf{x}}{d\tau} = \gamma \mathbf{v}
+\end{equation}
+
+The proper velocity is part of a four-vector:
+\begin{equation}
+\eta^\mu = \frac{dx^\mu}{d\tau} = (\gamma c, \gamma \mathbf{v})
+\end{equation}
+
+Note: $\eta_\mu \eta^\mu = c^2$ (invariant).
+
+\subsubsection{Four-Momentum}
+
+Relativistic momentum is defined as mass times proper velocity:
+\begin{equation}
+\mathbf{p} = m\boldsymbol{\eta} = \gamma m\mathbf{v} = \frac{m\mathbf{v}}{\sqrt{1-v^2/c^2}}
+\end{equation}
+
+The \textbf{four-momentum}:
+\begin{equation}
+p^\mu = m\eta^\mu = (E/c, \mathbf{p})
+\end{equation}
+
+where the \textbf{relativistic energy} is:
+\begin{equation}
+E = \gamma mc^2 = \frac{mc^2}{\sqrt{1-v^2/c^2}}
+\end{equation}
+
+From $p_\mu p^\mu = m^2c^2$ (invariant), we obtain:
+\begin{empheq}[box=\fbox]{equation}
+E^2 = p^2c^2 + m^2c^4
+\end{empheq}
+
+\subsubsection{Energy Interpretation}
+
+Taylor expansion of energy for small $v$:
+\begin{equation}
+E = mc^2\left(1 + \frac{1}{2}\frac{v^2}{c^2} + \frac{3}{8}\frac{v^4}{c^4} + \cdots\right) = mc^2 + \frac{1}{2}mv^2 + \cdots
+\end{equation}
+
+\begin{itemize}
+\item \textbf{Rest energy}: $E_{\text{rest}} = mc^2$
+\item \textbf{Kinetic energy}: $T = mc^2(\gamma - 1) = \frac{1}{2}mv^2 + \frac{3}{8}m\frac{v^4}{c^2} + \cdots$
+\end{itemize}
+
+\subsubsection{Massless Particles}
+
+For massless particles ($m = 0$, $v = c$):
+\begin{equation}
+E = |\mathbf{p}|c
+\end{equation}
+
+From quantum mechanics:
+\begin{equation}
+E = h\nu
+\end{equation}
+The frequency determines energy and momentum.
+
+\subsubsection{Practical Relations}
+
+If you know momentum, find energy:
+\begin{equation}
+E = c\sqrt{p^2 + m^2c^2}
+\end{equation}
+
+If you know energy and momentum, find velocity:
+\begin{equation}
+\mathbf{v} = \frac{\mathbf{p}c^2}{E}
+\end{equation}
+
+\subsection{Collisions}
+
+\subsubsection{Classical vs. Relativistic}
+
+\textbf{Classical Collisions} ($A + B \to C + D$):
+\begin{enumerate}
+\item Mass conserved: $m_A + m_B = m_C + m_D$
+\item Momentum conserved: $\mathbf{p}_A + \mathbf{p}_B = \mathbf{p}_C + \mathbf{p}_D$
+\item Kinetic energy may or may not be conserved
+\end{enumerate}
+
+Classification:
+\begin{itemize}
+\item Sticky: $T_A + T_B > T_C + T_D$ (kinetic energy decreases)
+\item Explosive: $T_A + T_B < T_C + T_D$ (kinetic energy increases)
+\item Elastic: $T_A + T_B = T_C + T_D$ (kinetic energy conserved)
+\end{itemize}
+
+\textbf{Relativistic Collisions}:
+\begin{enumerate}
+\item Energy conserved: $E_A + E_B = E_C + E_D$
+\item Momentum conserved: $\mathbf{p}_A + \mathbf{p}_B = \mathbf{p}_C + \mathbf{p}_D$
+\item Kinetic energy may or may not be conserved
+\end{enumerate}
+
+Combined: $p^\mu_A + p^\mu_B = p^\mu_C + p^\mu_D$
+
+Since total energy is conserved, rest energy (mass) changes:
+\begin{itemize}
+\item Sticky: mass increases
+\item Explosive: mass decreases
+\item Elastic: mass conserved (same particles in and out)
+\end{itemize}
+
+\textbf{Important}: Except in elastic collisions, mass is NOT conserved. All internal energy (thermal, binding, etc.) contributes to rest mass.
+
+\subsection{Examples and Applications}
+
+\subsubsection{Example 1: Sticky Collision}
+
+\textbf{Problem}: Two lumps of clay, each of mass $m$, collide head-on at $\frac{3}{5}c$. They stick together. What is the final mass $M$?
+
+\textbf{Solution}: Conservation of momentum gives $p_1 = -p_2$, so final lump is at rest. Conservation of energy:
+\begin{equation}
+Mc^2 = 2E_m = \frac{2mc^2}{\sqrt{1 - (3/5)^2}} = \frac{2mc^2}{\sqrt{16/25}} = \frac{5}{2}mc^2
+\end{equation}
+
+Therefore: $M = \frac{5}{2}m$
+
+Mass increases because kinetic energy converts to rest energy.
+
+\subsubsection{Example 2: Particle Decay}
+
+\textbf{Problem}: Particle of mass $M$ at rest decays into two pieces, each of mass $m$. What is the speed $v$ of each piece?
+
+\textbf{Solution}: Conservation of momentum: equal speeds in opposite directions. Conservation of energy:
+\begin{equation}
+Mc^2 = \frac{2mc^2}{\sqrt{1-v^2/c^2}}
+\end{equation}
+
+Solving: $v = c\sqrt{1 - (2m/M)^2}$
+
+Threshold condition: $M \geq 2m$ (enough rest energy to create both particles).
+
+\subsubsection{Example 3: Pion Decay}
+
+\textbf{Problem}: A pion at rest decays: $\pi^- \to \mu^- + \bar{\nu}_\mu$. What is the muon speed?
+
+\textbf{Solution}: Use the invariant $p^2 = m^2c^2$. Conservation gives:
+\begin{equation}
+p_\pi = p_\mu + p_\nu
+\end{equation}
+
+Since $p_\pi = 0$: $p_\mu = -p_\nu$ (equal and opposite momenta).
+
+Energies:
+\begin{align}
+E_\pi &= m_\pi c^2 \\
+E_\mu &= c\sqrt{m_\mu^2c^2 + p_\mu^2} \\
+E_\nu &= |p_\nu|c = |p_\mu|c
+\end{align}
+
+Energy conservation: $m_\pi c^2 = c\sqrt{m_\mu^2c^2 + p_\mu^2} + |p_\mu|c$
+
+Solving for $|p_\mu|$:
+\begin{equation}
+|p_\mu| = \frac{m_\pi^2 - m_\mu^2}{2m_\pi}c
+\end{equation}
+
+Muon energy:
+\begin{equation}
+E_\mu = \frac{m_\pi^2 + m_\mu^2}{2m_\pi}c^2
+\end{equation}
+
+Muon velocity:
+\begin{equation}
+v_\mu = \frac{|p_\mu|c^2}{E_\mu} = \frac{m_\pi^2 - m_\mu^2}{m_\pi^2 + m_\mu^2}c
+\end{equation}
+
+With actual masses: $v_\mu = 0.271c$.
+
+\subsubsection{Four-Vector Method (Alternative)}
+
+Using $p_\nu = p_\pi - p_\mu$ and $p_\nu^2 = 0$ (massless neutrino):
+\begin{equation}
+p_\nu^2 = (p_\pi - p_\mu)^2 = p_\pi^2 + p_\mu^2 - 2p_\pi \cdot p_\mu = 0
+\end{equation}
+
+Since $p_\pi = (m_\pi c, \mathbf{0})$ and $p_\mu^2 = m_\mu^2c^2$:
+\begin{equation}
+m_\pi^2c^2 + m_\mu^2c^2 - 2m_\pi E_\mu = 0
+\end{equation}
+
+Solving: $E_\mu = \frac{m_\pi^2 + m_\mu^2}{2m_\pi}c^2$ (same result).
+
+\textbf{Suggestion}: Use four-vector notation and exploit $p^2 = m^2c^2$ invariant.
+
+\subsubsection{Example 4: Antiproton Production Threshold}
+
+\textbf{Problem}: What is the threshold energy for $p + p \to p + p + p + \bar{p}$ with one proton at rest?
+
+\textbf{Solution}: In lab frame: total four-momentum
+\begin{equation}
+P^\mu_{\text{TOT}} = \left(\frac{E + mc^2}{c}, |\mathbf{p}|, 0, 0\right)
+\end{equation}
+
+In CM frame at threshold (all four particles at rest):
+\begin{equation}
+P^{\mu'}_{\text{TOT}} = (4mc, 0, 0, 0)
+\end{equation}
+
+Since $P_{\text{TOT}} \cdot P_{\text{TOT}}$ is invariant:
+\begin{equation}
+\left(\frac{E + mc^2}{c}\right)^2 - p^2 = (4mc)^2
+\end{equation}
+
+Using $E^2 = p^2c^2 + m^2c^4$:
+\begin{equation}
+(E + mc^2)^2 - (E^2 - m^2c^4) = 16m^2c^4
+\end{equation}
+
+Solving: $E = 7mc^2$
+
+Kinetic energy: $T = 6mc^2$ (six times rest energy needed!)
+
+\textbf{Lesson}: Stationary-target experiments are inefficient due to momentum conservation. Colliding beams are much more efficient.
+
+\subsubsection{Example 5: Relative Kinetic Energy}
+
+\textbf{Problem}: Two identical particles (mass $m$, kinetic energy $T$) collide head-on. What is relative kinetic energy $T'$ (kinetic energy of one in rest frame of other)?
+
+\textbf{Solution}: In CM frame:
+\begin{equation}
+P^\mu_{\text{TOT}} = \left(\frac{2E}{c}, 0, 0, 0\right)
+\end{equation}
+
+In lab frame (one at rest):
+\begin{equation}
+P^\mu_{\text{TOT}} = \left(\frac{E' + mc^2}{c}, p', 0, 0\right)
+\end{equation}
+
+Invariant gives: $(2E)^2 = (E' + mc^2)^2 - p'^2c^2$
+
+Using $E'^2 = p'^2c^2 + m^2c^4$ and $T = E - mc^2$, $T' = E' - mc^2$:
+\begin{empheq}[box=\fbox]{equation}
+T' = 4T\left(1 + \frac{T}{2mc^2}\right)
+\end{empheq}
+
+Classical limit ($T \ll mc^2$): $T' = 4T$
+
+Relativistic gain can be enormous: $1$ GeV electrons colliding give $T' = 4000$ GeV!
+
+\subsubsection{Center of Momentum Frame}
+
+The \textbf{CM frame} has total three-momentum zero: $\mathbf{p}_{\text{TOT}} = 0$.
+
+Does it always exist? Yes, if at least one particle is massive.
+
+Velocity of CM frame relative to lab:
+\begin{empheq}[box=\fbox]{equation}
+v_{\text{CM}} = \frac{|\mathbf{p}_{\text{TOT}}|c}{E_{\text{TOT}}}
+\end{empheq}
+
+By triangle inequality: $v_{\text{CM}} < c$ (always accessible).
+
+\textbf{Suggestion}: If problem is cumbersome in lab frame, try analyzing in CM frame.
+
+\subsection{Key Formulas Summary}
+
+\Note[Essential Relations]{
+\textbf{Lorentz factor}: $\gamma = \frac{1}{\sqrt{1-v^2/c^2}}$
+
+\textbf{Four-momentum}: $p^\mu = (E/c, \mathbf{p})$
+
+\textbf{Energy-momentum relation}: $E^2 = p^2c^2 + m^2c^4$
+
+\textbf{Velocity from E and p}: $\mathbf{v} = \frac{\mathbf{p}c^2}{E}$
+
+\textbf{Invariant}: $p \cdot p = m^2c^2$
+
+\textbf{Conservation}: $\sum p^\mu_{\text{initial}} = \sum p^\mu_{\text{final}}$
+}
+
+\subsection{Practical Tips}
+
+\begin{enumerate}
+\item \textbf{Avoid using velocity}—work with energy and momentum instead.
+\item \textbf{Use four-vector notation} and exploit invariants.
+\item \textbf{Pick the easiest frame}: often CM for collisions, lab for fixed targets.
+\item \textbf{Remember}: conserved $\neq$ invariant. Energy is conserved but not invariant. Mass is invariant but not conserved (except elastic).
+\item \textbf{Threshold}: minimum energy for reaction to occur (products at rest in CM).
+\end{enumerate}
+
+\subsection{Problems Guide}
+
+Key problem types:
+\begin{itemize}
+\item Decay kinematics: use $p_{\text{parent}} = \sum p_{\text{products}}$
+\item Collision thresholds: set products at rest in CM, use invariants
+\item Mandelstam variables: $s = (p_A + p_B)^2$, $t = (p_A - p_C)^2$, $u = (p_A - p_D)^2$
+\item Velocity transformations: use addition formula or boost $\mathbf{p}'$
+\end{itemize}

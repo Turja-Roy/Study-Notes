@@ -1,0 +1,1487 @@
+\section{Formalism}
+
+%%%%%%%%%%%%%%%%%%%
+%  Hilbert Space  %
+%%%%%%%%%%%%%%%%%%%
+
+\subsection{Hilbert Space}
+
+So far we have met a handful of quantum systems. Some of their properties are ``accidental'' features of a particular potential (the even spacing of the harmonic oscillator levels, for example); others seem general (the uncertainty principle, orthogonality and completeness of stationary states). Now we put the theory on a firm footing and prove the general ones once and for all.
+
+Two basic ingredients:
+\begin{itemize}
+    \item The \textbf{state} of a system is represented by its wave function.
+    \item \textbf{Observables} are represented by operators.
+\end{itemize}
+Mathematically, wave functions satisfy the defining conditions for abstract ``vectors'', and operators act on them as ``linear transformations''. The language of Q.M. is \textbf{linear algebra}!
+
+So, construct an abstract, linear vector space in which each vector is the wave function of a physical state of a quantum system. We call this the \textbf{Hilbert space}, and it gives a geometrical quality to Q.M.
+
+In 3-space, $\vec{V} = (V_x, V_y, V_z)$. Any vector in this space can be expanded in terms of the three unit vectors $\hat{e}_x, \hat{e}_y, \hat{e}_z$, which form a \textbf{basis}:
+\[
+    \vec{V} = \hat{e}_x V_x + \hat{e}_y V_y + \hat{e}_z V_z
+\]
+$\hat{e}_x, \hat{e}_y, \hat{e}_z$ are said to \textbf{span} the vector space. Scalar (or inner) product of two vectors $\vec{U}$ and $\vec{V}$:
+\[
+    \vec{V} \cdot \vec{U} = V_x U_x + V_y U_y + V_z U_z, \qquad \text{length of } \vec{V} = \left( \vec{V} \cdot \vec{V} \right)^{1/2}
+\]
+
+Hilbert space is much the same type of object. Its elements are functions instead of three-dimensional vectors. When the state vector lies along one of the basis vectors, the system is in the eigenstate characterized by that basis vector.
+
+\subsubsection{Vectors and Matrices in $N$ Dimensions}
+
+In an $N$-dimensional space it is easiest to represent a vector $\ket{\alpha}$ by its components $\{ a_n \}$ with respect to a specified orthonormal basis:
+\[
+    \ket{\alpha} \to \mathbf{a} = \begin{pmatrix} a_1 \\ a_2 \\ \vdots \\ a_N \end{pmatrix}
+\]
+The inner product of two vectors is
+\begin{equation}
+    \braket{\alpha}{\beta} = \begin{pmatrix} a_1^* & a_2^* & \cdots & a_N^* \end{pmatrix} \begin{pmatrix} b_1 \\ b_2 \\ \vdots \\ b_N \end{pmatrix} = a_1^* b_1 + a_2^* b_2 + \cdots + a_N^* b_N
+\end{equation}
+(note the complex conjugate on the first vector). Linear transformations $\hat{T}$ are represented by matrices (with respect to a specified basis), which act on vectors to produce new vectors by the ordinary rule of matrix multiplication:
+\[
+    \ket{\beta} = \hat{T} \ket{\alpha} \to \mathbf{b} = \mathsf{T} \mathbf{a} = \begin{pmatrix}
+        t_{11} & t_{12} & \cdots & t_{1N} \\
+        t_{21} & t_{22} & \cdots & t_{2N} \\
+        \vdots & \vdots & \ddots & \vdots \\
+        t_{N1} & t_{N2} & \cdots & t_{NN}
+    \end{pmatrix} \begin{pmatrix} a_1 \\ a_2 \\ \vdots \\ a_N \end{pmatrix}
+\]
+The wave functions of Q.M. live in an \emph{infinite}-dimensional space, which is where the subtleties come from.
+
+\subsubsection{Square-Integrable Functions}
+
+The set of all \textbf{square-integrable functions} on a specified interval, i.e. $f(x)$ such that
+\begin{equation}
+    \int_a^b \lvert f(x) \rvert^2 \dd{x} < \infty
+\end{equation}
+constitutes a vector space (mathematically called $L_2(a,b)$), the \textbf{Hilbert space}. Wave functions live in Hilbert space.
+
+Define the \textbf{inner product} (or scalar product) of two functions $f(x)$ and $g(x)$:
+\begin{equation}
+    \boxed{ \braket{f}{g} \equiv \int_a^b f^*(x) \, g(x) \dd{x} }
+    \label{eq:inner_product}
+\end{equation}
+If $f$ and $g$ are both square-integrable (members of Hilbert space), their inner product is guaranteed to exist. This follows from the \textbf{Schwarz inequality}:
+\begin{equation}
+    \left\lvert \int_a^b f^*(x) \, g(x) \dd{x} \right\rvert \leq \left( \int_a^b \lvert f(x) \rvert^2 \dd{x} \int_a^b \lvert g(x) \rvert^2 \dd{x} \right)^{1/2}
+    \label{eq:schwarz}
+\end{equation}
+
+Important properties of the inner product:
+\begin{itemize}
+    \item \textbf{Hermitian symmetry:}
+        \[
+            \braket{g}{f} = \int_a^b g^* f \dd{x} = \braket{f}{g}^*
+        \]
+    \item The inner product of $f$ with itself,
+        \[
+            \braket{f}{f} = \int_a^b \lvert f(x) \rvert^2 \dd{x}
+        \]
+        is real and non-negative, and zero only when $f(x) = 0$.
+\end{itemize}
+
+A function is \textbf{normalized} when $\braket{f}{f} = 1$. Two functions are \textbf{orthogonal} if their inner product is zero, $\braket{f}{g} = 0$. A set of functions $\{ f_n \}$ is \textbf{orthonormal} if
+\begin{equation}
+    \braket{f_m}{f_n} = \delta_{mn}
+    \label{eq:orthonormal}
+\end{equation}
+A set of functions $\{ f_n \}$ is \textbf{complete} if any other function (in Hilbert space) can be written as a linear combination of them:
+\begin{equation}
+    f(x) = \sum_{n=1}^{\infty} c_n f_n(x), \qquad c_n = \braket{f_n}{f} \quad \text{for } \{ f_n \} \text{ orthonormal}
+    \label{eq:complete}
+\end{equation}
+The coefficients come from Fourier's trick, exactly as in \cref{eq:inf-sq-well-fourier-coeffs}: the stationary states of the infinite square well are a complete orthonormal set on $(0, a)$.
+
+To represent a possible physical state, the wave function $\Psi$ must be normalized:
+\[
+    \braket{\Psi}{\Psi} = \int \lvert \Psi \rvert^2 \dd{x} = 1
+\]
+
+\Example{Powers of $x$ (Griffiths Problem 3.2)}{
+    For what range of $\nu$ is $f(x) = x^\nu$ in Hilbert space on the interval $(0, 1)$? ($\nu$ real, not necessarily positive.)
+    \[
+        \braket{f}{f} = \int_0^1 x^{2\nu} \dd{x} = \frac{x^{2\nu + 1}}{2\nu + 1} \bigg|_0^1 = \frac{1}{2\nu + 1} \qquad \text{if } 2\nu + 1 > 0
+    \]
+    For $\nu \leq -\frac{1}{2}$ the integral blows up at $x = 0$. So $f \in L_2(0,1)$ for $\nu > -\frac{1}{2}$.
+
+    For $\nu = \frac{1}{2}$: $f = \sqrt{x}$ is in Hilbert space, and so is $xf = x^{3/2}$. But $\dv{f}{x} = \frac{1}{2} x^{-1/2}$ ($\nu = -\frac{1}{2}$) is not! Applying an operator to a vector in Hilbert space can kick it out of Hilbert space.
+}
+
+
+%%%%%%%%%%%%%%%%%
+%  Observables  %
+%%%%%%%%%%%%%%%%%
+
+\subsection{Observables}
+
+\subsubsection{Hermitian Operators}
+
+An observable $Q(x,p)$ can be expressed as an operator $\hat{Q}$, constructed from $Q$ by the replacement $p \to \hat{p} = \frac{\hbar}{i} \dv{}{x}$ (Ch.~1). The expectation value of $Q$ can be written in inner-product notation:
+\begin{equation}
+    \langle Q \rangle = \int \Psi^* \hat{Q} \Psi \dd{x} = \braket{\Psi}{\hat{Q} \Psi}
+    \label{eq:expectation_inner}
+\end{equation}
+The outcome of a measurement has to be real, and so must the average of many measurements:
+\[
+    \langle Q \rangle = \langle Q \rangle^*
+\]
+But by Hermitian symmetry $\braket{\Psi}{\hat{Q} \Psi}^* = \braket{\hat{Q} \Psi}{\Psi}$, so
+\[
+    \langle Q \rangle^* = \braket{\hat{Q} \Psi}{\Psi} = \braket{\Psi}{\hat{Q} \Psi} = \langle Q \rangle
+\]
+and this must hold for any $\Psi$. Operators representing observables have the very special property that
+\begin{equation}
+    \braket{f}{\hat{Q} f} = \braket{\hat{Q} f}{f} \qquad \text{for all } f(x)
+    \label{eq:hermitian_operator}
+\end{equation}
+\[
+    \left( \int_a^b f^* \hat{Q} f \dd{x} = \int_a^b \left( \hat{Q} f \right)^* f \dd{x} \right)
+\]
+Such operators are called \textbf{hermitian} (compare \cref{eq:hermitian}). This is equivalent to the stronger-looking condition
+\begin{equation}
+    \braket{f}{\hat{Q} g} = \braket{\hat{Q} f}{g} \qquad \text{for all } f(x) \text{ and all } g(x)
+\end{equation}
+
+\textbf{Proof} (Griffiths Problem 3.3): apply \cref{eq:hermitian_operator} to $h = f + g$,
+\[
+    \braket{f}{\hat{Q} f} + \braket{f}{\hat{Q} g} + \braket{g}{\hat{Q} f} + \braket{g}{\hat{Q} g} = \braket{\hat{Q} f}{f} + \braket{\hat{Q} f}{g} + \braket{\hat{Q} g}{f} + \braket{\hat{Q} g}{g}
+\]
+The first and last terms cancel by \cref{eq:hermitian_operator}, leaving
+\[
+    \braket{f}{\hat{Q} g} + \braket{g}{\hat{Q} f} = \braket{\hat{Q} f}{g} + \braket{\hat{Q} g}{f}
+\]
+Now take $h = f + ig$. The inner product is conjugate-linear in its first slot, $\braket{ig}{\cdot} = -i \braket{g}{\cdot}$, so the same steps give
+\[
+    \braket{f}{\hat{Q} g} - \braket{g}{\hat{Q} f} = \braket{\hat{Q} f}{g} - \braket{\hat{Q} g}{f}
+\]
+Adding the two, $\braket{f}{\hat{Q} g} = \braket{\hat{Q} f}{g}$. \qed
+
+\begin{equation}
+    \boxed{ \text{Observables are represented by hermitian operators.} }
+\end{equation}
+
+\subsubsection*{Hermitian Adjoint}
+
+If $\hat{Q}$ is an operator and $f$ is any element of Hilbert space, assume $\hat{Q} f$ is also in Hilbert space. For any two elements we can form the inner product $\braket{f}{\hat{Q} g}$. Suppose there is another operator $\hat{Q}^\dagger$ for which
+\begin{equation}
+    \braket{f}{\hat{Q} g} = \braket{\hat{Q}^\dagger f}{g} \qquad \text{for all } f \text{ and } g
+    \label{eq:hermitian_adjoint}
+\end{equation}
+Then $\hat{Q}^\dagger$ is called the \textbf{hermitian adjoint} (or hermitian conjugate) of $\hat{Q}$. A hermitian operator is one that equals its own adjoint:
+\[
+    \boxed{ \hat{Q} = \hat{Q}^\dagger }
+\]
+
+\Example{Is $\hat{Q} = \dv{}{x}$ hermitian?}{
+    Integrate by parts:
+    \[
+        \braket{\psi_i}{\hat{Q} \psi_j} = \int_{-\infty}^{\infty} \psi_i^* \dv{\psi_j}{x} \dd{x} = \underbrace{\psi_i^* \psi_j \Big|_{-\infty}^{\infty}}_{0} - \int_{-\infty}^{\infty} \left( \dv{\psi_i}{x} \right)^* \psi_j \dd{x} = \braket{-\hat{Q} \psi_i}{\psi_j}
+    \]
+    (the boundary term vanishes since square-integrable functions go to zero at $\pm\infty$). So $\left( \dv{}{x} \right)^\dagger = - \dv{}{x}$: \textbf{not} hermitian.
+
+    The factor of $-i\hbar$ fixes it. For $\hat{Q} = -i\hbar \dv{}{x}$,
+    \begin{align*}
+        \braket{\psi_i}{\hat{Q} \psi_j} &= \int_{-\infty}^{\infty} \psi_i^* \left( -i\hbar \dv{\psi_j}{x} \right) \dd{x} = \underbrace{-i\hbar \, \psi_i^* \psi_j \Big|_{-\infty}^{\infty}}_{0} - (-i\hbar) \int_{-\infty}^{\infty} \dv{\psi_i^*}{x} \psi_j \dd{x} \\
+                                        &= \int_{-\infty}^{\infty} \left( -i\hbar \dv{\psi_i}{x} \right)^* \psi_j \dd{x} = \braket{\hat{Q} \psi_i}{\psi_j}
+    \end{align*}
+    \[
+        \hat{p} = -i\hbar \dv{}{x} = \frac{\hbar}{i} \dv{}{x} \quad \text{is hermitian.}
+    \]
+    $\hat{x}$ is obviously hermitian, and so is any real $V(x)$; hence the Hamiltonian $\hat{\HH} = \frac{\hat{p}^2}{2m} + V(x)$ is hermitian.
+}
+
+\Example{Hermitian Conjugates (Griffiths Problem 3.5)}{
+    (a) Find the hermitian conjugates of $x$, $i$, and $\dv{}{x}$.
+    \[
+        \braket{f}{x g} = \int f^* (xg) \dd{x} = \int (xf)^* g \dd{x} = \braket{xf}{g} \implies x^\dagger = x
+    \]
+    \[
+        \braket{f}{ig} = \int f^* (ig) \dd{x} = \int (-if)^* g \dd{x} = \braket{-if}{g} \implies i^\dagger = -i
+    \]
+    \[
+        \braket{f}{\dv{g}{x}} = \int_{-\infty}^{\infty} f^* \dv{g}{x} \dd{x} = f^* g \Big|_{-\infty}^{\infty} - \int_{-\infty}^{\infty} \left( \dv{f}{x} \right)^* g \dd{x} \implies \left( \dv{}{x} \right)^\dagger = - \dv{}{x}
+    \]
+
+    (b) Show that $(\hat{Q}\hat{R})^\dagger = \hat{R}^\dagger \hat{Q}^\dagger$.
+    \[
+        \braket{f}{\hat{Q}\hat{R} g} = \braket{\hat{Q}^\dagger f}{\hat{R} g} = \braket{\hat{R}^\dagger \hat{Q}^\dagger f}{g} \implies (\hat{Q}\hat{R})^\dagger = \hat{R}^\dagger \hat{Q}^\dagger
+    \]
+    Just like the transpose of a product of matrices: the order reverses.
+
+    (c) Find the hermitian conjugate of $\hat{a}_+ = \frac{1}{\sqrt{2\hbar m\omega}} \left( -i\hat{p} + m\omega\hat{x} \right)$. Using $\hat{p}^\dagger = \hat{p}$, $\hat{x}^\dagger = \hat{x}$, $i^\dagger = -i$ and (b),
+    \[
+        (\hat{a}_+)^\dagger = \frac{1}{\sqrt{2\hbar m\omega}} \left( \hat{p}^\dagger (-i)^\dagger + m\omega \hat{x}^\dagger \right) = \frac{1}{\sqrt{2\hbar m\omega}} \left( i\hat{p} + m\omega\hat{x} \right) = \hat{a}_-
+    \]
+    The same result as \cref{eq:hermitian_conjugate}, with no integrals this time.
+}
+
+\Note{
+    Hermiticity depends on the space of functions, through the boundary term. Consider $\hat{Q} = i \dv{}{\phi}$ acting on functions of the polar angle with $f(\phi + 2\pi) = f(\phi)$ (a bead on a ring). Integrating by parts,
+    \[
+        \braket{f}{\hat{Q} g} = \int_0^{2\pi} f^* \left( i \dv{g}{\phi} \right) \dd{\phi} = \underbrace{i f^* g \Big|_0^{2\pi}}_{0} + \int_0^{2\pi} \left( i \dv{f}{\phi} \right)^* g \dd{\phi} = \braket{\hat{Q} f}{g}
+    \]
+    since the boundary term cancels by periodicity: $\hat{Q}$ is hermitian (Griffiths Example 3.1). Its eigenfunctions $f = A e^{-iq\phi}$ must satisfy $e^{-2\pi i q} = 1$, so $q = 0, \pm 1, \pm 2, \dots$, a discrete spectrum.
+}
+
+\subsubsection{Determinate States}
+
+Ordinarily, when you measure an observable $Q$ on an ensemble of identically prepared systems, all in the same state $\Psi$, you do \emph{not} get the same result each time. Can we prepare a state such that every measurement of $Q$ gives the same value $q$? Call it a \textbf{determinate state} for $Q$. (The stationary states are determinate states of the Hamiltonian.)
+
+For a determinate state the standard deviation of $Q$ is zero:
+\begin{align*}
+    \sigma^2 &= \left\langle \left( \hat{Q} - \langle Q \rangle \right)^2 \right\rangle = \braket{\Psi}{(\hat{Q} - q)^2 \Psi} \\
+             &= \braket{(\hat{Q} - q) \Psi}{(\hat{Q} - q) \Psi} = 0
+\end{align*}
+(used $\langle Q \rangle = q$, and that $\hat{Q} - q$ is also a hermitian operator since $q$ is real). But the only function whose inner product with itself vanishes is $0$, so
+\begin{equation}
+    \boxed{ \hat{Q} \Psi = q \Psi }
+    \label{eq:determinate}
+\end{equation}
+This is the \textbf{eigenvalue equation} for $\hat{Q}$; $\Psi$ is an \textbf{eigenfunction} of $\hat{Q}$ and $q$ is the corresponding \textbf{eigenvalue}.
+
+\textbf{Determinate states are eigenfunctions of $\hat{Q}$.} A measurement of $Q$ on such a state is certain to yield the eigenvalue $q$.
+
+The eigenvalue is a number (not an operator or a function). Any constant multiple of an eigenfunction is still an eigenfunction with the same eigenvalue. Zero does not count as an eigenfunction (it would satisfy \cref{eq:determinate} for any $q$).
+
+The collection of all the eigenvalues of an operator is called its \textbf{spectrum}. If two or more linearly independent eigenfunctions share the same eigenvalue, the spectrum is said to be \textbf{degenerate}.
+
+Determinate states of the total energy $E$ are eigenfunctions of the Hamiltonian:
+\[
+    \hat{\HH} \psi = E \psi \qquad \text{time-independent Schrodinger equation}
+\]
+and $\Psi = \psi e^{-iEt/\hbar}$ is still an eigenfunction of $\hat{\HH}$ with the same $E$, since $\hat{\HH}$ does not act on $t$. This is the $\sigma_{\HH} = 0$ result of Ch.~2.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Eigenfunctions of a Hermitian Operator  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Eigenfunctions of a Hermitian Operator}
+
+Two categories:
+\begin{itemize}
+    \item \textbf{Discrete spectrum:} the eigenvalues are separated from one another, and the eigenfunctions are in Hilbert space --- they are physically realizable states.
+    \item \textbf{Continuous spectrum:} the eigenvalues fill out an entire range, and the eigenfunctions are not normalizable --- they do not represent possible wave functions (though linear combinations of them may).
+\end{itemize}
+Some operators have only a discrete spectrum (the harmonic oscillator Hamiltonian), some only a continuous one (the free-particle Hamiltonian), and some have both (the finite square well: discrete bound states, continuous scattering states).
+
+\subsubsection{Discrete Spectra}
+
+\Theorem{}{
+    The eigenvalues of a hermitian operator are real.
+}
+
+\Proof{
+    Given $\hat{Q} f_n = q_n f_n$. Then
+    \[
+        \braket{f_n}{\hat{Q} f_n} = \braket{f_n}{q_n f_n} = q_n \braket{f_n}{f_n}
+    \]
+    Since $\hat{Q}$ is hermitian,
+    \[
+        \braket{f_n}{\hat{Q} f_n} = \braket{\hat{Q} f_n}{f_n} = \braket{q_n f_n}{f_n} = q_n^* \braket{f_n}{f_n}
+    \]
+    So $q_n \braket{f_n}{f_n} = q_n^* \braket{f_n}{f_n}$, and since $\braket{f_n}{f_n} \neq 0$, $q_n = q_n^*$, i.e. $q_n$ is real.
+}
+
+Comforting: if you measure an observable on a particle in a determinate state, you will at least get a real number.
+
+\Theorem{}{
+    Eigenfunctions belonging to distinct eigenvalues are orthogonal.
+}
+
+\Proof{
+    Given
+    \begin{align*}
+        \hat{Q} f_i &= q_i f_i \qquad (1) \\
+        \hat{Q} f_j &= q_j f_j \qquad (2)
+    \end{align*}
+    where $q_i \neq q_j$. From (1),
+    \[
+        \braket{f_j}{\hat{Q} f_i} = q_i \braket{f_j}{f_i}
+    \]
+    Since $\hat{Q}$ is hermitian, and using (2) and the reality of $q_j$,
+    \[
+        \braket{f_j}{\hat{Q} f_i} = \braket{\hat{Q} f_j}{f_i} = q_j^* \braket{f_j}{f_i} = q_j \braket{f_j}{f_i}
+    \]
+    Then $q_i \braket{f_j}{f_i} = q_j \braket{f_j}{f_i}$, and since $q_i \neq q_j$, $\braket{f_j}{f_i} = 0$: orthogonal.
+}
+
+That's why the stationary states of the infinite square well and of the harmonic oscillator came out orthogonal: they are eigenfunctions of the hermitian $\hat{\HH}$ with distinct energies.
+
+If the spectrum is degenerate, any linear combination of two eigenfunctions with the same eigenvalue is again an eigenfunction with that eigenvalue, and we can use the \textbf{Gram--Schmidt procedure} to construct orthogonal eigenfunctions within each degenerate subspace. So we can always choose the eigenfunctions to be orthonormal, $\braket{f_m}{f_n} = \delta_{mn}$.
+
+\Note[Axiom:-]{
+    The eigenfunctions of an observable operator are \textbf{complete}: any function (in Hilbert space) can be expressed as a linear combination of them.
+}
+For finite-dimensional matrices this can be proved; in infinite dimensions it cannot in general, so we take it as a restriction on the hermitian operators that may represent observables.
+
+\subsubsection{Continuous Spectra}
+
+If the spectrum is continuous, the eigenfunctions are not normalizable, and the proofs above fail (they rely on $\braket{f_n}{f_n}$ existing). Still, reality, orthogonality and completeness hold in a modified sense. Best seen through examples.
+
+\Example{Momentum Eigenfunctions (Griffiths Example 3.2)}{
+    Find the eigenfunctions and eigenvalues of the momentum operator.
+    \[
+        \hat{p} f_p(x) = \frac{\hbar}{i} \dv{}{x} f_p(x) = p f_p(x)
+    \]
+    The general solution is
+    \[
+        f_p(x) = A e^{ipx/\hbar}
+    \]
+    This is not square-integrable for any (complex) $p$: the momentum operator has \emph{no} eigenfunctions in Hilbert space. But if we restrict to real eigenvalues, we recover a kind of orthonormality. Using \cref{eq:delta_k},
+    \[
+        \int_{-\infty}^{\infty} f_{p'}^*(x) f_p(x) \dd{x} = \lvert A \rvert^2 \int_{-\infty}^{\infty} e^{i(p - p')x/\hbar} \dd{x} = \lvert A \rvert^2 \, 2\pi\hbar \, \delta(p - p')
+    \]
+    Pick $A = \frac{1}{\sqrt{2\pi\hbar}}$ so that
+    \begin{equation}
+        \boxed{ f_p(x) = \frac{1}{\sqrt{2\pi\hbar}} e^{ipx/\hbar} }, \qquad \boxed{ \braket{f_{p'}}{f_p} = \delta(p - p') }
+        \label{eq:momentum_eigenfunctions}
+    \end{equation}
+    \textbf{Dirac orthonormality}: like $\delta_{mn}$, but with a continuous index.
+
+    The eigenfunctions are complete. The sum over eigenfunctions becomes an integral: any square-integrable $f(x)$ can be written
+    \[
+        f(x) = \sum_p c_p f_p(x) \to \int_{-\infty}^{\infty} c(p) f_p(x) \dd{p} = \frac{1}{\sqrt{2\pi\hbar}} \int_{-\infty}^{\infty} c(p) e^{ipx/\hbar} \dd{p}
+    \]
+    $c(p)$ is obtained by Fourier's trick:
+    \[
+        \braket{f_{p'}}{f} = \int_{-\infty}^{\infty} c(p) \int_{-\infty}^{\infty} f_{p'}^* f_p \dd{x} \dd{p} = \int_{-\infty}^{\infty} c(p) \braket{f_{p'}}{f_p} \dd{p} = \int_{-\infty}^{\infty} c(p) \, \delta(p - p') \dd{p} = c(p')
+    \]
+}
+
+The momentum eigenfunctions are sinusoidal, with wavelength
+\[
+    \lambda = \frac{2\pi\hbar}{p}
+\]
+--- the de Broglie formula (\cref{eq:de_broglie}), proved! There is no such thing as a particle with determinate momentum, though; a normalizable wave packet carries a range of momenta, and a corresponding range of wavelengths.
+
+\Example{Position Eigenfunctions (Griffiths Example 3.3)}{
+    Find the eigenfunctions and eigenvalues of the position operator. Let $g_y(x)$ be the eigenfunction and $y$ the eigenvalue:
+    \[
+        \hat{x} g_y(x) = x \, g_y(x) = y \, g_y(x)
+    \]
+    $y$ is a fixed number, $x$ is a continuous variable. What function of $x$ has the property that multiplying it by $x$ is the same as multiplying it by the constant $y$? It must be zero except at the one point $x = y$:
+    \[
+        g_y(x) = A \, \delta(x - y)
+    \]
+    Again the eigenvalue has to be real, and the eigenfunctions are not square-integrable but admit Dirac orthonormality:
+    \[
+        \int_{-\infty}^{\infty} g_{y'}^*(x) g_y(x) \dd{x} = \lvert A \rvert^2 \int_{-\infty}^{\infty} \delta(x - y') \delta(x - y) \dd{x} = \lvert A \rvert^2 \delta(y - y')
+    \]
+    With $A = 1$,
+    \[
+        g_y(x) = \delta(x - y), \qquad \braket{g_{y'}}{g_y} = \delta(y - y')
+    \]
+    Complete:
+    \[
+        f(x) = \int_{-\infty}^{\infty} c(y) \, g_y(x) \dd{y} = \int_{-\infty}^{\infty} c(y) \, \delta(x - y) \dd{y}, \qquad c(y) = f(y)
+    \]
+}
+
+Summary: if the spectrum of a hermitian operator is continuous, the eigenfunctions are not normalizable and not in Hilbert space, so they don't represent physical states. But the ones with real eigenvalues are Dirac orthonormalizable and complete (with the sum replaced by an integral).
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Generalized Statistical Interpretation  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Generalized Statistical Interpretation}
+
+We know how to get the probability of finding a particle at a position ($\lvert \Psi \rvert^2$, Ch.~1) and of measuring an energy ($\lvert c_n \rvert^2$, Ch.~2). Now generalize to any observable.
+
+Let us focus on the case with a discrete spectrum. The eigenfunctions of an observable operator are complete, so
+\[
+    \Psi(x,t) = \sum_n c_n(t) f_n(x)
+\]
+Because the eigenfunctions $f_n(x)$ are orthonormal, the coefficients are given by Fourier's trick:
+\begin{equation}
+    c_n(t) = \braket{f_n}{\Psi} = \int f_n^*(x) \Psi(x,t) \dd{x}
+    \label{eq:gsi_cn}
+\end{equation}
+(the time dependence is carried by the coefficients). Qualitatively, $c_n$ tells you how much $f_n$ is contained in $\Psi$, and the probability of getting the particular eigenvalue $q_n$ should be related to this. It is given by $\lvert c_n \rvert^2$, and this is the essential idea of the generalized statistical interpretation.
+
+\Note[Generalized Statistical Interpretation]{
+    If you measure an observable $Q(x,p)$ on a particle in the state $\Psi(x,t)$, you are certain to get one of the eigenvalues of $\hat{Q}$.
+    \begin{itemize}
+        \item \textbf{Discrete spectrum:} the probability of getting the eigenvalue $q_n$ associated with the orthonormalized eigenfunction $f_n(x)$ is
+            \[
+                \lvert c_n \rvert^2, \qquad c_n = \braket{f_n}{\Psi}
+            \]
+        \item \textbf{Continuous spectrum:} with real eigenvalues $q(z)$ and Dirac-orthonormalized eigenfunctions $f_z(x)$, the probability of getting a result in the range $\dd{z}$ is
+            \[
+                \lvert c(z) \rvert^2 \dd{z}, \qquad c(z) = \braket{f_z}{\Psi}
+            \]
+    \end{itemize}
+    Upon measurement, the wave function ``collapses'' to the corresponding eigenstate.
+}
+
+Again, $\lvert c_n \rvert^2$ is \emph{not} the probability that the particle is in the state $f_n$ (the particle is in the state $\Psi$, period); it is the probability that a measurement of $Q$ would yield the value $q_n$.
+
+Total probability (summed over all possible outcomes) must be 1,
+\begin{equation}
+    \sum_n \lvert c_n \rvert^2 = 1
+    \label{eq:gsi_sum}
+\end{equation}
+and this follows from the normalization of the wave function:
+\begin{align*}
+    1 = \braket{\Psi}{\Psi} &= \braket{ \sum_{n'} c_{n'} f_{n'} }{ \sum_n c_n f_n } = \sum_{n'} \sum_n c_{n'}^* c_n \braket{f_{n'}}{f_n} \\
+                            &= \sum_{n'} \sum_n c_{n'}^* c_n \delta_{n'n} = \sum_n \lvert c_n \rvert^2
+\end{align*}
+Similarly, using $\hat{Q} f_n = q_n f_n$,
+\begin{align*}
+    \langle Q \rangle = \braket{\Psi}{\hat{Q} \Psi} &= \braket{ \sum_{n'} c_{n'} f_{n'} }{ \hat{Q} \sum_n c_n f_n } = \sum_{n'} \sum_n c_{n'}^* c_n q_n \braket{f_{n'}}{f_n} \\
+                                                    &= \sum_{n'} \sum_n c_{n'}^* c_n q_n \delta_{n'n}
+\end{align*}
+\begin{equation}
+    \boxed{ \langle Q \rangle = \sum_n q_n \lvert c_n \rvert^2 }
+    \label{eq:gsi_expectation}
+\end{equation}
+Looks consistent! The average is the sum over all possible outcomes of the eigenvalue times its probability, just like \cref{eq:expectation_j}.
+
+Two special cases we already know:
+\begin{itemize}
+    \item \textbf{Energy:} $f_n = \psi_n$, the stationary states, and $\langle \HH \rangle = \sum \lvert c_n \rvert^2 E_n$ (Ch.~2).
+    \item \textbf{Position:} $g_y(x) = \delta(x - y)$, so $c(y) = \braket{g_y}{\Psi} = \int \delta(x - y) \Psi(x,t) \dd{x} = \Psi(y,t)$. The probability of finding the particle in the range $\dd{y}$ is $\lvert \Psi(y,t) \rvert^2 \dd{y}$: Born's statistical interpretation is a special case.
+\end{itemize}
+
+\subsubsection{The Momentum Space Wave Function}
+
+Look at momentum! The eigenfunctions of $\hat{p}$ are $f_p(x) = \frac{1}{\sqrt{2\pi\hbar}} e^{ipx/\hbar}$, so
+\[
+    c(p) = \braket{f_p}{\Psi} = \frac{1}{\sqrt{2\pi\hbar}} \int_{-\infty}^{\infty} e^{-ipx/\hbar} \Psi(x,t) \dd{x}
+\]
+This is the \textbf{momentum space wave function} $\Phi(p,t)$. It and the position space wave function are Fourier transforms of each other:
+\begin{equation}
+    \boxed{
+    \begin{aligned}
+        \Phi(p,t) &= \frac{1}{\sqrt{2\pi\hbar}} \int_{-\infty}^{\infty} e^{-ipx/\hbar} \, \Psi(x,t) \dd{x} \\
+        \Psi(x,t) &= \frac{1}{\sqrt{2\pi\hbar}} \int_{-\infty}^{\infty} e^{ipx/\hbar} \, \Phi(p,t) \dd{p}
+    \end{aligned}
+    }
+    \label{eq:momentum_space}
+\end{equation}
+(the Fourier pair of Ch.~2 with $k = p/\hbar$). According to the generalized statistical interpretation, the probability that a measurement of momentum yields a result in the range $\dd{p}$ is
+\[
+    \lvert \Phi(p,t) \rvert^2 \dd{p}
+\]
+$\Psi(x,t)$ and $\Phi(p,t)$ carry exactly the same information about the state; we'll see in \cref{sec:momentum_space} how to compute expectation values directly in momentum space.
+
+\Example{Harmonic Oscillator Ground State (Griffiths Problem 3.11)}{
+    Find the momentum space wave function $\Phi(p,t)$ for a particle in the ground state of the harmonic oscillator.
+    \[
+        \Psi_0(x,t) = \left( \frac{m\omega}{\pi\hbar} \right)^{1/4} e^{-\frac{m\omega}{2\hbar} x^2} \, e^{-i\omega t/2}
+    \]
+    \[
+        \Phi(p,t) = \frac{1}{\sqrt{2\pi\hbar}} \left( \frac{m\omega}{\pi\hbar} \right)^{1/4} e^{-i\omega t/2} \int_{-\infty}^{\infty} e^{-ipx/\hbar} \, e^{-\frac{m\omega}{2\hbar} x^2} \dd{x}
+    \]
+    Use the gaussian integral \cref{eq:gaussian_integral},
+    \[
+        \int_{-\infty}^{\infty} e^{-(ax^2 + bx)} \dd{x} = \sqrt{ \frac{\pi}{a} } \, e^{b^2/4a}
+    \]
+    with $a = \frac{m\omega}{2\hbar}$, $b = \frac{ip}{\hbar}$, so $\frac{b^2}{4a} = - \frac{p^2}{2m\omega\hbar}$:
+    \[
+        \Phi(p,t) = \frac{1}{\sqrt{2\pi\hbar}} \left( \frac{m\omega}{\pi\hbar} \right)^{1/4} e^{-i\omega t/2} \sqrt{ \frac{2\pi\hbar}{m\omega} } \, e^{-p^2/2m\omega\hbar}
+    \]
+    \[
+        \boxed{ \Phi(p,t) = \frac{1}{(\pi m\omega\hbar)^{1/4}} \, e^{-p^2/2m\omega\hbar} \, e^{-i\omega t/2} }
+    \]
+    \[
+        \lvert \Phi(p,t) \rvert^2 = \frac{1}{(\pi m\omega\hbar)^{1/2}} \, e^{-p^2/m\omega\hbar} \qquad \text{time independent (stationary state)}
+    \]
+    Another gaussian, with $\sigma_p = \sqrt{m\omega\hbar/2}$. Since $\sigma_x = \sqrt{\hbar/2m\omega}$, $\sigma_x \sigma_p = \frac{\hbar}{2}$: the minimum allowed.
+
+    What is the probability that a measurement of $p$ yields a value outside the classical range? Classically, with $E = \frac{1}{2}\hbar\omega$, the largest momentum is $p_{\text{max}} = \sqrt{2mE} = \sqrt{m\omega\hbar} = \sqrt{2} \, \sigma_p$. So
+    \[
+        P = 2 \int_{p_{\text{max}}}^{\infty} \lvert \Phi \rvert^2 \dd{p} = 2 \left[ 1 - F(\sqrt{2}) \right] \approx 2 (1 - 0.921) \approx 0.16
+    \]
+    where $F$ is the standard normal cumulative distribution. About $16\%$ --- the same as the probability of finding the particle outside the classical turning points, thanks to the $x \leftrightarrow p$ symmetry of the oscillator.
+}
+
+\begin{figure}[htpb]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines = middle,
+            xlabel = $p$, ylabel = {$\lvert \Phi \rvert^2$},
+            ymin = 0, ymax = 1.2,
+            xmin = -3, xmax = 3,
+            xtick = {-1, 1}, xticklabels = {$-p_{\text{max}}$, $p_{\text{max}}$},
+            ytick = \empty,
+            width = 0.6\textwidth, height = 0.38\textwidth,
+            ]
+            \addplot[draw=none, fill=blue!20, domain=1:3, samples=50] {exp(-x^2)} \closedcycle;
+            \addplot[draw=none, fill=blue!20, domain=-3:-1, samples=50] {exp(-x^2)} \closedcycle;
+            \addplot[blue, thick, domain=-3:3, samples=150] {exp(-x^2)};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Momentum distribution of the oscillator ground state. The shaded tails (about $16\%$) lie outside the classical range $\lvert p \rvert \leq \sqrt{m\omega\hbar}$.}
+    \label{fig:ho_momentum}
+\end{figure}
+
+\Example{Free Particle (Griffiths Problem 3.12)}{
+    Find $\Phi(p,t)$ for the free particle in terms of the function $\phi(k)$ of \cref{eq:wave_packet}. Show that for the free particle $\lvert \Phi(p,t) \rvert^2$ is independent of time.
+    \[
+        \Psi(x,t) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \phi(k) \, e^{i \left( kx - \frac{\hbar k^2}{2m} t \right)} \dd{k}
+    \]
+    Substitute into \cref{eq:momentum_space} and reverse the order of integration:
+    \begin{align*}
+        \Phi(p,t) &= \frac{1}{\sqrt{2\pi\hbar}} \int_{-\infty}^{\infty} e^{-ipx/\hbar} \left\{ \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \phi(k) \, e^{i \left( kx - \hbar k^2 t/2m \right)} \dd{k} \right\} \dd{x} \\
+                  &= \frac{1}{\sqrt{\hbar}} \int_{-\infty}^{\infty} \phi(k) \, e^{-i\hbar k^2 t/2m} \underbrace{ \left\{ \frac{1}{2\pi} \int_{-\infty}^{\infty} e^{i(k - p/\hbar)x} \dd{x} \right\} }_{\delta(k - p/\hbar)} \dd{k} \\
+                  &= \frac{1}{\sqrt{\hbar}} \int_{-\infty}^{\infty} \phi(k) \, e^{-i\hbar k^2 t/2m} \, \delta(k - p/\hbar) \dd{k}
+    \end{align*}
+    \[
+        \boxed{ \Phi(p,t) = \frac{1}{\sqrt{\hbar}} \, e^{-ip^2 t/2m\hbar} \, \phi(p/\hbar) }
+    \]
+    Hence,
+    \[
+        \lvert \Phi(p,t) \rvert^2 = \frac{1}{\hbar} \left( e^{-ip^2 t/2m\hbar} \phi(p/\hbar) \right)^* \left( e^{-ip^2 t/2m\hbar} \phi(p/\hbar) \right) = \frac{1}{\hbar} \lvert \phi(p/\hbar) \rvert^2
+    \]
+    Independent of time! (The $1/\hbar$ is just the Jacobian of $k = p/\hbar$: $\int \lvert \Phi \rvert^2 \dd{p} = \int \lvert \phi \rvert^2 \dd{k} = 1$.) The time independence of $\lvert \Phi(p,t) \rvert^2$ for the free particle is a manifestation of momentum conservation: no force, so the momentum distribution can't change, even as the packet spreads in $x$ (\cref{fig:packet_spreading}).
+}
+
+\Example{Delta-Function Well (Griffiths Example 3.4)}{
+    A particle of mass $m$ is bound in the delta function well $V(x) = -\alpha\delta(x)$. What is the probability that a measurement of its momentum would yield a value greater than $p_0 = m\alpha/\hbar$?
+
+    The bound state, with $\kappa = m\alpha/\hbar^2$ (so $p_0 = \hbar\kappa$):
+    \[
+        \Psi(x,t) = \sqrt{\kappa} \, e^{-\kappa \lvert x \rvert} e^{-iEt/\hbar}, \qquad E = - \frac{m\alpha^2}{2\hbar^2}
+    \]
+    The $x$ integral splits at the origin:
+    \[
+        \int_{-\infty}^{\infty} e^{-ipx/\hbar} e^{-\kappa \lvert x \rvert} \dd{x} = \frac{1}{\kappa + ip/\hbar} + \frac{1}{\kappa - ip/\hbar} = \frac{2\kappa}{\kappa^2 + p^2/\hbar^2} = \frac{2\hbar p_0}{p^2 + p_0^2}
+    \]
+    With $\sqrt{\kappa} = \sqrt{p_0/\hbar}$,
+    \[
+        \Phi(p,t) = \frac{1}{\sqrt{2\pi\hbar}} \sqrt{ \frac{p_0}{\hbar} } \, \frac{2\hbar p_0}{p^2 + p_0^2} \, e^{-iEt/\hbar} = \sqrt{ \frac{2}{\pi} } \, \frac{p_0^{3/2}}{p^2 + p_0^2} \, e^{-iEt/\hbar}
+    \]
+    The probability, using $p = p_0 \tan\theta$:
+    \begin{align*}
+        P(p > p_0) &= \frac{2}{\pi} p_0^3 \int_{p_0}^{\infty} \frac{\dd{p}}{(p^2 + p_0^2)^2} = \frac{2}{\pi} \int_{\pi/4}^{\pi/2} \cos^2\theta \dd{\theta} = \frac{2}{\pi} \left[ \frac{\theta}{2} + \frac{\sin 2\theta}{4} \right]_{\pi/4}^{\pi/2} \\
+                   &= \frac{2}{\pi} \left( \frac{\pi}{8} - \frac{1}{4} \right) = \frac{1}{4} - \frac{1}{2\pi} \approx 0.0908
+    \end{align*}
+    (The same substitution over the whole line gives $\int \lvert \Phi \rvert^2 \dd{p} = 1$, as it must.)
+}
+
+\begin{figure}[htpb]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines = middle,
+            xlabel = $p$, ylabel = {$\lvert \Phi \rvert^2$},
+            ymin = 0, ymax = 1.2,
+            xmin = -4, xmax = 4,
+            xtick = {1}, xticklabels = {$p_0$},
+            ytick = \empty,
+            width = 0.6\textwidth, height = 0.38\textwidth,
+            ]
+            \addplot[draw=none, fill=blue!20, domain=1:4, samples=60] {1/(1+x^2)^2} \closedcycle;
+            \addplot[blue, thick, domain=-4:4, samples=200] {1/(1+x^2)^2};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Momentum distribution of the delta-function well bound state; the shaded area $p > p_0$ is about $9\%$.}
+    \label{fig:delta_momentum}
+\end{figure}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  The Uncertainty Principle  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{The Uncertainty Principle}
+
+Stated before as $\sigma_x \sigma_p \geq \frac{\hbar}{2}$ (\cref{eq:uncertainty_principle}). Now we are going to prove this, for any pair of observables.
+
+\subsubsection{The Generalized Uncertainty Principle}
+
+For any observable $A$,
+\[
+    \sigma_A^2 = \left\langle \left( \hat{A} - \langle A \rangle \right)^2 \right\rangle = \braket{\Psi}{ \left( \hat{A} - \langle A \rangle \right)^2 \Psi } = \braket{ \left( \hat{A} - \langle A \rangle \right) \Psi }{ \left( \hat{A} - \langle A \rangle \right) \Psi } = \braket{f}{f}
+\]
+where $f \equiv \left( \hat{A} - \langle A \rangle \right) \Psi$ (used that $\hat{A} - \langle A \rangle$ is hermitian). Likewise for any other observable $B$,
+\[
+    \sigma_B^2 = \braket{ \left( \hat{B} - \langle B \rangle \right) \Psi }{ \left( \hat{B} - \langle B \rangle \right) \Psi } = \braket{g}{g}, \qquad g \equiv \left( \hat{B} - \langle B \rangle \right) \Psi
+\]
+Invoking the Schwarz inequality (\cref{eq:schwarz}),
+\[
+    \sigma_A^2 \sigma_B^2 = \braket{f}{f} \braket{g}{g} \geq \lvert \braket{f}{g} \rvert^2
+\]
+For any complex number $z$,
+\[
+    \lvert z \rvert^2 = \left[ \Re(z) \right]^2 + \left[ \Im(z) \right]^2 \geq \left[ \Im(z) \right]^2 = \left[ \frac{1}{2i} \left( z - z^* \right) \right]^2
+\]
+So, letting $z = \braket{f}{g}$ (and $z^* = \braket{g}{f}$),
+\[
+    \sigma_A^2 \sigma_B^2 \geq \left( \frac{1}{2i} \left[ \braket{f}{g} - \braket{g}{f} \right] \right)^2
+\]
+However,
+\begin{align*}
+    \braket{f}{g} &= \braket{ \left( \hat{A} - \langle A \rangle \right) \Psi }{ \left( \hat{B} - \langle B \rangle \right) \Psi } = \braket{\Psi}{ \left( \hat{A} - \langle A \rangle \right) \left( \hat{B} - \langle B \rangle \right) \Psi } \\
+                  &= \braket{\Psi}{ \left( \hat{A}\hat{B} - \hat{A} \langle B \rangle - \hat{B} \langle A \rangle + \langle A \rangle \langle B \rangle \right) \Psi } \\
+                  &= \braket{\Psi}{\hat{A}\hat{B} \Psi} - \langle B \rangle \braket{\Psi}{\hat{A} \Psi} - \langle A \rangle \braket{\Psi}{\hat{B} \Psi} + \langle A \rangle \langle B \rangle \braket{\Psi}{\Psi} \\
+                  &= \langle \hat{A}\hat{B} \rangle - \langle B \rangle \langle A \rangle - \langle A \rangle \langle B \rangle + \langle A \rangle \langle B \rangle \\
+                  &= \langle \hat{A}\hat{B} \rangle - \langle A \rangle \langle B \rangle
+\end{align*}
+Similarly,
+\[
+    \braket{g}{f} = \langle \hat{B}\hat{A} \rangle - \langle A \rangle \langle B \rangle
+\]
+So,
+\[
+    \braket{f}{g} - \braket{g}{f} = \langle \hat{A}\hat{B} \rangle - \langle \hat{B}\hat{A} \rangle = \left\langle \left[ \hat{A}, \hat{B} \right] \right\rangle
+\]
+where $\left[ \hat{A}, \hat{B} \right] = \hat{A}\hat{B} - \hat{B}\hat{A}$ is the commutator of $\hat{A}$ and $\hat{B}$. In conclusion,
+\begin{equation}
+    \boxed{ \sigma_A^2 \sigma_B^2 \geq \left( \frac{1}{2i} \left\langle \left[ \hat{A}, \hat{B} \right] \right\rangle \right)^2 } \qquad \text{generalized uncertainty principle}
+    \label{eq:generalized_uncertainty}
+\end{equation}
+
+\Example{Position and Momentum}{
+    $\hat{A} = x$, $\hat{B} = \frac{\hbar}{i} \dv{}{x} = \hat{p}$. We know the canonical commutation relation $\left[ \hat{x}, \hat{p} \right] = i\hbar$ (Ch.~2), so
+    \[
+        \sigma_x^2 \sigma_p^2 \geq \left( \frac{1}{2i} \, i\hbar \right)^2 = \left( \frac{\hbar}{2} \right)^2
+    \]
+    or
+    \[
+        \sigma_x \sigma_p \geq \frac{\hbar}{2}
+    \]
+    (standard deviations are by nature positive). The original Heisenberg uncertainty principle.
+}
+
+Is the right side of \cref{eq:generalized_uncertainty} always positive? Could $\frac{1}{2i} \langle [\hat{A}, \hat{B}] \rangle$ be imaginary, making its square negative? No: the commutator of two hermitian operators is itself \textbf{anti-hermitian},
+\[
+    \hat{Q}^\dagger = - \hat{Q}
+\]
+and its expectation value is \emph{imaginary}! So $\frac{1}{2i} \langle [\hat{A}, \hat{B}] \rangle$ is real.
+
+\Example{Anti-Hermitian Operators (Griffiths Problem 3.32)}{
+    An anti-hermitian (or skew-hermitian) operator is equal to minus its hermitian conjugate, $\hat{Q}^\dagger = - \hat{Q}$.
+
+    (a) Show that the expectation value of an anti-hermitian operator is imaginary.
+    \[
+        \langle Q \rangle = \braket{\Psi}{\hat{Q} \Psi} = \braket{\hat{Q}^\dagger \Psi}{\Psi} = - \braket{\hat{Q} \Psi}{\Psi} = - \braket{\Psi}{\hat{Q} \Psi}^* = - \langle Q \rangle^*
+    \]
+    so $\langle Q \rangle$ is imaginary.
+
+    (b) Show that the eigenvalues of an anti-hermitian operator are imaginary. If $\hat{Q} \Psi = \lambda \Psi$,
+    \[
+        \braket{\Psi}{\hat{Q} \Psi} = \lambda \braket{\Psi}{\Psi} = - \braket{\hat{Q} \Psi}{\Psi} = - \lambda^* \braket{\Psi}{\Psi}
+    \]
+    $\therefore \lambda^* = - \lambda$, and hence $\lambda$ is imaginary!
+
+    (c) Show that eigenvectors belonging to distinct eigenvalues are orthogonal. If $\hat{Q} \Psi = \lambda \Psi$ and $\hat{Q} \phi = \mu \phi$,
+    \[
+        \braket{\phi}{\hat{Q} \Psi} = \lambda \braket{\phi}{\Psi} = - \braket{\hat{Q} \phi}{\Psi} = - \mu^* \braket{\phi}{\Psi} = \mu \braket{\phi}{\Psi}
+    \]
+    $\therefore (\lambda - \mu) \braket{\phi}{\Psi} = 0$; if $\lambda \neq \mu$, the eigenvectors must be orthogonal!
+
+    (d) Show that the commutator of two hermitian operators is anti-hermitian. How about two anti-hermitian operators? Using $(\hat{A}\hat{B})^\dagger = \hat{B}^\dagger \hat{A}^\dagger$ (Problem 3.5): if $\hat{A} = \hat{A}^\dagger$ and $\hat{B} = \hat{B}^\dagger$ (hermitian),
+    \[
+        \left[ \hat{A}, \hat{B} \right]^\dagger = \left( \hat{A}\hat{B} - \hat{B}\hat{A} \right)^\dagger = \hat{B}^\dagger \hat{A}^\dagger - \hat{A}^\dagger \hat{B}^\dagger = \hat{B}\hat{A} - \hat{A}\hat{B} = - \left[ \hat{A}, \hat{B} \right]
+    \]
+    If $\hat{A} = - \hat{A}^\dagger$ and $\hat{B} = - \hat{B}^\dagger$ (anti-hermitian),
+    \[
+        \left[ \hat{A}, \hat{B} \right]^\dagger = \hat{B}^\dagger \hat{A}^\dagger - \hat{A}^\dagger \hat{B}^\dagger = (-\hat{B})(-\hat{A}) - (-\hat{A})(-\hat{B}) = - \left[ \hat{A}, \hat{B} \right]
+    \]
+    So in either case the commutator is anti-hermitian.
+}
+
+\subsubsection*{Compatible and Incompatible Observables}
+
+There is an uncertainty principle for every pair of observables whose operators do not commute --- \textbf{incompatible observables}. Incompatible observables do not have a complete set of common eigenfunctions: in a common eigenfunction both $\sigma_A$ and $\sigma_B$ would vanish, which \cref{eq:generalized_uncertainty} forbids unless $\langle [\hat{A}, \hat{B}] \rangle = 0$.
+
+\textbf{Compatible} (commuting) observables admit a complete set of simultaneous eigenfunctions. Example: in the hydrogen atom $\hat{\HH}$, $\hat{L}^2$ and $\hat{L}_z$ commute, so they have simultaneous eigenfunctions (labelled by $n$, $l$, $m$; Ch.~4).
+
+\Note{
+    The uncertainty principle is not an extra assumption; it follows from the statistical interpretation. Measure $A$: the wave function collapses to an eigenfunction of $\hat{A}$. Now measure $B$: it collapses to an eigenfunction of $\hat{B}$, which (for incompatible observables) is a superposition of eigenfunctions of $\hat{A}$, so a second measurement of $A$ is no longer certain to repeat the first result. For compatible observables the second measurement doesn't disturb the first.
+}
+
+\subsubsection*{The Minimum-Uncertainty Wave Packet}
+
+The gaussian free-particle packet (\cref{sec:free_particle}) hit $\sigma_x \sigma_p = \frac{\hbar}{2}$ at $t = 0$, and so did the oscillator ground state. When is the bound saturated? We used two inequalities:
+\begin{enumerate}
+    \item Schwarz becomes an equality when $g(x) = c f(x)$ for some complex number $c$.
+    \item Dropping $\Re(z)$ costs nothing when $\Re \braket{f}{g} = \Re \left( c \braket{f}{f} \right) = 0$, i.e. $c$ is purely imaginary, $c = ia$ with $a$ real.
+\end{enumerate}
+For position and momentum this means
+\[
+    \left( \frac{\hbar}{i} \dv{}{x} - \langle p \rangle \right) \Psi = ia \left( x - \langle x \rangle \right) \Psi \implies \dv{\Psi}{x} = \left[ \frac{i \langle p \rangle}{\hbar} - \frac{a}{\hbar} \left( x - \langle x \rangle \right) \right] \Psi
+\]
+with the solution
+\begin{equation}
+    \Psi(x) = A \, e^{-a(x - \langle x \rangle)^2/2\hbar} \, e^{i \langle p \rangle x/\hbar}
+\end{equation}
+($a > 0$ for normalizability). The minimum-uncertainty wave packet is a \textbf{gaussian}!
+
+\subsubsection{The Energy-Time Uncertainty Principle}
+
+The position-momentum uncertainty principle is often written as
+\[
+    \Delta x \, \Delta p \geq \frac{\hbar}{2} \qquad (\Delta = \text{standard deviation})
+\]
+and often paired with the energy-time uncertainty principle,
+\[
+    \Delta t \, \Delta E \geq \frac{\hbar}{2}
+\]
+This is misleading, because the two are not related to each other:
+\begin{itemize}
+    \item $x$, $p$, $E$ are \textbf{dynamical variables}, measurable characteristics of the system at any given time.
+    \item $t$ is \emph{not} a dynamical variable (in a non-relativistic theory). You don't measure the time of a particle the way you measure its position.
+\end{itemize}
+$\Delta t$ is not a standard deviation of a collection of time measurements. Roughly, $\Delta t$ is the time it takes the system to change substantially.
+
+As a measure of this, compute the time dependence of the expectation value of some observable $Q(x, p, t)$:
+\[
+    \dv{}{t} \langle Q \rangle = \dv{}{t} \braket{\Psi}{\hat{Q} \Psi} = \braket{\pdv{\Psi}{t}}{\hat{Q} \Psi} + \braket{\Psi}{\pdv{\hat{Q}}{t} \Psi} + \braket{\Psi}{\hat{Q} \pdv{\Psi}{t}}
+\]
+The time dependence of $\Psi$ is governed by the Schrodinger equation,
+\[
+    i\hbar \pdv{\Psi}{t} = \hat{\HH} \Psi
+\]
+so (the constant $\frac{1}{i\hbar}$ comes out of the bra as its complex conjugate, $-\frac{1}{i\hbar}$)
+\[
+    \dv{}{t} \langle Q \rangle = - \frac{1}{i\hbar} \braket{\hat{\HH} \Psi}{\hat{Q} \Psi} + \frac{1}{i\hbar} \braket{\Psi}{\hat{Q} \hat{\HH} \Psi} + \left\langle \pdv{\hat{Q}}{t} \right\rangle
+\]
+$\hat{\HH} = \frac{\hat{p}^2}{2m} + V$ is hermitian, so $\braket{\hat{\HH} \Psi}{\hat{Q} \Psi} = \braket{\Psi}{\hat{\HH} \hat{Q} \Psi}$. Hence,
+\[
+    \dv{\langle Q \rangle}{t} = \frac{1}{i\hbar} \left\{ \braket{\Psi}{\hat{Q} \hat{\HH} \Psi} - \braket{\Psi}{\hat{\HH} \hat{Q} \Psi} \right\} + \left\langle \pdv{\hat{Q}}{t} \right\rangle = \frac{1}{i\hbar} \left\langle \left[ \hat{Q}, \hat{\HH} \right] \right\rangle + \left\langle \pdv{\hat{Q}}{t} \right\rangle
+\]
+\begin{equation}
+    \boxed{ \dv{\langle Q \rangle}{t} = \frac{i}{\hbar} \left\langle \left[ \hat{\HH}, \hat{Q} \right] \right\rangle + \left\langle \pdv{\hat{Q}}{t} \right\rangle }
+    \label{eq:d_expectation}
+\end{equation}
+Usually $\hat{Q}$ does not depend explicitly on time, and $\left\langle \pdv{\hat{Q}}{t} \right\rangle = 0$.
+
+\textbf{If $\hat{Q}$ commutes with $\hat{\HH}$, then $\langle Q \rangle$ is a constant of the motion (conserved).} E.g. $\hat{Q} = \hat{\HH}$ itself: energy is conserved.
+
+\Example{}{
+    For a free particle, $\hat{\HH} = \frac{\hat{p}^2}{2m}$ and
+    \[
+        \left[ \hat{\HH}, \hat{p} \right] = 0
+    \]
+    Hence $\dv{}{t} \langle p \rangle = 0$: $\langle p \rangle$ is constant in time (the same conservation law we saw in the momentum distribution, Problem 3.12).
+
+    If the particle is not free, $\hat{\HH} = \frac{\hat{p}^2}{2m} + V(x)$, $\left[ \hat{\HH}, \hat{p} \right] \neq 0$, and the momentum changes with time.
+}
+
+\subsubsection*{Ehrenfest's Theorem}
+
+How does $\langle x \rangle$ vary with time?
+\[
+    \dv{\langle x \rangle}{t} = \frac{i}{\hbar} \left\langle \left[ \hat{\HH}, \hat{x} \right] \right\rangle = \frac{i}{\hbar} \left\langle \left[ \frac{\hat{p}^2}{2m}, \hat{x} \right] \right\rangle + \frac{i}{\hbar} \underbrace{ \left\langle \left[ V(x), \hat{x} \right] \right\rangle }_{0}
+\]
+Using $\left[ \hat{A}\hat{B}, \hat{C} \right] = \hat{A} \left[ \hat{B}, \hat{C} \right] + \left[ \hat{A}, \hat{C} \right] \hat{B}$,
+\[
+    \dv{\langle x \rangle}{t} = \frac{i}{2m\hbar} \left\langle \underbrace{ \left[ \hat{p}, \hat{x} \right] }_{-i\hbar} \hat{p} + \hat{p} \underbrace{ \left[ \hat{p}, \hat{x} \right] }_{-i\hbar} \right\rangle = \frac{i}{2m\hbar} \left\langle -2i\hbar \, \hat{p} \right\rangle = \left\langle \frac{p}{m} \right\rangle
+\]
+or $m \dv{\langle x \rangle}{t} = \langle p \rangle$, similar to the classical case. This is what we postulated in Ch.~1 to get $\hat{p}$.
+
+How does $\langle p \rangle$ vary with time? Only $V$ fails to commute with $\hat{p}$. Acting on a test function,
+\[
+    \left[ V, \hat{p} \right] f = V \left( -i\hbar \dv{f}{x} \right) + i\hbar \dv{}{x} \left( V f \right) = i\hbar \dv{V}{x} f
+\]
+\[
+    \dv{\langle p \rangle}{t} = \frac{i}{\hbar} \left\langle \left[ V, \hat{p} \right] \right\rangle = \frac{i}{\hbar} \left( i\hbar \right) \left\langle \pdv{V}{x} \right\rangle
+\]
+\begin{equation}
+    \boxed{ m \dv{\langle x \rangle}{t} = \langle p \rangle, \qquad \dv{\langle p \rangle}{t} = \left\langle - \pdv{V}{x} \right\rangle } \qquad \text{Ehrenfest's theorem}
+    \label{eq:ehrenfest}
+\end{equation}
+Expectation values obey Newton's second law (\cref{eq:newton}).
+
+\subsubsection*{Energy and Time}
+
+Coming back to the generalized uncertainty principle, \cref{eq:generalized_uncertainty}, pick $\hat{A} = \hat{\HH}$ and $\hat{B} = \hat{Q}$ (with no explicit $t$ dependence). From \cref{eq:d_expectation}, $\left\langle [\hat{\HH}, \hat{Q}] \right\rangle = \frac{\hbar}{i} \dv{\langle Q \rangle}{t}$, so
+\[
+    \sigma_{\HH}^2 \sigma_Q^2 \geq \left( \frac{1}{2i} \left\langle \left[ \hat{\HH}, \hat{Q} \right] \right\rangle \right)^2 = \left( \frac{1}{2i} \frac{\hbar}{i} \dv{\langle Q \rangle}{t} \right)^2 = \left( \frac{\hbar}{2} \right)^2 \left( \dv{\langle Q \rangle}{t} \right)^2
+\]
+\[
+    \sigma_{\HH} \sigma_Q \geq \frac{\hbar}{2} \left\lvert \dv{\langle Q \rangle}{t} \right\rvert
+\]
+Define
+\[
+    \Delta E \equiv \sigma_{\HH}, \qquad \Delta t \equiv \frac{\sigma_Q}{\left\lvert \dv{\langle Q \rangle}{t} \right\rvert}
+\]
+Then,
+\begin{equation}
+    \boxed{ \Delta E \, \Delta t \geq \frac{\hbar}{2} } \qquad \text{energy-time uncertainty principle}
+    \label{eq:energy_time}
+\end{equation}
+\begin{itemize}
+    \item Since $\sigma_Q = \left\lvert \dv{\langle Q \rangle}{t} \right\rvert \Delta t$, $\Delta t$ represents the amount of time it takes $\langle Q \rangle$ to change by one standard deviation.
+    \item $\Delta t$ depends on which observable $Q$ you look at. The change might be rapid for one observable and slow for another.
+    \item If \emph{any} observable changes rapidly (small $\Delta t$), the ``uncertainty'' in energy $\Delta E$ must be large.
+\end{itemize}
+$\Delta t$ is the time it takes for the system to undergo substantial change.
+
+\Example{Two Stationary States (Griffiths Example 3.5)}{
+    For a stationary state, $\Delta E = 0$ and every expectation value is constant, so $\Delta t = \infty$.
+
+    To make something happen you must take a linear combination of at least two stationary states:
+    \[
+        \Psi(x,t) = a \psi_1(x) e^{-iE_1 t/\hbar} + b \psi_2(x) e^{-iE_2 t/\hbar}
+    \]
+    with $a$, $b$, $\psi_1$ and $\psi_2$ real. As in Ch.~2,
+    \[
+        \lvert \Psi(x,t) \rvert^2 = a^2 \psi_1(x)^2 + b^2 \psi_2(x)^2 + 2ab \, \psi_1(x) \psi_2(x) \cos \left( \frac{E_2 - E_1}{\hbar} t \right)
+    \]
+    Period of oscillation,
+    \[
+        \tau = \frac{2\pi\hbar}{E_2 - E_1}
+    \]
+    Take $\Delta t = \tau$ and $\Delta E = E_2 - E_1$ (roughly the spread of energies):
+    \[
+        \Delta E \, \Delta t = (E_2 - E_1) \frac{2\pi\hbar}{E_2 - E_1} = 2\pi\hbar \geq \frac{\hbar}{2}
+    \]
+}
+
+\Example{Free Particle Passing a Point (Griffiths Example 3.6)}{
+    Let $\Delta t$ be the time it takes a free-particle wave packet to pass a particular point. Qualitatively,
+    \[
+        \Delta t = \frac{\Delta x}{v} = \frac{m \Delta x}{p}
+    \]
+    With $E = \frac{p^2}{2m}$, $\Delta E = \frac{p \Delta p}{m}$, so
+    \[
+        \Delta E \, \Delta t = \frac{p \Delta p}{m} \frac{m \Delta x}{p} = \Delta x \, \Delta p \geq \frac{\hbar}{2}
+    \]
+    by the position-momentum uncertainty principle.
+}
+
+\Example{The $\Delta$ Particle (Griffiths Example 3.7)}{
+    The $\Delta$ particle lasts about $10^{-23}$ s before spontaneously disintegrating. If you make a histogram of all measurements of its mass, you get a bell-shaped curve centered at $1232 \text{ MeV}/c^2$, with a width ($2\Delta m c^2$) of about $120 \text{ MeV}/c^2$ (\cref{fig:delta_particle}).
+
+    Why does the rest mass energy ($mc^2$) sometimes come out higher than 1232, and sometimes lower? Is this experimental error? No. Take $\Delta t$ to be the lifetime of the particle and $\Delta E$ the half-width:
+    \[
+        \Delta E \, \Delta t = \left( \frac{120}{2} \text{ MeV} \right) \left( 10^{-23} \text{ s} \right) = 6 \times 10^{-22} \text{ MeV} \cdot \text{s} > \frac{\hbar}{2} = 3 \times 10^{-22} \text{ MeV} \cdot \text{s}
+    \]
+    So the spread in $m$ is about as small as the uncertainty principle allows --- a particle with so short a lifetime does not have a well-defined mass.
+
+    Actually, you cannot measure $10^{-23}$ s. In practice, the lifetime of such a short-lived particle is extracted from the width of the mass plot, using the uncertainty principle as input:
+    \[
+        \Delta t \geq \frac{\hbar/2}{\Delta E} = \frac{3 \times 10^{-22} \text{ MeV} \cdot \text{s}}{60 \text{ MeV}} = 5 \times 10^{-24} \text{ s}
+    \]
+    It works!
+}
+
+\begin{figure}[htpb]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines = left,
+            xlabel = {mass (MeV$/c^2$)}, ylabel = {\# of events},
+            ymin = 0, ymax = 1.15,
+            xmin = 1050, xmax = 1420,
+            xtick = {1100, 1232, 1300},
+            xticklabel style = {/pgf/number format/1000 sep={}},
+            ytick = \empty,
+            width = 0.65\textwidth, height = 0.4\textwidth,
+            ]
+            \addplot[blue, thick, domain=1050:1420, samples=150] {exp(-(x-1232)^2/(2*60^2))};
+            \draw[dashed, gray] (axis cs:1232,0) -- (axis cs:1232,1);
+            \draw[<->] (axis cs:1172,0.607) -- (axis cs:1232,0.607) node[midway, above] {$\sigma$};
+            \draw[<->] (axis cs:1232,0.607) -- (axis cs:1292,0.607) node[midway, above] {$\sigma$};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Histogram of $\Delta$ mass measurements: the width reflects the short lifetime, not experimental error.}
+    \label{fig:delta_particle}
+\end{figure}
+
+\Example{The Higgs Boson}{
+    The Higgs boson has a mass of $125$ GeV and a lifetime of about $10^{-22}$ s. $\Delta E = ?$
+    \[
+        \Delta E \geq \frac{\hbar}{2 \Delta t} = \frac{3.3 \times 10^{-22} \text{ MeV} \cdot \text{s}}{10^{-22} \text{ s}} \approx 3 \text{ MeV}
+    \]
+    only a few parts in $10^5$ of its $125$ GeV rest energy: a very sharp mass peak compared to the $\Delta$ (the Standard Model width of the Higgs is about $4$ MeV).
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Vectors and Operators  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Vectors and Operators}
+
+\subsubsection{Bases in Hilbert Space}
+
+A vector $\vec{A}$ is independent of the choice of coordinates. Its components are not:
+\[
+    A_x = \hat{\imath} \cdot \vec{A}, \qquad A_x' = \hat{\imath}' \cdot \vec{A}
+\]
+
+\begin{figure}[htpb]
+    \centering
+    \begin{tikzpicture}[scale=1.3]
+        \draw[->] (0,0) -- (3.2,0) node[right] {$x$};
+        \draw[->] (0,0) -- (0,2.6) node[above] {$y$};
+        \draw[->, dashed] (0,0) -- (25:3.2) node[right] {$x'$};
+        \draw[->, dashed] (0,0) -- (115:2.6) node[above] {$y'$};
+        \draw[->, thick] (0,0) -- (0.6,0) node[below] {$\hat{\imath}$};
+        \draw[->, thick] (0,0) -- (25:0.6) node[above left] {$\hat{\imath}'$};
+        \draw[->, very thick, blue] (0,0) -- (2.2,1.8) node[above right] {$\vec{A}$};
+        \draw[dotted] (2.2,1.8) -- (2.2,0) node[below] {$A_x$};
+        \draw[dotted] (2.2,1.8) -- (25:2.755) node[below right] {$A_x'$};
+    \end{tikzpicture}
+    \caption{The same vector $\vec{A}$ has different components in different coordinate systems.}
+    \label{fig:basis_rotation}
+\end{figure}
+
+The same is true for the state of a system in Q.M. It is represented by a vector $\ket{\mathcal{S}(t)}$ in Hilbert space, and we can express it with respect to any number of different ``bases'':
+\begin{align*}
+    \Psi(x,t) &= \braket{x}{\mathcal{S}(t)}, \qquad \ket{x} \text{ eigenfunction of } \hat{x} \text{ with eigenvalue } x \\
+    \Phi(p,t) &= \braket{p}{\mathcal{S}(t)}, \qquad \ket{p} \text{ eigenfunction of } \hat{p} \text{ with eigenvalue } p
+\end{align*}
+Or we could expand $\ket{\mathcal{S}(t)}$ in the basis of energy eigenfunctions $\ket{n}$ (discrete spectrum):
+\[
+    c_n(t) = \braket{n}{\mathcal{S}(t)}, \qquad \ket{n} \text{ $n$th eigenfunction of } \hat{\HH}
+\]
+All these are simply different ways of describing the same vector:
+\begin{equation}
+    \Psi(x,t) = \int \Psi(y,t) \, \delta(x - y) \dd{y} = \int \Phi(p,t) \frac{1}{\sqrt{2\pi\hbar}} e^{ipx/\hbar} \dd{p} = \sum_n c_n e^{-iE_n t/\hbar} \psi_n(x)
+\end{equation}
+(expansions in the eigenfunctions of $\hat{x}$, $\hat{p}$ and $\hat{\HH}$, with $c_n(t) = c_n e^{-iE_n t/\hbar}$).
+
+Operators (representing observables) are linear transformations; they ``transform'' one state vector into another:
+\begin{equation}
+    \ket{\beta} = \hat{Q} \ket{\alpha}
+    \label{eq:operator_transform}
+\end{equation}
+Represent $\ket{\alpha}$ and $\ket{\beta}$ as superpositions in an orthonormal basis $\{ \ket{e_n} \}$:
+\[
+    \ket{\alpha} = \sum_n a_n \ket{e_n}, \quad a_n = \braket{e_n}{\alpha}, \qquad \ket{\beta} = \sum_n b_n \ket{e_n}, \quad b_n = \braket{e_n}{\beta}
+\]
+In this notation \cref{eq:operator_transform} takes the form
+\[
+    \sum_n b_n \ket{e_n} = \sum_n a_n \hat{Q} \ket{e_n}
+\]
+Taking the inner product with $\ket{e_m}$,
+\[
+    \sum_n b_n \underbrace{\braket{e_m}{e_n}}_{\delta_{mn}} = \sum_n a_n \braket{e_m}{\hat{Q} e_n}
+\]
+Define the \textbf{matrix element} of an operator (with respect to a particular basis):
+\begin{equation}
+    \boxed{ Q_{mn} \equiv \braket{e_m}{\hat{Q} e_n} }
+    \label{eq:matrix_elements}
+\end{equation}
+Then
+\[
+    b_m = \sum_n Q_{mn} a_n
+\]
+The matrix elements tell you how the components transform. For a hermitian operator, $Q_{mn}^* = \braket{\hat{Q} e_n}{e_m} = \braket{e_n}{\hat{Q} e_m} = Q_{nm}$: the matrix is hermitian (equal to its conjugate transpose).
+
+Usually we will encounter systems with $N$ linearly independent states. Then $\ket{\mathcal{S}(t)}$ lives in an $N$-dimensional vector space: it can be represented as a column of $N$ components, and operators take the form of $N \times N$ matrices.
+
+\Example{A Two-Level System (Griffiths Example 3.8)}{
+    A system of two basis states,
+    \[
+        \ket{1} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}, \qquad \ket{2} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}
+    \]
+    \[
+        \ket{\mathcal{S}} = a \ket{1} + b \ket{2} = \begin{pmatrix} a \\ b \end{pmatrix}, \qquad \lvert a \rvert^2 + \lvert b \rvert^2 = 1
+    \]
+    Suppose the Hamiltonian has the form
+    \[
+        \hat{\HH} = \begin{pmatrix} h & g \\ g & h \end{pmatrix} \qquad \text{hermitian matrix, } g \text{ and } h \text{ real constants}
+    \]
+    If the system starts at $t = 0$ in $\ket{1}$, what is its state at time $t$?
+
+    Time-dependent Schrodinger equation:
+    \[
+        i\hbar \dv{}{t} \ket{\mathcal{S}} = \hat{\HH} \ket{\mathcal{S}}
+    \]
+    As always, start with the time-independent Schrodinger equation, $\hat{\HH} \ket{s} = E \ket{s}$: look for the eigenvectors and eigenvalues of $\hat{\HH}$.
+    \[
+        \begin{pmatrix} h & g \\ g & h \end{pmatrix} \begin{pmatrix} \alpha \\ \beta \end{pmatrix} = E \begin{pmatrix} \alpha \\ \beta \end{pmatrix} \implies \begin{pmatrix} h - E & g \\ g & h - E \end{pmatrix} \begin{pmatrix} \alpha \\ \beta \end{pmatrix} = 0
+    \]
+    A nontrivial solution needs
+    \[
+        \det \begin{pmatrix} h - E & g \\ g & h - E \end{pmatrix} = (h - E)^2 - g^2 = 0 \implies E_\pm = h \pm g
+    \]
+    Eigenvectors, from the first row:
+    \[
+        h\alpha + g\beta = (h \pm g) \alpha \implies \beta = \pm \alpha
+    \]
+    Normalizing, $\braket{s_\pm}{s_\pm} = 2\lvert \alpha \rvert^2 = 1 \implies \alpha = \frac{1}{\sqrt{2}}$:
+    \[
+        \ket{s_\pm} = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 \\ \pm 1 \end{pmatrix}
+    \]
+    Now write the initial state in terms of the eigenvectors of $\hat{\HH}$,
+    \[
+        \ket{\mathcal{S}(0)} = \begin{pmatrix} 1 \\ 0 \end{pmatrix} = \frac{1}{\sqrt{2}} \left( \ket{s_+} + \ket{s_-} \right)
+    \]
+    and attach to each its time dependence:
+    \begin{align*}
+        \ket{\mathcal{S}(t)} &= \frac{1}{\sqrt{2}} \left[ e^{-iE_+ t/\hbar} \ket{s_+} + e^{-iE_- t/\hbar} \ket{s_-} \right] = \frac{1}{2} e^{-iht/\hbar} \left[ e^{-igt/\hbar} \begin{pmatrix} 1 \\ 1 \end{pmatrix} + e^{igt/\hbar} \begin{pmatrix} 1 \\ -1 \end{pmatrix} \right] \\
+                             &= \frac{1}{2} e^{-iht/\hbar} \begin{pmatrix} e^{-igt/\hbar} + e^{igt/\hbar} \\ e^{-igt/\hbar} - e^{igt/\hbar} \end{pmatrix}
+    \end{align*}
+    \[
+        \boxed{ \ket{\mathcal{S}(t)} = e^{-iht/\hbar} \begin{pmatrix} \cos(gt/\hbar) \\ -i \sin(gt/\hbar) \end{pmatrix} }
+    \]
+    The probability of finding the system in $\ket{1}$ is $\cos^2(gt/\hbar)$, and in $\ket{2}$ is $\sin^2(gt/\hbar)$ (\cref{fig:two_level}).
+
+    This is a crude model for \textbf{neutrino oscillations}. $\ket{1}$ represents (let's say) the electron neutrino, and $\ket{2}$ the muon neutrino. If the Hamiltonian has a non-vanishing off-diagonal term ($g$), then in the course of time the electron neutrino will turn into a muon neutrino (and back again). With $g = 0$, $\ket{1}$ would just be a stationary state.
+}
+
+\begin{figure}[htpb]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines = left,
+            xlabel = $gt/\hbar$, ylabel = {probability},
+            ymin = 0, ymax = 1.15,
+            xmin = 0, xmax = 6.6,
+            xtick = {1.5708, 3.1416, 4.7124, 6.2832},
+            xticklabels = {$\frac{\pi}{2}$, $\pi$, $\frac{3\pi}{2}$, $2\pi$},
+            ytick = {0, 1},
+            width = 0.65\textwidth, height = 0.38\textwidth,
+            legend style = {at={(1.02,0.5)}, anchor=west, draw=none, font=\small},
+            ]
+            \addplot[blue, thick, domain=0:6.6, samples=150] {cos(deg(x))^2};
+            \addlegendentry{$\lvert \braket{1}{\mathcal{S}(t)} \rvert^2$}
+            \addplot[red, thick, domain=0:6.6, samples=150] {sin(deg(x))^2};
+            \addlegendentry{$\lvert \braket{2}{\mathcal{S}(t)} \rvert^2$}
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Two-level system starting in $\ket{1}$: the probability sloshes back and forth between the two basis states (neutrino oscillations).}
+    \label{fig:two_level}
+\end{figure}
+
+\subsubsection{Dirac Notation}
+
+\begin{align*}
+    \psi &\to \ket{\psi}, \qquad \text{``ket''} \\
+    \psi^* &\to \bra{\psi}, \qquad \text{``bra''} \\
+    \text{inner product} &\to \braket{\phi}{\psi}, \qquad \text{``bra-ket''}
+\end{align*}
+A ket is a vector. A bra is a linear function of vectors: it eats a vector and spits out a complex number, the inner product. In a function space the bra is an instruction to integrate,
+\[
+    \bra{f} = \int f^* \left[ \cdots \right] \dd{x}
+\]
+\[
+    \left( \ket{\psi} \right)^* = \bra{\psi} \qquad \text{or} \qquad \left( a \ket{\psi} \right)^* = a^* \bra{\psi}, \qquad \braket{\phi}{\psi}^* = \braket{\psi}{\phi}
+\]
+In a finite-dimensional vector space, state vectors can be expressed as a column matrix, and bras (the \textbf{dual space}) as the conjugate row:
+\[
+    \ket{\psi} = \begin{pmatrix} a_1 \\ a_2 \\ \vdots \\ a_n \end{pmatrix}, \qquad \bra{\psi} = \begin{pmatrix} a_1^* & a_2^* & \cdots & a_n^* \end{pmatrix}
+\]
+
+The following rules hold:
+\begin{align*}
+    \braket{\psi}{a\varphi} &= a \braket{\psi}{\varphi} \\
+    \braket{a\psi}{\varphi} &= a^* \braket{\psi}{\varphi} \\
+    \braket{\psi}{\varphi}^* &= \braket{\varphi}{\psi} \\
+    \bra{\psi + \varphi} &= \bra{\psi} + \bra{\varphi} \\
+    \braket{\psi_1 + \psi_2}{\varphi_1 + \varphi_2} &= \left( \bra{\psi_1} + \bra{\psi_2} \right) \left( \ket{\varphi_1} + \ket{\varphi_2} \right) \\
+                                                    &= \braket{\psi_1}{\varphi_1} + \braket{\psi_2}{\varphi_1} + \braket{\psi_1}{\varphi_2} + \braket{\psi_2}{\varphi_2}
+\end{align*}
+
+\subsubsection*{Projection Operator}
+
+A new linear operator, the \textbf{projection operator} (for $\ket{\alpha}$ normalized):
+\begin{equation}
+    \boxed{ \hat{P} \equiv \ket{\alpha} \bra{\alpha} }
+    \label{eq:projection}
+\end{equation}
+It can operate on either a bra or a ket, and picks out the portion of any other vector that lies along $\ket{\alpha}$.
+
+Operate on $\ket{\beta}$:
+\[
+    \hat{P} \ket{\beta} = \ket{\alpha} \braket{\alpha}{\beta} = \beta \ket{\alpha}, \qquad \beta \equiv \braket{\alpha}{\beta}
+\]
+$\ket{\beta}$ is transformed into the $\ket{\alpha}$ direction and multiplied by a scalar (\cref{fig:projection}). Operate on $\bra{\gamma}$:
+\[
+    \bra{\gamma} \hat{P} = \braket{\gamma}{\alpha} \bra{\alpha} = \gamma^* \bra{\alpha}, \qquad \gamma \equiv \braket{\alpha}{\gamma}
+\]
+Projecting twice is the same as projecting once:
+\[
+    \hat{P}^2 = \hat{P} \hat{P} = \ket{\alpha} \underbrace{\braket{\alpha}{\alpha}}_{1} \bra{\alpha} = \hat{P}
+\]
+also true for higher powers, $\hat{P}^n = \hat{P}$!
+
+\begin{figure}[htpb]
+    \centering
+    \begin{tikzpicture}[scale=1.5]
+        \draw[gray] (0,0) -- (20:2.8);
+        \draw[->, very thick] (0,0) -- (20:1) node[below right] {$\ket{\alpha}$};
+        \draw[->, very thick, blue] (0,0) -- (1.2,2.2) node[above] {$\ket{\beta}$};
+        \draw[dashed] (1.2,2.2) -- (20:1.88);
+        \draw[->, very thick, red] (0,0) -- (20:1.88) node[below right] {$\hat{P}\ket{\beta} = \braket{\alpha}{\beta} \ket{\alpha}$};
+    \end{tikzpicture}
+    \caption{The projection operator $\hat{P} = \ket{\alpha}\bra{\alpha}$ keeps only the component of $\ket{\beta}$ along $\ket{\alpha}$.}
+    \label{fig:projection}
+\end{figure}
+
+Suppose we have a complete orthonormal basis $\{ \ket{e_n} \}$,
+\[
+    \braket{e_m}{e_n} = \delta_{mn}
+\]
+Then define $\hat{P}_n = \ket{e_n} \bra{e_n}$, and let $\ket{\alpha} = \sum_n c_n \ket{e_n}$:
+\[
+    \hat{P}_n \ket{\alpha} = \ket{e_n} \braket{e_n}{\alpha} = \ket{e_n} \braket{e_n}{ \sum_{n'} c_{n'} e_{n'} } = c_n \ket{e_n}
+\]
+$c_n$ is the projection of $\ket{\alpha}$ on $\ket{e_n}$. Now,
+\[
+    \sum_n \hat{P}_n \ket{\alpha} = \sum_n \ket{e_n} \underbrace{\braket{e_n}{\alpha}}_{c_n} = \sum_n c_n \ket{e_n} = \ket{\alpha}
+\]
+for any $\ket{\alpha}$. So,
+\begin{equation}
+    \boxed{ \sum_n \hat{P}_n = \sum_n \ket{e_n} \bra{e_n} = 1 } \qquad \text{completeness!}
+    \label{eq:completeness_discrete}
+\end{equation}
+The projection operator summed over any complete basis is the identity operator.
+
+Similarly, if $\{ \ket{e_z} \}$ is a Dirac orthonormalized continuous basis,
+\[
+    \braket{e_z}{e_{z'}} = \delta(z - z')
+\]
+then
+\begin{equation}
+    \boxed{ \int \ket{e_z} \bra{e_z} \dd{z} = 1 }
+    \label{eq:completeness_continuous}
+\end{equation}
+a good way to express completeness. Inserting $1$ in this form is the most useful trick in Dirac notation. For instance, an operator is completely determined by its matrix elements:
+\[
+    \hat{Q} = \sum_m \sum_n \ket{e_m} \mel{e_m}{\hat{Q}}{e_n} \bra{e_n} = \sum_{m,n} Q_{mn} \ket{e_m} \bra{e_n}
+\]
+
+\subsubsection*{Operators in Dirac Notation}
+
+Write $\mel{f}{\hat{Q}}{g} \equiv \braket{f}{\hat{Q} g}$. Hermitian operator:
+\[
+    \mel{f}{\hat{Q}}{f} = \braket{\hat{Q}^\dagger f}{f} = \braket{\hat{Q} f}{f}
+\]
+Sum of two operators (with $\hat{Q} \ket{\alpha} = \ket{\beta}$ etc.):
+\[
+    \left( \hat{Q} + \hat{R} \right) \ket{\alpha} = \hat{Q} \ket{\alpha} + \hat{R} \ket{\alpha}
+\]
+Product of two operators:
+\[
+    \hat{Q} \hat{R} \ket{\alpha} = \hat{Q} \left( \hat{R} \ket{\alpha} \right)
+\]
+First apply $\hat{R}$ to $\ket{\alpha}$, and then apply $\hat{Q}$ to what you got. (Order matters!)
+
+Functions of operators are typically defined by the power series expansion:
+\begin{align*}
+    e^{\hat{Q}} &\equiv 1 + \hat{Q} + \frac{1}{2} \hat{Q}^2 + \frac{1}{3!} \hat{Q}^3 + \cdots \\
+    \frac{1}{1 - \hat{Q}} &\equiv 1 + \hat{Q} + \hat{Q}^2 + \hat{Q}^3 + \hat{Q}^4 + \cdots
+\end{align*}
+etc. On the right-hand side we have only sums and products.
+
+\Note{
+    For a time-independent $\hat{\HH}$, the formal solution of $i\hbar \dv{}{t} \ket{\mathcal{S}(t)} = \hat{\HH} \ket{\mathcal{S}(t)}$ is
+    \[
+        \ket{\mathcal{S}(t)} = e^{-i\hat{\HH} t/\hbar} \ket{\mathcal{S}(0)}
+    \]
+    On an energy eigenstate, $\hat{\HH}^k \ket{n} = E_n^k \ket{n}$, so the power series collapses to $e^{-i\hat{\HH} t/\hbar} \ket{n} = e^{-iE_n t/\hbar} \ket{n}$. Expanding $\ket{\mathcal{S}(0)}$ in eigenstates of $\hat{\HH}$ and attaching $e^{-iE_n t/\hbar}$ to each term (our recipe since Ch.~2) is just this operator at work.
+}
+
+\Example{A Three-Level System (Griffiths Problem 3.44)}{
+    The Hamiltonian for a certain three-level system is represented by the matrix
+    \[
+        \hat{\HH} = \begin{pmatrix} a & 0 & b \\ 0 & c & 0 \\ b & 0 & a \end{pmatrix}
+    \]
+    where $a$, $b$ and $c$ are real numbers.
+    \begin{enumerate}[label=(\alph*)]
+        \item If the system starts out in the state $\ket{\mathcal{S}(0)} = \begin{pmatrix} 0 & 1 & 0 \end{pmatrix}^T$, what is $\ket{\mathcal{S}(t)}$?
+        \item If the system starts out in the state $\ket{\mathcal{S}(0)} = \begin{pmatrix} 1 & 0 & 0 \end{pmatrix}^T$, what is $\ket{\mathcal{S}(t)}$?
+    \end{enumerate}
+
+    First find the eigenvalues and eigenvectors of $\hat{\HH}$. The characteristic equation says
+    \[
+        \begin{vmatrix} a - E & 0 & b \\ 0 & c - E & 0 \\ b & 0 & a - E \end{vmatrix} = (a - E)(c - E)(a - E) - b^2 (c - E) = (c - E) \left[ (a - E)^2 - b^2 \right] = 0
+    \]
+    The eigenvalues are
+    \[
+        E_1 = c, \qquad E_2 = a + b, \qquad E_3 = a - b
+    \]
+    To find the eigenvectors, write
+    \[
+        \begin{pmatrix} a & 0 & b \\ 0 & c & 0 \\ b & 0 & a \end{pmatrix} \begin{pmatrix} \alpha \\ \beta \\ \gamma \end{pmatrix} = E_n \begin{pmatrix} \alpha \\ \beta \\ \gamma \end{pmatrix}
+    \]
+    For $E_1 = c$:
+    \[
+        \begin{rcases}
+            a\alpha + b\gamma = c\alpha \implies (a - c)\alpha + b\gamma = 0 \\
+            c\beta = c\beta \implies \text{redundant} \\
+            b\alpha + a\gamma = c\gamma \implies (a - c)\gamma + b\alpha = 0
+        \end{rcases} \implies \left[ (a - c)^2 - b^2 \right] \alpha = 0
+    \]
+    So (excluding the degenerate case $a - c = \pm b$) $\alpha = 0$, and hence $\gamma = 0$:
+    \[
+        \ket{s_1} = \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}
+    \]
+    For $E_2 = a + b$: $a\alpha + b\gamma = (a + b)\alpha \implies \alpha = \gamma$, and $c\beta = (a + b)\beta \implies \beta = 0$:
+    \[
+        \ket{s_2} = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}
+    \]
+    For $E_3 = a - b$: $a\alpha + b\gamma = (a - b)\alpha \implies \alpha = -\gamma$, and $\beta = 0$:
+    \[
+        \ket{s_3} = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix}
+    \]
+
+    (a) Here $\ket{\mathcal{S}(0)} = \ket{s_1}$, a stationary state:
+    \[
+        \ket{\mathcal{S}(t)} = e^{-iE_1 t/\hbar} \ket{s_1} = e^{-ict/\hbar} \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}
+    \]
+
+    (b)
+    \[
+        \ket{\mathcal{S}(0)} = \frac{1}{\sqrt{2}} \left( \ket{s_2} + \ket{s_3} \right) = \frac{1}{\sqrt{2}} \left[ \frac{1}{\sqrt{2}} \begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix} + \frac{1}{\sqrt{2}} \begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix} \right] = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}
+    \]
+    \begin{align*}
+        \ket{\mathcal{S}(t)} &= \frac{1}{\sqrt{2}} \left[ e^{-iE_2 t/\hbar} \ket{s_2} + e^{-iE_3 t/\hbar} \ket{s_3} \right] = \frac{1}{2} \left[ e^{-i(a+b)t/\hbar} \begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix} + e^{-i(a-b)t/\hbar} \begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix} \right] \\
+                             &= \frac{1}{2} e^{-iat/\hbar} \begin{pmatrix} e^{-ibt/\hbar} + e^{ibt/\hbar} \\ 0 \\ e^{-ibt/\hbar} - e^{ibt/\hbar} \end{pmatrix} = e^{-iat/\hbar} \begin{pmatrix} \cos(bt/\hbar) \\ 0 \\ -i \sin(bt/\hbar) \end{pmatrix}
+    \end{align*}
+    The middle level decouples, and states 1 and 3 behave exactly like the two-level system above.
+}
+
+\subsubsection{Changing Bases in Dirac Notation}
+
+Dirac notation frees us from working in any particular basis, and makes transforming between bases easier.
+\begin{align*}
+    \sum_n \ket{e_n} \bra{e_n} &= 1 \qquad \text{(discrete orthonormal basis)} \\
+    \int \ket{e_z} \bra{e_z} \dd{z} &= 1 \qquad \text{(Dirac orthonormalized continuous basis)}
+\end{align*}
+Of particular interest: position eigenstates $\ket{x}$, momentum eigenstates $\ket{p}$, energy eigenstates $\ket{n}$. We can write
+\[
+    1 = \int \dd{x} \ket{x} \bra{x}, \qquad 1 = \int \dd{p} \ket{p} \bra{p}, \qquad 1 = \sum_n \ket{n} \bra{n}
+\]
+Acting on the state vector $\ket{\mathcal{S}(t)}$ with each of these gives
+\begin{align*}
+    \ket{\mathcal{S}(t)} &= \int \dd{x} \ket{x} \braket{x}{\mathcal{S}(t)} = \int \Psi(x,t) \ket{x} \dd{x} \\
+    \ket{\mathcal{S}(t)} &= \int \dd{p} \ket{p} \braket{p}{\mathcal{S}(t)} = \int \Phi(p,t) \ket{p} \dd{p} \\
+    \ket{\mathcal{S}(t)} &= \sum_n \ket{n} \braket{n}{\mathcal{S}(t)} = \sum_n c_n(t) \ket{n}
+\end{align*}
+Recognize the position-space, momentum-space, and energy-space wave functions as the components of the vector $\ket{\mathcal{S}(t)}$ in the respective bases:
+\begin{equation}
+    \boxed{ \Psi(x,t) = \braket{x}{\mathcal{S}(t)}, \qquad \Phi(p,t) = \braket{p}{\mathcal{S}(t)}, \qquad c_n(t) = \braket{n}{\mathcal{S}(t)} }
+    \label{eq:components}
+\end{equation}
+
+\Example{Position to Momentum Space (Griffiths Example 3.9)}{
+    Derive the transformation from the position-space wave function to the momentum-space wave function using Dirac notation. We want $\Phi(p,t) = \braket{p}{\mathcal{S}(t)}$, given $\Psi(x,t) = \braket{x}{\mathcal{S}(t)}$. Insert $1$:
+    \begin{align*}
+        \Phi(p,t) = \braket{p}{\mathcal{S}(t)} &= \bra{p} \left( \int \dd{x} \ket{x} \bra{x} \right) \ket{\mathcal{S}(t)} = \int \braket{p}{x} \braket{x}{\mathcal{S}(t)} \dd{x} \\
+                                               &= \int \braket{p}{x} \Psi(x,t) \dd{x}
+    \end{align*}
+    $\braket{x}{p}$ is the momentum eigenstate in position space, which we called $f_p(x)$ (\cref{eq:momentum_eigenfunctions}):
+    \[
+        \braket{x}{p} = \frac{1}{\sqrt{2\pi\hbar}} e^{ipx/\hbar}, \qquad \braket{p}{x} = \braket{x}{p}^* = \frac{1}{\sqrt{2\pi\hbar}} e^{-ipx/\hbar}
+    \]
+    Plugging in gives
+    \[
+        \Phi(p,t) = \frac{1}{\sqrt{2\pi\hbar}} \int e^{-ipx/\hbar} \, \Psi(x,t) \dd{x}
+    \]
+    which is the Fourier transform of $\Psi(x,t)$, \cref{eq:momentum_space}.
+}
+
+\Example{Position to Energy Space (Griffiths Problem 3.30)}{
+    Derive the transformation from the position-space wave function to the ``energy-space'' wave function $c_n(t)$, assuming a discrete energy spectrum and a time-independent potential. Let $\ket{n}$ be the $n$th eigenstate of $\hat{\HH}$:
+    \begin{align*}
+        c_n(t) = \braket{n}{\mathcal{S}(t)} &= \bra{n} \left( \int \dd{x} \ket{x} \bra{x} \right) \ket{\mathcal{S}(t)} = \int \dd{x} \braket{n}{x} \braket{x}{\mathcal{S}(t)}
+    \end{align*}
+    But $\braket{x}{\mathcal{S}(t)} = \Psi(x,t)$, and $\braket{x}{n}$ is the $n$th energy eigenstate in position space, $\psi_n(x)$. So
+    \[
+        c_n(t) = \int \psi_n^*(x) \, \Psi(x,t) \dd{x} = \braket{\psi_n}{\Psi}
+    \]
+    Note that $c_n(t)$ here includes the factor $e^{-iE_n t/\hbar}$.
+}
+
+\subsubsection*{Operators in Different Bases}
+
+Just as the wave function takes different forms in different bases, so do operators. The position operator:
+\begin{align*}
+    \hat{x} &\to x \qquad \text{(position basis)} \\
+    \hat{x} &\to i\hbar \pdv{}{p} \qquad \text{(momentum basis)}
+\end{align*}
+Dirac notation allows us to do away with the arrows and stick to equalities. Operators act on kets (for instance $\hat{x} \ket{\mathcal{S}(t)}$); the outcome of this operation can be expressed in any basis by taking the inner product with an appropriate basis vector:
+\begin{align*}
+    \mel{x}{\hat{x}}{\mathcal{S}(t)} &= x \, \Psi(x,t) \qquad \text{action of the position operator in the } x \text{ basis} \\
+    \mel{p}{\hat{x}}{\mathcal{S}(t)} &= i\hbar \pdv{\Phi}{p} \qquad \text{action of the position operator in the } p \text{ basis}
+\end{align*}
+
+\Example{Position Operator in the Momentum Basis (Griffiths Example 3.10)}{
+    Obtain $\hat{x}$ in the momentum basis.
+    \[
+        \mel{p}{\hat{x}}{\mathcal{S}(t)} = \bra{p} \hat{x} \int \dd{x} \ket{x} \braket{x}{\mathcal{S}(t)} = \int \mel{p}{\hat{x}}{x} \braket{x}{\mathcal{S}(t)} \dd{x}
+    \]
+    $\ket{x}$ is an eigenstate of $\hat{x}$, $\hat{x} \ket{x} = x \ket{x}$; $x$ can then be pulled out of the inner product since it is just a number:
+    \begin{align*}
+        \mel{p}{\hat{x}}{\mathcal{S}(t)} &= \int x \braket{p}{x} \Psi(x,t) \dd{x} = \int x \, \frac{e^{-ipx/\hbar}}{\sqrt{2\pi\hbar}} \, \Psi(x,t) \dd{x} \\
+                                         &= i\hbar \pdv{}{p} \underbrace{ \int \frac{e^{-ipx/\hbar}}{\sqrt{2\pi\hbar}} \, \Psi(x,t) \dd{x} }_{\Phi(p,t)}
+    \end{align*}
+    (since $i\hbar \pdv{}{p} e^{-ipx/\hbar} = x \, e^{-ipx/\hbar}$). So $\mel{p}{\hat{x}}{\mathcal{S}(t)} = i\hbar \pdv{\Phi}{p}$.
+
+    The same steps with $\hat{p} \ket{p} = p \ket{p}$, inserting $\int \dd{p} \ket{p} \bra{p}$:
+    \[
+        \mel{x}{\hat{p}}{\mathcal{S}(t)} = \int p \braket{x}{p} \Phi(p,t) \dd{p} = \int p \, \frac{e^{ipx/\hbar}}{\sqrt{2\pi\hbar}} \, \Phi(p,t) \dd{p} = -i\hbar \pdv{\Psi}{x}
+    \]
+    --- the familiar $\hat{p} = -i\hbar \pdv{}{x}$ falls right out.
+}
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.6}
+    \begin{tabular}{c|c|c}
+        & position basis (on $\Psi(x)$) & momentum basis (on $\Phi(p)$) \\
+        \hline
+        $\hat{x}$ & $x$ & $i\hbar \pdv{}{p}$ \\
+        $\hat{p}$ & $-i\hbar \pdv{}{x}$ & $p$
+    \end{tabular}
+\end{center}
+
+\Example{Three Observables (Griffiths Problem 3.46)}{
+    The Hamiltonian for a certain three-level system is represented by the matrix
+    \[
+        \hat{\HH} = \hbar\omega \begin{pmatrix} 1 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 2 \end{pmatrix}
+    \]
+    Two other observables, $A$ and $B$, are represented by the matrices
+    \[
+        \hat{A} = \lambda \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 2 \end{pmatrix}, \qquad \hat{B} = \mu \begin{pmatrix} 2 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}
+    \]
+    where $\omega$, $\lambda$ and $\mu$ are real numbers.
+    \begin{enumerate}[label=(\alph*)]
+        \item Find the eigenvalues and normalized eigenvectors of $\hat{\HH}$, $\hat{A}$ and $\hat{B}$.
+        \item Suppose the system starts out in the generic state $\ket{\mathcal{S}(0)} = \begin{pmatrix} c_1 & c_2 & c_3 \end{pmatrix}^T$ with $\lvert c_1 \rvert^2 + \lvert c_2 \rvert^2 + \lvert c_3 \rvert^2 = 1$. Find the expectation values at $t = 0$ of $\HH$, $A$ and $B$.
+        \item What is $\ket{\mathcal{S}(t)}$? If you measured the energy of this state at time $t$, what values might you get, and what is the probability of each? Answer the same question for $A$ and $B$.
+    \end{enumerate}
+
+    (a) $\hat{\HH}$ is already diagonal:
+    \[
+        E_1 = \hbar\omega, \quad E_2 = E_3 = 2\hbar\omega \text{ (degenerate)}, \qquad \ket{h_1} = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}, \quad \ket{h_2} = \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}, \quad \ket{h_3} = \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}
+    \]
+    $\hat{A}$:
+    \[
+        \begin{vmatrix} -a & \lambda & 0 \\ \lambda & -a & 0 \\ 0 & 0 & 2\lambda - a \end{vmatrix} = (2\lambda - a)(a^2 - \lambda^2) = 0 \implies a_1 = 2\lambda, \quad a_2 = \lambda, \quad a_3 = -\lambda
+    \]
+    The eigenvector equations are $\lambda\beta = a\alpha$, $\lambda\alpha = a\beta$, $2\lambda\gamma = a\gamma$:
+    \begin{itemize}
+        \item $a_1 = 2\lambda$: $\beta = 2\alpha$ and $\alpha = 2\beta \implies \alpha = \beta = 0$, so $\ket{a_1} = \begin{pmatrix} 0 & 0 & 1 \end{pmatrix}^T$
+        \item $a_2 = \lambda$: $\beta = \alpha$, $\gamma = 0$, so $\ket{a_2} = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 & 1 & 0 \end{pmatrix}^T$
+        \item $a_3 = -\lambda$: $\beta = -\alpha$, $\gamma = 0$, so $\ket{a_3} = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 & -1 & 0 \end{pmatrix}^T$
+    \end{itemize}
+    $\hat{B}$:
+    \[
+        \begin{vmatrix} 2\mu - b & 0 & 0 \\ 0 & -b & \mu \\ 0 & \mu & -b \end{vmatrix} = (2\mu - b)(b^2 - \mu^2) = 0 \implies b_1 = 2\mu, \quad b_2 = \mu, \quad b_3 = -\mu
+    \]
+    The eigenvector equations are $2\mu\alpha = b\alpha$, $\mu\gamma = b\beta$, $\mu\beta = b\gamma$:
+    \begin{itemize}
+        \item $b_1 = 2\mu$: $\gamma = 2\beta$ and $\beta = 2\gamma \implies \beta = \gamma = 0$, so $\ket{b_1} = \begin{pmatrix} 1 & 0 & 0 \end{pmatrix}^T$
+        \item $b_2 = \mu$: $\alpha = 0$, $\gamma = \beta$, so $\ket{b_2} = \frac{1}{\sqrt{2}} \begin{pmatrix} 0 & 1 & 1 \end{pmatrix}^T$
+        \item $b_3 = -\mu$: $\alpha = 0$, $\gamma = -\beta$, so $\ket{b_3} = \frac{1}{\sqrt{2}} \begin{pmatrix} 0 & 1 & -1 \end{pmatrix}^T$
+    \end{itemize}
+
+    (b)
+    \[
+        \langle \HH \rangle = \mel{\mathcal{S}(0)}{\hat{\HH}}{\mathcal{S}(0)} = \hbar\omega \begin{pmatrix} c_1^* & c_2^* & c_3^* \end{pmatrix} \begin{pmatrix} 1 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 2 \end{pmatrix} \begin{pmatrix} c_1 \\ c_2 \\ c_3 \end{pmatrix} = \hbar\omega \left( \lvert c_1 \rvert^2 + 2 \lvert c_2 \rvert^2 + 2 \lvert c_3 \rvert^2 \right)
+    \]
+    \[
+        \langle A \rangle = \lambda \begin{pmatrix} c_1^* & c_2^* & c_3^* \end{pmatrix} \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 2 \end{pmatrix} \begin{pmatrix} c_1 \\ c_2 \\ c_3 \end{pmatrix} = \lambda \left( c_1^* c_2 + c_2^* c_1 + 2 \lvert c_3 \rvert^2 \right)
+    \]
+    \[
+        \langle B \rangle = \mu \begin{pmatrix} c_1^* & c_2^* & c_3^* \end{pmatrix} \begin{pmatrix} 2 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix} \begin{pmatrix} c_1 \\ c_2 \\ c_3 \end{pmatrix} = \mu \left( 2 \lvert c_1 \rvert^2 + c_2^* c_3 + c_3^* c_2 \right)
+    \]
+
+    (c) $\ket{\mathcal{S}(0)} = c_1 \ket{h_1} + c_2 \ket{h_2} + c_3 \ket{h_3}$ is already expanded in energy eigenstates, so
+    \begin{align*}
+        \ket{\mathcal{S}(t)} &= c_1 e^{-i\omega t} \ket{h_1} + c_2 e^{-2i\omega t} \ket{h_2} + c_3 e^{-2i\omega t} \ket{h_3} \\
+        \ket{\mathcal{S}(t)} &= e^{-2i\omega t} \begin{pmatrix} c_1 e^{i\omega t} \\ c_2 \\ c_3 \end{pmatrix}
+    \end{align*}
+    $\HH$: $E_1 = \hbar\omega$ with probability $\lvert c_1 \rvert^2$; $E_2 = E_3 = 2\hbar\omega$ with probability $\lvert c_2 \rvert^2 + \lvert c_3 \rvert^2$.
+
+    $A$: the probabilities are $\lvert \braket{a_i}{\mathcal{S}(t)} \rvert^2$.
+    \begin{align*}
+        a_1 = 2\lambda: &\quad \braket{a_1}{\mathcal{S}(t)} = e^{-2i\omega t} c_3 \implies P = \lvert c_3 \rvert^2 \\
+        a_2 = \lambda: &\quad \braket{a_2}{\mathcal{S}(t)} = \frac{1}{\sqrt{2}} e^{-2i\omega t} \left( c_1 e^{i\omega t} + c_2 \right) \\
+                       &\quad \implies P = \frac{1}{2} \left( \lvert c_1 \rvert^2 + \lvert c_2 \rvert^2 + c_1^* c_2 e^{-i\omega t} + c_2^* c_1 e^{i\omega t} \right) \\
+        a_3 = -\lambda: &\quad \braket{a_3}{\mathcal{S}(t)} = \frac{1}{\sqrt{2}} e^{-2i\omega t} \left( c_1 e^{i\omega t} - c_2 \right) \\
+                        &\quad \implies P = \frac{1}{2} \left( \lvert c_1 \rvert^2 + \lvert c_2 \rvert^2 - c_1^* c_2 e^{-i\omega t} - c_2^* c_1 e^{i\omega t} \right)
+    \end{align*}
+    Note that the sum of the probabilities for $A$ is 1.
+
+    $B$:
+    \begin{align*}
+        b_1 = 2\mu: &\quad \braket{b_1}{\mathcal{S}(t)} = e^{-2i\omega t} c_1 e^{i\omega t} \implies P = \lvert c_1 \rvert^2 \\
+        b_2 = \mu: &\quad \braket{b_2}{\mathcal{S}(t)} = \frac{1}{\sqrt{2}} e^{-2i\omega t} \left( c_2 + c_3 \right) \implies P = \frac{1}{2} \left( \lvert c_2 \rvert^2 + \lvert c_3 \rvert^2 + c_2^* c_3 + c_3^* c_2 \right) \\
+        b_3 = -\mu: &\quad \braket{b_3}{\mathcal{S}(t)} = \frac{1}{\sqrt{2}} e^{-2i\omega t} \left( c_2 - c_3 \right) \implies P = \frac{1}{2} \left( \lvert c_2 \rvert^2 + \lvert c_3 \rvert^2 - c_2^* c_3 - c_3^* c_2 \right)
+    \end{align*}
+    Again, the sum of the probabilities is 1.
+
+    The probabilities for $B$ are constant in time, but those for $A$ oscillate at frequency $\omega$. Why? $\hat{B}$ only mixes $\ket{h_2}$ and $\ket{h_3}$, which have the same energy, so $[\hat{\HH}, \hat{B}] = 0$: $B$ is conserved (\cref{eq:d_expectation}). $\hat{A}$ mixes $\ket{h_1}$ and $\ket{h_2}$, which have different energies, so $[\hat{\HH}, \hat{A}] \neq 0$.
+}
+
+\subsubsection{Momentum Space}
+\label{sec:momentum_space}
+
+We have shown that in position space, momentum is represented by the differential operator
+\[
+    \hat{p} = -i\hbar \pdv{}{x}
+\]
+In momentum space, $\hat{p}$ is simply multiplicative. Write the Fourier pair \cref{eq:momentum_space} (at fixed $t$) as
+\begin{align}
+    \psi(x) &= \frac{1}{\sqrt{2\pi\hbar}} \int_{-\infty}^{\infty} \dd{p} \, a(p) \, e^{ipx/\hbar} \label{eq:ms_psi} \\
+    a(p) &= \frac{1}{\sqrt{2\pi\hbar}} \int_{-\infty}^{\infty} \dd{x} \, \psi(x) \, e^{-ipx/\hbar} \label{eq:ms_a}
+\end{align}
+
+\subsubsection*{Parseval's Theorem}
+
+Suppose $\int_{-\infty}^{\infty} \dd{x} \, \psi^*(x) \psi(x) = 1$. Then according to \cref{eq:ms_psi,eq:ms_a},
+\begin{align*}
+    \int_{-\infty}^{\infty} \dd{p} \, a^*(p) a(p) &= \int_{-\infty}^{\infty} \dd{p} \, a^*(p) \frac{1}{\sqrt{2\pi\hbar}} \int_{-\infty}^{\infty} \dd{x} \, \psi(x) e^{-ipx/\hbar} \\
+                                                  &= \int_{-\infty}^{\infty} \dd{x} \, \psi(x) \underbrace{ \frac{1}{\sqrt{2\pi\hbar}} \int_{-\infty}^{\infty} \dd{p} \, a^*(p) e^{-ipx/\hbar} }_{\psi^*(x)} \\
+                                                  &= \int_{-\infty}^{\infty} \dd{x} \, \psi(x) \psi^*(x) = 1
+\end{align*}
+\begin{equation}
+    \boxed{ \int_{-\infty}^{\infty} \lvert a(p) \rvert^2 \dd{p} = \int_{-\infty}^{\infty} \lvert \psi(x) \rvert^2 \dd{x} }
+    \label{eq:parseval}
+\end{equation}
+Thus, if we start with a normalized function, we end up with a normalized Fourier transform. This is known as \textbf{Parseval's theorem}.
+
+\subsubsection*{Momentum and Position Operators}
+
+Back to the form of $\hat{p}$ in momentum space:
+\begin{align*}
+    \langle p \rangle &= \int_{-\infty}^{\infty} \dd{x} \, \psi^*(x) \frac{\hbar}{i} \dv{\psi(x)}{x} = \int_{-\infty}^{\infty} \dd{x} \, \psi^*(x) \frac{\hbar}{i} \dv{}{x} \left( \frac{1}{\sqrt{2\pi\hbar}} \int_{-\infty}^{\infty} \dd{p} \, a(p) e^{ipx/\hbar} \right) \\
+                      &= \int_{-\infty}^{\infty} \dd{p} \, a(p) \cdot p \cdot \underbrace{ \frac{1}{\sqrt{2\pi\hbar}} \int_{-\infty}^{\infty} \dd{x} \, \psi^*(x) e^{ipx/\hbar} }_{a^*(p)}
+\end{align*}
+\[
+    \langle p \rangle = \int_{-\infty}^{\infty} \dd{p} \, a^*(p) \cdot p \cdot a(p)
+\]
+$\therefore$ when $\hat{p}$ operates on $a(p)$, it is simply multiplicative.
+
+Thus the position operator \emph{cannot} be a multiplicative operator in momentum space (two multiplicative operators commute). An easy way to see that its form in momentum space must be
+\[
+    \hat{x} = i\hbar \pdv{}{p}
+\]
+(derived properly in Example 3.10) is to check that with this form the canonical commutation relation is valid in momentum space as well:
+\[
+    \left[ \hat{x}, \hat{p} \right] a(p) = i\hbar \pdv{}{p} \left( p \, a \right) - p \, i\hbar \pdv{a}{p} = i\hbar \, a(p) \implies \left[ \hat{x}, \hat{p} \right] = i\hbar \quad \checkmark
+\]
+In general, expectation values can be computed in either space:
+\begin{equation}
+    \langle Q(x,p) \rangle = \int \Psi^* \, \hat{Q} \left( x, \frac{\hbar}{i} \pdv{}{x} \right) \Psi \dd{x} = \int \Phi^* \, \hat{Q} \left( i\hbar \pdv{}{p}, p \right) \Phi \dd{p}
+\end{equation}
+
+\subsubsection*{The Harmonic Oscillator in Momentum Space}
+
+In position space,
+\begin{equation}
+    \frac{\hat{p}^2}{2m} \psi(x) + \frac{1}{2} m\omega^2 x^2 \psi(x) = E\psi(x) \implies - \frac{\hbar^2}{2m} \dv[2]{\psi}{x} + \frac{1}{2} m\omega^2 x^2 \psi = E\psi
+    \label{eq:ho_position_space}
+\end{equation}
+with the eigenvalues $E_n = \left( n + \frac{1}{2} \right) \hbar\omega$, $n = 0, 1, 2, \dots$ ($\omega = \sqrt{k/m}$), and the stationary state eigenfunctions (\cref{eq:ho_poly_eigenfunctions})
+\[
+    \psi_n(x) = \left( \frac{\sqrt{m\omega/\pi\hbar}}{2^n n!} \right)^{1/2} H_n(y) \, e^{-y^2/2}, \qquad y = \sqrt{ \frac{m\omega}{\hbar} } \, x
+\]
+
+The special symmetry inherent in the harmonic oscillator problem, in which $x$ and $p$ play similar roles, guarantees that the Schrodinger equation in momentum space has the same form as \cref{eq:ho_position_space}. Remember that in momentum space $\hat{x} = i\hbar \pdv{}{p}$ and $\hat{p} = p$:
+\begin{equation}
+    \frac{p^2}{2m} \phi(p) - \frac{\hbar^2 m\omega^2}{2} \dv[2]{\phi}{p} = E\phi(p)
+\end{equation}
+This is \cref{eq:ho_position_space} with $x \to p$ and $m \to \frac{1}{m\omega^2}$ (check: $\frac{\hbar^2}{2(1/m\omega^2)} = \frac{\hbar^2 m\omega^2}{2}$ and $\frac{1}{2} \frac{1}{m\omega^2} \omega^2 p^2 = \frac{p^2}{2m}$). So the energies are the same, and the solutions are easily obtained by the same substitution ($\frac{m\omega}{\hbar} \to \frac{1}{m\omega\hbar}$):
+\begin{equation}
+    \boxed{ \phi_n(p) = \left( \frac{1}{n! \, 2^n \sqrt{\pi m\omega\hbar}} \right)^{1/2} H_n(q) \, e^{-q^2/2}, \qquad q = \frac{p}{\sqrt{m\omega\hbar}} }
+\end{equation}
+For $n = 0$, $\phi_0(p) = (\pi m\omega\hbar)^{-1/4} e^{-p^2/2m\omega\hbar}$: exactly what we got by Fourier transforming $\psi_0$ in Problem 3.11.
+
+\Note{
+    Fourier transforming $\psi_n(x)$ directly gives $(-i)^n \phi_n(p)$. The constant phase $(-i)^n$ is invisible to the eigenvalue equation (any multiple of an eigenfunction is an eigenfunction) and drops out of every probability, $\lvert \Phi_n \rvert^2 = \lvert \phi_n \rvert^2$.
+}

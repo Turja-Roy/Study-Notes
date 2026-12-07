@@ -1,0 +1,548 @@
+\section{The Wave Equation}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  The Schrodinger Equation  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{The Schrodinger Equation}
+
+In classical mechanics: object of mass $m$ is constrained to move along the $x$-axis, subject to a force $F(x,t)$
+
+To determine $x(t)$, use Newton's 2nd law, for conservative systems, \[
+    F(x,t) = - \pdv{V}{x} \quad \text{where} \quad V(x,t) \text{ is the potential energy}
+\]
+
+2nd law becomes
+\begin{equation}
+    m \dv[2]{x}{t} = - \pdv{V}{x}
+    \label{eq:newton}
+\end{equation}
+This, together with initial conditions (typically the position and velocity at $t=0$) determine $x(t)$.
+
+Q.M. approaches this problem differently.
+
+We are looking for the particle's wave function $\Psi(x,t)$, which we get by solving the Schrodinger equation
+\begin{equation}
+    i \hbar \pdv{\Psi}{t} = - \frac{\hbar^2}{2m} \pdv[2]{\Psi}{x} + V(x,t) \Psi
+    \label{eq:schrodinger}
+\end{equation}
+\[
+    i = \sqrt{-1}, \quad \hbar = \frac{h}{2\pi}
+\]
+
+Where does $\hbar$ come from? Planck's constant $h$ first appeared in explaining black-body radiation: Planck postulated that $\varepsilon = n \varepsilon_0 = n h \nu$, where $n$ is a positive integer --- the energy of an oscillator can only have discrete values. \[
+    h = 6.626 \times 10^{-34} \, \text{J} \cdot \text{s}, \qquad \text{very small!}
+\]
+
+The Schrodinger equation plays a role logically analogous to Newton's 2nd law. Given $\Psi(x,0)$, can determine $\Psi(x,t)$.
+
+\Note{
+    The Schrodinger equation is not ``derived'' --- it is a postulate of Q.M., tested against experiments. One way to motivate it: for a plane wave $\Psi = A e^{i(px - Et)/\hbar}$, $-i\hbar \pdv{}{x}$ pulls out $p$ and $i\hbar \pdv{}{t}$ pulls out $E$. Plugging these operators into the classical energy $E = \frac{p^2}{2m} + V$ gives \cref{eq:schrodinger}.
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  The Statistical Interpretation  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{The Statistical Interpretation}
+
+What exactly is this $\Psi(x,t)$ and what does it mean once you have it?
+
+A particle is localized at a point. Let say, $\Psi(x,t)$ is spread out in space. Now, how can such an object represent the state of a particle?
+
+\subsubsection*{Born's statistical interpretation (1927)}
+
+Interpret $\lvert \Psi \rvert^2$ as a probability density: the probability of finding the particle at time $t$ in the volume element $\dd^3{\vec{r}}$ located between $\vec{r}$ and $\vec{r} + \dd{\vec{r}}$ is \[
+    \lvert \Psi(\vec{r},t) \rvert^2 \dd^3{\vec{r}} = \dd{P(\vec{r},t)}
+\]
+where $\lvert \Psi \rvert^2$ has the dimension $[\text{L}]^{-3}$
+
+\begin{figure}[htpb]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            % axis lines at 0,0
+            axis lines = middle,
+            xlabel = $x$, ylabel = {$\lvert \Psi \rvert^2$},
+            ymin = 0, ymax = 1,
+            xmin = -0.5, xmax = 10,
+            domain = -0.5:10,
+            xtick = {1.4, 2.6, 5, 6.1, 7},
+            xticklabels = {$a$, $b$, $A$, $B$, $C$},
+            ]
+            \addplot[draw=none, fill=blue!20, domain=1.4:2.6, samples=50]
+                {0.3*exp(-0.9*(x-2)^2) + 0.5*exp(-0.9*(x-5)^2) + 0.25*exp(-0.9*(x-7)^2)} \closedcycle;
+            \addplot[blue, thick, domain=-1:9, samples=100]
+                {0.3*exp(-0.9*(x-2)^2) + 0.5*exp(-0.9*(x-5)^2) + 0.25*exp(-0.9*(x-7)^2)};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{The shaded are represents the probability of finding the particle between $x=a$ and $x=b$. The most likely point $A$ is where $\lvert \Psi \rvert^2$ is large.}
+    \label{fig:spread}
+\end{figure}
+
+Probability of finding the particle between $x = a$ and $x = b$ at time $t$:
+\begin{equation}
+    \int_{a}^{b} \lvert \Psi(x,t) \rvert^2 \dd{x}
+    \label{eq:probability}
+\end{equation}
+
+The shaded area represents the probability of finding the particle between $a$ and $b$. Most likely point $A$, where $\lvert \Psi \rvert^2$ is large
+
+\subsubsection*{Indeterminacy}
+
+Q.M. offers you statistical information about the possible outcomes of a measurement!
+
+This indeterminacy has been profoundly disturbing to scientists, and it is natural to wonder whether it is a fact of nature or a defect in the theory.
+
+Suppose you do measure the position and find the particle at point $C$. The question is where was the particle just before you made a measurement? \\~\\
+
+There are three plausible answers to characterize the main school of thoughts:
+\begin{enumerate}
+    \item \textbf{The realist position:} The particle was at the point where you measured it. Additional information known as a hidden variable is needed to provide the complete description of the particle.
+    \item \textbf{The orthodox position:} The particle was not really anywhere. It was the act of measurement that forced it to collapse into a point. This is called the \textbf{Copenhagen interpretation}.
+    \item \textbf{The agnostic position:} The particle refuses to answer the question. After all only way of knowing is to make a measurement instead of worrying about before measurement.
+\end{enumerate}
+
+In 1964, John Bell astonished the physics community by showing that it makes an observable difference whether the particle had a precise, though unknown, position prior to the measurement or not. That eliminates option 3: the question ``where was the particle just before the measurement?'' has an experimentally testable answer, so it cannot be dismissed as meaningless.
+
+Experiments confirmed the orthodox interpretation --- the particle does not have a precise position before the measurement.
+
+If you made another measurement quickly after the first one, you would get $C$ again. The wave function collapses, and then spreads out again according to the Schrodinger equation.
+
+\begin{figure}[htpb]
+    \centering
+    \begin{tikzpicture}[scale=0.7]
+        \begin{axis}[
+            axis lines = middle,
+            xlabel = $x$, ylabel = {$\lvert \Psi \rvert^2$},
+            ymin = 0, ymax = 1,
+            xmin = -0.5, xmax = 10,
+            domain = -0.5:10,
+            xtick = {5},
+            xticklabels = {$C$},
+            ]
+            \addplot[blue, thick, domain=-1:9, samples=100]
+                {exp(-8*(x-5)^2)};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{After a measurement, the wave function collapses to a narrow peak at the measured position $C$.}
+    \label{fig:measured}
+\end{figure}
+
+\Example{}{
+    Spin state $\chi = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ (spin up along $z$).
+
+    A measurement of $x$-component of this spinor returns $+ \frac{\hbar}{2}$ or $- \frac{\hbar}{2}$ with equal probability.
+
+    Until the measurement is made, there is no well defined value of the $x$-component of spin. The act of measurement forces the spinor to collapse into one of the two eigenstates of the $x$-component of spin.
+}
+
+\subsubsection*{The EPR Paradox}
+In 1935, Einstein, Podolsky, and Rosen (EPR) published the EPR paradox, arguing for the realist position.
+
+A simplified version of the EPR paradox below:
+
+Consider the decay of a neutral pi meson \[
+    \pi^0 \to e^- + e^+
+\]
+Assuming the $\pi^0$ is almost at rest,
+\begin{figure}[htpb]
+    \centering
+    \begin{tikzpicture}
+        % Draw the decay of a neutral pi meson
+        \draw[thick, ->] (0,0) -- (2,0) node[right, above] {$e^+$};
+        \draw[thick, ->] (0,0) -- (-2,0) node[right, above] {$e^-$};
+        \fill[black] (0,0) circle (2pt);
+        \node at (0,0) [above] {$\pi^0$};
+        \node at (-2,0) [below] {$S = \frac{1}{2}$};
+        \node at (2,0) [below] {$S = \frac{1}{2}$};
+    \end{tikzpicture}
+    \label{fig:pi_decay}
+\end{figure}
+
+The $\pi^0$ has zero spin, so the conservation of angular momentum requires that the final state also has $S=0$. \[
+    \Psi = \frac{1}{\sqrt{2}} \left( \ket{\uparrow \downarrow} - \ket{\downarrow \uparrow} \right), \qquad \text{singlet}
+\]
+Entangled state!
+
+If the $e^-$ is found to have $\uparrow$, the $e^+$ must have $\downarrow$ and vice versa. Let the $e^-$ and $e^+$ fly far off with the separation of 10 light years, measure the spin of the $e^-$ and get $\uparrow$. Immediately you know that $e^+$ will get $\downarrow$. \\~\\
+
+\begin{itemize}
+    \item \textbf{Realist view:} the $e^-$ had $\uparrow$ and the $e^+$ had $\downarrow$ from the moment they were created.
+    \item \textbf{Orthodox view:} Neither particle had $\uparrow$ or $\downarrow$ until the act of measurement intervened.
+    \item \textbf{The EPR argument:} nothing can propagate faster than the speed of light. This is called the principle of ``locality.'' Einstein called it ``spooky action at a distance'' and concluded that the math of QM was incomplete and had to be supplemented by ``hidden variables.''
+\end{itemize}
+
+Later experiments like tests of \textbf{Bell's theorem} \footnote{A mathematical proof showing that QM is incompatible with local realism, meaning that the universe can't be both ``local'' (things only affect their immediate surroundings) and ``real'' (objects have definite properties before they are measured). Check the 1982 Aspect Experiment} proved that the correlation between spins is perfect --- the collapse of the $\Psi$ is instantaneous! That means, spooky action at a distance is a real feature of our universe, meaning nature is fundamentally non-local rather than locally real.
+
+\subsection{De Broglie's Hypothesis:}
+Wave properties of matter and the genesis of Q.M. \\
+In 1923-1924, Louis de Broglie made a great unifying bold hypothesis that material particles might also have wave-like properties.
+
+\textbf{Photons:}
+\begin{equation}
+    \displaystyle E = h\nu, \qquad p = \frac{h\nu}{c} = \frac{h}{\lambda}
+    \label{eq:de_broglie_photon}
+\end{equation}
+Einstein (1905) used $E = h\nu$ per photon to explain the photoelectric effect: $E_e + W = h\nu$, where $E_e$ is the energy of the ejected electron and $W$ is the work function of the metal. $E_e$ depends on the frequency, not the intensity of light.
+
+\textbf{Particles:}
+\begin{equation}
+    \displaystyle \nu = \frac{E}{h}, \qquad \lambda = \frac{h}{p}
+    \label{eq:de_broglie_particle}
+\end{equation}
+where $p$ is the momentum of the particle. For a nonrelativistic electron, $p = \sqrt{2mE}$, so $\lambda = h/\sqrt{2mE} \approx 12.3/\sqrt{E\,(\text{eV})} \; \mathring{A}$:
+\begin{center}
+    \begin{tabular}{c c}
+        E (eV) & $\lambda$ ($\mathring{A}$) \\
+        1 & 12.3 \\
+        10 & 3.89 \\
+        100 & 1.23 \\
+        1000 & 0.39
+    \end{tabular}
+\end{center}
+
+\subsubsection{Davisson-Germer experiment (1927)}
+LEED: Low Energy Electron Diffraction
+
+$54$ eV electrons on a nickel crystal. Intensity peaked near $\theta = 50^{\circ}$ indicating constructive interference of the electron waves scattered by the crystal lattice. Check with de Broglie: $\lambda = 12.3/\sqrt{54} \approx 1.67 \, \mathring{A}$. Diffraction from the rows of Ni atoms (spacing $d = 2.15 \, \mathring{A}$) peaks at $d \sin\theta = \lambda$: $2.15 \sin 50^{\circ} \approx 1.65 \, \mathring{A}$. Agreement!
+
+\begin{figure}[htpb]
+    \centering
+    \begin{tikzpicture}[scale=0.8]
+        \draw[thick] (0,0) rectangle (1,2) node[midway, right] {$e^-$ Gun};
+        \draw[thick] (-2,-4) rectangle (3,-5) node[midway] {Nickel Crystal};
+        \draw[thick, rotate around={-50:(5,-0.5)}] (4,-1) rectangle (6,0) node[midway, right] {Detector};
+        \draw[thick, ->] (0.5,1) -- (0.5,-4) node[midway, right] {$e^-$ Beam};
+        \draw[thick, ->] (0.5,-4) -- (5,-0.5) node[midway, below right] {Scattered $e^-$};
+        \node at (0.5,-3.5) [above right] {$\theta$};
+    \end{tikzpicture}
+    \caption{Davisson-Germer experiment: electrons are scattered by a nickel crystal, and the intensity of scattered electrons is measured as a function of angle $\theta$.}
+    \label{fig:davisson_germer}
+\end{figure}
+
+According to de Broglie, not only electrons but all material particles possess wave-like characteristics: $\text{He}, \text{H}_2, n, \text{C}_{60}$.
+
+The wave nature of matter is directly related to the finiteness of $h$. If $h$ were zero, then $\lambda = h/p$ would also vanish.
+
+\Note{
+    Apply $\lambda = h/p$ to the electron orbiting a proton: the wave must come back to itself after one loop, so $2\pi r = n\lambda$, i.e. $rp = n\hbar$. Together with the Coulomb force, this gives the Bohr energy levels of hydrogen, $E_n = - \frac{13.6 \text{ eV}}{n^2}$.
+}
+
+
+%%%%%%%%%%%%%%%%%
+%  Probability  %
+%%%%%%%%%%%%%%%%%
+
+\subsection{Probability}
+
+\subsubsection{Discrete Variables}
+Statistical interpretations --- probability plays a central role!
+
+Imagine a room containing $14$ people. Let $N(j)$ represent the number of people age $j$. \[
+    N(14) = 1, \quad N(15) = 1, \quad N(16) = 3, \quad N(22) = 2, \quad N(24) = 2, \quad N(25) = 5
+\]
+Total number of people in the room $\displaystyle = N = \sum_{j=0}^{\infty} N(j) = 14$
+
+\begin{enumerate}
+    \item Probability of having a certain age:
+        \begin{equation}
+            P(j) = \frac{N(j)}{N} \qquad \left[ 0 \leq P(j) \leq 1 \right]
+            \label{eq:probability_discrete}
+        \end{equation}
+        e.g. $P(14) = \frac{1}{14}$, $P(16) = \frac{3}{14}$
+    \item What is the most probable age? \\
+        The most probable $j$ is for which $P(j)$ is maximum: $j = 25$ with $P(25) = \frac{5}{14}$
+    \item What is the median age? \\
+        The median is that value of $j$ such that the prob of getting a larger result is the same as the probability of getting a smaller result. \\
+        Median $j = 23$; 7 people are younger than 23, and 7 are older.
+    \item What is the average (or mean) age? \[
+            \langle j \rangle = \dfrac{\sum_{j=0}^{\infty} j \cdot N(j)}{N} = \frac{(14) + (15) + 3(16) + 2(22) + 2(24) + 5(25)}{14} = \frac{294}{14} = 21
+        \]
+        Connecting to probability,
+        \begin{equation}
+            \langle j \rangle = \sum_{j=0}^{\infty} j \cdot P(j) 
+            \label{eq:expectation_j}
+        \end{equation}
+        This is the expectation value in Q.M.
+    \item What is the average of $j^2$?
+        \begin{equation}
+            \langle j^2 \rangle = \sum_{j=0}^{\infty} j^2 \cdot P(j)
+            \label{eq:expectation_j2}
+        \end{equation}
+        For the room, $\langle j^2 \rangle = \frac{(14)^2 + (15)^2 + 3(16)^2 + 2(22)^2 + 2(24)^2 + 5(25)^2}{14} = \frac{6434}{14} \approx 459.6$. Note $\langle j^2 \rangle \neq \langle j \rangle^2 = 441$.
+
+        In general,
+        \begin{equation}
+            \boxed{ \langle f(j) \rangle = \sum_{j=0}^{\infty} f(j) \cdot P(j) }
+            \label{eq:expectation_fj}
+        \end{equation}
+        Introduce standard deviation $\sigma$, a measure of spread about $\langle j \rangle$ \[
+            \sigma^2 = \langle \lvert j - \langle j \rangle \rvert^2 \rangle = \langle (\Delta j)^2 \rangle
+        \]
+        \begin{align*}
+            \sigma^2 &= \sum (\Delta j)^2 \cdot P(j) = \sum (j - \langle j \rangle)^2 P(j) \\
+                     &= \sum \left( j^2 - 2 j \langle j \rangle + \langle j \rangle^2 \right) P(j) \\
+                     &= \langle j^2 \rangle - 2 \langle j \rangle \langle j \rangle + \langle j \rangle^2 \qquad \text{(since $\sum j P(j) = \langle j \rangle$, $\sum P(j) = 1$)} \\
+                     &= \langle j^2 \rangle - \langle j \rangle^2
+        \end{align*}
+        Standard deviation:
+        \begin{equation}
+            \sigma = \sqrt{ \langle j^2 \rangle - \langle j \rangle^2 }
+            \label{eq:standard_deviation}
+        \end{equation}
+        For the room, $\sigma = \sqrt{459.6 - 441} \approx 4.3$.
+\end{enumerate}
+
+
+\subsubsection{Continuous Variables}
+
+Instead of a discrete variable $j$, generalize to continuous distributions.
+
+Let's assume we are trying to measure the position in $x$ of a particle. Probability that a position measurement lies between $x$ and $x + \dd{x}$ is
+\begin{equation}
+    \rho(x) \dd{x}
+    \label{eq:prob_density}
+\end{equation}
+where $\rho(x)$ is the probability density.
+
+Some general rules:
+\begin{align}
+    \int_{-\infty}^{+\infty} \rho(x) \dd{x} = 1 \\
+    \langle x \rangle = \int_{-\infty}^{+\infty} x \cdot \rho(x) \dd{x} \\
+    \langle f(x) \rangle = \int_{-\infty}^{+\infty} f(x) \cdot \rho(x) \dd{x} \\
+    \sigma^2 = \langle (\Delta x)^2 \rangle = \langle x^2 \rangle - \langle x \rangle^2
+\end{align}
+
+
+%%%%%%%%%%%%%%%%%%%
+%  Normalization  %
+%%%%%%%%%%%%%%%%%%%
+
+\subsection{Normalization}
+
+\begin{equation}
+    \boxed{ \int_{-\infty}^{+\infty} \lvert \Psi(x,t) \rvert^2 \dd{x} = 1 }
+    \label{eq:normalization}
+\end{equation}
+where $\lvert \Psi \rvert^2$ is the probability density. Without this, the statistical interpretation would be nonsense.
+
+A $\Psi(x,t)$ satisfying \ref{eq:normalization} is said to be normalized.
+
+Can we always normalize? Note that the Schrodinger equation is linear in $\Psi$:
+\begin{equation}
+    i \hbar \pdv{\Psi}{t} = - \frac{\hbar^2}{2m} \pdv[2]{\Psi}{x} + V\Psi 
+    \label{eq:schrodinger_linear}
+\end{equation}
+
+If $\Psi(x,t)$ is a solution, so is $A\Psi(x,t)$, where $A$ is any (complex) constant (linear theory). So pick $A$ such that \ref{eq:normalization} is satisfied.
+
+For some solutions, \ref{eq:normalization} cannot be satisfied; no factor $A$ is going to make the integral $1$. The same is true for the trivial solution $\Psi = 0$.
+
+Non-normalized solutions cannot represent particles, and must be rejected.
+
+Physically realizable states correspond to the square-integrable solutions to the Schrodinger equation. That is, \[
+    \Psi(x,t) \to 0 \quad \text{as} \quad x \to \pm \infty
+\]
+e.g. a plane wave $e^{i(kx - \omega t)}$ is not normalizable, since $\int \lvert e^{i(kx - \omega t)} \rvert^2 \dd{x} = \int \dd{x} = \infty$. Still useful as an approximation and as a building block for real wave functions (see \cref{sec:free_particle}).
+
+Suppose $\Psi(x, t=0)$ is normalized, but how do I know it stays normalized as $\Psi$ evolves in time? Schrodinger equation automatically preserves the normalization of the $\Psi$. Without this the Schrodinger equation would be incompatible with the statistical interpretation and the whole thing would fail.
+
+\textbf{Proof:} \\
+\begin{align*}
+    P(x,t) &= \Psi^*(x,t) \Psi(x,t) \\
+    \pdv{}{t} P(x,t) &= \pdv{\Psi^*}{t} \Psi + \Psi^{*} \pdv{\Psi}{t}
+\end{align*}
+The Schrodinger equation gives
+\begin{equation}
+    i \hbar \pdv{\Psi}{t} = - \frac{\hbar^2}{2m} \pdv[2]{\Psi}{x} + V \Psi
+    \implies
+    \pdv{\Psi}{t} = \frac{1}{i\hbar} \left( - \frac{\hbar^2}{2m} \pdv[2]{\Psi}{x} + V \Psi \right)
+    \label{eq:schrodinger_time_der}
+\end{equation}
+Complex conjugate
+\begin{equation}
+    - i \hbar \pdv{\Psi^*}{t} = - \frac{\hbar^2}{2m} \pdv[2]{\Psi^*}{x} + V \Psi^*
+    \implies
+    \pdv{\Psi^*}{t} = \frac{1}{i\hbar} \left( \frac{\hbar^2}{2m} \pdv[2]{\Psi^*}{x} - V \Psi^* \right)
+    \label{eq:schrodinger_time_der_conj}
+\end{equation}
+Substituting both into $\pdv{P}{t}$, the $V$ terms cancel:
+\[
+    \pdv{}{t} P(x,t) = \frac{1}{i\hbar} \left( \frac{\hbar^2}{2m} \pdv[2]{\Psi^{*}}{x} \Psi - \frac{\hbar^2}{2m} \Psi^{*} \pdv[2]{\Psi}{x} \right)
+\]
+The bracket is a total derivative, $\pdv[2]{\Psi^{*}}{x} \Psi - \Psi^{*} \pdv[2]{\Psi}{x} = \pdv{}{x} \left( \pdv{\Psi^{*}}{x} \Psi - \Psi^{*} \pdv{\Psi}{x} \right)$, so
+\begin{equation}
+    \pdv{}{t} P(x,t) = - \pdv{}{x} \left[ \frac{\hbar}{2im} \left( \Psi^{*} \pdv{\Psi}{x} - \pdv{\Psi^{*}}{x} \Psi \right) \right]
+    \label{eq:probability_current}
+\end{equation}
+The expression inside the $[\;\;]$ of Equation~\ref{eq:probability_current} is called the probability current, \[
+    J(x,t) \equiv \frac{\hbar}{2im} \left( \Psi^{*} \pdv{\Psi}{x} - \pdv{\Psi^{*}}{x} \Psi \right)
+\]
+
+Looking for time dependence of normalization:
+\begin{align*}
+    \dv{}{t} \int_{-\infty}^{\infty} P(x,t) \dd{x} &= \int_{-\infty}^{\infty} \pdv{}{t} P(x,t) \dd{x} = \int_{-\infty}^{\infty} \pdv{}{t} \lvert \Psi(x,t) \rvert^2 \dd{x} \\
+    \dv{}{t} \int_{-\infty}^{\infty} \lvert \Psi(x,t) \rvert^2 \dd{x} &= - \int_{-\infty}^{\infty} \dd{x} \cdot \pdv{}{x} \left[ \frac{\hbar}{2im} \left( \Psi^{*} \pdv{\Psi}{x} - \pdv{\Psi^{*}}{x}\Psi \right) \right] \\
+                                                                      &= \frac{i\hbar}{2m} \left( \Psi^{*}\pdv{\Psi}{x} - \pdv{\Psi^{*}}{x}\Psi \right) \Bigr|_{-\infty}^{\infty} \\
+    \dv{}{t} \int_{-\infty}^{\infty} \lvert \Psi(x,t) \rvert^2 \dd{x} &= 0
+\end{align*}
+Since $\Psi(x,t) \to 0$ at $x \to \pm \infty$
+
+If $\Psi$ is normalized at $t=0$, it stays normalized for all times.
+
+Look at Equation~\ref{eq:probability_current} again. Writing $\rho \equiv P = \lvert \Psi \rvert^2$, it reads \[
+    \pdv{\rho(x,t)}{t} + \pdv{J(x,t)}{x} = 0
+\]
+Generalize to three dimensions: \[
+    \pdv{\rho(\vec{r},t)}{t} + \vec{\nabla} \cdot J(\vec{r},t) = 0
+\]
+Conservation of probability! Analogous to charge conservation in electrodynamics.
+
+
+%%%%%%%%%%%%%%
+%  Momentum  %
+%%%%%%%%%%%%%%
+
+\subsection{Momentum}
+
+For a particle in state $\Psi$, the expectation value of $x$ is, \[
+    \langle x \rangle = \int_{-\infty}^{\infty} x \lvert \Psi(x,t) \rvert^2 \dd{x} = \int_{-\infty}^{\infty} \Psi^{*}(x,t) \cdot \hat{x} \cdot \Psi(x,t) \dd{x}
+\]
+$\langle x \rangle$ is the average of measurements performed on an ensemble of particles in state $\Psi$.
+
+Now consider momentum. Classically $\displaystyle p = mv = m \dv{x}{t}$; postulate the same relation for expectation values (Ehrenfest's theorem, proved in Ch.~3):
+\begin{align*}
+    \langle p \rangle &= m \dv{\langle x \rangle}{t} \\
+                      &= m \dv{}{t} \int_{-\infty}^{\infty} x \cdot \Psi^{*}(x,t) \cdot \Psi(x,t) \dd{x} \\
+                      &= m \int_{-\infty}^{\infty} \left( \pdv{\Psi^{*}(x,t)}{t} \cdot x \cdot \Psi + \Psi^{*} \cdot x \cdot \pdv{\Psi(x,t)}{t} \right) \dd{x}
+\end{align*}
+
+\Note{
+    All change in $x$ with time is being determined by the change in $\Psi(x,t)$, there is no $\dv{x}{t}$ term. This is how Schrodinger's equation works!
+}
+
+Use the Schrodinger's Equation and its complex conjugate \cref{eq:schrodinger_time_der,eq:schrodinger_time_der_conj} for $\displaystyle \pdv{\Psi}{t}$ and $\displaystyle \pdv{\Psi^{*}}{t}$. The $V\Psi$ terms cancel, and this gives: 
+\begin{equation}
+    \langle p \rangle = - \frac{i\hbar}{2} \int_{-\infty}^{\infty} \left[ \pdv[2]{\Psi^{*}}{x} x \Psi - \Psi^{*} x \pdv[2]{\Psi}{x} \right] \dd{x}
+    \label{eq:momentum_expectation}
+\end{equation}
+
+Since we are dealing with square-integrable functions, the integral of all derivatives vanishes. To this end, we write
+\begin{align*}
+    \pdv[2]{\Psi^{*}}{x} x \Psi &= \pdv{}{x} \left[ \pdv{\Psi^{*}}{x} x \Psi \right] - \pdv{\Psi^{*}}{x} \Psi - \pdv{\Psi^{*}}{x} x \pdv{\Psi}{x} \\
+                                            &= \pdv{}{x} \left[ \pdv{\Psi^{*}}{x} x \Psi \right] - \pdv{}{x} \left( \Psi^{*} \Psi \right) + \Psi^{*} \pdv{\Psi}{x} \\
+                                            &\quad - \pdv{}{x} \left[ \Psi^{*} x \pdv{\Psi}{x} \right] + \Psi^{*} \pdv{\Psi}{x} + \Psi^{*} x \pdv[2]{\Psi}{x}
+\end{align*}
+So the integrand becomes \[
+    \left[ \pdv[2]{\Psi^{*}}{x} x \Psi - \Psi^{*} x \pdv[2]{\Psi}{x} \right] = \pdv{}{x} \left[ \pdv{\Psi^{*}}{x} x \Psi - \Psi^{*} x \pdv{\Psi}{x} - \Psi^{*}\Psi \right] + 2 \Psi^{*} \pdv{\Psi}{x}
+\]
+The integral of derivatives vanishes, giving us \[
+    \langle p \rangle = - \frac{i\hbar}{2} \cdot 2 \int_{-\infty}^{\infty} \Psi^{*} \pdv{\Psi}{x} \dd{x} = \int_{-\infty}^{\infty} \Psi^{*}(x,t) \left( -i\hbar \pdv{}{x} \right) \Psi(x,t) \dd{x}
+\]
+
+Can write the \textbf{sandwich integrals}:
+\begin{align}
+    \langle x \rangle &= \int \Psi^{*} \left( \hat{x} \right) \Psi \dd{x} \\
+    \langle p \rangle &= \int \Psi^{*} \left( \hat{p} \right) \Psi \dd{x}
+\end{align}
+where,
+\[
+    \hat{x} = x , \qquad \hat{p} = -i\hbar \pdv{}{x} = \frac{\hbar}{i} \pdv{}{x}
+\]
+We say that the \textbf{operator} $x$ ``represents'' position and the operator $-i\hbar \pdv{}{x}$ ``represents'' momentum; to calculate expectation values, we ``sandwich'' the appropriate operator between $\Psi^{*}$ and $\Psi$, and integrate.
+
+All classical dynamical variables can be converted to Q.M. operators by replacing every $p$ by $\displaystyle \frac{\hbar}{i} \pdv{}{x}$. \[
+    \langle Q(x,p) \rangle = \int_{-\infty}^{\infty} \Psi^{*} \cdot \hat{Q} \left( x, \frac{\hbar}{i} \pdv{}{x} \right) \Psi \dd{x}
+\]
+
+\Example{Kinetic Energy}{
+    Classical expression, $\displaystyle T = \frac{p^2}{2m}$
+    \[
+        \hat{T} = - \frac{\hbar^2}{2m} \pdv[2]{}{x} = \frac{1}{2m} \left( \frac{\hbar}{i} \pdv{}{x} \right)^2
+    \]
+    \[
+        \langle T \rangle = \int_{-\infty}^{\infty} \Psi^{*} \cdot \hat{T} \cdot \Psi \dd{x} = - \frac{\hbar^2}{2m} \int_{-\infty}^{\infty} \Psi^{*} \pdv[2]{\Psi}{x} \dd{x}
+    \]
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  The Uncertainty Principle  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{The Uncertainty Principle}
+
+The de Broglie formula:
+\begin{equation}
+    p = \frac{h}{\lambda} = \frac{2\pi\hbar}{\lambda}
+    \label{eq:de_broglie}
+\end{equation}
+
+The $\lambda$ of $\Psi$ is related to the $p$ of the particle by the above formula!
+
+\begin{figure}[htpb]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines = middle,
+            xlabel = $x$, ylabel = {$\Psi(x,t)$},
+            ymin = -1.5, ymax = 1.5,
+            xmin = -0.5, xmax = 10,
+            ytick = \empty, xtick = \empty,
+            ]
+            \addplot[blue, thick, domain=0:9.5, samples=200] {sin(deg(2*x))};
+            \draw[<->] (axis cs:3.927, 1.25) -- (axis cs:7.069, 1.25) node[midway, above] {$\lambda$};
+        \end{axis}
+    \end{tikzpicture}
+    % Short caption
+    \caption{A single harmonic wave with wavelength $\lambda$. The momentum is well defined, but the position is uncertain.}
+    \label{fig:harmonic_wave}
+\end{figure}
+
+Single harmonic wave: $\lambda$ is well known, so the momentum is well defined. No position information --- $\lvert \Psi(x,t) \rvert^2$ gives you a value somewhere between $-\infty$ and $+\infty$.
+
+\begin{figure}[htpb]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines = middle,
+            xlabel = $x$, ylabel = {$\Psi(x,t)$},
+            ymin = 0, ymax = 1.3,
+            xmin = -0.5, xmax = 10,
+            ytick = \empty,
+            xtick = {5}, xticklabels = {$x_0$},
+            ]
+            \addplot[blue, thick, domain=0:10, samples=200] {exp(-0.7*(x-5)^2)};
+            \draw[<->] (axis cs:4.1, 0.55) -- (axis cs:5.9, 0.55) node[midway, above] {$2\Delta x$};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{A localized wave packet. The position is well defined, but the momentum is uncertain.}
+    \label{fig:localized}
+\end{figure}
+
+Position well known, but no information on $\lambda$, hence momentum. You can't have both: the more precisely the position is determined, the less precisely the momentum is, and vice versa. Quantitatively (proved in Ch.~3),
+\begin{equation}
+    \boxed{ \Delta x \Delta p \geq \frac{\hbar}{2} \qquad \text{or} \qquad \sigma_x \sigma_p \geq \frac{\hbar}{2} }
+    \label{eq:uncertainty_principle}
+\end{equation}
+
+\Example{Position Measurement by Enclosing a Particle in a Box}{
+    Try to determine the position of a particle exactly by enclosing it in a box of side $\ell$. \[
+        \Delta x = \ell , \qquad \Delta p \sim \frac{\hbar}{\ell}
+    \]
+    It then follows for the kinetic energy, \[
+        E_{\text{kin}} = \frac{\Delta p^2}{2m} \sim \frac{\hbar^2}{2m\ell^2} , \qquad \text{zero-point energy!}
+    \]
+    As $\ell = \Delta x \to 0$, the kinetic energy and momentum will grow according to the uncertainty principle.
+
+    Let us check this for a typical nucleus. \[
+        \Delta x = r_n \sim 10^{-12} \, \text{cm} = 10^{-14} \, \text{m} , \qquad \text{nuclear radius}
+    \] \[
+        \Delta p \approx \frac{\hbar}{\Delta x} , \qquad \Delta E = \frac{(\Delta p)^2}{2m_n} \approx \frac{\hbar^2}{2m_n} \cdot \frac{1}{(\Delta x)^2}
+    \]
+    With $m_n c^2 \sim 938$ MeV and $\hbar c \sim 197 \times 10^{-13}$ cm$\cdot$MeV, \[
+        \Delta E \approx \frac{\hbar^2 c^2}{2 m_n c^2} \cdot \frac{1}{(\Delta x)^2} \approx 0.2 \, \text{MeV}
+    \]
+    Nucleons confined inside a nucleus must carry kinetic energies of order MeV, about $10^6$ times atomic (eV) energies. This is why nuclear processes release MeV-scale energies.
+}

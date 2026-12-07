@@ -1,0 +1,555 @@
+\section{Bound States}
+
+\subsection{Introduction}
+
+Bound states provide crucial insights into particle interactions. The analysis is simplest when constituents travel at speeds much less than $c$, allowing nonrelativistic quantum mechanics. This applies to:
+\begin{itemize}
+    \item Hydrogen (e$^-$p$^+$)
+    \item Positronium (e$^-$e$^+$)
+    \item Heavy-quark systems: charmonium (c$\bar{c}$), bottomonium (b$\bar{b}$)
+\end{itemize}
+
+Light-quark mesons and baryons (u, d, s) are relativistic and much harder to analyze.
+
+\paragraph{Relativistic vs Nonrelativistic Criterion}
+
+If binding energy $\ll$ rest energies of constituents, the system is nonrelativistic.
+
+Examples:
+\begin{itemize}
+    \item Hydrogen: Binding energy = 13.6 eV, electron rest energy = 511 keV $\rightarrow$ Nonrelativistic
+    \item Light-quark hadrons: Binding $\sim$ 100s of MeV $\approx$ quark effective masses $\rightarrow$ Relativistic
+    \item Heavy-quark hadrons: Binding $\ll$ m$_c$, m$_b$ $\rightarrow$ Nonrelativistic
+\end{itemize}
+
+\subsection{The Schrödinger Equation}
+
+The time-independent Schrödinger equation for a particle of mass $m$ in potential $V(\mathbf{r})$ is:
+\begin{equation}
+    \left[-\frac{\hbar^2}{2m}\nabla^2 + V(\mathbf{r})\right]\psi = E\psi
+\end{equation}
+
+For spherically symmetric potentials, in spherical coordinates:
+\begin{equation}
+    \psi(r,\theta,\phi) = \frac{u(r)}{r}Y_l^{m_l}(\theta,\phi)
+\end{equation}
+
+The radial equation is:
+\begin{equation}
+    -\frac{\hbar^2}{2m}\frac{d^2u}{dr^2} + \left[V(r) + \frac{\hbar^2 l(l+1)}{2mr^2}\right]u = Eu
+\end{equation}
+
+where the term $\frac{\hbar^2 l(l+1)}{2mr^2}$ is the \textbf{centrifugal barrier}.
+
+\subsection{Hydrogen}
+
+\subsubsection{Bohr Energy Levels}
+
+For the Coulomb potential $V(r) = -e^2/r$ (Gaussian units), the allowed energies are:
+\begin{equation}
+    E_n = -\frac{me^4}{2\hbar^2 n^2} = -\frac{\alpha^2 mc^2}{2n^2} = -\frac{13.6\,\text{eV}}{n^2}
+\end{equation}
+where $n = 1, 2, 3, \ldots$ is the principal quantum number, and
+\begin{equation}
+    \alpha = \frac{e^2}{\hbar c} = \frac{1}{137.036}
+\end{equation}
+is the \textbf{fine structure constant}.
+
+The Bohr radius is:
+\begin{equation}
+    a = \frac{\hbar^2}{me^2} = 0.529 \times 10^{-8}\,\text{cm}
+\end{equation}
+
+\paragraph{Quantum Numbers}
+
+The wave function is labeled by three quantum numbers:
+\begin{itemize}
+    \item $n$ (principal): any positive integer; determines energy
+    \item $l$ (orbital angular momentum): integers from 0 to $n-1$
+    \item $m_l$ (z-component of angular momentum): integers from $-l$ to $+l$
+\end{itemize}
+
+Degeneracy of the $n$th level: $n^2$
+
+\paragraph{Rydberg Formula}
+
+The wavelength of light emitted in a transition $n_i \rightarrow n_f$ is:
+\begin{equation}
+    \frac{1}{\lambda} = R\left(\frac{1}{n_f^2} - \frac{1}{n_i^2}\right)
+\end{equation}
+where the Rydberg constant is:
+\begin{equation}
+    R = \frac{me^4}{4\pi\hbar^3 c} = 1.09737 \times 10^5\,\text{cm}^{-1}
+\end{equation}
+
+\subsubsection{Fine Structure}
+
+Small corrections to the Bohr levels arise from:
+\begin{enumerate}
+    \item \textbf{Relativistic correction}: $-p^4/8m^3c^2$
+    \item \textbf{Spin-orbit coupling}: Interaction between electron spin and magnetic field from orbiting proton
+\end{enumerate}
+
+The fine structure shift is:
+\begin{equation}
+    \Delta E_{\text{FS}} = \frac{\alpha^4 mc^2}{2n^4}\left[\frac{1}{j+\frac{1}{2}} - \frac{3}{4n}\right]
+\end{equation}
+where $j = l \pm \frac{1}{2}$ is the total angular momentum (orbital plus spin).
+
+Fine structure is smaller than Bohr energies by a factor $\alpha^2 \approx 10^{-4}$.
+
+The $n$th Bohr level splits into $n$ sublevels characterized by $j = \frac{1}{2}, \frac{3}{2}, \ldots, n-\frac{1}{2}$.
+
+\subsubsection{Lamb Shift}
+
+A radiative correction from QED lifts the degeneracy between states with the same $n$ and $j$ but different $l$. For $l = 0$:
+\begin{equation}
+    \Delta E_{\text{Lamb}} = \frac{\alpha^5 mc^2}{4\pi}\frac{k(n,0)}{n^3}
+\end{equation}
+where $k(n,0)$ ranges from 12.7 (for $n=1$) to 13.2 (for $n \rightarrow \infty$).
+
+For $l \neq 0$, the Lamb shift is much smaller. This effect separates 2S$_{1/2}$ and 2P$_{1/2}$ levels.
+
+\subsubsection{Hyperfine Splitting}
+
+Due to interaction with nuclear spin (proton spin). The energy shift is:
+\begin{equation}
+    \Delta E_{\text{HF}} = \frac{\alpha^4 mc^2}{2n^3}\frac{m}{m_p}\gamma_p\left[\frac{1}{f+\frac{1}{2}} - \frac{3}{4n}\right], \quad \text{for } l \neq 0
+\end{equation}
+where $f = j \pm \frac{1}{2}$ is the total angular momentum (including proton spin), and $\gamma_p = 2.7928$.
+
+For $l = 0$, the formula simplifies. Hyperfine splitting is about 1000 times smaller than fine structure due to the mass ratio $m/m_p$.
+
+\paragraph{21-cm Line}
+
+In the ground state ($n=1$, $l=0$), the energy gap between singlet and triplet spin states is:
+\begin{equation}
+    \Delta E = \frac{8}{3}\frac{\alpha^4 mc^2}{n^3}\frac{m}{m_p}\gamma_p
+\end{equation}
+
+This corresponds to a photon wavelength of:
+\begin{equation}
+    \lambda = 21.1\,\text{cm}
+\end{equation}
+This is the famous 21-cm line used in radio astronomy to map hydrogen in the universe.
+
+\subsection{Positronium}
+
+Positronium (e$^+$e$^-$) is the antimatter analog of hydrogen. Key differences:
+\begin{itemize}
+    \item Both particles have equal mass $\rightarrow$ Use reduced mass $m_{\text{red}} = m/2$
+    \item Bohr radius doubled: $a_{\text{pos}} = 2a = 1.06 \times 10^{-8}$ cm
+    \item Hyperfine splitting comparable to fine structure (no mass suppression)
+    \item Can annihilate into photons
+\end{itemize}
+
+\subsubsection{Energy Levels}
+
+Unperturbed energies (substitute $m \rightarrow m/2$ in Bohr formula):
+\begin{equation}
+    E_n = -\frac{\alpha^2 mc^2}{4n^2} = -\frac{6.8\,\text{eV}}{n^2}
+\end{equation}
+
+\subsubsection{Fine Structure}
+
+For positronium:
+\begin{equation}
+    E_{\text{FS}}^{\text{pos}} = \frac{\alpha^4 mc^2}{2n^3}\left[\frac{1}{32n} - \frac{1}{j+\frac{1}{2}}\left(1 + \frac{1}{2l+1}\right)\right]
+\end{equation}
+
+For the triplet spin states ($s=1$, $l=0$):
+\begin{equation}
+    \epsilon = \begin{cases}
+        -\frac{3l+4}{(l+1)(2l+3)} & \text{for } j = l+1 \\
+        \frac{1}{l(l+1)} & \text{for } j = l \\
+        \frac{3l-1}{l(2l-1)} & \text{for } j = l-1
+    \end{cases}
+\end{equation}
+
+\subsubsection{Pair Annihilation}
+
+A unique feature of positronium: e$^+$ and e$^-$ can annihilate. For $l=0$ states, the annihilation energy shift is:
+\begin{equation}
+    \Delta E_{\text{ann}} = \frac{\alpha^4 mc^2}{4n^3} \quad (l=0, s=1)
+\end{equation}
+
+This is the same order as fine structure.
+
+\paragraph{Charge Conjugation Selection Rule}
+
+For positronium in state $(l, s)$ decaying to $n$ photons:
+\begin{equation}
+    C = (-1)^{l+s} = (-1)^n
+\end{equation}
+
+Thus:
+\begin{itemize}
+    \item Singlet ($s=0$): decays to even number of photons (typically 2)
+    \item Triplet ($s=1$): decays to odd number of photons (typically 3)
+\end{itemize}
+
+Ground state lifetime (for singlet):
+\begin{equation}
+    \tau = \frac{2}{\alpha^5 mc^2} = 1.25 \times 10^{-10}\,\text{s}
+\end{equation}
+
+\subsection{Quarkonium}
+
+Heavy-quark mesons (c$\bar{c}$, b$\bar{b}$) can be analyzed using the Schrödinger equation, similar to positronium.
+
+\subsubsection{Potential}
+
+QCD suggests a linear-plus-Coulomb potential:
+\begin{equation}
+    V(r) = -\frac{4\alpha_s \hbar c}{3r} + F_0 r
+\end{equation}
+
+where:
+\begin{itemize}
+    \item $\alpha_s$ is the strong coupling constant
+    \item $\frac{4}{3}$ is a color factor
+    \item $F_0 \approx 900\,\text{MeV}\,\text{fm}^{-1} \approx 16$ tons (!!) is the string tension
+\end{itemize}
+
+The short-distance behavior ($\sim 1/r$) comes from one-gluon exchange. The long-distance linear term ($\sim r$) ensures confinement.
+
+Energy levels must be calculated numerically. The force between quarks is at least 16 tons, regardless of separation - explaining why free quarks are never observed.
+
+\subsubsection{Charmonium (c$\bar{c}$)}
+
+The J/$\psi$ meson (discovered 1974) was identified as the 1$^3$S$_1$ state of charmonium.
+
+\paragraph{Spectroscopic Notation}
+
+Charmonium states are labeled $n^{2s+1}L_J$ where:
+\begin{itemize}
+    \item $n$ is the principal quantum number
+    \item $s$ is the total spin (0 for singlet, 1 for triplet)
+    \item $L$ is orbital angular momentum (S, P, D, F, ... for $l = 0, 1, 2, 3, ...$)
+    \item $J$ is the total angular momentum
+\end{itemize}
+
+\paragraph{Nomenclature}
+
+\begin{itemize}
+    \item Singlet S states (spin 0): $\eta_c$'s
+    \item Triplet S states (spin 1): $\psi$'s (or J/$\psi$)
+    \item Triplet P states: $\chi_{c0}$, $\chi_{c1}$, $\chi_{c2}$
+\end{itemize}
+
+Mass is listed parenthetically: $\psi(3097)$, $\psi'(3686)$, etc.
+
+The spectrum is remarkably similar to positronium, despite energy scales differing by $10^{11}$!
+
+\paragraph{OZI Suppression and Quasi-bound States}
+
+Low-lying charmonium states ($n=1, 2$) cannot decay strongly to D mesons (threshold at 2$m_D \approx 3730$ MeV) and are long-lived. For $n \geq 3$, charmonium can decay to D$\bar{\text{D}}$ via OZI-allowed processes and becomes quasi-bound (short-lived).
+
+\subsubsection{Bottomonium (b$\bar{b}$)}
+
+The $\Upsilon$ meson was discovered in 1977 as the 1$^3$S$_1$ state of bottomonium.
+
+Bottomonium has an even richer spectrum than charmonium because the B meson threshold is high enough that $n = 1, 2, 3$ states are all bound.
+
+Level spacings in the $\psi$ and $\Upsilon$ systems are remarkably similar, despite the bottom quark being more than 3 times heavier than charm.
+
+\subsection{Light-Quark Mesons}
+
+For mesons made of u, d, s quarks, we focus on the ground state ($l=0$):
+\begin{itemize}
+    \item Spins antiparallel ($s=0$): Pseudoscalar nonet (parity $P = -1$)
+    \item Spins parallel ($s=1$): Vector nonet (parity $P = -1$)
+\end{itemize}
+
+\subsubsection{Isospin Structure}
+
+Up and down quarks form an isodoublet:
+\begin{equation}
+    \begin{pmatrix} u \\ d \end{pmatrix}, \quad I = \frac{1}{2}
+\end{equation}
+
+Antiquarks also form a doublet:
+\begin{equation}
+    \begin{pmatrix} \bar{d} \\ -\bar{u} \end{pmatrix}, \quad I = \frac{1}{2}
+\end{equation}
+
+Combining two $I = \frac{1}{2}$ systems gives an isotriplet ($I=1$) and isosinglet ($I=0$):
+
+\paragraph{Isotriplet (Pions or $\rho$ mesons)}
+
+\begin{align}
+    |1,1\rangle &= -u\bar{d} \\
+    |1,0\rangle &= \frac{1}{\sqrt{2}}(u\bar{u} - d\bar{d}) \\
+    |1,-1\rangle &= d\bar{u}
+\end{align}
+
+Thus: $\pi^0 = \frac{1}{\sqrt{2}}(u\bar{u} - d\bar{d})$
+
+\paragraph{Isosinglet}
+
+\begin{equation}
+    |0,0\rangle = \frac{1}{\sqrt{2}}(u\bar{u} + d\bar{d})
+\end{equation}
+
+\paragraph{Strange Mesons}
+
+\begin{align}
+    K^+ &= u\bar{s}, \quad K^0 = d\bar{s} \\
+    K^- &= s\bar{u}, \quad \bar{K}^0 = s\bar{d}
+\end{align}
+
+\subsubsection{Mixing of Neutral States}
+
+For the two $I=0$ states (isosinglet and s$\bar{s}$):
+
+\textbf{Pseudoscalar mesons:}
+\begin{align}
+    \eta &= \frac{1}{\sqrt{6}}(u\bar{u} + d\bar{d} - 2s\bar{s}) \\
+    \eta' &= \frac{1}{\sqrt{3}}(u\bar{u} + d\bar{d} + s\bar{s})
+\end{align}
+
+\textbf{Vector mesons:}
+\begin{align}
+    \omega &= \frac{1}{\sqrt{2}}(u\bar{u} + d\bar{d}) \\
+    \phi &= s\bar{s}
+\end{align}
+
+The $\eta'$ is an SU(3) singlet, while $\eta$ belongs to the octet. The $\omega$ and $\phi$ are "maximally mixed."
+
+\subsubsection{Mass Formula}
+
+Meson masses are determined by:
+\begin{equation}
+    M = m_1 + m_2 + A\frac{\mathbf{S}_1 \cdot \mathbf{S}_2}{m_1 m_2}
+\end{equation}
+
+where $A$ is a constant (hyperfine coupling). Using:
+\begin{equation}
+    \mathbf{S}_1 \cdot \mathbf{S}_2 = \frac{1}{2}(s^2 - s_1^2 - s_2^2) = \begin{cases}
+        +\frac{1}{4}\hbar^2 & \text{for } s=1 \text{ (vector)} \\
+        -\frac{3}{4}\hbar^2 & \text{for } s=0 \text{ (pseudoscalar)}
+    \end{cases}
+\end{equation}
+
+With constituent masses $m_u = m_d = 308$ MeV/c$^2$, $m_s = 483$ MeV/c$^2$, and $A = (2m_u/\hbar)^2 159$ MeV/c$^2$, one obtains excellent agreement with observed meson masses.
+
+\subsection{Baryons}
+
+\subsubsection{Wave Function Structure}
+
+Baryon wave function has four components:
+\begin{equation}
+    \psi = \psi(\text{space})\psi(\text{spin})\psi(\text{flavor})\psi(\text{color})
+\end{equation}
+
+\textbf{Pauli principle:} Since quarks are fermions, the total wave function must be antisymmetric under interchange of any two quarks.
+
+For the ground state ($l = l' = 0$):
+\begin{itemize}
+    \item $\psi(\text{space})$: symmetric
+    \item $\psi(\text{color})$: antisymmetric (always a color singlet)
+    \item $\psi(\text{spin}) \times \psi(\text{flavor})$: must be symmetric
+\end{itemize}
+
+\paragraph{Color Wave Function}
+
+All baryons are color singlets:
+\begin{equation}
+    \psi(\text{color}) = \frac{1}{\sqrt{6}}(\text{rgb} - \text{rbg} + \text{gbr} - \text{grb} + \text{brg} - \text{bgr})
+\end{equation}
+
+This is completely antisymmetric.
+
+\subsubsection{Spin States}
+
+Three spin-$\frac{1}{2}$ quarks combine to give:
+\begin{itemize}
+    \item Spin-$\frac{3}{2}$ (symmetric, 4 states)
+    \item Spin-$\frac{1}{2}$ (mixed symmetry, 2 doublets)
+\end{itemize}
+
+In group theory: $2 \otimes 2 \otimes 2 = 4 \oplus 2 \oplus 2$
+
+\paragraph{Spin-$\frac{3}{2}$ (Completely Symmetric)}
+
+\begin{align}
+    |\tfrac{3}{2},\tfrac{3}{2}\rangle &= \uparrow\uparrow\uparrow \\
+    |\tfrac{3}{2},\tfrac{1}{2}\rangle &= \frac{1}{\sqrt{3}}(\uparrow\uparrow\downarrow + \uparrow\downarrow\uparrow + \downarrow\uparrow\uparrow) \\
+    |\tfrac{3}{2},-\tfrac{1}{2}\rangle &= \frac{1}{\sqrt{3}}(\downarrow\downarrow\uparrow + \downarrow\uparrow\downarrow + \uparrow\downarrow\downarrow) \\
+    |\tfrac{3}{2},-\tfrac{3}{2}\rangle &= \downarrow\downarrow\downarrow
+\end{align}
+
+\paragraph{Spin-$\frac{1}{2}$ (Mixed Symmetry)}
+
+There are two doublets, antisymmetric in particles (1,2) or (2,3):
+\begin{align}
+    |\tfrac{1}{2},\tfrac{1}{2}\rangle_{12} &= \frac{1}{\sqrt{2}}(\uparrow\downarrow - \downarrow\uparrow)\uparrow \\
+    |\tfrac{1}{2},-\tfrac{1}{2}\rangle_{12} &= \frac{1}{\sqrt{2}}(\uparrow\downarrow - \downarrow\uparrow)\downarrow
+\end{align}
+
+Similarly for $\psi_{23}$ and $\psi_{13}$.
+
+\subsubsection{Flavor States}
+
+Three light quarks (u, d, s) combine to form:
+\begin{itemize}
+    \item Decuplet: 10 states (completely symmetric)
+    \item Two octets: $8+8$ states (mixed symmetry)
+    \item Singlet: 1 state (completely antisymmetric)
+\end{itemize}
+
+In group theory: $3 \otimes 3 \otimes 3 = 10 \oplus 8 \oplus 8 \oplus 1$
+
+\paragraph{Baryon Decuplet}
+
+Symmetric spin ($j = \frac{3}{2}$) goes with symmetric flavor:
+\begin{equation}
+    \psi(\text{decuplet}) = \psi_s(\text{spin})\psi_s(\text{flavor})
+\end{equation}
+
+Examples: $\Delta^{++}$ (uuu), $\Delta^+$ (uud + permutations), $\Omega^-$ (sss)
+
+\paragraph{Baryon Octet}
+
+Spin-$\frac{1}{2}$ (mixed) combines with mixed flavor to form a symmetric product:
+\begin{equation}
+    \psi(\text{octet}) = \frac{\sqrt{2}}{3}\left[\psi_{12}(\text{spin})\psi_{12}(\text{flavor}) + \psi_{23}(\text{spin})\psi_{23}(\text{flavor}) + \psi_{13}(\text{spin})\psi_{13}(\text{flavor})\right]
+\end{equation}
+
+Examples: proton (uud), neutron (udd), $\Lambda$ (uds)
+
+\subsubsection{Magnetic Moments}
+
+The magnetic moment of a baryon is the vector sum of quark magnetic moments:
+\begin{equation}
+    \boldsymbol{\mu} = \boldsymbol{\mu}_1 + \boldsymbol{\mu}_2 + \boldsymbol{\mu}_3
+\end{equation}
+
+For a spin-$\frac{1}{2}$ quark of charge $q$ and mass $m$:
+\begin{equation}
+    \mu_q = \frac{q\hbar}{2m_q c}
+\end{equation}
+
+The baryon magnetic moment is:
+\begin{equation}
+    \mu_B = \frac{2}{\hbar}\sum_{i=1}^3 \langle B\uparrow |(\mu_i S_{i,z})|B\uparrow\rangle
+\end{equation}
+
+\paragraph{Example: Proton Magnetic Moment}
+
+Using the wave function from the octet formula and evaluating expectation values:
+\begin{equation}
+    \mu_p = \frac{4}{3}\mu_u - \frac{1}{3}\mu_d
+\end{equation}
+
+With constituent masses $m_u = m_d = 336$ MeV/c$^2$, $m_s = 538$ MeV/c$^2$:
+\begin{equation}
+    \mu_p = 2.79\,\mu_N
+\end{equation}
+(Experimental: 2.793 $\mu_N$, where $\mu_N = e\hbar/2m_p c$ is the nuclear magneton)
+
+Similarly for the neutron:
+\begin{equation}
+    \mu_n = \frac{4}{3}\mu_d - \frac{1}{3}\mu_u = -1.86\,\mu_N
+\end{equation}
+(Experimental: $-1.913$ $\mu_N$)
+
+The ratio $\mu_n/\mu_p \approx -2/3$ is particularly well-predicted and model-independent.
+
+\subsubsection{Baryon Masses}
+
+Mass formula including hyperfine splitting:
+\begin{equation}
+    M = m_1 + m_2 + m_3 + A'\left[\frac{\mathbf{S}_1 \cdot \mathbf{S}_2}{m_1 m_2} + \frac{\mathbf{S}_1 \cdot \mathbf{S}_3}{m_1 m_3} + \frac{\mathbf{S}_2 \cdot \mathbf{S}_3}{m_2 m_3}\right]
+\end{equation}
+
+For equal masses:
+\begin{equation}
+    \mathbf{S}_1 \cdot \mathbf{S}_2 + \mathbf{S}_1 \cdot \mathbf{S}_3 + \mathbf{S}_2 \cdot \mathbf{S}_3 = \frac{\hbar^2}{2}\left[j(j+1) - \frac{9}{4}\right] = \begin{cases}
+        +\frac{3\hbar^2}{4} & j = \frac{3}{2} \text{ (decuplet)} \\
+        -\frac{3\hbar^2}{4} & j = \frac{1}{2} \text{ (octet)}
+    \end{cases}
+\end{equation}
+
+\paragraph{Example Predictions}
+
+Nucleon mass:
+\begin{equation}
+    M_N = 3m_u - \frac{3\hbar^2}{4m_u^2}A'
+\end{equation}
+
+Delta mass:
+\begin{equation}
+    M_\Delta = 3m_u + \frac{3\hbar^2}{4m_u^2}A'
+\end{equation}
+
+Using $m_u = m_d = 363$ MeV/c$^2$, $m_s = 538$ MeV/c$^2$, and $A' = (2m_u/\hbar)^2 50$ MeV/c$^2$, excellent agreement with data is obtained.
+
+\subsection{Key Formulas Summary}
+
+\Note[Important Formulas]{
+\textbf{Hydrogen Bohr Levels:}
+\begin{equation*}
+    E_n = -\frac{\alpha^2 mc^2}{2n^2} = -\frac{13.6\,\text{eV}}{n^2}
+\end{equation*}
+
+\textbf{Fine Structure Constant:}
+\begin{equation*}
+    \alpha = \frac{e^2}{\hbar c} = \frac{1}{137}
+\end{equation*}
+
+\textbf{Positronium Energy:}
+\begin{equation*}
+    E_n^{\text{pos}} = -\frac{\alpha^2 mc^2}{4n^2} = -\frac{6.8\,\text{eV}}{n^2}
+\end{equation*}
+
+\textbf{Quarkonium Potential:}
+\begin{equation*}
+    V(r) = -\frac{4\alpha_s\hbar c}{3r} + F_0 r
+\end{equation*}
+
+\textbf{Meson Mass Formula:}
+\begin{equation*}
+    M = m_1 + m_2 + A\frac{\mathbf{S}_1 \cdot \mathbf{S}_2}{m_1 m_2}
+\end{equation*}
+
+\textbf{Baryon Mass Formula:}
+\begin{equation*}
+    M = \sum m_i + A'\sum_{i<j}\frac{\mathbf{S}_i \cdot \mathbf{S}_j}{m_i m_j}
+\end{equation*}
+
+\textbf{Quark Magnetic Moment:}
+\begin{equation*}
+    \mu_q = \frac{q\hbar}{2m_q c}
+\end{equation*}
+}
+
+\subsection{Practical Tips}
+
+\Note[Problem-Solving Strategy]{
+\textbf{For Hydrogen-like Systems:}
+\begin{enumerate}
+    \item Identify the reduced mass: $m_{\text{red}} = \frac{m_1 m_2}{m_1 + m_2}$
+    \item Use Bohr formula with $m \rightarrow m_{\text{red}}$
+    \item Apply perturbations in order: Bohr $>$ fine structure $>$ Lamb shift $>$ hyperfine
+    \item Remember: Each correction is smaller by a factor of $\alpha^2$ or $m/M$
+\end{enumerate}
+
+\textbf{For Quarkonium:}
+\begin{enumerate}
+    \item Check if system is nonrelativistic (binding $\ll$ quark masses)
+    \item For c$\bar{c}$ and b$\bar{b}$: use Schrödinger equation with linear + Coulomb potential
+    \item For light quarks: use constituent quark model with hyperfine corrections
+    \item Spectroscopic notation: $n^{2s+1}L_J$
+\end{enumerate}
+
+\textbf{For Baryon Wave Functions:}
+\begin{enumerate}
+    \item Remember: Total wave function must be antisymmetric
+    \item Color is always antisymmetric (color singlet)
+    \item Space (ground state) is symmetric
+    \item Therefore: spin $\times$ flavor must be symmetric
+    \item Decuplet: symmetric spin ($j=\frac{3}{2}$) $\times$ symmetric flavor
+    \item Octet: mixed spin ($j=\frac{1}{2}$) $\times$ mixed flavor (properly combined)
+\end{enumerate}
+}

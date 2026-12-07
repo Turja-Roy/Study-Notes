@@ -1,0 +1,1478 @@
+\section{Physics of Transformations}\label{sec:transformations}
+
+\subsection{Galilean Transformations}
+
+An \textbf{inertial frame} is one where Newton's first law holds, and an \textbf{event} is something
+happening at a point $(x,y,z)$ at a time $t$. Different observers assign different numbers to the same
+event; the transformation translates between them. Classically we assume calibrated meter sticks and
+clocks stay the same regardless of motion, i.e.\ lengths and time intervals are absolute.
+
+Take two inertial frames $S$ and $S'$, with $S'$ moving at constant speed $v$ along $+x$ relative to $S$,
+and origins coinciding at $t = t' = 0$ (\cref{fig:gal-trans-1}).
+
+\vspace{0.2cm}
+\begin{minipage}{0.62\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.52]
+        % Draw the first reference frame
+        \draw[->] (0,0) -- (5,0) node[above] {$x$};
+        \draw[->] (0,0) -- (0,4.5) node[above] {$y$};
+        \node[below] at (0,-0.35) {$S(x,y,z,t)$};
+
+        % Draw the second reference frame
+        \draw[->, red] (6.5,0) -- (11.5,0) node[above] {$x'$};
+        \draw[->, red] (6.5,0) -- (6.5,4.5) node[above] {$y'$};
+        \node[below, red] at (6.5,-0.35) {$S'(x',y',z',t')$};
+        \draw[->, red] (7.5,3.8) -- (9.5,3.8) node[midway, above] {$v$};
+
+        % Separation of the origins
+        \draw[<->, gray] (0,-1.9) -- (6.5,-1.9) node[midway, below] {$vt$};
+
+        % Draw a point in space
+        \filldraw[blue] (9,2.2) circle (2.5pt);
+        \node[above right] at (9,2.2) {Event $P$};
+
+        % Draw dashed lines to show the position of the point in either frame
+        \draw[dashed, black] (0,0) -- (9,2.2);
+        \draw[dashed, red] (6.5,0) -- (9,2.2);
+    \end{tikzpicture}
+    \captionof{figure}{Standard configuration: $S'$ slides along $+x$ with speed $v$.}
+    \label{fig:gal-trans-1}
+\end{minipage}
+\hfill
+\begin{minipage}{0.34\textwidth}
+    \begin{equation}\label{eq:galilean}
+    \begin{aligned}
+        x' &= x - vt \\
+        y' &= y \\
+        z' &= z \\
+        t' &= t
+    \end{aligned}
+    \end{equation}
+    Inverting (just send $v \to -v$):
+    \begin{align*}
+        x &= x' + vt' \\
+        y &= y' \\
+        z &= z' \\
+        t &= t'
+    \end{align*}
+\end{minipage}
+
+\vspace{.5cm}
+At $t=t'=0$ the two origins sit on top of each other ($x' = x$), and for later times the origin of $S'$
+has slid a distance $vt$ down the $x$ axis.
+
+\subsubsection*{Absolute Time}
+Take two events $P$ and $Q$. Since $t'=t$ event by event,
+\[
+    \Delta t' = t'_P - t'_Q = t_P - t_Q = \Delta t
+\]
+Time intervals are the same for every inertial observer. There is one universal clock.
+
+\subsubsection*{Absolute Length}
+\begin{minipage}{0.55\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.52]
+        % Draw the first reference frame
+        \draw[->] (0,0) -- (5,0) node[above] {$x$};
+        \draw[->] (0,0) -- (0,4.5) node[above] {$y$};
+        \node[below] at (0,-0.35) {$S(x,y,t)$};
+
+        % Draw the second reference frame
+        \draw[->, red] (6.5,0) -- (11.5,0) node[above] {$x'$};
+        \draw[->, red] (6.5,0) -- (6.5,4.5) node[above] {$y'$};
+        \node[below, red] at (6.5,-0.35) {$S'(x',y',t')$};
+        \draw[->, red] (7.5,3.8) -- (9.5,3.8) node[midway, above] {$v$};
+
+        % Draw a stick parallel to x-axis with ends A and B
+        \draw[very thick, blue] (1.5,2.6) -- (4.5,2.6);
+        \filldraw[blue] (1.5,2.6) circle (2pt); \filldraw[blue] (4.5,2.6) circle (2pt);
+        \node[above] at (1.5,2.6) {$A$}; \node[above] at (4.5,2.6) {$B$};
+
+        % Dashed lines to show the positions of A and B in the both frames
+        \draw[dashed, black] (0,0) -- (1.5,2.6); \draw[dashed, black] (0,0) -- (4.5,2.6);
+        \draw[dashed, red] (6.5,0) -- (1.5,2.6); \draw[dashed, red] (6.5,0) -- (4.5,2.6);
+    \end{tikzpicture}
+    \captionof{figure}{A rod with ends $A$ and $B$, located from both frames.}
+    \label{fig:gal-trans-2}
+\end{minipage}
+\hfill
+\begin{minipage}{0.42\textwidth}
+    \begin{align*}
+        x'_A &= x_A - vt_A \\
+        x'_B &= x_B - vt_B \\
+        \Delta x' &= x'_B - x'_A \\
+                  &= x_B - x_A - v(t_B - t_A) \\
+                  &= \Delta x \qquad \left[ t_A = t_B \right]
+    \end{align*}
+\end{minipage}
+
+\vspace{0.2cm}
+The bracket matters: a length measurement records \emph{both} ends at the same time in the measuring
+frame, $\Delta t = 0$. With that,
+\begin{equation}\label{eq:gal-length}
+    \boxed{ L' = \Delta x' = \Delta x = L }
+\end{equation}
+
+\Example{A moving train car}{
+    A train car has length $L = 20$ m in the ground frame, measured with $\Delta t = 0$. If the
+    train moves at $v = 30$ m/s,
+    \[
+        L' = \Delta x' = \Delta x - v \Delta t = 20 \text{ m}
+    \]
+    Before special relativity this was taken as an exact statement about space and time.
+}
+
+\subsection{Newtonian Relativity}
+
+\begin{enumerate}
+    \item The laws of motion are the same for all inertial observers.
+    \item Galilean transformations:
+        \begin{align*}
+            x' &= x - v_x t \\
+            y' &= y - v_y t \\
+            z' &= z - v_z t \\
+            t' &= t
+        \end{align*}
+        Allow us to transform between inertial reference frames. \textit{For all inertial observers}. \\
+        Unstated assumptions: ``Inertial resistance (mass)'' is the same for all observers, and time
+        is shared by all of them. \\
+\end{enumerate}
+
+\subsubsection{Velocity Transformation}
+Let the particle have velocity $\vec{u}$ in $S$ and $\vec{u\,}'$ in $S'$. Differentiate \cref{eq:galilean}; since $t' = t$,
+$\dv*{}{t'} = \dv*{}{t}$:
+
+\begin{minipage}{0.48\textwidth}
+    \begin{align*}
+        u_x' = \dv{x'}{t'} &= \dv{}{t} (x-vt) \\
+                           &= \dv{x}{t} - \dv{}{t} (vt) \\
+        u_x' &= u_x - v
+    \end{align*}
+\end{minipage}
+\begin{minipage}{0.48\textwidth}
+    \begin{align*}
+        u_y' &= u_y \\
+        u_z' &= u_z
+    \end{align*}
+    \begin{equation}\label{eq:gal-velocity-addition} \boxed{ \vec{u\,}' = \vec{u} - \vec{v} } \end{equation}
+\end{minipage}
+
+\subsubsection{Acceleration and Newton's Laws}
+Since $\vec{v}$ is constant for inertial frames, $\dv*{\vec{v}}{t} = 0$:
+
+\begin{minipage}{0.48\textwidth}
+    \begin{align*}
+        a_x' = \dv{u_x'}{t'} &= \dv{}{t} (u_x - v) = \dv{u_x}{t} = a_x \\
+        a_y' &= a_y \\
+        a_z' &= a_z
+    \end{align*}
+\end{minipage}
+\begin{minipage}{0.48\textwidth}
+    \[ \therefore \quad \vec{a\,}' = \vec{a} \]
+    Acceleration is invariant under Galilean transformations.
+\end{minipage}
+
+\vspace{0.2cm}
+If mass is invariant as well, $\vec{F} = m\vec{a}$ has the same form in both frames:
+\begin{equation}\label{eq:gal-force}
+    \boxed{ \vec{F}' = m \vec{a\,}' = m \vec{a} = \vec{F} }
+\end{equation}
+
+\subsubsection*{Consequences}
+
+The invariance of Newton's laws tells us that:
+\begin{enumerate}[label=(\alph*)]
+    \item All particles interact in pairs (3rd law)
+    \item Action-reaction forces are directed along straight lines connecting the interacting particles.
+\end{enumerate}
+These laws apply to gravity, Van der Waals' forces, electrostatics, mechanics of rigid bodies,
+elastic scattering, hydrodynamics, etc. So no mechanical experiment carried out in one inertial
+frame can tell the observer the motion of that frame relative to any other inertial frame: there is
+\textbf{no preferred inertial frame}.
+
+Electrodynamics is \emph{not} covered by this argument: the force between moving charges is velocity
+dependent ($q\vec{v}\times\vec{B}$) and not directed along the line joining them.
+
+\subsection{The Electrodynamics Problem}
+
+\subsubsection*{Maxwell's Equations}
+
+\begin{align}
+    \nabla \cdot \vec{E} &= \frac{\rho}{\epsilon_0} && \text{Gauss's law} \label{eq:gauss} \\
+    \nabla \cdot \vec{B} &= 0 && \text{no magnetic monopoles} \label{eq:no-monopoles} \\
+    \nabla \times \vec{E} &= -\pdv{\vec{B}}{t} && \text{Faraday's law} \label{eq:faraday} \\
+    \nabla \times \vec{B} &= \mu_0 \vec{J} + \mu_0\epsilon_0\pdv{\vec{E}}{t} && \text{Amp\`ere--Maxwell law} \label{eq:ampere-maxwell}
+\end{align}
+together with the Lorentz force $\vec{F} = q(\vec{E} + \vec{v}\times\vec{B})$. Taking the divergence of
+\cref{eq:ampere-maxwell} ($\nabla\cdot\nabla\times\vec{B} = 0$) and using \cref{eq:gauss} gives charge conservation:
+\[
+    0 = \mu_0\nabla\cdot\vec{J} + \mu_0\epsilon_0\pdv{}{t}\left( \frac{\rho}{\epsilon_0} \right)
+    \quad \implies \quad
+    \nabla\cdot\vec{J} = -\pdv{\rho}{t}
+\]
+
+\subsubsection{The Electromagnetic Wave Equation}
+
+In vacuum ($\rho = 0$, $\vec{J} = 0$) the four equations are coupled and first order. Take the curl of
+Faraday's law \cref{eq:faraday}, $\nabla\times(\nabla\times\vec{E}) = \nabla\times(-\partial_t\vec{B})$:
+
+\begin{minipage}[t]{0.48\textwidth}
+    \textbf{LHS} (BAC--CAB, $\nabla\cdot\vec{E} = 0$):
+    \begin{align*}
+        \nabla\times(\nabla\times\vec{E}) &= \nabla(\nabla\cdot\vec{E}) - \nabla^2\vec{E} \\
+                                         &= -\nabla^2\vec{E}
+    \end{align*}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    \textbf{RHS} (\cref{eq:ampere-maxwell}):
+    \begin{align*}
+        \nabla\times\left( -\pdv{\vec{B}}{t} \right) &= -\pdv{}{t}(\nabla\times\vec{B}) \\
+            &= -\mu_0\epsilon_0\pdv[2]{\vec{E}}{t}
+    \end{align*}
+\end{minipage}
+
+\vspace{0.2cm}
+and the same for $\vec{B}$:
+\begin{align}
+    \nabla^2 \vec{E} - \mu_0 \epsilon_0 \pdv[2]{\vec{E}}{t} &= 0 \label{eq:em-wave-E} \\
+    \nabla^2 \vec{B} - \mu_0 \epsilon_0 \pdv[2]{\vec{B}}{t} &= 0 \label{eq:em-wave-B}
+\end{align}
+Wave equations: sourceless EM fields propagate through vacuum. That is light. Compared with the
+standard wave equation (derived in \cref{eq:wave-equation-1d})
+\[
+    \pdv[2]{f}{x} - \frac{1}{w^2} \pdv[2]{f}{t} = 0
+\]
+with speed $w$, Maxwell's equations predict
+\begin{equation}\label{eq:c-maxwell}
+    \boxed{ c = \frac{1}{\sqrt{\mu_0 \epsilon_0}} }
+\end{equation}
+a constant built from two electromagnetic constants. Nothing says \emph{which frame} it is measured in.
+
+\subsubsection*{Waves}
+
+\begin{minipage}{0.5\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.6]
+        \draw[->] (-0.5,0) -- (9,0) node[right] {$z$};
+        \draw[->] (0,-0.2) -- (0,2.2) node[above] {$f$};
+        \draw[thick, blue, domain=0:4, samples=60] plot (\x, {1.6*exp(-2*(\x-2)^2)});
+        \draw[thick, red, domain=3.5:8, samples=60] plot (\x, {1.6*exp(-2*(\x-5.8)^2)});
+        \node[blue] at (2,2.05) {$f(z,0)$};
+        \node[red] at (5.8,2.05) {$f(z,t)$};
+        \draw[->, thick] (3.2,1.2) -- (4.6,1.2) node[midway, above] {$v$};
+        \draw[<->, gray] (2,-0.35) -- (5.8,-0.35) node[midway, below] {$vt$};
+    \end{tikzpicture}
+    \captionof{figure}{A pulse moving right without changing shape.}
+    \label{fig:wave-pulse}
+\end{minipage}
+\hfill
+\begin{minipage}{0.46\textwidth}
+    A wave keeps its shape $g(z) = f(z,0)$ as it moves (\cref{fig:wave-pulse}):
+    \[
+        f(z,t) = g(z - vt) = g(u)
+    \]
+    so $\partial_z f = g'$, $\partial_t f = -v g'$, and
+    \begin{equation}\label{eq:wave-equation-1d}
+        \boxed{ \pdv[2]{f}{z} = \frac{1}{v^2}\pdv[2]{f}{t} }
+    \end{equation}
+\end{minipage}
+
+\vspace{0.2cm}
+The general solution is $f = g(z - vt) + h(z + vt)$. For a sinusoid $A\cos(kz - \omega t + \delta)$,
+\[
+    \lambda = \frac{2\pi}{k}, \qquad T = \frac{2\pi}{kv}, \qquad \nu = \frac{v}{\lambda}, \qquad \omega = kv,
+    \qquad f = \text{Re}\left[ \tilde{A}e^{i(kz - \omega t)} \right], \ \tilde{A} = Ae^{i\delta}
+\]
+
+\subsubsection{Galilean Velocity Addition Fails for Light}
+
+Send light along $\pm x$ in $S$, $u_x = \pm c$. \Cref{eq:gal-velocity-addition} gives $u_x' = c - v$ or $-c - v$, so
+observers would measure speeds from $c - v$ to $c + v$, while Maxwell says everyone gets
+$c$ from \cref{eq:c-maxwell}. Three options:
+\begin{enumerate}
+    \item Maxwell is correct but relativity doesn't apply to E\&M: there is a preferred (ether) frame.
+    \item Relativity applies to both, but Maxwell is wrong.
+    \item Relativity applies to both, Maxwell is right, and Newtonian mechanics / Galilean
+        transformations are wrong.
+\end{enumerate}
+Special relativity takes option 3.
+
+\subsubsection{The Wave Equation is Not Galilean Invariant}
+
+\begin{minipage}{0.6\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.5]
+        % Draw the first reference frame
+        \draw[->] (0,0) -- (4.5,0) node[above] {$x$};
+        \draw[->] (0,0) -- (0,3.5) node[above] {$y$};
+        \node[below] at (0,-0.35) {$S(x,t)$};
+
+        % Draw the second reference frame
+        \draw[->, red] (6,0) -- (10.5,0) node[above] {$x'$};
+        \draw[->, red] (6,0) -- (6,3.5) node[above] {$y'$};
+        \node[below, red] at (6,-0.35) {$S'(x',t')$};
+        \draw[->, red] (7,2.9) -- (9,2.9) node[midway, above] {$v$};
+    \end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}{0.38\textwidth}
+    \begin{align*}
+        x' &= x - vt \\
+        t' &= t
+    \end{align*}
+\end{minipage}
+\vspace{0.2cm}
+
+\[
+    \pdv{x'}{x} = 1, \qquad \pdv{x'}{t} = -v, \qquad \pdv{t'}{x} = 0, \qquad \pdv{t'}{t} = 1
+\]
+
+\textbf{Space derivatives:} By the chain rule,
+\[
+    \pdv{E}{x} = \pdv{E}{x'} \pdv{x'}{x} + \pdv{E}{t'} \pdv{t'}{x} = \pdv{E}{x'}
+    \quad \implies \quad
+    \pdv{}{x} = \pdv{}{x'}, \qquad \pdv[2]{}{x} = \pdv[2]{}{x'}
+\]
+and likewise $\pdv*{}{y} = \pdv*{}{y'}$, $\pdv*{}{z} = \pdv*{}{z'}$, so $\nabla^2 = \nabla'^2$. \\[0.2cm]
+
+\textbf{Time derivatives:}
+\begin{align*}
+    \pdv{E}{t} &= \pdv{E}{x'} \pdv{x'}{t} + \pdv{E}{y'} \pdv{y'}{t} + \pdv{E}{z'} \pdv{z'}{t} + \pdv{E}{t'} \pdv{t'}{t} \\
+               &= \pdv{E}{x'} (-v) + 0 + 0 + \pdv{E}{t'} (1) \\
+               &= -v \pdv{E}{x'} + \pdv{E}{t'} \\
+    \pdv[2]{E}{t} &= \pdv{}{t} \left( -v \pdv{E}{x'} + \pdv{E}{t'} \right) \\
+               &= -v \pdv{}{t} \left( \pdv{E}{x'} \right) + \pdv{}{t} \left( \pdv{E}{t'} \right) \\
+               &= -v \left( -v \pdv[2]{E}{x'} + \pdv[2]{E}{x'}{t'} \right)
+                  + \left( -v \pdv[2]{E}{t'}{x'} + \pdv[2]{E}{t'} \right) \\
+    \pdv[2]{E}{t} &= v^2 \pdv[2]{E}{x'} - 2v\pdv[2]{E}{x'}{t'} + \pdv[2]{E}{t'}
+\end{align*}
+i.e.\ $\partial_t = \partial_{t'} - v\,\partial_{x'}$. Substituting into a component of \cref{eq:em-wave-E} with
+$\mu_0\epsilon_0 = 1/c^2$,
+\begin{equation}\label{eq:wave-eq-galilean}
+    \left( 1 - \frac{v^2}{c^2} \right) \pdv[2]{E}{x'}
+    + \frac{2v}{c^2} \pdv[2]{E}{x'}{t'}
+    + \pdv[2]{E}{y'} + \pdv[2]{E}{z'}
+    - \frac{1}{c^2} \pdv[2]{E}{t'} = 0
+\end{equation}
+\Cref{eq:wave-eq-galilean} is not the wave equation: the $\pdv*[2]{E}{x'}$ coefficient changed and a cross term appeared. These vanish
+only for $v = 0$. So either Maxwell's equations hold in only one frame, or Galilean transformations are
+wrong.
+
+\subsection{Ether and the Michelson--Morley Experiment}
+
+Light is a wave (interference) and transverse (polarization), and every known wave needs a medium. The
+proposed medium, the \textbf{luminiferous ether}, would define the preferred frame of option 1, in which
+light moves at $c$. The Earth moving through it should feel an ``ether wind'':
+\[
+    v_{\text{Earth}} \approx \frac{2\pi R}{T} \approx 30 \text{ km/s}
+    \quad \implies \quad
+    \frac{v}{c} \approx 10^{-4}, \qquad \frac{v^2}{c^2} \approx 10^{-8}
+\]
+
+\subsubsection*{One-Arm Timing}
+
+Source/shutter and mirror a distance $L$ apart, along the wind:
+
+\begin{minipage}[t]{0.4\textwidth}
+    \textbf{At rest in ether:}
+    \[
+        t = \frac{L}{c} + \frac{L}{c} = \frac{2L}{c}
+    \]
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.56\textwidth}
+    \textbf{Moving through ether:}
+    \begin{align*}
+        t' &= \frac{L}{c-v} + \frac{L}{c+v} = \frac{2L}{c}\frac{1}{1 - v^2/c^2} \\
+           &\approx \frac{2L}{c}\left( 1 + \frac{v^2}{c^2} \right)
+    \end{align*}
+\end{minipage}
+
+\vspace{0.2cm}
+A $10^{-8}$ fractional effect, too small to time directly. Michelson and Morley used interference instead.
+
+\subsubsection*{The Interferometer}
+
+\begin{center}
+    \begin{tikzpicture}[scale=0.85]
+        % ether wind
+        \draw[->, thick, gray] (-3.4,4.2) -- (-1.8,4.2) node[midway, above] {ether wind $v$};
+
+        % source
+        \draw[fill=yellow!30] (-2.8,0.6) rectangle (-2.0,1.4);
+        \node[left] at (-2.9,1) {Source (Na, 590 nm)};
+
+        % beam splitter
+        \draw[very thick, blue] (-0.4,0.4) -- (0.4,1.6);
+        \node[below left, blue] at (-0.1,0.75) {BS};
+
+        % mirrors
+        \draw[very thick] (2.9,0.5) -- (2.9,1.5); \node[right] at (3.0,1) {$M_1$};
+        \draw[very thick] (-0.5,3.4) -- (0.5,3.4); \node[above] at (0,3.45) {$M_2$};
+
+        % beams
+        \draw[->, red, thick] (-2.0,1) -- (-0.1,1);
+        \draw[<->, red, thick] (0.1,1) -- (2.8,1) node[midway, above] {$L_\parallel = L$};
+        \draw[<->, red, thick] (0,1.2) -- (0,3.3) node[midway, left] {$L_\perp = L$};
+        \draw[->, red, thick] (0,0.8) -- (0,-0.8);
+
+        % detector
+        \draw[fill=gray!25] (-0.5,-1.6) rectangle (0.5,-0.8);
+        \node[below] at (0,-1.7) {Telescope};
+    \end{tikzpicture}
+    \captionof{figure}{Michelson interferometer. The half-silvered mirror BS splits the beam into the arm
+    parallel to the wind ($M_1$) and the perpendicular arm ($M_2$), then recombines them.}
+    \label{fig:michelson}
+\end{center}
+
+\begin{minipage}[t]{0.48\textwidth}
+    \textbf{Parallel arm} (\cref{fig:michelson}):
+    \begin{align*}
+        t_\parallel &= \frac{L}{c-v} + \frac{L}{c+v} = \frac{2L}{c} \frac{1}{1 - v^2/c^2} \\
+                    &\approx \frac{2L}{c} \left( 1 + \frac{v^2}{c^2} \right)
+    \end{align*}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    \textbf{Perpendicular arm} (diagonal path in ether frame):
+    \begin{align*}
+        \left( c\frac{t_\perp}{2} \right)^2 &= L^2 + \left( v\frac{t_\perp}{2} \right)^2 \\
+        t_\perp &= \frac{2L}{c} \frac{1}{\sqrt{1 - v^2/c^2}} \approx \frac{2L}{c} \left( 1 + \frac{1}{2}\frac{v^2}{c^2} \right)
+    \end{align*}
+\end{minipage}
+
+\vspace{0.2cm}
+\begin{equation}\label{eq:mm-time-difference}
+    \Delta t = t_\parallel - t_\perp \approx \frac{2L}{c} \left[ \left( 1 + \frac{v^2}{c^2} \right)
+                - \left( 1 + \frac{1}{2}\frac{v^2}{c^2} \right) \right]
+             = \boxed{ \frac{L}{c} \frac{v^2}{c^2} }
+\end{equation}
+Rotating by $90^\circ$ swaps the arms in \cref{eq:mm-time-difference} (so $L_1 \neq L_2$ in practice doesn't matter). Expected
+$\Delta t \sim 10^{-15}$ s, i.e.\ $c\Delta t \sim 100$ nm, about $\tfrac{1}{5}$ of a fringe: easily visible.
+\textbf{No shift was seen} ($v_{\text{Earth--ether}} < 15$ m/s in later runs). Hence:
+\begin{enumerate}
+    \item $c$ is the same in all inertial frames.
+    \item The relativity principle must cover both mechanics and E\&M; Newtonian relativity is wrong.
+    \item Galilean transformations are wrong, so mechanics needs modifying too.
+\end{enumerate}
+
+\subsection{Einstein's Special Relativity}
+
+Einstein's postulates
+\begin{enumerate}
+    \item \textbf{Relativity principle:} The laws of physics (mechanics \emph{and} E\&M) take the
+        same form in all inertial reference frames.
+    \item \textbf{Invariant light speed:} The speed of light in a vacuum is constant and independent
+        of the motion of the source. \[
+            c = \frac{1}{\sqrt{\mu_0 \epsilon_0}}
+        \]
+\end{enumerate}
+
+We label an event in $S$ by $(t,x,y,z)$, and multiply time by $c$ so all coordinates are lengths:
+\[
+    x^0 = ct, \qquad x^1 = x, \qquad x^2 = y, \qquad x^3 = z
+\]
+
+\subsubsection{Relativity of Simultaneity}
+
+\begin{center}
+    \begin{tikzpicture}[scale=0.75]
+        % ground
+        \draw[thick] (-5.2,-1.1) -- (5.2,-1.1);
+        \foreach \i in {-5,-4.2,...,5} { \draw[gray] (\i,-1.1) -- (\i-0.3,-1.4); }
+
+        % train car
+        \draw[thick, fill=blue!6] (-3.6,-0.5) rectangle (3.6,1.6);
+        \draw[gray] (-2.9,-0.5) circle (0.22); \draw[gray] (2.9,-0.5) circle (0.22);
+        \draw[->, thick] (1.4,2.1) -- (3.0,2.1) node[midway, above] {$v$};
+
+        % strikes
+        \draw[very thick, orange] (-3.6,3.2) -- (-3.9,2.4) -- (-3.3,2.0) -- (-3.6,1.6);
+        \draw[very thick, orange] ( 3.6,3.2) -- ( 3.3,2.4) -- ( 3.9,2.0) -- ( 3.6,1.6);
+        \node[above, orange] at (-3.6,3.2) {Back strike};
+        \node[above, orange] at ( 3.6,3.2) {Front strike};
+
+        % observers
+        \filldraw[red] (0,0.15) circle (2.5pt); \node[below right, red] at (0.05,0.15) {$O'$ (train)};
+        \filldraw[black] (0,-1.1) circle (2.5pt); \node[below] at (0,-1.5) {$O$ (ground)};
+
+        % light signals
+        \draw[->, dashed, orange] (-3.4,1.05) -- (-0.4,1.05);
+        \draw[->, dashed, orange] ( 3.4,1.05) -- ( 0.4,1.05);
+
+        % length
+        \draw[<->, gray] (-3.6,-2.3) -- (3.6,-2.3) node[midway, below] {$\Delta x = L$};
+    \end{tikzpicture}
+    \captionof{figure}{Strikes simultaneous for $O$. $O'$ moves toward the front flash, so it arrives first.}
+    \label{fig:simultaneity}
+\end{center}
+
+In \cref{fig:simultaneity}, both flashes move at $c$ for both observers. $O'$ sits midway in the car but meets the front flash
+first, so for $O'$ the front strike happened earlier. With \cref{eq:time-interval} and $\Delta t = 0$:
+\begin{equation}\label{eq:simultaneity}
+    \Delta t' = \gamma \left( \Delta t - \frac{v}{c^2} \Delta x \right)
+    \implies
+    \boxed{ \Delta t' = -\gamma \frac{v}{c^2} \Delta x }
+\end{equation}
+Events simultaneous in one frame (or clocks synchronized in one frame) are not, in general, simultaneous
+(synchronized) in another.
+
+\subsubsection{The Spacetime Interval}
+
+Fire a flash of light from the origin at $t=0$. In $S$ the wavefront obeys
+\[
+    x^2 + y^2 + z^2 = c^2 t^2
+    \quad \implies \quad
+    c^2 t^2 - x^2 - y^2 - z^2 = 0
+\]
+Every inertial observer must measure the same $c$, so $S'$ must describe the \emph{same} flash by
+\[
+    c^2 t'^2 - x'^2 - y'^2 - z'^2 = 0
+\]
+The quantity
+\begin{equation}\label{eq:interval}
+    \boxed{ s^2 = c^2 t^2 - x^2 - y^2 - z^2 }
+\end{equation}
+is the \textbf{spacetime interval} from the origin to the event $(t,x,y,z)$. Between two events,
+\[
+    \Delta s^2 = c^2 (\Delta t)^2 - (\Delta x)^2 - (\Delta y)^2 - (\Delta z)^2
+\]
+and special relativity makes it invariant:
+\begin{equation}\label{eq:interval-invariance}
+    \boxed{ \Delta s'^2 = \Delta s^2 }
+\end{equation}
+This one equation replaces the two Galilean invariants $\Delta t' = \Delta t$ and $\Delta x' = \Delta x$ (\cref{eq:gal-length}). Its sign classifies
+pairs of events (\cref{fig:light-cone-regions}):
+
+\vspace{0.3cm}
+\begin{minipage}{0.46\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.5, font=\tiny]
+        % regions
+        \fill[red!12]   (0,0) -- (4.4,4.4) -- (-4.4,4.4) -- cycle;
+        \fill[blue!12]  (0,0) -- (4.4,-4.4) -- (-4.4,-4.4) -- cycle;
+        \fill[green!12] (0,0) -- (4.4,4.4) -- (4.4,-4.4) -- cycle;
+        \fill[green!12] (0,0) -- (-4.4,4.4) -- (-4.4,-4.4) -- cycle;
+
+        \draw[->] (-4.9,0) -- (5.2,0) node[above] {\normalsize $x$};
+        \draw[->] (0,-4.9) -- (0,5.4) node[right] {\normalsize $ct$};
+
+        % light cone
+        \draw[very thick, red] (-4.4,4.4) -- (4.4,-4.4);
+        \draw[very thick, red] (-4.4,-4.4) -- (4.4,4.4);
+        \node[red] at (2.6,5.0) {$\Delta s^2 = 0$};
+        \draw[red, ->, thin] (3.3,4.9) -- (4.1,4.2);
+
+        \node at (0,3.1) {future};        \node at (0,2.5) {$\Delta s^2 > 0$};
+        \node at (0,-2.5) {past};         \node at (0,-3.1) {$\Delta s^2 > 0$};
+        \node at (2.9,0.45) {elsewhere};  \node at (2.9,-0.45) {$\Delta s^2 < 0$};
+        \node at (-2.9,0.45) {elsewhere}; \node at (-2.9,-0.45) {$\Delta s^2 < 0$};
+        \filldraw (0,0) circle (2.5pt);
+    \end{tikzpicture}
+    \captionof{figure}{Causal structure around an event.}
+    \label{fig:light-cone-regions}
+\end{minipage}
+\hfill
+\begin{minipage}{0.5\textwidth}
+    \begin{itemize}[leftmargin=*]
+        \item $\Delta s^2 > 0$: \textbf{timelike}. There is a frame in which the two events happen at
+            the same place. A massive particle can be present at both.
+        \item $\Delta s^2 = 0$: \textbf{lightlike} (null). Only light can connect them.
+        \item $\Delta s^2 < 0$: \textbf{spacelike}. There is a frame in which the two events are
+            simultaneous, but no signal at speed $\leq c$ can connect them.
+    \end{itemize}
+\end{minipage}
+
+\Example{Classifying an interval}{
+    Two events are separated by $\Delta t = 5.0$ ns and $\Delta x = 1.0$ m, with $\Delta y = \Delta z = 0$.
+    \begin{align*}
+        c\Delta t &= (3.00 \times 10^8 \text{ m/s})(5.0 \times 10^{-9} \text{ s}) = 1.5 \text{ m} \\
+        \Delta s^2 &= (1.5 \text{ m})^2 - (1.0 \text{ m})^2 = 1.25 \text{ m}^2 > 0
+    \end{align*}
+    Timelike. With $\Delta x = 2.0$ m instead, $\Delta s^2 = -1.75 \text{ m}^2$: spacelike.
+}
+
+\subsubsection{Deriving the Lorentz Transformation}
+
+\begin{center}
+    \begin{tikzpicture}[scale=0.9]
+        % Frame S
+        \draw[->, thick] (0,0) -- (3.2,0) node[right] {$x$};
+        \draw[->, thick] (0,0) -- (0,2.6) node[above] {$y$};
+        \draw[->, thick] (0,0) -- (-1.3,-1.0) node[below left] {$z$};
+        \node[below right] at (0.05,-0.15) {$S$};
+
+        % Frame S'
+        \begin{scope}[xshift=4.6cm, red]
+            \draw[->, thick] (0,0) -- (3.2,0) node[right] {$x'$};
+            \draw[->, thick] (0,0) -- (0,2.6) node[above] {$y'$};
+            \draw[->, thick] (0,0) -- (-1.3,-1.0) node[below left] {$z'$};
+            \node[below right] at (0.05,-0.15) {$S'$};
+            \draw[->, thick] (0.5,1.9) -- (1.9,1.9) node[midway, above] {$v$};
+        \end{scope}
+
+        % separation
+        \draw[<->, gray] (0,-2.1) -- (4.6,-2.1) node[midway, below] {$vt$};
+
+        % event
+        \filldraw[blue] (6.6,1.0) circle (2.5pt);
+        \node[below right, blue] at (6.6,0.95) {Event $P$};
+        \draw[dashed] (0,0) -- (6.6,1.0);
+        \draw[dashed, red] (4.6,0) -- (6.6,1.0);
+    \end{tikzpicture}
+    \captionof{figure}{Standard configuration in three dimensions. $y \parallel y'$ and
+    $z \parallel z'$ at all times; only the $x$ direction is affected.}
+    \label{fig:std-config-3d}
+\end{center}
+
+In the configuration of \cref{fig:std-config-3d}, homogeneity of space and time forces the transformation between $x$ and $t$ to be \textbf{linear}
+(a nonlinear map would make some point of space or moment of time special). So write
+\begin{align*}
+    x' &= Ax + Bt \\
+    t' &= Dx + Et \\
+    y' &= y \\
+    z' &= z
+\end{align*}
+with $A,B,D,E$ depending only on $v$. (Lecture 04 writes $t' = at + bx$, $x' = dt + ex$.)
+
+\vspace{0.3cm}
+\begin{minipage}{0.48\textwidth}
+    \underline{Condition 1: the $S'$ origin.} \\
+    It always has $x' = 0$, and in $S$ it moves as $x = vt$:
+    \begin{align*}
+        0 &= A(vt) + Bt = (Av + B)t \\
+        B &= -Av
+    \end{align*}
+    \[ \therefore \quad x' = A(x - vt) \]
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+    \underline{Condition 2: the $S$ origin.} \\
+    It has $x = 0$, and in $S'$ it moves as $x' = -vt'$:
+    \begin{align*}
+        x' &= A(0 - vt) = -Avt \\
+        t' &= D(0) + Et = Et \\
+        -Avt &= -v(Et) \\
+        E &= A
+    \end{align*}
+\end{minipage}
+
+\vspace{0.3cm}
+\[ \boxed{ \therefore \quad E = A, \qquad B = -Av } \]
+which leaves two unknowns, $A$ and $D$:
+\begin{align*}
+    x' &= A(x - vt) \\
+    t' &= A \left( t + \frac{D}{A} x \right)
+\end{align*}
+
+\underline{Condition 3: the speed of light is the same in both frames.} \\
+Send a light pulse along $+x$, so $x = ct$ in $S$ and $x' = ct'$ in $S'$.
+
+\begin{minipage}{0.3\textwidth}
+    \begin{align*}
+        x &= ct \\
+        x' &= ct'
+    \end{align*}
+\end{minipage}
+\begin{minipage}{0.32\textwidth}
+    \begin{align*}
+        t' &= A \left( t + \frac{D}{A} ct \right) \\
+        ct' &= cAt \left( 1 + \frac{D}{A} c \right)
+    \end{align*}
+\end{minipage}
+\begin{minipage}{0.32\textwidth}
+    \begin{align*}
+        x' &= A(ct - vt) \\
+        x' &= cAt \left( 1 - \frac{v}{c} \right) \\
+        \implies ct' &= cAt \left( 1 - \frac{v}{c} \right) \\
+        \frac{D}{A} c &= - \frac{v}{c}
+    \end{align*}
+\end{minipage}
+
+\[ \boxed{ \frac{D}{A} = - \frac{v}{c^2} } \]
+so the transformation is now down to the single unknown $A$:
+\begin{align*}
+    x' &= A(x - vt) \\
+    t' &= A \left( t - \frac{v}{c^2} x \right)
+\end{align*}
+
+\underline{Condition 4: fixing the scale factor $A$.} \\
+Look at one clock and count its ticks from both frames.
+
+\begin{minipage}{0.48\textwidth}
+    A clock at rest in $S'$, so it moves in $S$ with $\Delta x = v \Delta t$:
+    \begin{align*}
+        \Delta t' &= A \left( \Delta t - \frac{v}{c^2} \Delta x \right) \\
+        \Delta t' &= A \left( \Delta t - \frac{v}{c^2} v \Delta t \right) \\
+        \Delta t' &= A \Delta t \left( 1 - \frac{v^2}{c^2} \right)
+    \end{align*}
+    \begin{equation}\label{eq:clock-in-S-prime} \boxed{ \frac{\Delta t'}{\Delta t} = A \left( 1 - \frac{v^2}{c^2} \right) } \end{equation}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+    A clock at rest in $S$, so $\Delta x = 0$ and it moves in $S'$ with $\Delta x' = -v\Delta t'$:
+    \begin{align*}
+        \Delta x' &= A \left( \Delta x - v \Delta t \right) \\
+        \Delta x' &= - A v \Delta t \\
+        \therefore \; -A v \Delta t &= -v \Delta t' \\
+        \Delta t' &= A \Delta t
+    \end{align*}
+    \begin{equation}\label{eq:clock-in-S} \boxed{ \frac{\Delta t}{\Delta t'} = \frac{1}{A} } \end{equation}
+\end{minipage}
+
+\vspace{0.3cm}
+Comparing \cref{eq:clock-in-S-prime,eq:clock-in-S}, the ratio (proper time of the clock) / (coordinate time of the frame watching it) must
+be the \emph{same} function of $v$; neither frame is special. Therefore
+\begin{equation}\label{eq:gamma}
+    A \left( 1 - \frac{v^2}{c^2} \right) = \frac{1}{A}
+    \quad \implies \quad
+    A^2 \left( 1 - \frac{v^2}{c^2} \right) = 1
+    \quad \implies \quad
+    A = \frac{1}{\sqrt{1 - \dfrac{v^2}{c^2}}} \equiv \gamma
+\end{equation}
+taking the positive root so that $A \to 1$ as $v \to 0$. For $v \ll c$, $\gamma \approx 1$ and we recover
+$x' \approx x - vt$, $t' \approx t$.
+
+\vspace{0.5cm}
+\textbf{Some notations:}
+\[ \beta = \text{beta factor} = \frac{v}{c} \]
+\[ \gamma = \text{gamma factor} = \frac{1}{\sqrt{1 - \frac{v^2}{c^2}}} = \frac{1}{\sqrt{1 - \beta^2}} \]
+They have some strict constraints:
+\[ 0 \leq \beta < 1 \]
+\[ 1 \leq \gamma < \infty \]
+\vspace{0.5cm}
+
+\subsection{Lorentz Transformations}
+\begin{minipage}{0.48\textwidth}
+    \begin{align}
+        t' &= \gamma \left( t - \frac{v}{c^2} x \right) = \gamma \left( t - \frac{\beta}{c} x \right) \label{eq:lt-t} \\
+        x' &= \gamma (x - vt) = \gamma (x - \beta c t) \label{eq:lt-x} \\
+        y' &= y \nonumber \\
+        z' &= z \nonumber
+    \end{align}
+\end{minipage}
+\begin{minipage}{0.48\textwidth}
+    Inverse (swap primes and send $v \to -v$):
+    \begin{align*}
+        t &= \gamma \left( t' + \frac{v}{c^2} x' \right) \\
+        x &= \gamma (x' + vt') \\
+        y &= y' \\
+        z &= z'
+    \end{align*}
+\end{minipage}
+\vspace{0.5cm}
+
+Say two events are simultaneous in $S(x,y,z,t)$. That means \[
+    \Delta t = 0
+\]
+So, in $S'(x',y',z',t')$: \[
+    \Delta t' = \gamma \left( \Delta t - \frac{v}{c^2} \Delta x \right)
+    \implies
+    \Delta t' = - \gamma \frac{v}{c^2} \Delta x
+\]
+which is \cref{eq:simultaneity} again.
+
+\subsubsection{Velocity Transformations}
+\begin{align*}
+    t' &= \gamma \left( t - \frac{v}{c^2} x \right) &&\implies
+       &&&\dd{t'} = \gamma \left( \dd{t} - \frac{v}{c^2} \dd{x} \right) \\
+    x' &= \gamma (x - vt) &&\implies
+       &&&\dd{x'} = \gamma (\dd{x} - v \dd{t})
+\end{align*}
+
+\begin{minipage}{0.48\textwidth}
+    \begin{align*}
+        \dv{x'}{t'} &= \frac{ \gamma(\dd{x} - v \dd{t}) }{ \gamma \left( \dd{t} - \frac{v}{c^2} \dd{x} \right) } \\
+                    &= \frac{ \dd{x} - v \dd{t} }{ \dd{t} - \frac{v}{c^2} \dd{x} } \\
+        \dv{x'}{t'} &= \frac{ \frac{\dd{x}}{\dd{t}} - v }{ 1 - \frac{v}{c^2} \frac{\dd{x}}{\dd{t}} }
+    \end{align*}
+    \begin{equation}\label{eq:velocity-x}
+        \boxed{ \dv{x'}{t'} = u_x' = \dfrac{u_x - v}{1 - \dfrac{vu_x}{c^2}} }
+    \end{equation}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+    \begin{align*}
+        u_y' &= \dv{y'}{t'} = \frac{\dd{y}}{\gamma \left( \dd{t} - \frac{v}{c^2} \dd{x} \right)} \\
+             &= \frac{ \dv{y}{t} }{ \gamma \left( 1 - \frac{v}{c^2} \dv{x}{t} \right) }
+    \end{align*}
+    \begin{equation}\label{eq:velocity-y}
+        \boxed{ u_y' = \frac{u_y}{\gamma \left( 1 - \frac{vu_x}{c^2} \right)} }
+    \end{equation}
+    \begin{equation}\label{eq:velocity-z}
+        \boxed{ u_z' = \frac{u_z}{\gamma \left( 1 - \frac{vu_x}{c^2} \right)} }
+    \end{equation}
+\end{minipage}
+\vspace{0.3cm}
+
+The transverse components change too, even though $y' = y$ and $z' = z$, because $\dd{t'} \neq \dd{t}$.
+The inverse is
+\[
+    u_x = \frac{u_x' + v}{1 + \dfrac{u_x' v}{c^2}}
+\]
+and for $v \ll c$ both reduce to Galilean addition, \cref{eq:gal-velocity-addition}.
+
+\Example{Light stays at $c$}{
+    Put $u_x = c$ into \cref{eq:velocity-x}:
+    \[
+        u_x' = \frac{c - v}{1 - \dfrac{vc}{c^2}}
+             = \frac{c - v}{1 - \dfrac{v}{c}}
+             = \frac{c(c-v)}{c - v}
+             = c
+    \]
+}
+
+\Example{Nothing outruns light}{
+    A ship at $0.80c$ launches a probe forward at $0.70c$:
+    \[
+        u = \frac{0.70c + 0.80c}{1 + (0.70)(0.80)} = \frac{1.50c}{1.56} \approx 0.962c
+    \]
+}
+
+\subsubsection{Time Dilation}
+\[ 1 \leq \gamma < \infty \]
+\begin{align*}
+    \Delta t' &= t_2' - t_1' \\
+              &= \gamma \left( t_2 - \frac{v}{c^2} x_2 \right) - \gamma \left( t_1 - \frac{v}{c^2} x_1 \right) \\
+              &= \gamma (t_2 - t_1) - \frac{\gamma\beta}{c} (x_2 - x_1) \\
+              &= \gamma \Delta t - \frac{\gamma\beta}{c} \Delta x
+\end{align*}
+\begin{equation}\label{eq:time-interval}
+    \boxed{ \Delta t' = \gamma \left( \Delta t - \frac{v}{c^2} \Delta x \right) }
+\end{equation}
+
+For a clock sitting still in $S$, the two ticks happen at the same place, $\Delta x = 0$: \[
+    \Delta t' = \gamma \Delta t
+\]
+Since $\gamma \geq 1$, \[
+    \therefore \Delta t' \geq \Delta t
+\]
+Moving clocks run slow (relative to the ``stationary'' observer). \textbf{Time Dilation!!!}
+
+\vspace{0.2cm}
+The time read by a clock in its own rest frame is the \textbf{proper time} $\Delta \tau$. Here
+$\Delta \tau = \Delta t$, so
+\begin{equation}\label{eq:time-dilation}
+    \boxed{ \Delta t' = \gamma \, \Delta \tau }
+\end{equation}
+Proper time is always the \emph{shortest} of all the coordinate times.
+
+\Example{Muon survival}{
+    A muon has proper lifetime $\tau_0 = 2.20\ \mu$s. If it moves at $v = 0.998c$,
+    \[
+        \gamma = \frac{1}{\sqrt{1 - 0.998^2}} = \frac{1}{\sqrt{0.003996}} \approx 15.8
+    \]
+    The lifetime measured in the lab is
+    \[
+        \tau_{\text{lab}} = \gamma \tau_0 = (15.8)(2.20\ \mu\text{s}) \approx 34.8\ \mu\text{s}
+    \]
+    so the average distance travelled before decay is
+    \begin{align*}
+        d &= v \tau_{\text{lab}} \\
+          &= (0.998)(3.00 \times 10^8 \text{ m/s})(34.8 \times 10^{-6} \text{ s}) \\
+          &\approx 1.04 \times 10^4 \text{ m}
+    \end{align*}
+    Without time dilation the estimate would be only $(0.998)c(2.20\ \mu\text{s}) \approx 658$ m,
+    and essentially no muons would reach the ground.
+}
+
+\subsubsection{Length Contraction}
+Let a rod be at rest in $S'$ with \textbf{proper length} $L_0$. Its ends sit at fixed coordinates
+$x_A'$ and $x_B'$, so
+\[
+    L_0 = x_B' - x_A'
+\]
+To measure the rod in $S$, where it is moving, we must record both ends \emph{at the same time in
+$S$}:
+\[
+    \Delta t = 0, \qquad L = x_B - x_A
+\]
+Use \cref{eq:lt-x} for the intervals:
+\begin{align*}
+    \Delta x' &= \gamma (\Delta x - v \Delta t) \\
+    L_0 &= \gamma \Delta x - 0 \\
+    L_0 &= \gamma L
+\end{align*}
+\begin{equation}\label{eq:length-contraction}
+    \boxed{ L = \frac{L_0}{\gamma} }
+\end{equation}
+Since $\gamma \geq 1$, $L \leq L_0$: moving rods are short. Only lengths \emph{parallel} to the
+relative velocity contract; transverse lengths are untouched, since $y'=y$ and $z'=z$.
+
+\Note[Careful]{
+    Time dilation and length contraction pull in opposite directions (\cref{eq:time-dilation} vs.\ \cref{eq:length-contraction}) because the ``proper'' quantity sits on opposite sides. Proper time is the
+    \emph{smallest} time; proper length is the \emph{largest} length. Both follow from the same
+    transformation --- the difference is which quantity we hold to zero, $\Delta x'$ or $\Delta t$.
+}
+\vspace{0.5cm}
+
+\subsection{Spacetime Coordinate System}
+\begin{minipage}{0.42\textwidth}
+    \[ S (ct, x, y, z) \]
+    \[ S (ct, \vec{x}) \]
+
+    $ct$, $x$, $y$, $z$ are written as $x^0$, $x^1$, $x^2$, $x^3$ respectively.
+    \begin{equation}\label{eq:four-position}
+        \boxed{ x^\mu = (x^0, x^1, x^2, x^3) = (ct, x, y, z) }
+    \end{equation}
+    \[ \mu = 0,1,2,3 \]
+    \Note{
+        Greek indices $\mu,\nu,\rho,\dots$ run over $0,1,2,3$. \\
+        Latin spatial indices $i,j,k,\dots$ run over $1,2,3$.
+    }
+\end{minipage}
+\hfill
+\begin{minipage}{0.55\textwidth}
+    \centering
+    % Light cone
+    \begin{tikzpicture}[scale=0.48]
+        \draw[->] (-4.5,0) -- (9,0) node[right] {$x$};
+        \draw[->] (0,-5) -- (0,5) node[above] {$ct$};
+
+        \draw[thick,dashed,red] (-4,4) -- (4,-4);
+        \draw[thick,dashed,red] (-4,-4) -- (4,4);
+        \node[red, above] at (-3,4) {Light cone};
+        \filldraw (0,0) circle (2.5pt) node[below left] at (0,0) {$1$};
+
+        \draw[thick,dashed,green!60!black] (0,4) -- (8,-4);
+        \draw[thick,dashed,green!60!black] (0,-4) -- (8,4);
+        \filldraw[green!60!black] (4,0) circle (2.5pt) node[below left] at (4,0) {$2$};
+
+        \draw[thick,->,green!60!black] (4,0) -- (7,3) node[below right] {Worldline};
+        \draw[thick,->,green!60!black] (4,0) -- (1,3);
+    \end{tikzpicture}
+    \captionof{figure}{Each event carries its own light cone. A worldline must stay inside it.}
+    \label{fig:light-cone}
+\end{minipage}
+\vspace{0.2cm}
+
+\subsubsection{Events and Spacetime Diagrams}
+
+The Lorentz transformation mixes space and time, so we want a language that treats them together. The
+basic object is the \textbf{event}: one place, one time, e.g.\ one tick of a clock, the emission of a light
+pulse, the reflection of a signal from a mirror, the decay of a particle. An extended object is not one
+event but a collection of events.
+
+\begin{minipage}{0.5\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.55]
+        \draw[->] (-4.2,0) -- (4.4,0) node[right] {$x$};
+        \draw[->] (0,-0.3) -- (0,5) node[above] {$ct$};
+        \draw[dashed, red, thick] (0,0) -- (4.2,4.2) node[pos=0.75, below right] {\small light};
+        \draw[dashed, red, thick] (0,0) -- (-4.2,4.2);
+        \draw[very thick, blue] (-2.5,0) -- (-2.5,4.6) node[above left] {\small clock at rest};
+        \draw[very thick, green!50!black] (0,0) -- (2.0,4.6) node[above right] {\small moving particle};
+        \filldraw (1.3,3) circle (3pt) node[right] {\small event};
+        \node[below left] at (0,0) {$O$};
+    \end{tikzpicture}
+    \captionof{figure}{Worldlines on a spacetime diagram with $ct$ vertical.}
+    \label{fig:worldlines}
+\end{minipage}
+\hfill
+\begin{minipage}{0.46\textwidth}
+    A \textbf{spacetime diagram} (\cref{fig:worldlines}) is a graph of events, usually with one space axis $x$ and $ct$ vertical so
+    both axes are lengths. A continuous chain of events is a \textbf{worldline}.
+    \begin{itemize}[leftmargin=*]
+        \item A clock at rest: vertical worldline.
+        \item Constant velocity: straight tilted worldline.
+        \item Light: $45^\circ$ worldline.
+    \end{itemize}
+\end{minipage}
+
+\Note[Checkpoint]{
+    With $ct$ vertical and $x$ horizontal, a worldline's \emph{inverse} slope is
+    $\dfrac{\Delta x}{\Delta(ct)} = \dfrac{u}{c}$. Massive particles have $|u| < c$, so their worldlines stay inside the
+    light lines. (Tipler pp.\ 23--29 covers spacetime diagrams and world lines in more detail.)
+}
+
+\subsubsection{Four-Vectors and the Boost Matrix}
+
+A four-component object $A^\mu$ is a \textbf{contravariant four-vector} if under a Lorentz transformation it
+transforms the same way as $x^\mu$:
+\begin{equation}\label{eq:four-vector-def}
+    A'^\mu = \Lambda_\nu^\mu A^\nu
+\end{equation}
+This is a definition: a four-vector is not just any list of four numbers. Here the $\mu$ index is the row
+index and the $\nu$ index is the column index.
+
+The Lorentz transformation \cref{eq:lt-t,eq:lt-x} in this notation: \\
+\begin{minipage}{0.42\textwidth}
+    \begin{align*}
+        x'^0 &= \gamma(x^0 - \beta x^1) \\
+        x'^1 &= \gamma(x^1 - \beta x^0) \\
+        x'^2 &= x^2 \\
+        x'^3 &= x^3
+    \end{align*}
+\end{minipage}
+$\implies$
+\begin{minipage}{0.48\textwidth}
+    \[
+        \Lambda_\nu^\mu =
+        \begin{pmatrix}
+            \gamma & -\gamma\beta & 0 & 0 \\
+            -\gamma\beta & \gamma & 0 & 0 \\
+            0 & 0 & 1 & 0 \\
+            0 & 0 & 0 & 1
+        \end{pmatrix}
+    \]
+\end{minipage}
+
+\begin{align*}
+    x'^0 &= \Lambda_\nu^0\; x^\nu \\
+    x'^1 &= \Lambda_\nu^1\; x^\nu \\
+    x'^2 &= \Lambda_\nu^2\; x^\nu \\
+    x'^3 &= \Lambda_\nu^3\; x^\nu
+\end{align*}
+\textbf{Repeated greek indices are summed over (Einstein summation convention):} \[
+    x'^\mu = \sum_{\nu=0}^{3} \Lambda_\nu^\mu x^\nu
+\]
+\begin{align*}
+    x'^0 &= \Lambda^0_0 x^0 + \Lambda^0_1 x^1 + \Lambda^0_2 x^2 + \Lambda^0_3 x^3 \; = \; \gamma x^0 - \gamma \beta x^1 \\
+    x'^1 &= \Lambda^1_0 x^0 + \Lambda^1_1 x^1 + \Lambda^1_2 x^2 + \Lambda^1_3 x^3 \; = \; -\gamma \beta x^0 + \gamma x^1 \\
+    x'^2 &= \Lambda^2_0 x^0 + \Lambda^2_1 x^1 + \Lambda^2_2 x^2 + \Lambda^2_3 x^3 \; = \; x^2 \\
+    x'^3 &= \Lambda^3_0 x^0 + \Lambda^3_1 x^1 + \Lambda^3_2 x^2 + \Lambda^3_3 x^3 \; = \; x^3
+\end{align*}
+
+\Example{Numerical boost, row by column}{
+    Take $\beta = \dfrac{3}{5}$, so $\gamma = \dfrac{5}{4}$, and $x^\mu = (10, 6, 2, 0)$.
+    \begin{align*}
+        x'^0 &= \left( \frac{5}{4} \right)(10) + \left( -\frac{5}{4}\cdot\frac{3}{5} \right)(6) + 0(2) + 0(0) \\
+             &= \frac{50}{4} - \frac{90}{20} = \frac{25}{2} - \frac{9}{2} = 8 \\
+        x'^1 &= \left( -\frac{5}{4}\cdot\frac{3}{5} \right)(10) + \left( \frac{5}{4} \right)(6) + 0(2) + 0(0) \\
+             &= -\frac{30}{4} + \frac{30}{4} = 0
+    \end{align*}
+    \[ \therefore \quad x'^\mu = (8, 0, 2, 0) \]
+    Check the interval:
+    \[
+        x^\mu x_\mu = 10^2 - 6^2 - 2^2 = 60,
+        \qquad
+        x'^\mu x'_\mu = 8^2 - 0^2 - 2^2 = 60 \quad \checkmark
+    \]
+}
+
+\subsubsection{Minkowski Metric}
+The summation rule is precise: \textbf{sum an index only when it appears once up and once down.}
+\[
+    a_\mu b^\mu = \sum_{\mu=0}^{3} a_\mu b^\mu = a_0 b^0 + a_1 b^1 + a_2 b^2 + a_3 b^3
+\]
+So $a_\mu b^\mu$ is a sum, but $a^\mu b^\mu$ is \emph{not} a valid contraction in this notation ---
+the repeated index is up twice. To contract two contravariant vectors we must insert the metric,
+$\eta_{\mu\nu} a^\mu b^\nu$.
+
+\[
+    \eta_{\mu\nu} =
+    \begin{pmatrix}
+        1 & 0 & 0 & 0 \\
+        0 & -1 & 0 & 0 \\
+        0 & 0 & -1 & 0 \\
+        0 & 0 & 0 & -1
+    \end{pmatrix}
+\]
+This is the \textbf{mostly-minus} convention, $\eta_{\mu\nu} = \text{diag}(1,-1,-1,-1)$. Some books use the
+opposite overall sign; the physics is identical but every sign must then be changed consistently.
+
+\[
+    a^\mu = \begin{pmatrix} a^0 \\ a^1 \\ a^2 \\ a^3 \end{pmatrix}
+\]
+\begin{equation*}
+    a_\mu = \eta_{\mu\nu} a^\nu
+          = \begin{pmatrix}
+              1 & 0 & 0 & 0 \\
+              0 & -1 & 0 & 0 \\
+              0 & 0 & -1 & 0 \\
+              0 & 0 & 0 & -1
+           \end{pmatrix}
+              \begin{pmatrix} a^0 \\ a^1 \\ a^2 \\ a^3 \end{pmatrix}
+          = \begin{pmatrix} a^0 \\ -a^1 \\ -a^2 \\ -a^3 \end{pmatrix}
+\end{equation*}
+Component by component,
+\begin{align*}
+    a_0 &= \eta_{00} a^0 + \eta_{01} a^1 + \eta_{02} a^2 + \eta_{03} a^3 = a^0 \\
+    a_1 &= \eta_{10} a^0 + \eta_{11} a^1 + \eta_{12} a^2 + \eta_{13} a^3 = -a^1 \\
+    a_2 &= -a^2 \\
+    a_3 &= -a^3
+\end{align*}
+so in three-vector shorthand,
+\begin{equation}\label{eq:raise-lower}
+    \boxed{ a^\mu = (a^0, \vec{a}), \qquad a_\mu = (a^0, -\vec{a}) }
+\end{equation}
+
+Scalar product of two 4-vectors:
+\begin{equation}
+    \bm{a} \cdot \bm{b} = a_\mu b^\mu = a^\mu b_\mu = \eta_{\mu\nu} a^\mu b^\nu
+    \label{eq:scalar-product-metric}
+\end{equation}
+
+\Example{
+    \begin{align*}
+        a^\mu &= (2, 3, -1, 4) \\
+        b^\mu &= (5, -2, 7, 1)
+    \end{align*}
+    \[ a_\mu b^\mu = ? \]
+    }{\vspace{-1cm}
+    \begin{equation*}
+        a_\mu = \eta_{\mu\nu} a^\nu
+              = \begin{pmatrix}
+                  1 & 0 & 0 & 0 \\
+                  0 & -1 & 0 & 0 \\
+                  0 & 0 & -1 & 0 \\
+                  0 & 0 & 0 & -1
+               \end{pmatrix}
+                  \begin{pmatrix} 2 \\ 3 \\ -1 \\ 4 \end{pmatrix}
+              = \begin{pmatrix} 2 \\ -3 \\ 1 \\ -4 \end{pmatrix}
+    \end{equation*}
+    \begin{align*}
+        a_\mu b^\mu &= 2 \cdot 5 + (-3) \cdot (-2) + 1 \cdot 7 + (-4) \cdot 1 \\
+                    &= 10 + 6 + 7 - 4 \\
+                    &= 19
+    \end{align*}
+    The signs were not put in by hand; they came in when $a^\mu$ was lowered to $a_\mu$.
+}
+
+\Note[Checkpoint]{
+    For $a^\mu = (5, 1, 2, 3)$ and $b^\mu = (4, -1, 0, 2)$:
+    \[
+        a \cdot b = a^0b^0 - a^1b^1 - a^2b^2 - a^3b^3 = (5)(4) - (1)(-1) - (2)(0) - (3)(2) = 20 + 1 - 0 - 6 = 15
+    \]
+}
+
+\subsubsection{Contravariant Columns and Covariant Rows}
+
+A contravariant four-vector is naturally a \emph{column}, and a covariant one a \emph{row}. Writing
+the scalar product as an honest matrix product,
+\[
+    a_\mu b^\mu =
+    \begin{pmatrix} a_0 & a_1 & a_2 & a_3 \end{pmatrix}
+    \begin{pmatrix} b^0 \\ b^1 \\ b^2 \\ b^3 \end{pmatrix}
+    =
+    \begin{pmatrix} a^0 & -a^1 & -a^2 & -a^3 \end{pmatrix}
+    \begin{pmatrix} b^0 \\ b^1 \\ b^2 \\ b^3 \end{pmatrix}
+\]
+and multiplying row by column,
+\begin{equation}\label{eq:scalar-product}
+    \boxed{ a_\mu b^\mu = a^0 b^0 - a^1 b^1 - a^2 b^2 - a^3 b^3 }
+\end{equation}
+
+\subsubsection{Expanding the Double Sum}
+
+The expression $\eta_{\mu\nu} a^\mu b^\nu$ has \emph{two} repeated indices, so it is a double sum:
+\[
+    \eta_{\mu\nu} a^\mu b^\nu = \sum_{\mu=0}^{3} \sum_{\nu=0}^{3} \eta_{\mu\nu} a^\mu b^\nu
+\]
+Written out in full, that is sixteen terms:
+\begin{align*}
+    \eta_{\mu\nu} a^\mu b^\nu
+      &= \eta_{00} a^0 b^0 + \eta_{01} a^0 b^1 + \eta_{02} a^0 b^2 + \eta_{03} a^0 b^3 \\
+      &+ \eta_{10} a^1 b^0 + \eta_{11} a^1 b^1 + \eta_{12} a^1 b^2 + \eta_{13} a^1 b^3 \\
+      &+ \eta_{20} a^2 b^0 + \eta_{21} a^2 b^1 + \eta_{22} a^2 b^2 + \eta_{23} a^2 b^3 \\
+      &+ \eta_{30} a^3 b^0 + \eta_{31} a^3 b^1 + \eta_{32} a^3 b^2 + \eta_{33} a^3 b^3
+\end{align*}
+The metric is diagonal, so every off-diagonal $\eta_{\mu\nu} = 0$ and only four terms survive:
+\begin{align*}
+    \eta_{\mu\nu} a^\mu b^\nu
+      &= \eta_{00} a^0 b^0 + \eta_{11} a^1 b^1 + \eta_{22} a^2 b^2 + \eta_{33} a^3 b^3 \\
+      &= (1) a^0 b^0 + (-1) a^1 b^1 + (-1) a^2 b^2 + (-1) a^3 b^3 \\
+      &= a^0 b^0 - a^1 b^1 - a^2 b^2 - a^3 b^3
+\end{align*}
+Same answer as $a_\mu b^\mu$, just with the metric displayed explicitly.
+
+\Note[Checkpoint]{
+    The metric is the object that tells the algebra how to combine components into a Lorentz scalar.
+    In Euclidean 3-space the dot product uses $\delta_{ij}$ and gives all plus signs. In Minkowski
+    spacetime it uses $\eta_{\mu\nu}$ and gives one time sign and three space signs.
+}
+
+\subsubsection{Contracting a Matrix on Different Indices}
+
+A rank-two object has two indices. A mixed tensor $M_\nu^\mu$ is represented by the matrix
+\[
+    M_\nu^\mu =
+    \begin{pmatrix}
+        M^0_0 & M^0_1 & M^0_2 & M^0_3 \\
+        M^1_0 & M^1_1 & M^1_2 & M^1_3 \\
+        M^2_0 & M^2_1 & M^2_2 & M^2_3 \\
+        M^3_0 & M^3_1 & M^3_2 & M^3_3
+    \end{pmatrix}
+\]
+
+\begin{minipage}{0.48\textwidth}
+    \[ y^\mu = M_\nu^\mu x^\nu \]
+    contracts the \emph{second} index of $M$:
+    \[ \text{column } y = \text{matrix } M \times \text{column } x \]
+    \[ y^2 = M^2_0 x^0 + M^2_1 x^1 + M^2_2 x^2 + M^2_3 x^3 \]
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+    \[ z_\nu = a_\mu M_\nu^\mu \]
+    contracts the \emph{first} index of $M$:
+    \[ \text{row } z = \text{row } a \times \text{matrix } M \]
+    \[ z_2 = a_0 M^0_2 + a_1 M^1_2 + a_2 M^2_2 + a_3 M^3_2 \]
+\end{minipage}
+
+\vspace{0.3cm}
+The position of the repeated index is what decides whether the matrix hits a column on the right or
+a row on the left.
+
+\Example{Trace as a contraction}{
+    Setting the upper and lower index equal and summing,
+    \[
+        M^\mu_\mu = M^0_0 + M^1_1 + M^2_2 + M^3_3 = \tr M
+    \]
+    Do not confuse this with $M^{\mu\mu}$ or $M_{\mu\mu}$, which are not valid Lorentz contractions
+    unless a metric is used to put one index up and one down.
+}
+
+\subsubsection{The Metric Between Two Columns}
+
+The interval has three equivalent forms:
+\[
+    s^2 = \eta_{\mu\nu} x^\mu x^\nu = x_\mu x^\mu = x^{\mathsf{T}} \eta \, x
+\]
+In matrix form,
+\[
+    x^{\mathsf{T}} \eta \, x =
+    \begin{pmatrix} x^0 & x^1 & x^2 & x^3 \end{pmatrix}
+    \begin{pmatrix}
+        1 & 0 & 0 & 0 \\
+        0 & -1 & 0 & 0 \\
+        0 & 0 & -1 & 0 \\
+        0 & 0 & 0 & -1
+    \end{pmatrix}
+    \begin{pmatrix} x^0 \\ x^1 \\ x^2 \\ x^3 \end{pmatrix}
+\]
+First multiply the row by the metric,
+\[
+    \begin{pmatrix} x^0 & x^1 & x^2 & x^3 \end{pmatrix} \eta
+    = \begin{pmatrix} x^0 & -x^1 & -x^2 & -x^3 \end{pmatrix}
+\]
+then by the column,
+\begin{align*}
+    x^{\mathsf{T}} \eta \, x
+      &= \begin{pmatrix} x^0 & -x^1 & -x^2 & -x^3 \end{pmatrix}
+         \begin{pmatrix} x^0 \\ x^1 \\ x^2 \\ x^3 \end{pmatrix} \\
+      &= (x^0)^2 - (x^1)^2 - (x^2)^2 - (x^3)^2 \\
+      &= c^2t^2 - x^2 - y^2 - z^2
+\end{align*}
+which is the interval \cref{eq:interval} from the light flash.
+
+\Note[Checkpoint]{
+    When reading index notation, ask two questions.
+    \begin{enumerate}
+        \item Which indices appear once up and once down? Those are \emph{summed}.
+        \item Which indices are left over? Those are \emph{free}, and they label the components of
+            the result.
+    \end{enumerate}
+    For $x'^\mu = \Lambda_\nu^\mu x^\nu$, $\nu$ is summed and $\mu$ is free, so the result is a
+    four-vector. For $a_\mu b^\mu$, $\mu$ is summed and nothing is free, so the result is a scalar.
+}
+
+\subsubsection{What Defines a Lorentz Transformation}
+
+The whole point of $\Lambda$ is that it preserves the interval, \cref{eq:interval-invariance}. Writing $x' = \Lambda x$,
+\begin{align*}
+    x'^{\mathsf{T}} \eta \, x' &= (\Lambda x)^{\mathsf{T}} \eta (\Lambda x) \\
+                               &= x^{\mathsf{T}} \Lambda^{\mathsf{T}} \eta \Lambda x
+\end{align*}
+and this must equal $x^{\mathsf{T}} \eta \, x$ for \emph{every} $x$. Therefore
+\begin{equation}\label{eq:lorentz-condition}
+    \boxed{ \Lambda^{\mathsf{T}} \eta \Lambda = \eta }
+\end{equation}
+This equation \emph{defines} the Lorentz transformations, exactly as $R^{\mathsf{T}} R = I$
+defines rotations in Euclidean space.
+
+\Example{Explicit check for a boost}{
+    Only the $0$--$1$ block is non-trivial, so put
+    \[
+        \Lambda_2 = \begin{pmatrix} \gamma & -\gamma\beta \\ -\gamma\beta & \gamma \end{pmatrix},
+        \qquad
+        \eta_2 = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}
+    \]
+    First,
+    \[
+        \eta_2 \Lambda_2
+        = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}
+          \begin{pmatrix} \gamma & -\gamma\beta \\ -\gamma\beta & \gamma \end{pmatrix}
+        = \begin{pmatrix} \gamma & -\gamma\beta \\ \gamma\beta & -\gamma \end{pmatrix}
+    \]
+    Then, using $\Lambda_2^{\mathsf{T}} = \Lambda_2$,
+    \begin{align*}
+        \Lambda_2^{\mathsf{T}} \eta_2 \Lambda_2
+          &= \begin{pmatrix} \gamma & -\gamma\beta \\ -\gamma\beta & \gamma \end{pmatrix}
+             \begin{pmatrix} \gamma & -\gamma\beta \\ \gamma\beta & -\gamma \end{pmatrix} \\
+          &= \begin{pmatrix}
+                \gamma^2 - \gamma^2\beta^2 & -\gamma^2\beta + \gamma^2\beta \\
+                -\gamma^2\beta + \gamma^2\beta & \gamma^2\beta^2 - \gamma^2
+             \end{pmatrix} \\
+          &= \begin{pmatrix}
+                \gamma^2 (1-\beta^2) & 0 \\
+                0 & -\gamma^2 (1-\beta^2)
+             \end{pmatrix}
+    \end{align*}
+    Since $\gamma = 1/\sqrt{1-\beta^2}$ we have $\gamma^2 (1-\beta^2) = 1$, so
+    \[
+        \Lambda_2^{\mathsf{T}} \eta_2 \Lambda_2 = \eta_2 \quad \checkmark
+    \]
+}
+
+\subsubsection{Scalar Products Are Frame-Independent}
+
+The matrix condition \cref{eq:lorentz-condition} reads, in index form,
+\[
+    \eta_{\mu\nu}\Lambda^\mu{}_\rho\Lambda^\nu{}_\sigma = \eta_{\rho\sigma}
+\]
+With it, \emph{any} two four-vectors have an invariant scalar product, not just $x^\mu$ with itself:
+\begin{align*}
+    A' \cdot B' &= \eta_{\mu\nu} A'^\mu B'^\nu
+                 = \eta_{\mu\nu} (\Lambda^\mu{}_\rho A^\rho)(\Lambda^\nu{}_\sigma B^\sigma) \\
+                &= (\eta_{\mu\nu}\Lambda^\mu{}_\rho\Lambda^\nu{}_\sigma) A^\rho B^\sigma
+                 = \eta_{\rho\sigma} A^\rho B^\sigma = A \cdot B
+\end{align*}
+\begin{equation}\label{eq:scalar-product-invariant}
+    \boxed{ A' \cdot B' = A \cdot B }
+\end{equation}
+
+\subsubsection{Covariance: Scalars, Vectors, and Tensors}
+
+A \textbf{Lorentz scalar} has the same value in every inertial frame: $c$, $m$, $x^\mu x_\mu$, $p^\mu p_\mu$,
+$\partial_\mu\partial^\mu$. A \textbf{four-vector} transforms with one Lorentz matrix, and a \textbf{rank-two tensor}
+transforms with two:
+\begin{equation}\label{eq:tensor-transform}
+    A'^\mu = \Lambda_\nu^\mu A^\nu, \qquad
+    T'^{\mu\nu} = \Lambda^\mu{}_\rho\Lambda^\nu{}_\sigma T^{\rho\sigma}
+\end{equation}
+An equation is \textbf{Lorentz covariant} if both sides transform the same way; then if it holds in one
+inertial frame, it holds in all of them. E.g.\ $p^\mu = mU^\mu$ is a four-vector equation.
+
+
+\subsection{Light Cones and Causality}
+
+In four-vector form, \cref{eq:interval} reads $\Delta s^2 = \eta_{\mu\nu}\Delta x^\mu\Delta x^\nu = \Delta x_\mu \Delta x^\mu$, invariant since it is a scalar
+product.
+
+\begin{minipage}{0.5\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.62]
+        \draw[->] (-4.3,0) -- (4.5,0) node[right] {$x$};
+        \draw[->] (0,-4.3) -- (0,4.5) node[above] {$ct$};
+        \draw[dashed, red] (-4,-4) -- (4,4);
+        \draw[dashed, red] (-4,4) -- (4,-4);
+        \foreach \a in {1.0, 2.0} {
+            \draw[thick, blue, domain=-1.35:1.35, samples=40, variable=\t] plot ({\a*sinh(\t)}, {\a*cosh(\t)});
+            \draw[thick, green!50!black, domain=-1.35:1.35, samples=40, variable=\t] plot ({\a*cosh(\t)}, {\a*sinh(\t)});
+        }
+    \end{tikzpicture}
+    \captionof{figure}{Curves of constant interval. Blue: timelike. Green: spacelike.}
+    \label{fig:hyperbolas}
+\end{minipage}
+\hfill
+\begin{minipage}{0.46\textwidth}
+    Fixed distance in Euclidean space gives circles. Fixed interval gives \textbf{hyperbolas} (\cref{fig:hyperbolas}):
+    \begin{align*}
+        c^2t^2 - x^2 &= c^2\tau^2 && \text{(timelike)} \\
+        x^2 - c^2t^2 &= L^2 && \text{(spacelike)}
+    \end{align*}
+    A boost slides events along them, so a Lorentz transformation is a \textbf{hyperbolic rotation}.
+\end{minipage}
+
+\vspace{0.3cm}
+For spacelike events, $|\Delta x| > c|\Delta t|$. Setting $\Delta t' = 0$ in \cref{eq:time-interval}:
+\[
+    0 = \gamma\left( \Delta t - \frac{v\Delta x}{c^2} \right)
+    \quad \implies \quad
+    \frac{v}{c} = \frac{c\Delta t}{\Delta x} < 1
+\]
+so some physical frame sees them simultaneous, and their time order is frame dependent. For timelike
+events the required $v$ exceeds $c$, so their order is fixed: causality is safe.
+
+
+\subsection{Four-Velocity and Four-Momentum}
+
+\textbf{Proper time} along a worldline, with speed $u$ in $S$:
+\begin{equation}\label{eq:proper-time}
+    c^2\dd{\tau}^2 = c^2\dd{t}^2 - \dd{x}^2 - \dd{y}^2 - \dd{z}^2 = c^2\dd{t}^2\left( 1 - \frac{u^2}{c^2} \right)
+    \quad \implies \quad
+    \boxed{ \dd{\tau} = \frac{\dd{t}}{\gamma_u} }, \qquad \gamma_u = \frac{1}{\sqrt{1 - u^2/c^2}}
+\end{equation}
+
+\textbf{Four-velocity:}
+\begin{equation}\label{eq:four-velocity}
+    U^\mu = \dv{x^\mu}{\tau} = \left( c\dv{t}{\tau}, \dv{x^i}{t}\dv{t}{\tau} \right)
+    \quad \implies \quad
+    \boxed{ U^\mu = \gamma_u(c, \vec{u}) }, \qquad
+    U^\mu U_\mu = \gamma_u^2(c^2 - u^2) = c^2
+\end{equation}
+
+\textbf{Four-momentum:}
+\[
+    p^\mu = mU^\mu = \left( \frac{E}{c}, \vec{p} \right), \qquad E = \gamma_u mc^2, \qquad \vec{p} = \gamma_u m\vec{u}
+\]
+Its norm is $p^\mu p_\mu = E^2/c^2 - \vec{p}^{\,2}$, but also, by \cref{eq:four-velocity}, $m^2U^\mu U_\mu = m^2c^2$. So
+\begin{equation}\label{eq:energy-momentum}
+    \boxed{ E^2 = \vec{p}^{\,2}c^2 + m^2c^4 }
+\end{equation}
+For $m = 0$: $E = pc$ and $p^\mu p_\mu = 0$. Since $p^\mu$ transforms as in \cref{eq:four-vector-def},
+\[
+    E' = \gamma(E - vp_x), \qquad p'_x = \gamma\left( p_x - \frac{vE}{c^2} \right), \qquad p'_y = p_y, \quad p'_z = p_z
+\]
+At rest the energy is $mc^2$, so the kinetic energy is $K = (\gamma - 1)mc^2 \approx \frac{1}{2}mu^2 + \frac{3}{8}\frac{mu^4}{c^2}$.
+
+
+\subsection{Rapidity}
+
+Since $\gamma^2 - \gamma^2\beta^2 = 1$ looks like $\cosh^2\phi - \sinh^2\phi = 1$, define the \textbf{rapidity} $\phi$:
+\begin{equation}\label{eq:rapidity}
+    \boxed{ \gamma = \cosh\phi, \qquad \gamma\beta = \sinh\phi, \qquad \beta = \tanh\phi }
+    \qquad
+    \begin{pmatrix} x'^0 \\ x'^1 \end{pmatrix} =
+    \begin{pmatrix} \cosh\phi & -\sinh\phi \\ -\sinh\phi & \cosh\phi \end{pmatrix}
+    \begin{pmatrix} x^0 \\ x^1 \end{pmatrix}
+\end{equation}
+A rotation with hyperbolic functions, thanks to the minus sign in the metric. Two collinear boosts give
+$B(\phi_2)B(\phi_1) = B(\phi_1 + \phi_2)$ (hyperbolic addition formulas), so rapidities add:
+\[
+    \beta_{\text{tot}} = \tanh(\phi_1 + \phi_2) = \frac{\tanh\phi_1 + \tanh\phi_2}{1 + \tanh\phi_1\tanh\phi_2}
+    = \frac{\beta_1 + \beta_2}{1 + \beta_1\beta_2}
+\]
+which is the inverse of \cref{eq:velocity-x} again. E.g.\ $0.50c$ on top of $0.50c$ gives $1.00c/1.25 = 0.80c$.
+
+
+\subsection{Four-Gradient}
+
+\[
+    \partial_\mu = \pdv{}{x^\mu} = \left( \frac{1}{c}\pdv{}{t}, \vec{\nabla} \right), \qquad
+    \partial^\mu = \eta^{\mu\nu}\partial_\nu = \left( \frac{1}{c}\pdv{}{t}, -\vec{\nabla} \right)
+\]
+Differentiating with respect to an upper-index coordinate gives a lower-index object. The invariant
+second-order operator is the \textbf{d'Alembertian},
+\begin{equation}\label{eq:dalembertian}
+    \boxed{ \Box = \partial_\mu\partial^\mu = \frac{1}{c^2}\pdv[2]{}{t} - \nabla^2 }
+\end{equation}
+so the EM wave equation \cref{eq:em-wave-E} is just $\Box\vec{E} = 0$, manifestly Lorentz invariant. Putting
+$E \to i\hbar\partial_t$, $\vec{p} \to -i\hbar\vec{\nabla}$ into \cref{eq:energy-momentum},
+\begin{equation}\label{eq:klein-gordon-free}
+    -\hbar^2\pdv[2]{\psi}{t} = -\hbar^2c^2\nabla^2\psi + m^2c^4\psi
+    \quad \implies \quad
+    \boxed{ \left( \Box + \frac{m^2c^2}{\hbar^2} \right)\psi = 0 }
+\end{equation}
+the free Klein--Gordon equation.
+
+
+\subsection{Relativistic Doppler Shift}
+
+A plane wave's phase $\vec{k}\cdot\vec{x} - \omega t = -k_\mu x^\mu$ is invariant, so $k^\mu = (\omega/c, \vec{k})$ is a four-vector.
+For light along $+x$ ($k^1 = \omega/c$), boosting along $x$:
+\begin{equation}\label{eq:doppler}
+    \frac{\omega'}{c} = \gamma\left( \frac{\omega}{c} - \beta\frac{\omega}{c} \right)
+    \quad \implies \quad
+    \omega' = \gamma(1 - \beta)\,\omega = \frac{1 - \beta}{\sqrt{(1-\beta)(1+\beta)}}\,\omega
+    \quad \implies \quad
+    \boxed{ \omega' = \omega\sqrt{\frac{1 - \beta}{1 + \beta}} }
+\end{equation}
+a redshift for an observer moving away. For periods, the Doppler factor for receding source and receiver is
+\[
+    k = \frac{T_{\text{rec}}}{T_{\text{em}}} = \sqrt{\frac{1 + \beta}{1 - \beta}} = e^\phi
+\]
+(approaching: $q = 1/k$), since $\frac{1 + \tanh\phi}{1 - \tanh\phi} = e^{2\phi}$. Successive Doppler factors multiply because
+rapidities add (\cref{eq:rapidity}).

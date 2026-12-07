@@ -1,0 +1,447 @@
+\section{Symmetries}
+
+\subsection{Introduction to Symmetries and Conservation Laws}
+
+Symmetries play a fundamental role in particle physics. According to \textbf{Noether's theorem}, every continuous symmetry of a physical system corresponds to a conserved quantity:
+\begin{itemize}
+    \item Time translation invariance $\rightarrow$ Energy conservation
+    \item Space translation invariance $\rightarrow$ Momentum conservation
+    \item Rotation invariance $\rightarrow$ Angular momentum conservation
+\end{itemize}
+
+\subsection{Angular Momentum}
+
+\subsubsection{Addition of Angular Momenta}
+
+When combining two angular momenta $\mathbf{J}_1$ and $\mathbf{J}_2$, the total angular momentum $\mathbf{J} = \mathbf{J}_1 + \mathbf{J}_2$ can take values:
+\begin{equation}
+    j = |j_1 - j_2|, |j_1 - j_2| + 1, \ldots, j_1 + j_2 - 1, j_1 + j_2
+\end{equation}
+
+For two spin-$\frac{1}{2}$ particles:
+\begin{align}
+    \text{Triplet (symmetric, } j=1\text{):} \quad &|1,1\rangle = |\uparrow\uparrow\rangle \\
+    &|1,0\rangle = \frac{1}{\sqrt{2}}(|\uparrow\downarrow\rangle + |\downarrow\uparrow\rangle) \\
+    &|1,-1\rangle = |\downarrow\downarrow\rangle \\
+    \text{Singlet (antisymmetric, } j=0\text{):} \quad &|0,0\rangle = \frac{1}{\sqrt{2}}(|\uparrow\downarrow\rangle - |\downarrow\uparrow\rangle)
+\end{align}
+
+\textbf{Note:} In the triplet state, spins are parallel only for $m=\pm 1$, not for $m=0$.
+
+\subsubsection{Spin-$\frac{1}{2}$ Formalism}
+
+The most important spin system is $s = \frac{1}{2}$. States are represented by \textbf{spinors} (two-component column vectors):
+\begin{equation}
+    |\uparrow\rangle = \begin{pmatrix} 1 \\ 0 \end{pmatrix}, \quad |\downarrow\rangle = \begin{pmatrix} 0 \\ 1 \end{pmatrix}
+\end{equation}
+
+The general state is:
+\begin{equation}
+    |\psi\rangle = \alpha|\uparrow\rangle + \beta|\downarrow\rangle = \begin{pmatrix} \alpha \\ \beta \end{pmatrix}
+\end{equation}
+where $|\alpha|^2$ is the probability of measuring $S_z = +\frac{1}{2}\hbar$ and $|\beta|^2$ is the probability of measuring $S_z = -\frac{1}{2}\hbar$. Normalization requires $|\alpha|^2 + |\beta|^2 = 1$.
+
+\paragraph{Spin Operators and Pauli Matrices}
+
+The spin operators are represented by $2 \times 2$ matrices:
+\begin{equation}
+    S_x = \frac{\hbar}{2}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \quad
+    S_y = \frac{\hbar}{2}\begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \quad
+    S_z = \frac{\hbar}{2}\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}
+\end{equation}
+
+These are often written using the \textbf{Pauli spin matrices}:
+\begin{equation}
+    \mathbf{S} = \frac{\hbar}{2}\boldsymbol{\sigma}, \quad \text{where} \quad
+    \sigma_x = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \quad
+    \sigma_y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \quad
+    \sigma_z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}
+\end{equation}
+
+\paragraph{Procedure for Measuring Observables}
+
+To determine possible outcomes and probabilities:
+\begin{enumerate}
+    \item Construct the matrix $\mathbf{A}$ representing the observable
+    \item The allowed values are the eigenvalues of $\mathbf{A}$
+    \item Write the state as a linear combination of eigenvectors of $\mathbf{A}$
+    \item The absolute square of each coefficient gives the probability of that eigenvalue
+\end{enumerate}
+
+\paragraph{Rotations and SU(2)}
+
+Under rotation, spinors transform as:
+\begin{equation}
+    \begin{pmatrix} \alpha' \\ \beta' \end{pmatrix} = U(\boldsymbol{\theta}) \begin{pmatrix} \alpha \\ \beta \end{pmatrix}
+\end{equation}
+where the rotation matrix is:
+\begin{equation}
+    U(\boldsymbol{\theta}) = e^{-i\boldsymbol{\theta} \cdot \boldsymbol{\sigma}/2}
+\end{equation}
+
+The vector $\boldsymbol{\theta}$ points along the rotation axis with magnitude equal to the rotation angle. These rotation matrices form the group $SU(2)$ (unitary $2 \times 2$ matrices with determinant 1). Spin-$\frac{1}{2}$ particles transform under the two-dimensional representation of $SU(2)$.
+
+\subsection{Flavor Symmetries}
+
+\subsubsection{Isospin}
+
+Heisenberg (1932) observed that the proton and neutron are nearly identical except for charge:
+\begin{equation}
+    m_p = 938.28\,\text{MeV}/c^2, \quad m_n = 939.57\,\text{MeV}/c^2
+\end{equation}
+
+He proposed treating them as two states of a single particle (the nucleon), differing only in \textbf{isospin}. By analogy with spin, we write:
+\begin{equation}
+    N = \begin{pmatrix} p \\ n \end{pmatrix}, \quad p = \begin{pmatrix} 1 \\ 0 \end{pmatrix}, \quad n = \begin{pmatrix} 0 \\ 1 \end{pmatrix}
+\end{equation}
+
+The nucleon carries isospin $I = \frac{1}{2}$, with third component:
+\begin{equation}
+    I_3(p) = +\frac{1}{2}, \quad I_3(n) = -\frac{1}{2}
+\end{equation}
+
+\textbf{Key principle:} The strong interactions are invariant under rotations in isospin space. This is an \textbf{internal symmetry} (not related to space-time). By Noether's theorem, isospin is conserved in strong interactions.
+
+\paragraph{Isospin Assignments}
+
+For hadron multiplets:
+\begin{equation}
+    \text{Multiplicity} = 2I + 1
+\end{equation}
+
+Examples:
+\begin{itemize}
+    \item Pions ($\pi^+, \pi^0, \pi^-$): $I = 1$, with $I_3 = +1, 0, -1$
+    \item Lambda ($\Lambda^0$): $I = 0$, with $I_3 = 0$
+    \item Nucleons ($p, n$): $I = \frac{1}{2}$, with $I_3 = +\frac{1}{2}, -\frac{1}{2}$
+\end{itemize}
+
+\paragraph{Gell-Mann-Nishijima Formula}
+
+For hadrons composed of $u$, $d$, and $s$ quarks:
+\begin{equation}
+    Q = I_3 + \frac{1}{2}(B + S)
+\end{equation}
+where $Q$ is electric charge, $B$ is baryon number, and $S$ is strangeness.
+
+In the quark model, $u$ and $d$ form an isodoublet:
+\begin{equation}
+    \begin{pmatrix} u \\ d \end{pmatrix}: \quad I = \frac{1}{2}, \quad I_3(u) = +\frac{1}{2}, \quad I_3(d) = -\frac{1}{2}
+\end{equation}
+All other quark flavors carry isospin zero.
+
+\subsubsection{Dynamical Implications of Isospin}
+
+\paragraph{Nucleon-Nucleon System}
+
+Two nucleons combine to give total isospin $I = 1$ or $I = 0$:
+\begin{align}
+    \text{Triplet } (I=1): \quad &|1,1\rangle = pp \\
+    &|1,0\rangle = \frac{1}{\sqrt{2}}(pn + np) \\
+    &|1,-1\rangle = nn \\
+    \text{Singlet } (I=0): \quad &|0,0\rangle = \frac{1}{\sqrt{2}}(pn - np)
+\end{align}
+
+The deuteron ($d$) is the only bound state of two nucleons, and it must be an isosinglet ($I=0$). If it were a triplet, all three states would have to occur.
+
+\paragraph{Pion-Nucleon Scattering}
+
+Consider $\pi N \rightarrow \pi N$ scattering. Since the pion has $I=1$ and the nucleon $I=\frac{1}{2}$, the total isospin can be $\frac{1}{2}$ or $\frac{3}{2}$. Using Clebsch-Gordan coefficients:
+
+\begin{align}
+    \pi^+ + p &: |1,1\rangle|\tfrac{1}{2},\tfrac{1}{2}\rangle = |\tfrac{3}{2},\tfrac{3}{2}\rangle \\
+    \pi^- + p &: |1,-1\rangle|\tfrac{1}{2},\tfrac{1}{2}\rangle = \sqrt{\frac{1}{3}}|\tfrac{3}{2},-\tfrac{1}{2}\rangle - \sqrt{\frac{2}{3}}|\tfrac{1}{2},-\tfrac{1}{2}\rangle
+\end{align}
+
+Reactions (a) $\pi^+ + p \rightarrow \pi^+ + p$ and (f) $\pi^- + n \rightarrow \pi^- + n$ are pure $I = \frac{3}{2}$.
+
+At the $\Delta(1232)$ resonance, $I = \frac{3}{2}$ dominates, so $A_{3/2} \gg A_{1/2}$, giving:
+\begin{equation}
+    \sigma(\pi^+ p) : \sigma(\pi^- p) = 3:1
+\end{equation}
+
+This prediction is confirmed by experimental data.
+
+\subsubsection{SU(3) and the Eightfold Way}
+
+The Eightfold Way (Gell-Mann, 1961) extends isospin symmetry to $SU(3)$, incorporating strangeness. The eight lightest baryons (nucleons, $\Lambda$, $\Sigma$'s, $\Xi$'s) form an octet - an eight-dimensional representation of $SU(3)$.
+
+The three lightest quarks form the fundamental representation:
+\begin{equation}
+    u, d, s \quad \text{form a triplet under } SU(3)
+\end{equation}
+which breaks down under $SU(2)$ into an isodoublet $(u,d)$ and an isosinglet $(s)$.
+
+\paragraph{Higher Flavor Symmetries}
+
+With additional quark flavors:
+\begin{itemize}
+    \item Charm ($c$): $SU(4)$
+    \item Bottom ($b$): $SU(5)$
+    \item Top ($t$): $SU(6)$
+\end{itemize}
+
+However, these are increasingly \textbf{broken symmetries} due to large quark mass differences:
+\begin{itemize}
+    \item $SU(2)$ (isospin): Very good symmetry ($u$ and $d$ have similar effective masses)
+    \item $SU(3)$ (Eightfold Way): Fair symmetry (mass splittings $\sim 40\%$)
+    \item $SU(4)$, $SU(5)$, $SU(6)$: Badly broken (heavy quarks have very different masses)
+\end{itemize}
+
+The Standard Model attributes symmetry breaking to quark mass differences. The effective mass of quarks in hadrons is approximately $350\,\text{MeV}/c^2$ greater than their bare mass.
+
+\subsection{Discrete Symmetries}
+
+\subsubsection{Parity ($P$)}
+
+\paragraph{Parity Violation in Weak Interactions}
+
+Prior to 1956, parity invariance (mirror symmetry) was assumed to be a fundamental law. Lee and Yang (1956) proposed testing parity in weak interactions. Wu's experiment (1956) on $^{60}$Co beta decay showed:
+\begin{itemize}
+    \item Cobalt nuclei were aligned with spins pointing upward
+    \item Electrons were emitted preferentially downward (opposite to nuclear spin)
+    \item In the mirror image, electrons would be emitted parallel to spin - which does not occur!
+\end{itemize}
+
+\textbf{Conclusion:} Parity is violated in weak interactions.
+
+\paragraph{Neutrino Helicity}
+
+The \textbf{helicity} of a particle is the value of $m_s/s$ when the quantization axis is chosen along the direction of motion:
+\begin{itemize}
+    \item Right-handed: spin and velocity parallel (helicity $+1$)
+    \item Left-handed: spin and velocity antiparallel (helicity $-1$)
+\end{itemize}
+
+For massive particles, helicity is not Lorentz-invariant (can be changed by boosting). But for massless particles traveling at speed $c$, helicity is Lorentz-invariant.
+
+\textbf{Experimental fact:}
+\Note[Neutrino Handedness]{
+\begin{itemize}
+    \item All neutrinos are left-handed
+    \item All antineutrinos are right-handed
+\end{itemize}
+}
+
+This can be tested via pion decay: $\pi^- \rightarrow \mu^- + \bar{\nu}_\mu$. In the pion rest frame, the muon and antineutrino emerge back-to-back with opposite spins (since $\pi$ has spin 0). If $\bar{\nu}_\mu$ is right-handed, then $\mu^-$ must also be right-handed - which is exactly what is observed.
+
+\paragraph{Parity Formalism}
+
+The \textbf{parity operator} $P$ performs spatial inversion: $(x,y,z) \rightarrow (-x,-y,-z)$.
+
+\begin{equation}
+    P^2 = I \quad \Rightarrow \quad \text{eigenvalues of } P \text{ are } \pm 1
+\end{equation}
+
+\textbf{Vectors and pseudovectors:}
+\begin{itemize}
+    \item Polar vector: $P(\mathbf{v}) = -\mathbf{v}$ (e.g., position, momentum, electric field)
+    \item Pseudovector (axial vector): $P(\mathbf{a}) = +\mathbf{a}$ (e.g., angular momentum, magnetic field)
+\end{itemize}
+
+\textbf{Scalars and pseudoscalars:}
+\begin{itemize}
+    \item Scalar: $P(s) = s$
+    \item Pseudoscalar: $P(p) = -p$
+\end{itemize}
+
+\paragraph{Intrinsic Parity of Particles}
+
+\begin{itemize}
+    \item Quarks: positive intrinsic parity
+    \item Antiquarks: negative intrinsic parity
+    \item Fermion-antifermion pair: opposite parity
+    \item Boson-antiboson pair: same parity
+\end{itemize}
+
+For a composite system, parity is multiplicative. For mesons (quark-antiquark):
+\begin{equation}
+    P_{\text{meson}} = (-1)^{l+1}
+\end{equation}
+where $l$ is orbital angular momentum.
+
+For baryons (three quarks):
+\begin{equation}
+    P_{\text{baryon}} = (+1)^3 \cdot (-1)^l = (-1)^l
+\end{equation}
+
+\paragraph{Tau-Theta Puzzle}
+
+In the 1950s, two particles $\tau$ and $\theta$ appeared identical in all respects except decay modes:
+\begin{align}
+    \tau &\rightarrow 3\pi \quad (P = -1) \\
+    \theta &\rightarrow 2\pi \quad (P = +1)
+\end{align}
+
+Lee and Yang's solution: $\tau$ and $\theta$ are the same particle (now called $K^+$), and parity is not conserved in one of the decays.
+
+\subsubsection{Charge Conjugation ($C$)}
+
+The \textbf{charge conjugation operator} $C$ converts each particle into its antiparticle:
+\begin{equation}
+    C|p\rangle = |\bar{p}\rangle
+\end{equation}
+
+It changes the sign of all internal quantum numbers (charge, baryon number, lepton number, strangeness, etc.) while leaving mass, energy, momentum, and spin unchanged.
+
+Properties:
+\begin{equation}
+    C^2 = I \quad \Rightarrow \quad \text{eigenvalues of } C \text{ are } \pm 1
+\end{equation}
+
+Only particles that are their own antiparticles can be eigenstates of $C$ (e.g., $\pi^0$, $\eta$, $\rho^0$, $\phi$, $\omega$, photon).
+
+For a quark-antiquark system with orbital angular momentum $l$ and total spin $s$:
+\begin{equation}
+    C = (-1)^{l+s}
+\end{equation}
+
+Examples:
+\begin{itemize}
+    \item Pseudoscalar mesons ($l=0$, $s=0$): $C = +1$
+    \item Vector mesons ($l=0$, $s=1$): $C = -1$
+    \item Photon: $C = -1$
+    \item System of $n$ photons: $C = (-1)^n$
+\end{itemize}
+
+\textbf{Conservation:} $C$ is conserved in strong and electromagnetic interactions, but violated in weak interactions (e.g., neutrinos exist but not their $C$-transformed versions).
+
+\paragraph{G-Parity}
+
+For particles not their own antiparticles, we can define:
+\begin{equation}
+    G = C \cdot R_2
+\end{equation}
+where $R_2 = e^{i\pi I_2}$ is a $180°$ rotation in isospin space about the 2-axis. For mesons with isospin $I$:
+\begin{equation}
+    G = C \cdot (-1)^I
+\end{equation}
+
+For a system of $n$ pions:
+\begin{equation}
+    G = (-1)^n
+\end{equation}
+
+This allows predictions for pion decays (e.g., $\rho$ mesons can decay to 2 pions but not 3).
+
+\subsubsection{CP Symmetry}
+
+While $P$ and $C$ are individually violated in weak interactions, the combined operation $CP$ appeared to be conserved:
+\begin{itemize}
+    \item $\pi^+ \rightarrow \mu^+ + \nu_\mu$: left-handed antimuon
+    \item $P$: right-handed antimuon (wrong!)
+    \item $C$: left-handed muon (wrong!)
+    \item $CP$: right-handed muon (correct! - this is what happens in $\pi^-$ decay)
+\end{itemize}
+
+\paragraph{Neutral Kaons and CP Eigenstates}
+
+The neutral kaons $K^0$ and $\bar{K}^0$ can interconvert via weak interactions. We can form CP eigenstates:
+\begin{align}
+    |K_1\rangle &= \frac{1}{\sqrt{2}}(|K^0\rangle - |\bar{K}^0\rangle), \quad CP = +1 \\
+    |K_2\rangle &= \frac{1}{\sqrt{2}}(|K^0\rangle + |\bar{K}^0\rangle), \quad CP = -1
+\end{align}
+
+If CP is conserved:
+\begin{align}
+    K_1 &\rightarrow 2\pi \quad (CP = +1) \\
+    K_2 &\rightarrow 3\pi \quad (CP = -1)
+\end{align}
+
+Since 2-pion decay is faster (more energy available), $K_1$ is short-lived and $K_2$ is long-lived:
+\begin{equation}
+    \tau_1 = 0.895 \times 10^{-10}\,\text{s}, \quad \tau_2 = 5.11 \times 10^{-8}\,\text{s}
+\end{equation}
+
+Starting with a $K^0$ beam:
+\begin{equation}
+    |K^0\rangle = \frac{1}{\sqrt{2}}(|K_1\rangle + |K_2\rangle)
+\end{equation}
+the $K_1$ component decays quickly, leaving pure $K_2$ down the beamline.
+
+\paragraph{CP Violation}
+
+Cronin and Fitch (1964) observed $2\pi$ decays in a long $K_2$ beam - direct evidence of CP violation! The long-lived kaon is not a perfect CP eigenstate:
+\begin{equation}
+    |K_L\rangle \approx |K_2\rangle + \epsilon |K_1\rangle
+\end{equation}
+where $|\epsilon| \approx 2.24 \times 10^{-3}$.
+
+CP violation is a small but fundamental effect. In the Standard Model, it arises from a complex phase in the CKM (Cabibbo-Kobayashi-Maskawa) quark mixing matrix.
+
+\subsubsection{Time Reversal ($T$) and CPT Theorem}
+
+\paragraph{Time Reversal}
+
+The time reversal operator $T$ reverses the direction of time: $t \rightarrow -t$. This reverses velocities and momenta but not positions. Like $C$ and $P$, time reversal is violated in weak interactions.
+
+\paragraph{CPT Theorem}
+
+The \textbf{CPT theorem} states that any quantum field theory that is:
+\begin{itemize}
+    \item Lorentz-invariant
+    \item Local
+    \item Unitary
+\end{itemize}
+must be invariant under the combined operation $CPT$.
+
+Consequences:
+\begin{itemize}
+    \item Particles and antiparticles have equal masses
+    \item Particles and antiparticles have equal lifetimes
+    \item Particles and antiparticles have opposite charges (and all other internal quantum numbers)
+\end{itemize}
+
+The CPT theorem is one of the most fundamental results in quantum field theory and has been tested to extraordinary precision.
+
+\subsection{Key Formulas Summary}
+
+\Note[Important Formulas]{
+\textbf{Isospin and Charge:}
+\begin{equation*}
+    Q = I_3 + \frac{1}{2}(B + S) \quad \text{(Gell-Mann-Nishijima)}
+\end{equation*}
+
+\textbf{Parity of Mesons:}
+\begin{equation*}
+    P = (-1)^{l+1}
+\end{equation*}
+
+\textbf{Charge Conjugation of $q\bar{q}$ System:}
+\begin{equation*}
+    C = (-1)^{l+s}
+\end{equation*}
+
+\textbf{G-Parity:}
+\begin{equation*}
+    G = C \cdot (-1)^I \quad \text{(for pions: } G = (-1)^n \text{)}
+\end{equation*}
+
+\textbf{Neutral Kaon States:}
+\begin{equation*}
+    |K_1\rangle = \frac{1}{\sqrt{2}}(|K^0\rangle - |\bar{K}^0\rangle) \quad (CP = +1)
+\end{equation*}
+\begin{equation*}
+    |K_2\rangle = \frac{1}{\sqrt{2}}(|K^0\rangle + |\bar{K}^0\rangle) \quad (CP = -1)
+\end{equation*}
+}
+
+\subsection{Practical Tips}
+
+\Note[Problem-Solving Strategy]{
+\textbf{For Isospin Calculations:}
+\begin{enumerate}
+    \item Identify the isospin of each particle
+    \item Use Clebsch-Gordan coefficients to combine states
+    \item Apply conservation of isospin in strong interactions
+    \item Cross sections go like $|\text{amplitude}|^2$
+\end{enumerate}
+
+\textbf{For Discrete Symmetries:}
+\begin{enumerate}
+    \item Determine the parity/charge conjugation of initial and final states
+    \item Check if quantum numbers are conserved for the given interaction
+    \item Remember: Strong and EM conserve $P$ and $C$; weak violates both but approximately conserves $CP$
+    \item CPT is always conserved
+\end{enumerate}
+}

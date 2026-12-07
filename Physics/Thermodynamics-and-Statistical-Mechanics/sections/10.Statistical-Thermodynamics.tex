@@ -1,0 +1,620 @@
+\section{Statistical Thermodynamics}
+
+\tikzset{bin/.pic={\draw[thick] (0,0.15) -- (0,0) -- (0.7,0) -- (0.7,0.15);}}
+
+Whereas classical thermodynamics provides little to no insight into the microscopic degrees of freedom of the individual molecules/particles that give rise to macroscopic thermodynamic quantities, \textbf{statistical thermodynamics} aims to connect the micro to the macro, starting from the microscopic viewpoint. Unlike kinetic theory, in which the degrees of freedom of each molecule are treated classically, the statistical thermodynamic approach is \textbf{quantum mechanical}. \\[0.2cm]
+
+In the classical approach, objects under the influence of conservative forces can have momentum and energy values on a continuum. In contrast, the quantum approach requires solving Schr\"odinger's equation and determining the various (discrete) energy levels of a system.
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=0.8\linewidth]{P-V-T-surface.png}
+        \caption{Classical}
+    \end{subfigure}
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \draw[->] (0,0) -- (0,3.4) node[above] {$E$};
+            \draw[->] (0,0) -- (4.2,0);
+            % E1
+            \node[left] at (0,0.5) {$E_1$};
+            \pic at (0.3,0.4) {bin};
+            \foreach \x in {0.45,0.6,0.75} \fill[red] (\x,0.5) circle (0.05);
+            \node[right, font=\small] at (3.0,0.5) {$N_1 = 3$};
+            % E2
+            \node[left] at (0,1.3) {$E_2$};
+            \pic at (0.3,1.2) {bin}; \pic at (1.2,1.2) {bin}; \pic at (2.1,1.2) {bin};
+            \foreach \x in {0.5,0.75,1.45,1.7,2.45} \fill[red] (\x,1.3) circle (0.05);
+            \node[right, font=\small] at (3.0,1.3) {$N_2 = 5$};
+            % dots
+            \node at (0.65,2.1) {$\vdots$};
+            \node at (1.55,2.1) {$\vdots$};
+            % En
+            \node[left] at (0,2.9) {$E_n$};
+            \pic at (0.3,2.8) {bin}; \pic at (1.2,2.8) {bin}; \node at (2.25,2.9) {$\cdots$};
+            \fill[red] (1.55,2.9) circle (0.05);
+            \node[right, font=\small] at (3.0,2.9) {$N_n$};
+        \end{tikzpicture}
+        \caption{Statistical}
+    \end{subfigure}
+    \caption{(a) In classical thermodynamics, an equilibrium state is a point $(P, V, T)$ on the $P$-$V$-$T$ surface. (b) In statistical thermodynamics, we ``dump'' $\sim 10^{23}$ particles into the energy levels obtained from Schr\"odinger's equation; an equilibrium state is specified by the numbers $N_1, N_2, \ldots, N_n$ of particles in each level.}
+    \label{fig:classical-vs-statistical}
+\end{figure}
+
+In classical thermodynamics, an equilibrium state is defined by a set of values for the state variables (e.g., $P$, $V$, $T$). How do we define an equilibrium state from the statistical thermodynamic viewpoint? From solving Schr\"odinger's equation we obtain the various energy levels of the system. Thereafter, we can ``dump'' $10^{23}$ particles into these energy levels (Figure~\ref{fig:classical-vs-statistical}b).
+\[
+    \underbrace{\text{Equilibrium state } (P, V, T)}_{\text{Classical}}
+    \quad \longrightarrow \quad
+    \underbrace{\text{Equilibrium state: Macrostate } (N_1, N_2, N_3, \ldots)}_{\text{Statistical}}
+\]
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Macrostates and Microstates  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Macrostates and Microstates}
+
+\Definition{Macrostate}{
+    A \textbf{macrostate} is defined by the set of numbers of particles in each of the energy levels, e.g., $N_1 = 3$, $N_2 = 5$, \ldots, $N_n = \#$.
+}
+
+We can understand the concept of a macrostate by considering an analogous example: the experiment of tossing 4 coins. A macrostate would be defined as the number of heads (H) and tails (T) obtained after tossing the coins.
+
+\Definition{Microstate and Thermodynamic Probability}{
+    A \textbf{microstate} is a particular way of obtaining a macrostate, e.g., a particular sequence of coins giving $x$ heads and $y$ tails. The total number of microstates associated with the $k$-th macrostate is the \textbf{thermodynamic probability} $W_k$.
+}
+
+\begin{table}[h]
+    \centering
+    \begin{tabular}{cc|cccc|c}
+        \multicolumn{2}{c|}{Macrostate} & \multicolumn{4}{c|}{Microstates} & \\
+        H & T & coin 1 & coin 2 & coin 3 & coin 4 & $W_k$ \\
+        \hline
+        4 & 0 & H & H & H & H & 1 \\
+        \hline
+        3 & 1 & H & H & H & T & \\
+          &   & H & H & T & H & 4 \\
+          &   & H & T & H & H & \\
+          &   & T & H & H & H & \\
+        \hline
+        2 & 2 & H & H & T & T & \\
+          &   & T & T & H & H & \\
+          &   & H & T & H & T & 6 \\
+          &   & T & H & T & H & \\
+          &   & H & T & T & H & \\
+          &   & T & H & H & T & \\
+        \hline
+        1 & 3 & H & T & T & T & \\
+          &   & T & H & T & T & 4 \\
+          &   & T & T & H & T & \\
+          &   & T & T & T & H & \\
+        \hline
+        0 & 4 & T & T & T & T & 1
+    \end{tabular}
+    \caption{Macrostates, microstates and thermodynamic probabilities for tossing 4 coins.}
+    \label{tab:four-coins}
+\end{table}
+
+The thermodynamic probability is not a ``traditional'' probability, which is a number between 0 and 1. The thermodynamic probability can take on values from 0 to infinity, as it is simply the total number of microstates associated with a macrostate. The \textbf{true probability} of the $k$-th macrostate is
+\begin{equation}
+    \boxed{ P_k = \frac{W_k}{\Omega}, \qquad \Omega = \sum_k W_k }
+    \label{eq:true-probability}
+\end{equation}
+where $\Omega$ is the total number of microstates of the system (the sum is over all macrostates). For the 4 coins, $\Omega = 1 + 4 + 6 + 4 + 1 = 16$. For example, the true probability of tossing 4 heads is $P_k = \frac{1}{16}$. \\[0.2cm]
+
+From Table~\ref{tab:four-coins} we can see that the \textbf{most probable} macrostate of tossing 4 coins is 2H and 2T, since it has the highest thermodynamic probability ($W_k = 6$) and true probability ($P_k = \frac{6}{16}$). Later, we will show that to find the equilibrium state of a thermodynamic system, we need to identify the macrostate that has the most microstates. The macrostate with the most microstates corresponds to the state of maximum entropy (Boltzmann).
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Particle in a Box  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Particle in a Box}
+
+How do we obtain the various energy levels of the system? We solve Schr\"odinger's equation. Let's solve it for the simplest scenario: a particle in a (1D) box with infinite potential at the walls, $x = 0$ and $x = a$.
+\[
+    -\frac{\hbar^2}{2m} \dv[2]{\psi}{x} + V(x) \psi = E \psi
+\]
+Since $V(x) = 0$ everywhere inside the box,
+\[
+    -\frac{\hbar^2}{2m} \dv[2]{\psi}{x} = E \psi
+\]
+A general solution is $\psi(x) = A \sin(kx) + B \cos(kx)$, where $A$ and $B$ are constants. Substituting:
+\begin{align*}
+    -\frac{\hbar^2}{2m} \dv{x} \left[ \dv{x} \left( A \sin(kx) + B \cos(kx) \right) \right] &= E \left( A \sin(kx) + B \cos(kx) \right) \\
+    -\frac{\hbar^2}{2m} \dv{x} \left[ A k \cos(kx) - B k \sin(kx) \right] &= E \left( A \sin(kx) + B \cos(kx) \right) \\
+    -\frac{\hbar^2}{2m} \left[ -A k^2 \sin(kx) - B k^2 \cos(kx) \right] &= E \left( A \sin(kx) + B \cos(kx) \right) \\
+    \frac{\hbar^2 k^2}{2m} \cancel{\left[ A \sin(kx) + B \cos(kx) \right]} &= E \cancel{\left( A \sin(kx) + B \cos(kx) \right)}
+\end{align*}
+\begin{equation}
+    \frac{\hbar^2 k^2}{2m} = E
+    \label{eq:box-energy-k}
+\end{equation}
+i.e., our solution is valid provided this condition is met. \\[0.2cm]
+
+Recall that $k$ is the wavevector of the wavefunction, $k = \frac{2\pi}{\lambda}$. Can it take on any value? No: the values of $k$, as well as the wavefunction, are shaped by the boundary conditions of our box. Since the potential is infinite on either side of the box, the wavefunction must vanish there, i.e., $\psi(0) = \psi(a) = 0$.
+\begin{itemize}
+    \item For $\psi(0)$: $A \sin(0) + B \cos(0) = B = 0$. Hence $\psi(x) = A \sin(kx)$ to satisfy $\psi(0) = 0$.
+    \item For $\psi(a)$: $A \sin(ka) = 0$. The sine function is zero only if its argument is an integer multiple of $\pi$:
+    \[
+        ka = 0, \pm\pi, \pm 2\pi, \pm 3\pi, \ldots \implies ka = n\pi \implies k = \frac{n\pi}{a}
+    \]
+    where $n$ is an integer.
+\end{itemize}
+
+\Note{
+    $n = 0$ gives $\psi = 0$ everywhere (no particle), and $-n$ gives the same state as $n$ (only the sign of $\psi$ changes). So the physically distinct states are $n = 1, 2, 3, \ldots$
+}
+
+Since $k$ is quantized, the energy levels are also quantized:
+\begin{equation}
+    \boxed{ E_n = \frac{\hbar^2 k^2}{2m} = \frac{\hbar^2 n^2 \pi^2}{2 m a^2} = \frac{\pi^2 \hbar^2}{2 m a^2} n^2 }
+    \label{eq:box-energy-1d}
+\end{equation}
+As for the wavefunction, $\psi(x) = A \sin\left( \frac{n\pi}{a} x \right)$. The constant $A$ is a normalization constant, found by requiring that the probability of finding the particle somewhere within the box equals 1:
+\[
+    1 = \int_0^a |\psi(x)|^2 \dd{x} = \int_0^a |A|^2 \sin^2\left( \frac{n\pi}{a} x \right) \dd{x} = |A|^2 \frac{a}{2}
+    \implies A = \sqrt{\frac{2}{a}}
+\]
+\begin{equation}
+    \boxed{ \psi_n(x) = \sqrt{\frac{2}{a}} \sin\left( \frac{n\pi}{a} x \right) }
+    \label{eq:box-wavefunction}
+\end{equation}
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines=none, clip=false,
+            xmin=-0.15, xmax=1.35, ymin=-0.3, ymax=12,
+            width=8cm, height=7cm,
+            samples=100, domain=0:1,
+        ]
+        % walls
+        \draw[very thick] (axis cs:0,-0.3) -- (axis cs:0,11.5) node[above] {$V \to \infty$};
+        \draw[very thick] (axis cs:1,-0.3) -- (axis cs:1,11.5) node[above] {$V \to \infty$};
+        \draw[->] (axis cs:-0.1,0) -- (axis cs:1.25,0) node[right] {$x$};
+        \node[below] at (axis cs:0,0) {$0$};
+        \node[below] at (axis cs:1,0) {$a$};
+        % levels and wavefunctions (offset by E_n ~ n^2)
+        \draw[dashed, gray] (axis cs:0,1) -- (axis cs:1,1);
+        \addplot[blue, thick] {1 + 0.9*sin(180*1*x)};
+        \node[right, blue] at (axis cs:1.02,1) {$n = 1$};
+        \draw[dashed, gray] (axis cs:0,4) -- (axis cs:1,4);
+        \addplot[red, thick] {4 + 0.9*sin(180*2*x)};
+        \node[right, red] at (axis cs:1.02,4) {$n = 2$};
+        \draw[dashed, gray] (axis cs:0,9) -- (axis cs:1,9);
+        \addplot[magenta, thick] {9 + 0.9*sin(180*3*x)};
+        \node[right, magenta] at (axis cs:1.02,9) {$n = 3$};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{The first three wavefunctions of a particle in a 1D box, drawn at the height of their energy levels $E_n \propto n^2$.}
+    \label{fig:particle-in-box}
+\end{figure}
+
+The example above solved the 1D case. What about a 3D box with sides $a_x$, $a_y$, $a_z$? The energy levels become
+\[
+    E = \frac{\pi^2 \hbar^2}{2m} \left[ \frac{n_x^2}{a_x^2} + \frac{n_y^2}{a_y^2} + \frac{n_z^2}{a_z^2} \right]
+\]
+where $n_x$, $n_y$, $n_z$ are integers. For a cubic box, $a_x = a_y = a_z = L$:
+\begin{equation}
+    \boxed{ E = \frac{\pi^2 \hbar^2}{2 m L^2} \left( n_x^2 + n_y^2 + n_z^2 \right) }
+    \label{eq:box-energy-3d}
+\end{equation}
+
+With equation~\ref{eq:box-energy-3d} we can start tabulating the energies of the various energy levels. Starting from the lowest energy level, $n_x = n_y = n_z = 1$:
+\[
+    E_1 = \frac{\pi^2 \hbar^2}{2 m L^2} \left( 1^2 + 1^2 + 1^2 \right) = \frac{\pi^2 \hbar^2}{2 m L^2} (3)
+\]
+For the next level, $n_x = 2$, $n_y = 1$, $n_z = 1$:
+\[
+    E_2 = \frac{\pi^2 \hbar^2}{2 m L^2} \left( 2^2 + 1^2 + 1^2 \right) = \frac{\pi^2 \hbar^2}{2 m L^2} (6)
+\]
+But we could also have chosen $(n_x, n_y, n_z) = (1, 2, 1)$ or $(1, 1, 2)$, i.e., there are multiple sets of quantum numbers that correspond to $E_2$.
+
+\Definition{Degeneracy}{
+    When multiple sets of quantum numbers correspond to the same energy level, that energy level is \textbf{degenerate}. The number of such sets (states) for the $j$-th level is its \textbf{degeneracy} $g_j$. E.g., $g_1 = 1$ and $g_2 = 3$.
+}
+
+\begin{table}[h]
+    \centering
+    \begin{tabular}{c|c|c|c}
+        Level & $n_x^2 + n_y^2 + n_z^2$ & $(n_x, n_y, n_z)$ & $g_j$ \\
+        \hline
+        $E_1$ & 3  & (1,1,1) & 1 \\
+        $E_2$ & 6  & (2,1,1), (1,2,1), (1,1,2) & 3 \\
+        $E_3$ & 9  & (2,2,1), (2,1,2), (1,2,2) & 3 \\
+        $E_4$ & 11 & (3,1,1), (1,3,1), (1,1,3) & 3 \\
+        $E_5$ & 12 & (2,2,2) & 1 \\
+        $E_6$ & 14 & permutations of (3,2,1) & 6
+    \end{tabular}
+    \caption{The lowest energy levels of a particle in a cubic box, in units of $\frac{\pi^2 \hbar^2}{2 m L^2}$, with their degeneracies.}
+    \label{tab:box-degeneracy}
+\end{table}
+
+In general, the higher in energy you go, the greater the degeneracy of each level (on average; see Table~\ref{tab:box-degeneracy}).
+
+\subsubsection{States and Energy Levels}
+
+\textbf{Terminology:} a ``state'' is not to be confused with an ``energy level''. There can be multiple states associated with a particular energy level due to degeneracy, i.e., a state is a ``tray'' or ``bin'' as illustrated in Figure~\ref{fig:states-levels}. \\[0.2cm]
+
+Imagine dumping $N$ particles into our ``box''. Each particle will end up in an energy level, and in a particular state within that energy level.
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \draw[->] (0,0) -- (0,3.6) node[above] {$E$};
+        \draw[->] (0,0) -- (5.6,0);
+        % E1
+        \node[left] at (0,0.5) {$E_1$};
+        \pic at (0.3,0.4) {bin};
+        \foreach \x in {0.4,0.53,0.66,0.79} \fill[blue] (\x,0.5) circle (0.05);
+        \node[right] at (4.3,0.5) {$g_1 = 1$, \textcolor{blue}{$N_1 = 4$}};
+        % E2
+        \node[left] at (0,1.3) {$E_2$};
+        \pic at (0.3,1.2) {bin}; \pic at (1.2,1.2) {bin}; \pic at (2.1,1.2) {bin};
+        \fill[blue] (0.65,1.3) circle (0.05);
+        \foreach \x in {1.35,1.5,1.65,1.8} \fill[blue] (\x,1.3) circle (0.05);
+        \foreach \x in {2.35,2.55} \fill[blue] (\x,1.3) circle (0.05);
+        \node[right] at (4.3,1.3) {$g_2 = 3$, \textcolor{blue}{$N_2 = 7$}};
+        % dots
+        \node at (0.65,2.1) {$\vdots$};
+        \node at (1.55,2.1) {$\vdots$};
+        % Ej
+        \node[left] at (0,2.9) {$E_j$};
+        \pic at (0.3,2.8) {bin}; \pic at (1.2,2.8) {bin}; \node at (2.5,2.9) {$\cdots$}; \pic at (3.1,2.8) {bin};
+        \fill[blue] (0.65,2.9) circle (0.05);
+        \foreach \x in {1.45,1.65} \fill[blue] (\x,2.9) circle (0.05);
+        \fill[blue] (3.45,2.9) circle (0.05);
+        \node[right] at (4.3,2.9) {$g_j$, \textcolor{blue}{$N_j$}};
+    \end{tikzpicture}
+    \caption{Energy levels $E_j$, each with $g_j$ states (``bins''), occupied by $N_j$ particles.}
+    \label{fig:states-levels}
+\end{figure}
+
+We quantify the number of particles in each energy level with $N_1, N_2, N_3, \ldots, N_j, \ldots, N_n$, where $n$ is the highest occupied energy level. Recall that we define a macrostate by knowing \textbf{all} the values of $N_1, N_2, N_3$, etc. Summing $N_1, N_2, N_3$, etc.\ yields the total number of particles $N$ of the system, and multiplying each $N_j$ by $E_j$ and summing over all $n$ energy levels yields the total energy of the system:
+\begin{equation}
+    \boxed{ \sum_{j=1}^{n} N_j = N, \qquad \sum_{j=1}^{n} E_j N_j = U }
+    \label{eq:N-U-constraints}
+\end{equation}
+Having the total energy $U$ fixed, as well as the total number of particles $N$ fixed, is equivalent to an \textbf{isolated} thermodynamic system.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Macrostates and Microstates for Distinguishable and Indistinguishable Particles  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Macrostates and Microstates for Distinguishable and Indistinguishable Particles}
+
+\subsubsection*{Indistinguishable Particles}
+
+A macrostate is defined by the number of particles $N_j$ in \textbf{each} of the energy levels, i.e., we need to know all of $N_1, N_2, N_3, \ldots, N_j, \ldots, N_n$ to define a macrostate. If the particles are \textbf{indistinguishable} (i.e., identical), there can be many microstates that correspond to a particular macrostate. So long as the $N_j$'s themselves do not change, we are free to move the particles \textbf{within} each energy level to create a new microstate.
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \node[left] at (0,0.3) {$E_1$};
+            \node[left] at (0,1.0) {$E_2$};
+            \pic at (0.2,0.2) {bin};
+            \foreach \x in {0.42,0.68} \fill[blue] (\x,0.3) circle (0.05);
+            \pic at (0.2,0.9) {bin}; \pic at (1.1,0.9) {bin}; \pic at (2.0,0.9) {bin};
+            \fill[blue] (0.55,1.0) circle (0.05);
+            \fill[blue] (1.45,1.0) circle (0.05);
+            \foreach \x in {2.22,2.48} \fill[blue] (\x,1.0) circle (0.05);
+            \draw[red, rounded corners] (0.1,0.8) rectangle (2.8,1.25);
+            \node[right, font=\small] at (2.9,1.0) {$N_2 = 4$};
+            \node[right, font=\small] at (2.9,0.3) {$N_1 = 2$};
+        \end{tikzpicture}
+        \caption{Microstate 1}
+    \end{subfigure}
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \node[left] at (0,0.3) {$E_1$};
+            \node[left] at (0,1.0) {$E_2$};
+            \pic at (0.2,0.2) {bin};
+            \foreach \x in {0.42,0.68} \fill[blue] (\x,0.3) circle (0.05);
+            \pic at (0.2,0.9) {bin}; \pic at (1.1,0.9) {bin}; \pic at (2.0,0.9) {bin};
+            \foreach \x in {0.35,0.55,0.75} \fill[blue] (\x,1.0) circle (0.05);
+            \fill[blue] (1.45,1.0) circle (0.05);
+            \draw[red, rounded corners] (0.1,0.8) rectangle (2.8,1.25);
+            \node[right, font=\small] at (2.9,1.0) {$N_2 = 4$};
+            \node[right, font=\small] at (2.9,0.3) {$N_1 = 2$};
+        \end{tikzpicture}
+        \caption{Microstate 2}
+    \end{subfigure}
+    \caption{Two microstates of indistinguishable particles that correspond to the \textbf{same} macrostate ($N_1 = 2$, $N_2 = 4$, \ldots): only the number of particles in each state of $E_2$ differs.}
+    \label{fig:microstates-indistinguishable}
+\end{figure}
+
+Note that since the particles are identical, swapping two particles between bins does \textbf{not} create a new microstate; only the \emph{number} of particles in each state matters.
+
+\subsubsection*{Distinguishable Particles}
+
+If the particles are \textbf{distinguishable}, a microstate is not merely defined by the number of particles in each state within an energy level. Instead, we need to define a microstate by tracking \textbf{which} particle is in which state.
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}{0.32\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \node[left] at (0,0.3) {$E_1$};
+            \node[left] at (0,1.0) {$E_2$};
+            \pic at (0.2,0.2) {bin};
+            \fill[black] (0.55,0.3) circle (0.06);
+            \pic at (0.2,0.9) {bin}; \pic at (1.1,0.9) {bin}; \pic at (2.0,0.9) {bin};
+            \fill[blue] (0.55,1.0) circle (0.06);
+            \fill[magenta] (1.32,1.0) circle (0.06); \fill[red] (1.58,1.0) circle (0.06);
+            \fill[green!60!black] (2.35,1.0) circle (0.06);
+            \draw[red, rounded corners] (0.1,0.8) rectangle (2.8,1.25);
+        \end{tikzpicture}
+        \caption{Microstate 1}
+    \end{subfigure}
+    \begin{subfigure}{0.32\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \node[left] at (0,0.3) {$E_1$};
+            \node[left] at (0,1.0) {$E_2$};
+            \pic at (0.2,0.2) {bin};
+            \fill[black] (0.55,0.3) circle (0.06);
+            \pic at (0.2,0.9) {bin}; \pic at (1.1,0.9) {bin}; \pic at (2.0,0.9) {bin};
+            \fill[magenta] (0.55,1.0) circle (0.06);
+            \fill[blue] (1.32,1.0) circle (0.06); \fill[red] (1.58,1.0) circle (0.06);
+            \fill[green!60!black] (2.35,1.0) circle (0.06);
+            \draw[->, orange, thick] (0.55,1.1) to[bend left=50] (1.32,1.1);
+            \draw[red, rounded corners] (0.1,0.8) rectangle (2.8,1.25);
+        \end{tikzpicture}
+        \caption{Microstate 2}
+    \end{subfigure}
+    \begin{subfigure}{0.32\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \node[left] at (0,0.3) {$E_1$};
+            \node[left] at (0,1.0) {$E_2$};
+            \pic at (0.2,0.2) {bin};
+            \fill[black] (0.55,0.3) circle (0.06);
+            \pic at (0.2,0.9) {bin}; \pic at (1.1,0.9) {bin}; \pic at (2.0,0.9) {bin};
+            \fill[green!60!black] (0.42,1.0) circle (0.06); \fill[blue] (0.68,1.0) circle (0.06);
+            \fill[magenta] (1.32,1.0) circle (0.06); \fill[red] (1.58,1.0) circle (0.06);
+            \draw[red, rounded corners] (0.1,0.8) rectangle (2.8,1.25);
+        \end{tikzpicture}
+        \caption{Microstate 3}
+    \end{subfigure}
+    \caption{Three microstates of distinguishable particles, all associated with the same macrostate ($N_1 = 1$, $N_2 = 4$, \ldots). Swapping the magenta and blue particles (b) creates a new microstate; likewise (c) is yet another microstate.}
+    \label{fig:microstates-distinguishable}
+\end{figure}
+
+Distinguishable particles therefore have \textbf{many} more microstates associated with each macrostate than indistinguishable particles.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Thermodynamic Probability and Entropy  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Thermodynamic Probability and Entropy}
+
+Recall that the thermodynamic probability $W_k$ is the number of microstates that comprise the $k$-th macrostate, with $\Omega = \sum_k W_k$ (summed over all macrostates) and true probability $P_k = \frac{W_k}{\Omega}$. We can define the most probable macrostate as the one with the most microstates associated with it (recall the ``tossing 4 coins'' example). \\[0.2cm]
+
+We want to connect statistical thermodynamics to classical thermodynamics. In classical thermodynamics, the equilibrium state of the system is the state of \textbf{maximum entropy}. In statistical thermodynamics, the most probable macrostate is the one with the highest thermodynamic probability. So, we want to connect thermodynamic probability to entropy, $W_k \to S$. \\[0.2cm]
+
+Ludwig Boltzmann (1844--1906) was the person to make this connection. Let
+\[
+    S = f(W_k)
+\]
+Since the entropy is a maximum at equilibrium, $f(W_k)$ must be a \textbf{monotonically increasing} function of $W_k$. Aside from that, what other characteristics can we say about this function $f$? \\[0.2cm]
+
+Recall that entropy is an \textbf{extensive} quantity. Consider two sub-systems, A and B:
+\[
+    S_{\text{tot}} = S_A + S_B \implies f(W_{\text{tot}}) = f(W_A) + f(W_B)
+\]
+However, note that $W_{\text{tot}} = W_A W_B$. Why? Because independent probabilities multiply: each of the $W_A$ microstates of A can be paired with any of the $W_B$ microstates of B. (Analogy: tossing 2 coins. The probability of a head for one coin is $\frac{1}{2}$; the probability of heads for 2 coins is $\frac{1}{2} \times \frac{1}{2} = \frac{1}{4}$.) \\[0.2cm]
+
+The basic postulate of statistical thermodynamics is that \textbf{all microstates are equally probable}. Hence:
+\[
+    f(W_{\text{tot}}) = f(W_A W_B) = f(W_A) + f(W_B)
+\]
+The only function that has this property is the \textbf{logarithm}.
+
+\Theorem{Boltzmann's Equation}{
+    \begin{equation}
+        S = k_B \ln W
+        \label{eq:boltzmann-entropy}
+    \end{equation}
+    where $k_B = \qty{1.38e-23}{\joule/\kelvin}$ is Boltzmann's constant (equation~\ref{eq:boltzmann-constant}).
+}
+
+\Note{
+    Boltzmann's equation, in the form $S = k \log W$, is engraved on his tombstone in Vienna.
+}
+
+The central problem of statistical thermodynamics is therefore to identify the occupation numbers $N_1, N_2, N_3, \ldots, N_j, \ldots, N_n$ such that $W_k$ is \textbf{maximized}, under the constraints that the total energy and the number of particles are fixed (equation~\ref{eq:N-U-constraints}).
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Density of States  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Density of States}
+
+We introduced degeneracy by solving Schr\"odinger's equation, which told us the number of states associated with each energy level. This is easy to tabulate for the first few energy levels, but $g_j$ grows rapidly with increasing energy. How do we deal with degeneracy for higher energy levels and large numbers of particles? We introduce the \textbf{density of states}. \\[0.2cm]
+
+To see how rapidly $g_j$ grows, let's compare the lowest energy level of the particle in a box with the average energy of a particle at room temperature. First, let's convert equation~\ref{eq:box-energy-3d} to a volume: $V = L^3 \implies L^2 = V^{2/3}$, so
+\begin{equation}
+    E = \frac{\pi^2 \hbar^2}{2 m V^{2/3}} \left( n_x^2 + n_y^2 + n_z^2 \right)
+    \label{eq:box-energy-volume}
+\end{equation}
+For the lowest energy level, $n_x = n_y = n_z = 1$:
+\[
+    E_1 = \frac{\pi^2 \hbar^2}{2 m V^{2/3}} (3)
+\]
+
+\Example{Compare the lowest energy level $E_1$ of He atoms ($m = \qty{6.65e-27}{kg}$) in a $(10 \times 10 \times 10)$ \unit{cm^3} box with the average energy of a He atom at room temperature (\qty{293}{\kelvin}).}{
+    With $V = \qty{1e-3}{m^3}$,
+    \[
+        E_1 = \frac{3 \pi^2 \hbar^2}{2 (6.65 \times 10^{-27}) (1 \times 10^{-3})^{2/3}} = \qty{2.47e-39}{\joule} \approx \qty{1.5e-20}{eV}
+    \]
+    Using equipartition theory (equation~\ref{eq:equipartition}) with 3 translational degrees of freedom:
+    \[
+        \bar{\epsilon} = \frac{3}{2} k_B T = \frac{3}{2} (1.38 \times 10^{-23})(293) = \qty{6.06e-21}{\joule} \approx \qty{3.8e-2}{eV}
+    \]
+    Hence
+    \[
+        \boxed{ \frac{\bar{\epsilon}}{E_1} \approx 2.5 \times 10^{18} }
+    \]
+}
+
+In other words, in practical cases (i.e., room temperature), virtually all particles are at much, much higher energy levels than $E_1$. The higher the energy level, the more rapidly the degeneracy grows. Hence, we cannot in practice tabulate the degeneracy of such high energy levels. \\[0.2cm]
+
+How can we account for degeneracy in practice? We replace the discrete degeneracy $g_j$ by a continuous \textbf{density of states} $g(\epsilon)$, a function of the energy $\epsilon$:
+\[
+    g_j \longrightarrow g(\epsilon)
+\]
+The density of states takes the discrete problem of degeneracy and transforms it into a \textbf{geometric} problem. Let $n_x$, $n_y$ and $n_z$ be represented as 3 axes in Cartesian space. Any state with a set of $n_x$, $n_y$ and $n_z$ values can be represented by a point relative to those 3 axes. Consider the 2D equivalent (Figure~\ref{fig:n-space}):
+\[
+    E_{2D} = \frac{\pi^2 \hbar^2}{2 m V^{2/3}} \left( n_x^2 + n_y^2 \right), \qquad R_{2D}^2 = n_x^2 + n_y^2 \quad \text{(Pythagoras)}
+\]
+By geometry, all the points that lie on the same quarter circle of radius $R_{2D}$ have the same energy.
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[scale=0.62]
+        % shell between R and R + dR
+        \fill[orange!30] (5,0) arc (0:90:5) -- (0,5.6) arc (90:0:5.6) -- cycle;
+        \draw[->] (0,0) -- (8,0) node[right] {$n_x$};
+        \draw[->] (0,0) -- (0,8) node[above] {$n_y$};
+        \foreach \i in {1,...,7}
+            \foreach \j in {1,...,7}
+                \fill (\i,\j) circle (2pt);
+        \draw[blue, thick] (5,0) arc (0:90:5);
+        \draw[blue, thick, dashed] (5.6,0) arc (0:90:5.6);
+        \draw[->, red, thick] (0,0) -- (40:5) node[midway, above left] {$R$};
+        \draw[magenta, thick] (6,5) circle (6pt);
+        \node[magenta, right, font=\small] at (7.3,6.2) {``state'' $n_x = 6$, $n_y = 5$};
+        \draw[magenta] (6.2,5.15) -- (7.3,6.1);
+        \node[below, font=\small] at (5,0) {$\epsilon$};
+        \node[below right, font=\small] at (5.5,0) {$\epsilon + \dd{\epsilon}$};
+    \end{tikzpicture}
+    \caption{States of a particle in a 2D box as points in $(n_x, n_y)$ space. All states on the quarter circle of radius $R$ have the same energy $\epsilon \propto R^2$. The shaded shell contains the states with energies between $\epsilon$ and $\epsilon + \dd{\epsilon}$.}
+    \label{fig:n-space}
+\end{figure}
+
+Extending to 3D, this principle still holds: all points on a $\frac{1}{8}$ sphere (the octant where $n_x, n_y, n_z > 0$) at a fixed radius $R$ have the same energy, since
+\[
+    R^2 = n_x^2 + n_y^2 + n_z^2 \implies \epsilon = \frac{\pi^2 \hbar^2}{2 m V^{2/3}} R^2
+\]
+Tabulating the degeneracy $g_j$ now amounts to finding the total number of states on that $\frac{1}{8}$ sphere surface for a given radius $R$. \\[0.2cm]
+
+Let $n(\epsilon)$ be the number of states with energy up to $\epsilon$. The number of states in the shell between $\epsilon$ and $\epsilon + \dd{\epsilon}$ (the shaded region in Figure~\ref{fig:n-space}) is then $n(\epsilon + \dd{\epsilon}) - n(\epsilon)$.
+
+\Definition{Density of States}{
+    The density of states $g(\epsilon)$ is defined such that $g(\epsilon) \dd{\epsilon}$ is the number of states with energies between $\epsilon$ and $\epsilon + \dd{\epsilon}$:
+    \begin{equation}
+        g(\epsilon) \dd{\epsilon} = n(\epsilon + \dd{\epsilon}) - n(\epsilon) = \dv{n(\epsilon)}{\epsilon} \dd{\epsilon}
+        \label{eq:density-of-states-def}
+    \end{equation}
+}
+
+In 3D, $n(\epsilon)$ is the total number of states in the $\frac{1}{8}$ sphere up to energy $\epsilon$. Since each state occupies a unit volume in $n$-space,
+\[
+    n(\epsilon) = \frac{1}{8} \left( \frac{4}{3} \pi R^3 \right), \qquad \text{where } R = \frac{\left( 2 m V^{2/3} \epsilon \right)^{1/2}}{\pi \hbar}
+\]
+\[
+    n(\epsilon) = \frac{1}{6} \pi \frac{\left( 2 m V^{2/3} \epsilon \right)^{3/2}}{\pi^3 \hbar^3} = \frac{V}{6} \frac{(2m)^{3/2} \epsilon^{3/2}}{\pi^2 \hbar^3}
+\]
+So,
+\[
+    g(\epsilon) \dd{\epsilon} = \dv{\epsilon} \left( \frac{V}{6} \frac{(2m)^{3/2} \epsilon^{3/2}}{\pi^2 \hbar^3} \right) \dd{\epsilon}
+\]
+\begin{equation}
+    \boxed{ g(\epsilon) \dd{\epsilon} = \frac{V (2m)^{3/2}}{4 \pi^2 \hbar^3} \epsilon^{1/2} \dd{\epsilon} }
+    \label{eq:density-of-states}
+\end{equation}
+Hence $g(\epsilon) \propto \epsilon^{1/2}$.
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines=left,
+            xlabel={$\epsilon$}, ylabel={$g(\epsilon)$},
+            xmin=0, xmax=4.2, ymin=0, ymax=2.3,
+            xtick=\empty, ytick=\empty,
+            width=7cm, height=5cm,
+            samples=100, domain=0:4,
+        ]
+        \addplot[blue, thick] {sqrt(x)} node[pos=0.85, above left] {$\propto \epsilon^{1/2}$};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{The density of states of a particle in a 3D box grows as $\epsilon^{1/2}$.}
+    \label{fig:density-of-states}
+\end{figure}
+
+\Example{Returning to our comparison between the average energy of a He atom at room temperature and the lowest energy level in the box, calculate the density of states at room temperature.}{
+    With $\epsilon = \frac{3}{2} k_B T = \qty{6.06e-21}{\joule}$ and $\hbar = \qty{1.054e-34}{\joule.s}$:
+    \[
+        g(\epsilon) = \frac{(1 \times 10^{-3}) \left[ 2 (6.65 \times 10^{-27}) \right]^{3/2} (6.06 \times 10^{-21})^{1/2}}{4 \pi^2 (1.054 \times 10^{-34})^3}
+    \]
+    \[
+        \boxed{ g(\epsilon) = \qty{2.58e48}{\joule^{-1}} }
+    \]
+}
+
+\Note{
+    To get a sense of this number: the total number of states below $\epsilon = \frac{3}{2} k_B T$ is $n(\epsilon) \approx 10^{28}$, whereas a liter of He at standard temperature and pressure contains only about $3 \times 10^{22}$ atoms. There are vastly more states available than particles to fill them.
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Example: Counting Microstates (Problem 12-8)  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Solving Microstate Counting Problems}
+
+\Example{(Problem 12-8) Two distinguishable particles are to be distributed among non-degenerate energy levels $0$, $E$, $2E$ such that the total energy is $U = 2E$.
+\begin{enumerate}[label=(\alph*)]
+    \item What is the entropy of the assembly?
+    \item If a distinguishable particle with zero energy is added to the system, show that the entropy of the assembly is increased by a factor of 1.63.
+\end{enumerate}
+}{
+    \textbf{(a)} Label the particles $a$ and $b$, and let $N_0$, $N_1$, $N_2$ be the occupation numbers of the levels $0$, $E$, $2E$. To have $U = 2E$, either both particles are at $E$, or one is at $0$ and the other at $2E$:
+    \begin{center}
+        \begin{tabular}{ccc|cc|c}
+            \multicolumn{3}{c|}{Macrostate} & \multicolumn{2}{c|}{Microstates} & \\
+            $N_0$ & $N_1$ & $N_2$ & $a$ & $b$ & $W_k$ \\
+            \hline
+            0 & 2 & 0 & $E$ & $E$ & 1 \\
+            \hline
+            1 & 0 & 1 & $0$ & $2E$ & 2 \\
+              &   &   & $2E$ & $0$ &
+        \end{tabular}
+    \end{center}
+    The total number of microstates is $\Omega = \sum_k W_k = 1 + 2 = 3$, so
+    \[
+        \boxed{ S = k_B \ln \Omega = k_B \ln 3 }
+    \]
+
+    \textbf{(b)} Adding a third particle $c$ with zero energy keeps $U = 2E$:
+    \begin{center}
+        \begin{tabular}{ccc|ccc|c}
+            \multicolumn{3}{c|}{Macrostate} & \multicolumn{3}{c|}{Microstates} & \\
+            $N_0$ & $N_1$ & $N_2$ & $a$ & $b$ & $c$ & $W_k$ \\
+            \hline
+            2 & 0 & 1 & $2E$ & $0$ & $0$ & \\
+              &   &   & $0$ & $2E$ & $0$ & 3 \\
+              &   &   & $0$ & $0$ & $2E$ & \\
+            \hline
+            1 & 2 & 0 & $E$ & $E$ & $0$ & \\
+              &   &   & $0$ & $E$ & $E$ & 3 \\
+              &   &   & $E$ & $0$ & $E$ &
+        \end{tabular}
+    \end{center}
+    Now $\Omega = 3 + 3 = 6$, so $S = k_B \ln 6$. Comparing parts (a) and (b):
+    \[
+        \boxed{ \frac{k_B \ln 6}{k_B \ln 3} = 1.63 }
+    \]
+}

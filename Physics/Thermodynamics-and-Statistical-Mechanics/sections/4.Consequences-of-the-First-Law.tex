@@ -1,0 +1,352 @@
+\section{Consequences of the First Law}
+
+\tikzset{
+    midarrow/.style={
+        postaction={decorate},
+        decoration={markings, mark=at position 0.5 with {\arrow{>}}}
+    }
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%
+%  The Carnot Cycle  %
+%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{The Carnot Cycle}
+
+We have learned that configuration work can be done under adiabatic and diathermal conditions (e.g., isothermal, isobaric). With isothermal and adiabatic processes we can define a \textbf{Carnot cycle}. \\[0.2cm]
+
+\Definition{Carnot Cycle}{
+    A Carnot cycle is a closed, reversible cycle composed of two isothermal and two adiabatic processes, operating between only two heat reservoirs at temperatures $T_2$ and $T_1$ (with $T_2 > T_1$).
+}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.4\textwidth]{carnot-PVT.png}
+    \caption{A Carnot cycle on the $P$-$V$-$T$ surface of an ideal gas. The shaded region is bounded by two isotherms and two adiabats.}
+    \label{fig:carnot-PVT}
+\end{figure}
+
+A Carnot cycle can be performed on any thermodynamic system (solid, liquid, gas, magnetic, paramagnetic, electric, etc.). Projected along the $P$-$v$ plane:
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines=left,
+            xlabel={$v$}, ylabel={$P$},
+            xmin=0.5, xmax=4.3, ymin=0, ymax=1.9,
+            xtick=\empty, ytick=\empty,
+            samples=50,
+        ]
+        % isotherm T2 (a -> b)
+        \addplot[red, thick, midarrow, domain=1:2] {1.5/x};
+        % adiabat (b -> c)
+        \addplot[black, thick, midarrow, domain=2:3.674] {2.381/x^(5/3)};
+        % isotherm T1 (c -> d)
+        \addplot[blue, thick, midarrow, domain=3.674:1.837] {1/x};
+        % adiabat (d -> a)
+        \addplot[black, thick, midarrow, domain=1.837:1] {1.5/x^(5/3)};
+        \fill (axis cs:1,1.5) circle (1.5pt) node[above left] {$a$};
+        \fill (axis cs:2,0.75) circle (1.5pt) node[above right] {$b$};
+        \fill (axis cs:3.674,0.272) circle (1.5pt) node[below right] {$c$};
+        \fill (axis cs:1.837,0.544) circle (1.5pt) node[below left] {$d$};
+        \node[red, above right] at (axis cs:1.5,1.0) {$Q_2$ @ $T_2$};
+        \node[blue, below] at (axis cs:2.7,0.33) {$Q_1$ @ $T_1$};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{The Carnot cycle projected onto the $P$-$v$ plane (ideal gas, $T_2 > T_1$).}
+    \label{fig:carnot-PV}
+\end{figure}
+
+\begin{itemize}
+    \item $a \to b$: Isothermal expansion of the gas. Heat $Q_2$ is absorbed into the system from the heat bath at temperature $T_2$.
+    \item $b \to c$: Adiabatic expansion; temperature drops; work is done by the system.
+    \item $c \to d$: Isothermal compression of the gas; heat $Q_1$ leaves the system, which is in contact with a heat bath at temperature $T_1$.
+    \item $d \to a$: Adiabatic compression; temperature increases back to $T_2$ and work is done \underline{on} the system.
+\end{itemize}
+
+\begin{table}[h]
+    \centering
+    \caption{Heat transfer and work for the four steps of a Carnot cycle}
+    \begin{tabular}{llll}
+        \hline
+        Process & & Heat & Work \\
+        \hline
+        $a \to b$ & Isothermal expansion   & $Q_2 > 0$ (in)  & $W_2 > 0$ (done by system) \\
+        $b \to c$ & Adiabatic expansion    & $0$             & $W' > 0$ (done by system) \\
+        $c \to d$ & Isothermal compression & $Q_1 < 0$ (out) & $W_1 < 0$ (done on system) \\
+        $d \to a$ & Adiabatic compression  & $0$             & $W'' < 0$ (done on system) \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsubsection{The Carnot Engine}
+
+What is the point of such a cycle? Recall that while the net change in internal energy of the system is zero around the cycle, the net work and net heat around the cycle are \underline{not} zero. \\[0.2cm]
+
+The basic premise of the Carnot \textbf{engine} (we define the engine as taking a ``clockwise'' journey around the closed loop) is to convert heat to mechanical work. The heat $Q_2$ absorbed at the higher temperature is partially converted to work and partially removed from the system as heat $Q_1$ at the lower temperature.
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \draw[thick, fill=red!10] (0,3) rectangle (4,3.8) node[midway] {Hot reservoir $T_2$};
+        \draw[thick, fill=blue!10] (0,-0.8) rectangle (4,0) node[midway] {Cold reservoir $T_1$};
+        \draw[thick, fill=gray!10] (2,1.5) circle (0.75) node {Engine};
+        \draw[->, thick, red] (2,3) -- (2,2.25) node[midway, right] {$Q_2$};
+        \draw[->, thick, blue] (2,0.75) -- (2,0) node[midway, right] {$Q_1$};
+        \draw[->, thick] (2.75,1.5) -- (4.2,1.5) node[right] {$W_\text{net}$ (net work done)};
+    \end{tikzpicture}
+    \caption{Schematic of a Carnot engine. Heat $Q_2$ is absorbed from the hot reservoir, net work $W_\text{net}$ is done, and heat $Q_1$ is rejected to the cold reservoir.}
+    \label{fig:carnot-engine}
+\end{figure}
+
+Let's analyze the Carnot engine from the perspective of the first law:
+\begin{align*}
+    \dd{U} &= \dbar{Q} - \dbar{W}
+    \intertext{Around the closed-loop Carnot cycle, $\oint \dd{U} = 0$}
+    0 &= \oint \dbar{Q} - \oint \dbar{W} \\
+    \oint \dbar{Q} &= \oint \dbar{W} \\
+    \Delta Q &= \Delta W
+\end{align*}
+\begin{equation}
+    \boxed{ Q_2 + Q_1 = W_\text{net} }
+    \label{eq:carnot-first-law}
+\end{equation}
+where $Q_1 < 0$ since heat is leaving the system. Since $W_\text{net} = \oint P \dd{V}$, the net work is the area enclosed by the cycle on the $P$-$V$ diagram. \\[0.2cm]
+
+\Note{
+    $\oint \dd{P} = 0$ and $\oint \dd{V} = 0$ since $P$ and $V$ are state variables, but this does \underline{not} imply $\oint P \dd{V} = 0$. For the engine to be useful, $\oint P \dd{V} > 0$.
+}
+
+We can define an \textbf{efficiency} $\eta$ for the Carnot engine as the ratio of ``what I get out'' to ``what I put in''.
+
+\Definition{Efficiency}{
+    The efficiency $\eta$ of a heat engine is the ratio of the net work done by the system to the heat absorbed from the high-temperature reservoir:
+    \begin{equation}
+        \eta = \frac{W_\text{net}}{Q_2}
+        \label{eq:efficiency}
+    \end{equation}
+}
+
+A perfectly efficient engine would have $\eta = 1$, meaning \underline{all} of the heat that is absorbed is converted to work, and none of the heat is rejected as waste heat $Q_1$. Using equation~\ref{eq:carnot-first-law}:
+\begin{align*}
+    \eta = \frac{W_\text{net}}{Q_2} = \frac{Q_2 + Q_1}{Q_2}
+\end{align*}
+\begin{equation}
+    \boxed{ \eta = 1 + \frac{Q_1}{Q_2} }
+    \label{eq:efficiency-Q}
+\end{equation}
+where $Q_1 < 0$, i.e., heat leaving the system.
+
+\Note{
+    Some texts write $W = Q_2 - Q_1$ and $\eta = 1 - \frac{Q_1}{Q_2}$, meaning $W = \abs{Q_2} - \abs{Q_1}$. Here we keep the sign convention where heat flowing into the system is positive and heat flowing out is negative. Also, do not confuse the efficiency $\eta$ with the Joule coefficient.
+}
+
+\subsubsection{Efficiency of a Carnot Engine for an Ideal Gas}
+
+Our discussion of the Carnot cycle thus far is completely general. Specific to an ideal gas, we can show that
+\begin{equation}
+    \boxed{ \eta = 1 - \frac{T_1}{T_2} }
+    \label{eq:carnot-efficiency}
+\end{equation}
+
+\paragraph{Proof:} \leavevmode \\
+Consider the isothermal expansion $a \to b$. From the first law, $\dd{U} = \dbar{Q} - \dbar{W}$. For an ideal gas, $U = U(T)$. Since the process is isothermal, $\Delta T = 0$ and hence $\dd{U} = 0$. Therefore
+\begin{align*}
+    \dbar{Q} &= \dbar{W} \\
+    Q_2 &= \int_a^b \dbar{W} = nRT_2 \ln \left( \frac{V_b}{V_a} \right) \quad [\text{using equation~\ref{eq:config-work-isothermal-V}}]
+\end{align*}
+Similarly for the $c \to d$ isotherm:
+\begin{equation*}
+    Q_1 = nRT_1 \ln \left( \frac{V_d}{V_c} \right)
+\end{equation*}
+Note that $Q_1 < 0$ since $V_d < V_c$. \\[0.2cm]
+
+We can also write relations for the adiabats. Recall that for an adiabat, $P_1 V_1^\gamma = K = P_2 V_2^\gamma$, i.e., any two points along the same adiabat are governed by the same constant $K$. Substituting the ideal gas law $P = \frac{nRT}{V}$, we can write a similar relation in terms of temperature:
+\begin{equation}
+    \boxed{ T_1 V_1^{\gamma - 1} = T_2 V_2^{\gamma - 1} }
+    \label{eq:adiabat-TV}
+\end{equation}
+Applying this relation to the adiabat $b \to c$ and to the adiabat $d \to a$:
+\begin{align}
+    T_2 V_b^{\gamma - 1} &= T_1 V_c^{\gamma - 1} \label{eq:adiabat-bc} \\
+    T_2 V_a^{\gamma - 1} &= T_1 V_d^{\gamma - 1} \label{eq:adiabat-da}
+\end{align}
+Dividing equation~\ref{eq:adiabat-bc} by equation~\ref{eq:adiabat-da} and taking the $\frac{1}{\gamma - 1}$ root:
+\begin{equation}
+    \frac{V_b}{V_a} = \frac{V_c}{V_d}
+    \label{eq:carnot-volume-ratio}
+\end{equation}
+Returning to our expression for efficiency, $\eta = 1 + \frac{Q_1}{Q_2}$:
+\begin{align*}
+    \frac{Q_1}{Q_2} &= \frac{\cancel{nR} T_1 \ln \left( \frac{V_d}{V_c} \right)}{\cancel{nR} T_2 \ln \left( \frac{V_b}{V_a} \right)} = \frac{- T_1 \ln \left( \frac{V_c}{V_d} \right)}{T_2 \ln \left( \frac{V_b}{V_a} \right)}
+    \intertext{Using equation~\ref{eq:carnot-volume-ratio}, the logarithms cancel:}
+    \frac{Q_1}{Q_2} &= - \frac{T_1}{T_2}
+\end{align*}
+\begin{equation}
+    \boxed{ \therefore \eta = 1 - \frac{T_1}{T_2} } \tag*{$\blacksquare$}
+\end{equation}
+
+Since $T_1 < T_2$, it follows that $\eta < 1$. The efficiency would be $1$ only if the cold reservoir were at absolute zero, which is forbidden by the third law.
+
+\Note{
+    A Carnot engine operates between \underline{only two} reservoirs and it is \underline{reversible}. Carnot theorized that $\eta = 1 - \frac{T_1}{T_2}$ is the maximum efficiency for any engine operating between these two temperatures. If a working substance other than an ideal gas is used, the shape of the curves on the $P$-$V$ diagram will be different.
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Carnot Refrigerator  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Carnot Refrigerator}
+
+A Carnot cycle traversed in a \textbf{counter-clockwise} direction functions not as an engine, but rather as a \textbf{refrigerator}. In the counter-clockwise direction, heat is absorbed from a reservoir at lower temperature $T_1$ (the interior of the refrigerator) and expelled to a reservoir at higher temperature $T_2$ (room temperature). Work is done \underline{on} the system to achieve this.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\textwidth]{carnot-refrigerator.png}
+    \caption{A Carnot cycle traversed counter-clockwise acts as a refrigerator. Heat is absorbed at low temperature ($4 \to 3$, freezer compartment) and expelled at high temperature ($2 \to 1$, coils at the back of the refrigerator).}
+    \label{fig:carnot-refrigerator}
+\end{figure}
+
+For a refrigerator, ``what I get'' is the heat $Q_1$ extracted from the cold reservoir, and ``what I pay'' is the work done on the system. Since $Q_1 > 0$ (heat flowing into the system) and $W < 0$ (work done on the system), we include a minus sign to make it positive.
+
+\Definition{Coefficient of Performance}{
+    The coefficient of performance $c$ of a refrigerator is the ratio of the heat extracted from the low-temperature reservoir to the work done on the system:
+    \begin{equation}
+        c = - \frac{Q_1}{W} = - \frac{Q_1}{Q_1 + Q_2}
+        \label{eq:coefficient-of-performance}
+    \end{equation}
+}
+
+Since $\frac{Q_1}{Q_2} = - \frac{T_1}{T_2}$ holds for the Carnot refrigerator as well as the Carnot engine,
+\begin{equation}
+    \boxed{ c = \frac{T_1}{T_2 - T_1} }
+    \label{eq:carnot-cop}
+\end{equation}
+Unlike the efficiency of a heat engine, the coefficient of performance can be much larger than unity. A typical household refrigerator has $c \approx 5$ to $10$.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Joule and Otto Cycles  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Joule and Otto Cycles}
+
+Closed-loop cycles can also be defined by pairing adiabats with either \textbf{isobars} (Joule cycle) or \textbf{isochores} (Otto cycle).
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.8]
+            \begin{axis}[
+                axis lines=left,
+                xlabel={$v$}, ylabel={$P$},
+                xmin=0.5, xmax=5, ymin=0, ymax=2.5,
+                xtick=\empty, ytick=\empty,
+                samples=50,
+            ]
+            % isobar (a -> b)
+            \addplot[magenta, thick, midarrow, domain=1:2] {2};
+            % adiabat (b -> c)
+            \addplot[black, thick, midarrow, domain=2:4.595] {6.35/x^(5/3)};
+            % isobar (c -> d)
+            \addplot[magenta, thick, midarrow, domain=4.595:2.297] {0.5};
+            % adiabat (d -> a)
+            \addplot[black, thick, midarrow, domain=2.297:1] {2/x^(5/3)};
+            \node[above left] at (axis cs:1,2) {$a$};
+            \node[above right] at (axis cs:2,2) {$b$};
+            \node[below right] at (axis cs:4.595,0.5) {$c$};
+            \node[below left] at (axis cs:2.297,0.5) {$d$};
+            \end{axis}
+        \end{tikzpicture}
+        \caption{Joule cycle: isobars (magenta) and adiabats}
+    \end{subfigure}
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.8]
+            \begin{axis}[
+                axis lines=left,
+                xlabel={$v$}, ylabel={$P$},
+                xmin=0.5, xmax=3.6, ymin=0, ymax=3.5,
+                xtick=\empty, ytick=\empty,
+                samples=50,
+            ]
+            % isochore (a -> b)
+            \addplot[magenta, thick, midarrow] coordinates {(1,1) (1,3)};
+            % adiabat (b -> c)
+            \addplot[black, thick, midarrow, domain=1:3] {3/x^(5/3)};
+            % isochore (c -> d)
+            \addplot[magenta, thick, midarrow] coordinates {(3,0.481) (3,0.160)};
+            % adiabat (d -> a)
+            \addplot[black, thick, midarrow, domain=3:1] {1/x^(5/3)};
+            \node[left] at (axis cs:1,1) {$a$};
+            \node[above right] at (axis cs:1,3) {$b$};
+            \node[above right] at (axis cs:3,0.481) {$c$};
+            \node[right] at (axis cs:3,0.160) {$d$};
+            \end{axis}
+        \end{tikzpicture}
+        \caption{Otto cycle: isochores (magenta) and adiabats}
+    \end{subfigure}
+    \caption{The Joule and Otto cycles projected onto the $P$-$v$ plane.}
+    \label{fig:joule-otto-PV}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.45\textwidth]{joule-otto-PVT.png}
+    \caption{The Joule (red) and Otto (blue) cycles on the $P$-$V$-$T$ surface of an ideal gas.}
+    \label{fig:joule-otto-PVT}
+\end{figure}
+
+\Note{
+    For an ideal gas with constant specific heats, one can show (Carter, Problems 5-14 and 5-15) that the efficiencies of these cycles are
+    \[
+        \eta_\text{Otto} = 1 - \left( \frac{1}{r} \right)^{\gamma - 1}, \qquad
+        \eta_\text{Joule} = 1 - \left( \frac{P_1}{P_2} \right)^{(\gamma - 1)/\gamma}
+    \]
+    where $r = V_\text{max}/V_\text{min}$ is the compression ratio of the Otto cycle, and $P_1 < P_2$ are the two pressures of the Joule cycle. The Otto cycle approximates a four-stroke gasoline engine.
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Example: Carnot Engine (Problem 5-9)  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Solving Carnot Cycle Problems}
+
+The general strategy is to:
+\begin{enumerate}
+    \item Draw the diagram.
+    \item Write down relationships between the variables based on the statements given.
+    \item Write down the equations for the isotherms and adiabats.
+    \item Solve the system of equations.
+\end{enumerate}
+
+\Example{(Problem 5-9) An ideal monoatomic gas is the working substance of a Carnot engine. During the isothermal expansion the volume doubles. The ratio of the final volume to the initial volume in the adiabatic expansion is $5.7$. The work output of the engine is $\qty{9e5}{\joule}$ in each cycle. Compute the temperatures of the reservoirs between which the engine operates (assume $n = \qty{1}{kmol}$).}{
+    Using the labels of Figure~\ref{fig:carnot-PV}, for a monoatomic gas $\gamma = \frac{c_P}{c_V} = \frac{5}{3}$, and
+    \[
+        V_b = 2 V_a, \qquad V_c = 5.7 V_b, \qquad W_\text{net} = \qty{9e5}{\joule}
+    \]
+    From the efficiency, with $Q_2 = nRT_2 \ln \left( \frac{V_b}{V_a} \right) = nRT_2 \ln 2$:
+    \begin{align}
+        \eta = \frac{W_\text{net}}{Q_2} &= 1 - \frac{T_1}{T_2} \nonumber \\
+        \frac{W_\text{net}}{nRT_2 \ln 2} &= 1 - \frac{T_1}{T_2} \label{eq:prob5-9-1}
+    \end{align}
+    Recall the adiabat $b \to c$: $T_2 V_b^{\gamma - 1} = T_1 V_c^{\gamma - 1}$, but $V_c = 5.7 V_b$:
+    \begin{align*}
+        T_2 V_b^{\gamma - 1} &= T_1 (5.7 V_b)^{\gamma - 1} \\
+        T_2 &= 5.7^{2/3} \, T_1
+    \end{align*}
+    Substituting into equation~\ref{eq:prob5-9-1}:
+    \begin{align*}
+        \frac{W_\text{net}}{nR \, (5.7^{2/3} T_1) \ln 2} &= 1 - \frac{1}{5.7^{2/3}} \\
+        \implies T_1 &= \frac{W_\text{net}}{nR \ln 2 \left( 5.7^{2/3} - 1 \right)} \\
+                     &= \frac{\qty{9e5}{\joule}}{(\qty{1}{kmol})(\qty{8.314e3}{\joule/(kmol.K)})(0.693)(3.19 - 1)}
+    \end{align*}
+    \[
+        \boxed{ T_1 \approx \qty{71.3}{\kelvin}, \qquad T_2 = 5.7^{2/3} (\qty{71.3}{\kelvin}) \approx \qty{227}{\kelvin} }
+    \]
+}

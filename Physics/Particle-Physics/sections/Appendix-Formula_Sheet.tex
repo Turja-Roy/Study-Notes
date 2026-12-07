@@ -1,0 +1,301 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Appendix: Formula Sheet          %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Formula Sheet}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Constants and Units           %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Fundamental Constants and Conversions}
+
+\begin{multicols}{2}
+\textbf{Fundamental Constants:}
+\begin{itemize}
+    \item Speed of light: $c = 2.998 \times 10^8$ m/s
+    \item Planck's constant: $\hbar = 6.582 \times 10^{-25}$ GeV$\cdot$s
+    \item Fine structure constant: $\alpha = e^2/(4\pi\epsilon_0\hbar c) \approx 1/137$
+    \item Fermi constant: $G_F = 1.166 \times 10^{-5}$ GeV$^{-2}$
+\end{itemize}
+
+\textbf{Unit Conversions (Natural Units):}
+\begin{itemize}
+    \item $\hbar c \approx 197.3$ MeV$\cdot$fm
+    \item $1$ GeV$^{-1} \approx 0.197$ fm $\approx 6.6 \times 10^{-25}$ s
+    \item $1$ GeV $\approx 1.78 \times 10^{-27}$ kg
+    \item $1$ barn = $10^{-24}$ cm$^2$ = $100$ fm$^2$
+\end{itemize}
+\end{multicols}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Particle Masses               %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Particle Masses}
+
+\begin{multicols}{2}
+\textbf{Leptons:}
+\begin{itemize}
+    \item Electron: $m_e = 0.511$ MeV
+    \item Muon: $m_\mu = 105.7$ MeV
+    \item Tau: $m_\tau = 1.777$ GeV
+    \item Neutrinos: $m_\nu < 0.1$ eV
+\end{itemize}
+
+\textbf{Quarks (constituent masses):}
+\begin{itemize}
+    \item Up: $m_u \sim 2$ MeV
+    \item Down: $m_d \sim 5$ MeV
+    \item Strange: $m_s \sim 95$ MeV
+    \item Charm: $m_c \sim 1.3$ GeV
+    \item Bottom: $m_b \sim 4.2$ GeV
+    \item Top: $m_t \sim 173$ GeV
+\end{itemize}
+
+\textbf{Gauge Bosons:}
+\begin{itemize}
+    \item Photon: $m_\gamma = 0$
+    \item W boson: $m_W = 80.4$ GeV
+    \item Z boson: $m_Z = 91.2$ GeV
+    \item Gluon: $m_g = 0$
+\end{itemize}
+
+\textbf{Higgs and Hadrons:}
+\begin{itemize}
+    \item Higgs: $m_H = 125$ GeV
+    \item Pion: $m_\pi \approx 140$ MeV
+    \item Kaon: $m_K \approx 500$ MeV
+    \item Proton: $m_p = 938.3$ MeV
+    \item Neutron: $m_n = 939.6$ MeV
+\end{itemize}
+\end{multicols}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Relativistic Kinematics       %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Relativistic Kinematics}
+
+\textbf{Four-Vectors:}
+\begin{align*}
+    x^\mu &= (ct, \vec{x}) \quad \text{or} \quad (t, \vec{x}) \text{ in natural units} \\
+    p^\mu &= (E, \vec{p}) \\
+    p_\mu &= (E, -\vec{p})
+\end{align*}
+
+\textbf{Lorentz Invariants:}
+\begin{align*}
+    p^2 &= p^\mu p_\mu = E^2 - \vec{p}^2 = m^2 \\
+    s &= (p_1 + p_2)^2 = E_{\text{CM}}^2 \\
+    t &= (p_1 - p_3)^2 \quad \text{(momentum transfer)} \\
+    u &= (p_1 - p_4)^2
+\end{align*}
+
+\textbf{Useful Relations:}
+\begin{align*}
+    E^2 &= p^2 + m^2 \\
+    \vec{v} &= \frac{\vec{p}}{E} \\
+    \gamma &= \frac{E}{m}, \quad \beta = \frac{|\vec{p}|}{E} \\
+    \gamma &= \frac{1}{\sqrt{1-\beta^2}}
+\end{align*}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Dirac Equation                %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Dirac Equation and Gamma Matrices}
+
+\textbf{Dirac Equation:}
+\[
+    (i\slashed{\partial} - m)\psi = 0 \quad \text{or} \quad (i\gamma^\mu\partial_\mu - m)\psi = 0
+\]
+
+\textbf{Gamma Matrix Algebra:}
+\begin{align*}
+    \{\gamma^\mu, \gamma^\nu\} &= 2g^{\mu\nu} \\
+    (\gamma^0)^2 &= 1, \quad (\gamma^i)^2 = -1 \\
+    \gamma^5 &= i\gamma^0\gamma^1\gamma^2\gamma^3, \quad (\gamma^5)^2 = 1 \\
+    \{\gamma^5, \gamma^\mu\} &= 0
+\end{align*}
+
+\textbf{Trace Identities:}
+\begin{align*}
+    \Tr(1) &= 4 \\
+    \Tr(\text{odd \# of } \gamma's) &= 0 \\
+    \Tr(\gamma^\mu\gamma^\nu) &= 4g^{\mu\nu} \\
+    \Tr(\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma) &= 4(g^{\mu\nu}g^{\rho\sigma} - g^{\mu\rho}g^{\nu\sigma} + g^{\mu\sigma}g^{\nu\rho})
+\end{align*}
+
+\textbf{Spinors:}
+\begin{align*}
+    \bar{u}(p)u(p) &= 2m \\
+    \bar{v}(p)v(p) &= -2m \\
+    \sum_s u^s(p)\bar{u}^s(p) &= \slashed{p} + m \\
+    \sum_s v^s(p)\bar{v}^s(p) &= \slashed{p} - m
+\end{align*}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Feynman Rules (QED)           %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Feynman Rules for QED}
+
+\textbf{External Lines:}
+\begin{itemize}
+    \item Incoming fermion: $u(p)$
+    \item Outgoing fermion: $\bar{u}(p)$
+    \item Incoming antifermion: $\bar{v}(p)$
+    \item Outgoing antifermion: $v(p)$
+    \item Photon (in/out): $\epsilon_\mu(k)$ or $\epsilon_\mu^*(k)$
+\end{itemize}
+
+\textbf{Propagators:}
+\begin{align*}
+    \text{Fermion: } &\frac{i(\slashed{p} + m)}{p^2 - m^2 + i\epsilon} \\
+    \text{Photon: } &\frac{-ig_{\mu\nu}}{q^2 + i\epsilon} \quad \text{(Feynman gauge)}
+\end{align*}
+
+\textbf{Vertex:}
+\[
+    -ie\gamma^\mu
+\]
+
+\textbf{Integration:}
+\[
+    \int \frac{d^4k}{(2\pi)^4} \quad \text{for each loop momentum}
+\]
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Cross Sections and Decay Rates %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Cross Sections and Decay Rates}
+
+\textbf{Differential Cross Section (2→2):}
+\[
+    \frac{d\sigma}{d\Omega} = \frac{1}{64\pi^2 s}\left|\frac{p_f}{p_i}\right||\mathcal{M}|^2
+\]
+
+\textbf{Total Cross Section:}
+\[
+    \sigma = \int \frac{d\sigma}{d\Omega} d\Omega
+\]
+
+\textbf{Decay Rate:}
+\[
+    \Gamma = \frac{1}{2m}\int |\mathcal{M}|^2 d\text{LIPS}
+\]
+
+\textbf{Lifetime:}
+\[
+    \tau = \frac{1}{\Gamma}
+\]
+
+\textbf{Branching Ratio:}
+\[
+    \text{BR}(i \to f) = \frac{\Gamma(i \to f)}{\Gamma_{\text{total}}}
+\]
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Gauge Theory Formulas         %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Gauge Theory Relations}
+
+\textbf{Electroweak Relations:}
+\begin{align*}
+    Q &= T_3 + \frac{Y}{2} \\
+    m_W &= \frac{gv}{2} \approx 80.4 \text{ GeV} \\
+    m_Z &= \frac{v\sqrt{g^2 + g'^2}}{2} \approx 91.2 \text{ GeV} \\
+    \sin^2\theta_W &\approx 0.23 \\
+    \alpha_{\text{em}} &= \frac{e^2}{4\pi} \approx \frac{1}{137}
+\end{align*}
+
+\textbf{QCD:}
+\begin{align*}
+    \alpha_s(M_Z) &\approx 0.118 \\
+    \Lambda_{\text{QCD}} &\approx 200 \text{ MeV}
+\end{align*}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Neutrino Oscillations         %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Neutrino Oscillations}
+
+\textbf{Two-Flavor Oscillation Probability:}
+\[
+    P(\nu_\alpha \to \nu_\beta) = \sin^2(2\theta)\sin^2\left(\frac{\Delta m^2 L}{4E}\right)
+\]
+
+\textbf{Oscillation Parameters:}
+\begin{align*}
+    \theta_{12} &\approx 34^\circ \quad \text{(solar)} \\
+    \theta_{23} &\approx 45^\circ \quad \text{(atmospheric)} \\
+    \theta_{13} &\approx 8.5^\circ \quad \text{(reactor)} \\
+    \Delta m_{21}^2 &\approx 7.5 \times 10^{-5} \text{ eV}^2 \\
+    |\Delta m_{31}^2| &\approx 2.5 \times 10^{-3} \text{ eV}^2
+\end{align*}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Symmetries and Conservation   %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Conservation Laws and Quantum Numbers}
+
+\begin{multicols}{2}
+\textbf{Always Conserved:}
+\begin{itemize}
+    \item Energy
+    \item Momentum
+    \item Angular momentum
+    \item Electric charge
+    \item Baryon number
+    \item Lepton number (each flavor)
+    \item Color charge
+\end{itemize}
+
+\textbf{Conserved in Strong + EM:}
+\begin{itemize}
+    \item Parity (P)
+    \item Charge conjugation (C)
+    \item Strangeness, charm, beauty, top
+    \item Isospin (strong only)
+\end{itemize}
+
+\textbf{Violated in Weak:}
+\begin{itemize}
+    \item Parity (P)
+    \item C-parity (C)
+    \item CP (slightly)
+    \item Flavor quantum numbers
+\end{itemize}
+
+\textbf{Always Conserved:}
+\begin{itemize}
+    \item CPT (by theorem)
+\end{itemize}
+\end{multicols}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Useful Integrals              %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Useful Integrals}
+
+\begin{align*}
+    \int_0^\infty e^{-ax^2} dx &= \frac{1}{2}\sqrt{\frac{\pi}{a}} \\
+    \int_{-\infty}^\infty e^{-ax^2} dx &= \sqrt{\frac{\pi}{a}} \\
+    \int_0^\pi \sin\theta \, d\theta &= 2 \\
+    \int_0^\pi \sin^2\theta \, d\theta &= \frac{\pi}{2}
+\end{align*}

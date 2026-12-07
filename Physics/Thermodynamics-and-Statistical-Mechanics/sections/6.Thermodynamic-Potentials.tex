@@ -1,0 +1,467 @@
+\section{Thermodynamic Potentials}
+
+Previously, we defined two expressions for ``energy'', that are thermodynamic quantities: $U, H$.
+
+Two additional energy functionals can be defined which are useful for understanding various thermodynamic processes:
+\begin{enumerate}
+    \item Helmholtz Free Energy: $F = U - TS$.
+    \item Gibbs Free Energy: $G = H - TS = U + PV - TS$.
+\end{enumerate}
+
+These four energy functionals can be thought of as multiple sides of the same coin (yeah, I've a coin with 4 sides; magick!).
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Canonically Conjugate Pairs  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Canonically Conjugate Pairs}
+
+\begin{equation}
+    \dd{U} = T \dd{S} - P \dd{V}
+\end{equation}
+
+From the first law, it appears that $U = U(S,V)$.
+
+Let's examine the total derivative of $U$: \[
+    \dd{U} = \left( \pdv{U}{S} \right)_V \dd{S} + \left( \pdv{U}{V} \right)_S \dd{V}
+\]
+Comparing the total derivative to the first law yields the following equivalences:
+\begin{equation}
+    T = \left( \pdv{U}{S} \right)_V, \quad P = -\left( \pdv{U}{V} \right)_S
+    \label{eq:cano-conj-pairs}
+\end{equation}
+
+We say that $T$ and $S$ form a canonically conjugate pair (i.e., variables related to each other via derivative). Similarly, $P$ and $V$ form another canonically conjugate pair.
+
+We can also define thermodynamic potentials using alternative pairings of thermal and mechanical variables:
+\begin{equation}
+    U = U(S,V), \quad H = H(S,P), \quad F = F(T,V), \quad G = G(T,P)
+    \label{eq:thermo-potentials}
+\end{equation}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Legendre Transformations  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Legendre Transformations}
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[scale=0.7]
+        \begin{axis}[
+            axis lines=middle,
+            xlabel={$x$}, ylabel={$y$},
+            xlabel style={at={(ticklabel* cs:1)}, anchor=west},
+            ylabel style={at={(ticklabel* cs:1)}, anchor=south},
+            xmin=-3.2, xmax=3.6,
+            ymin=-3.2, ymax=7.5,
+            xtick=\empty, ytick=\empty,
+            width=11cm, height=10cm,
+            clip=true]
+            \foreach \xz in {-3.0,-2.6,...,3.4}{
+                \pgfmathsetmacro{\fz}{0.5*\xz*\xz + 1}
+                \addplot[gray!35, thin, domain=-3.2:3.6, samples=2]
+                    {\fz + \xz*(x - \xz)};
+            }
+            \addplot[black, very thick, domain=-3:3.4, samples=80] {0.5*x^2 + 1};
+            \node[anchor=west] at (axis cs:-3.1,6.7) {$y=f(x)$};
+            \foreach \xz in {-2, -1, 1.7, 2.7}{
+                \pgfmathsetmacro{\fz}{0.5*\xz*\xz + 1}
+                \pgfmathsetmacro{\bint}{1 - 0.5*\xz*\xz}
+                \addplot[black, thick, domain=-3.2:3.6, samples=2] {\fz + \xz*(x - \xz)};
+                \addplot[only marks, mark=*, mark size=2pt, black] coordinates {(\xz,\fz)};
+                \addplot[only marks, mark=*, mark size=2.5pt, red!70!black] coordinates {(0,\bint)};
+            }
+            \node[red!70!black, anchor=east, font=\small, fill=white, inner sep=1.5pt] at (axis cs:-0.1,-1)     {$b_1$};
+            \node[red!70!black, anchor=east, font=\small, fill=white, inner sep=1.5pt] at (axis cs:-0.1,0.5)    {$b_2$};
+            \node[red!70!black, anchor=east, font=\small, fill=white, inner sep=1.5pt] at (axis cs:-0.1,-0.445) {$b_3$};
+            \node[red!70!black, anchor=east, font=\small, fill=white, inner sep=1.5pt] at (axis cs:-0.1,-2.645) {$b_4$};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{The Legendre transform of a convex function $f(x)$ is the set of intercepts $b$ of the tangent lines. Each tangent line has slope $p = f'(x)$ and intercept $b = f(x) - p x$. The Legendre transform is the function $g(p) = b(p)$.
+    }
+    \label{fig:legendre-transform}
+\end{figure}
+
+The Legendre transformation allows us to go from derivative representation to point representation or vice versa.
+
+Consider a function $Z = Z(x,y)$. The total derivative of $Z$ be: \[ 
+    \dd{Z} = \left( \pdv{Z}{x} \right)_y \dd{x} + \left( \pdv{Z}{y} \right)_x \dd{y}
+\]
+Let \[ 
+    X = \left( \pdv{Z}{x} \right)_y, \quad Y = \left( \pdv{Z}{y} \right)_x
+\]
+Then \[ 
+    \dd{Z} = X \dd{x} + Y \dd{y}
+\]
+
+Note that $X$, $x$ and $Y$, $y$ are canonically conjugate pairs. We want to replace $x,y$ with $X,Y$ as independent variables (i.e., we want to describe the function $Z$ as a function of its derivatives w.r.t. $x,y$).
+
+We define $M = M(X,Y)$ as that new ``transformed'' version of $Z$. To obtain $M$, we use the following transformation:
+\begin{align*}
+    M(X,Y) &= Z(x,y) - x X - y Y \\
+    \dd{M} &= \dd{Z} - X \dd{x} - x \dd{X} - Y \dd{y} - y \dd{Y} \\
+           &= \underbrace{\cancel{X \dd{x}} + \cancel{Y \dd{y}}}_{\dd{Z}} - \cancel{X \dd{x}} - x \dd{X} - \cancel{Y \dd{y}} - y \dd{Y} \\
+    \dd{M} &= -x \dd{X} - y \dd{Y}
+\end{align*}
+
+\begin{equation}
+    \boxed{ X = \pdv{Z}{x}, \quad Y = \pdv{Z}{y}, \quad \pdv{M}{X} = -x, \quad \pdv{M}{Y} = -y }
+    \label{eq:legendre-trans-two-vars}
+\end{equation}
+
+For transforming a function in which only ONE variable is replaced with its canonically conjugate pair, we can use the following transformation: \[ 
+    Z(x,y) \to N(x,Y)
+\]
+\begin{align*}
+    N &= Z - y Y \\
+    \dd{N} &= \dd{Z} - Y \dd{y} - y \dd{Y} \\
+           &= \underbrace{X \dd{x} + \cancel{Y \dd{y}}}_{\dd{Z}} - \cancel{Y \dd{y}} - y \dd{Y} \\
+    \dd{N} &= X \dd{x} - y \dd{Y}
+\end{align*}
+\begin{equation}
+    \boxed{ \pdv{N}{x} = X, \quad \pdv{N}{Y} = -y }
+    \label{eq:legendre-trans-one-var}
+\end{equation}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Derivation of the Energy Functionals H, F, and G  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Derivation of the Energy Functionals $H$, $F$, and $G$}
+
+\begin{enumerate}
+    \item Enthalpy $U(S,V) \to H(S,P)$
+        \[ \dd{U} = T \dd{S} - P \dd{V} \]
+        \[ \dd{Z} = X \dd{x} + Y \dd{y} \]
+        \[ Z = U, \quad X = T, \quad x = S, \quad Y = -P, \quad y = V \]
+        Since we only want to replace one variable: $N = Z - y Y$, where $N = H$, $y = V$, and $Y = -P$.
+        \begin{align*}
+            N &= Z - y Y \\
+            H &= U - V(-P) \\
+            H &= U + PV
+        \end{align*}
+        Similarly, using $\dd{N} = X \dd{x} - y \dd{Y}$, we have:
+        \begin{equation}
+            \boxed{ \dd{H} = T \dd{S} + V \dd{P} }
+            \label{eq:enthalpy-diff}
+        \end{equation}
+        Finally,
+        \begin{equation} 
+            \boxed{ \left( \pdv{H}{S} \right)_P = T, \quad \left( \pdv{H}{P} \right)_S = V }
+            \label{eq:enthalpy-deriv}
+        \end{equation}
+
+    \item Helmholtz Free Energy $U(S,V) \to F(T,V)$
+        \[ \dd{U} = T \dd{S} + (-P) \dd{V} = (-P) \dd{V} + T \dd{S} \]
+        \[ \dd{Z} = X \dd{x} + Y \dd{y} \]
+        Again, using $N(x,Y) = Z - y Y$, where $N = F$, $Z = U$, $y = S$, and $Y = T$.
+        \begin{align*}
+            F &= U - ST \\
+            \dd{F} &= -S \dd{T} + (-P) \dd{V}
+        \end{align*}
+        \begin{equation}
+            \boxed{ \dd{F} = -S \dd{T} - P \dd{V} }
+            \label{eq:helmholtz-diff}
+        \end{equation}
+        The conjugate pairs are now $T$ and $S$, and $P$ and $V$.
+        \begin{equation}
+            \boxed{ \left( \pdv{F}{T} \right)_V = -S, \quad \left( \pdv{F}{V} \right)_T = -P }
+            \label{eq:helmholtz-deriv}
+        \end{equation}
+        
+    \item Gibbs Free Energy $U(S,V) \to G(T,P)$
+        \[ \dd{U} = T \dd{S} + (-P) \dd{V} = (-P) \dd{V} + T \dd{S} \]
+        \[ \dd{Z} = X \dd{x} + Y \dd{y} \]
+        Using $M(X,Y) = Z - x X - y Y$, where $M = G$, $Z = U$, $x = S$, $X = T$, $y = V$, and $Y = -P$.
+        \begin{align*}
+            G &= U - ST - V(-P) \\
+            G &= U - ST + PV
+        \end{align*}
+        \begin{equation}
+            \boxed{ \dd{G} = -S \dd{T} + V \dd{P} }
+            \label{eq:gibbs-diff}
+        \end{equation}
+        The conjugate pairs are now $T$ and $S$, and $P$ and $V$.
+        \begin{equation}
+            \boxed{ \left( \pdv{G}{T} \right)_P = -S, \quad \left( \pdv{G}{P} \right)_T = V }
+            \label{eq:gibbs-deriv}
+        \end{equation}
+\end{enumerate}
+
+\Note{
+    Summarizing, we have four energy functionals $U, H, F, G$, each with two thermodynamic potentials, yielding a total of 8 thermodynamic potentials.
+
+    We call them ``potentials'' because they are analogous to the relationship between electric field and electric potentials in electrostatics.
+}
+
+Why are all these potentials important?
+
+The equation of state of a system alone is not sufficient to predict the behavior of the system. We must also have some knowledge of how the internal energy depends on state variables.
+
+The thermodynamic potentials allow us to derive all the properties of a system and predict its behavior. In fact, one of these energy functionals ($U,F,G,H$) could allow us to derive the equation of state as well.
+
+For example, suppose the function representing the Helmholtz free energy $F = F(T,V)$ is known. How could we find the equation of state? We use the thermodynamic potential from equation~\ref{eq:helmholtz-deriv}:
+\begin{equation}
+    -P = \left( \pdv{F}{V} \right)_T
+    \label{eq:eos-from-F}
+\end{equation}
+which gives $P$ as a function of $T$ and $V$, i.e., the equation of state. Similarly, if $G = G(T,P)$ is known, $V = \left( \pdv{G}{P} \right)_T$ gives the equation of state, as in the following example.
+
+\Example{(Problem 8-7) The specific Gibbs function of a gas is given by $\displaystyle g = RT \ln\left( \frac{P}{P_0} \right) - AP$, where $A$ is a function of $T$. Find expressions for (a) the equation of state; (b) the specific entropy; (c) the specific Helmholtz function.}{
+    The Gibbs function is naturally a function of $T$ and $P$, with $\dd{g} = -s \dd{T} + v \dd{P}$ (the specific form of equation~\ref{eq:gibbs-diff}). Hence
+    \[
+        v = \left( \pdv{g}{P} \right)_T, \qquad s = - \left( \pdv{g}{T} \right)_P
+    \]
+
+    \textbf{(a) Equation of state:}
+    \begin{align*}
+        v = \left( \pdv{g}{P} \right)_T &= \frac{RT}{P} - A
+    \end{align*}
+    \[
+        \boxed{ P (v + A) = RT }
+    \]
+    i.e., an ideal gas with the volume shifted by $A(T)$.
+
+    \textbf{(b) Specific entropy:} Since $A = A(T)$,
+    \[
+        \boxed{ s = - \left( \pdv{g}{T} \right)_P = - R \ln \left( \frac{P}{P_0} \right) + P \dv{A}{T} }
+    \]
+
+    \textbf{(c) Specific Helmholtz function:} From $G = U + PV - TS$ and $F = U - TS$, we have $f = g - Pv$:
+    \begin{align*}
+        f &= RT \ln \left( \frac{P}{P_0} \right) - AP - P \left( \frac{RT}{P} - A \right) \\
+          &= RT \ln \left( \frac{P}{P_0} \right) - RT
+    \end{align*}
+    Since $f$ is naturally a function of $T$ and $v$, we use the equation of state from (a), $P = \frac{RT}{v + A}$, to eliminate $P$:
+    \[
+        \boxed{ f = RT \left[ \ln \left( \frac{RT}{P_0 (v + A)} \right) - 1 \right] }
+    \]
+    As a check, $- \left( \pdv{f}{v} \right)_T = \frac{RT}{v + A} = P$, consistent with $\dd{f} = -s \dd{T} - P \dd{v}$.
+}
+
+\subsection{Maxwell's Relations}
+
+The energy functions $U,F,H$ and $G$ are thermodynamic quantities whose differentials are exact (recall, integration around a closed loop cycle results in no net change).
+
+For functions that are dependent on 2 or more variables, each differential has the property that the order of partial differentiation is invariant.
+\[ 
+    f = f(x,y) \implies \pdv[2]{f}{x}{y} = \pdv[2]{f}{y}{x}
+\]
+
+Applying this concept to our thermodynamic potentials, consider the internal energy $U = U(S,V)$:
+\begin{gather*}
+    \dd{U} = \underbrace{\left( \pdv{U}{S} \right)_V}_{T} \dd{S} + \underbrace{\left( \pdv{U}{V} \right)_S}_{-P} \dd{V} \\
+    \pdv{}{V} \left( \pdv{U}{S} \right)_V = \pdv{T}{V}, \quad \quad \pdv{}{S} \left( \pdv{U}{V} \right)_S = - \pdv{P}{S} \\
+    \pdv[2]{U}{V}{S} = \pdv{T}{V}, \quad \quad \pdv[2]{U}{S}{V} = - \pdv{P}{S}
+\end{gather*}
+Since $U$ is an exact differential,
+\begin{equation}
+    \boxed{ \left( \pdv{T}{V} \right)_S = - \left( \pdv{P}{S} \right)_V }
+    \label{eq:maxwell-relation-1}
+\end{equation}
+
+Applying this principle to the remaining 3 energy functionals yields the 3 remaining Maxwell relations:
+\begin{align}
+    \left( \pdv{T}{P} \right)_S &= \left( \pdv{V}{S} \right)_P \label{eq:maxwell-relation-2} \\
+    \left( \pdv{S}{V} \right)_T &= \left( \pdv{P}{T} \right)_V \label{eq:maxwell-relation-3} \\
+    \left( \pdv{S}{P} \right)_T &= -\left( \pdv{V}{T} \right)_P \label{eq:maxwell-relation-4}
+\end{align}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Physical Meaning of the Free Energies F and G  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Physical Meaning of the Free Energies $F$ and $G$}
+
+So what are the thermodynamic energy functionals $F$, $G$ and $H$ good for? As discussed earlier, $H$ is useful for analyzing (first-order) phase transitions (see equation~\ref{eq:heat-of-transformation}). $F$ and $G$ are also useful for analyzing (second-order) phase transitions.
+
+\subsubsection{The Helmholtz Free Energy}
+
+Let's examine the definition of the Helmholtz free energy:
+\[
+    F = U - TS
+\]
+Recall the principle of increasing entropy (Section~5): we cannot fully harness all of the energy of a system to do work, as some of that energy is in the form of entropy, which is random / not organized. Hence, from the definition of $F$, we can see that $F$ is the energy \underline{available to do work}: subtract the ``entropy'' component $TS$ from the internal energy and you have the ``free'' energy left to do work. \\[0.2cm]
+
+More rigorously, from the first law:
+\begin{align*}
+    \dd{U} &= \dbar{Q} - \dbar{W} \\
+    U_2 - U_1 &= Q - W \\
+    W &= (U_1 - U_2) + Q
+\end{align*}
+Written in this form, the work comes at the expense of the internal energy of the system and whatever heat is added to it. \\[0.2cm]
+
+Let's examine a process between two equilibrium states where heat is exchanged with a reservoir at temperature $T$. By the second law,
+\[
+    \underbrace{(S_2 - S_1)}_{\text{system}} + \Delta S_R \geq 0
+\]
+where the equality holds if and only if the process is reversible. For the reservoir, $\Delta S_R = - \frac{Q}{T}$, hence
+\begin{align*}
+    (S_2 - S_1) - \frac{Q}{T} &\geq 0 \\
+    T (S_2 - S_1) &\geq Q
+\end{align*}
+Substituting into the first law:
+\begin{align*}
+    W &= (U_1 - U_2) + Q \\
+    W &\leq (U_1 - U_2) + T (S_2 - S_1) \\
+    W &\leq (U_1 - T S_1) - (U_2 - T S_2) = F_1 - F_2
+\end{align*}
+\begin{equation}
+    \boxed{ W \leq - \Delta F }
+    \label{eq:F-available-work}
+\end{equation}
+In other words, the energy available to do work from a system is the (decrease in) free energy. For a reversible process, $W = -\Delta F$, the maximum possible.
+
+\Note{
+    Strictly, only the two end points need to be at the reservoir temperature $T$; the temperature need not remain constant during the process (Carter, Section 8.5). $F$ is sometimes given the symbol $A$, from the German \emph{Arbeit} (work).
+}
+
+$F$ also allows us to define the direction of processes and the equilibrium state. If the system is held at constant $T$ and $V$, no work is done ($W = 0$), so equation~\ref{eq:F-available-work} gives
+\begin{equation}
+    \boxed{ (\Delta F)_{T,V} \leq 0 }
+    \label{eq:F-minimum}
+\end{equation}
+Since processes move in the direction that increases the total entropy, and equilibrium is the state of maximum entropy, from the perspective of $F$ processes move in the direction in which $F$ \underline{decreases}, and $F$ becomes a \textbf{minimum} at equilibrium ($\dd{F} = 0$). In $F = U - TS$, equilibrium favors both a small $U$ (minimum) and a large $S$ (maximum).
+
+\subsubsection{The Gibbs Free Energy}
+
+What about the Gibbs free energy?
+\begin{align*}
+    G &= U - TS + PV \\
+    G &= F + PV
+\end{align*}
+$G$ is similar to $F$ in that it quantifies the available energy to do work, but it relates more to the work done by the system on its surroundings at constant pressure. It is useful when $T$ and $P$ are the natural variables, e.g., most chemical reactions and phase changes, which take place in contact with the atmosphere (a temperature and pressure reservoir). \\[0.2cm]
+
+Following Carter (Section 8.6), the heat absorbed from the reservoir satisfies $Q \leq T \Delta S$ as before, and if only $P \dd{V}$ work is done at constant pressure, $Q = \Delta U + P \Delta V$. Combining:
+\begin{align*}
+    \Delta U + P \Delta V - T \Delta S &\leq 0
+\end{align*}
+\begin{equation}
+    \boxed{ (\Delta G)_{T,P} \leq 0 }
+    \label{eq:G-minimum}
+\end{equation}
+Spontaneous processes at constant $T$ and $P$ occur in the direction of decreasing $G$, and the system reaches equilibrium at a \textbf{minimum} of $G$, where $\dd{G} = 0$.
+
+\begin{table}[h]
+    \centering
+    \caption{Conditions for equilibrium}
+    \begin{tabular}{lll}
+        \hline
+        System & Spontaneous direction & Equilibrium \\
+        \hline
+        Isolated ($U$, $V$ fixed) & $S$ increases & $S$ maximum \\
+        Fixed $T$, $V$ & $F$ decreases & $F$ minimum \\
+        Fixed $T$, $P$ & $G$ decreases & $G$ minimum \\
+        \hline
+    \end{tabular}
+\end{table}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Second-Order Phase Transitions  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Second-Order Phase Transitions}
+
+In Sections~2 and~3 we discussed phase transitions which involve a difference in enthalpy or entropy between the phases (e.g., liquid to solid, liquid to vapor). We refer to these as \textbf{first-order} phase transitions, meaning the entropy is discontinuous across the transition (there is a latent heat). \\[0.2cm]
+
+There are also \textbf{second-order} phase transitions, in which the discontinuity involves the specific heat:
+\begin{itemize}
+    \item 1st order: $Q$ is discontinuous (latent heat $\ell \neq 0$).
+    \item 2nd order: $\frac{\dbar{Q}}{\dd{T}}$, i.e., $c_V$ or $c_P$, is discontinuous ($\ell = 0$).
+\end{itemize}
+
+\Note{
+    This is the Ehrenfest classification. Since $S = -\left( \pdv{G}{T} \right)_P$ and $V = \left( \pdv{G}{P} \right)_T$, a first-order transition has a discontinuity in the \emph{first} derivatives of $G$, while a second-order transition has continuous first derivatives but a discontinuity in the \emph{second} derivatives of $G$, such as $c_P = -T \left( \pdv[2]{G}{T} \right)_P$.
+}
+
+Solids exhibit second-order phase transitions in their electronic properties:
+\begin{itemize}
+    \item Paramagnetic to ferromagnetic transition
+    \item Normal metal to superconducting transition
+    \item Paraelectric to ferroelectric transition
+\end{itemize}
+
+Second-order phase transitions were found to exhibit \textbf{universal} behavior. Consider a paramagnetic to ferromagnetic transition, in which the magnetization $M$ becomes non-zero below a critical temperature $T_c$:
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines=left,
+            xlabel={$T$}, ylabel={$M$},
+            xmin=0, xmax=1.4, ymin=0, ymax=1.2,
+            xtick={1}, xticklabels={$T_c$}, ytick=\empty,
+            samples=200,
+        ]
+        \addplot[blue, thick, domain=0:1] {sqrt(1 - x^2)};
+        \addplot[blue, thick, domain=1:1.35] {0};
+        \node[blue, anchor=west] at (axis cs:0.72,0.9) {$M \propto (T_c - T)^{1/2}$};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Magnetization of a ferromagnet. Below $T_c$, $M \neq 0$; near $T_c$, $M \propto (T_c - T)^{1/2}$.}
+    \label{fig:magnetization-Tc}
+\end{figure}
+
+Second-order phase transitions can be analyzed in terms of the Helmholtz or Gibbs free energies. Lev Landau and Vitaly Ginzburg developed a phenomenological theory describing second-order phase transitions using the Helmholtz free energy. Near the transition, the free energy is written as a Taylor expansion in the \textbf{order parameter} (for a magnet, the magnetization $M$):
+\begin{equation}
+    \boxed{ f = f_0 + \alpha \abs{M}^2 + \beta \abs{M}^4 + \cdots }
+    \label{eq:landau-free-energy}
+\end{equation}
+where $\beta > 0$ and
+\[
+    \alpha = \alpha_0 (T - T_c), \qquad
+    \begin{cases}
+        \alpha > 0 & \text{for } T > T_c \\
+        \alpha < 0 & \text{for } T < T_c
+    \end{cases}
+\]
+Only even powers appear since $f$ cannot depend on the direction of $M$ (spin up vs.\ spin down).
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines=middle,
+            xlabel={$M$}, ylabel={$f - f_0$},
+            xlabel style={at={(ticklabel* cs:1)}, anchor=west},
+            ylabel style={at={(ticklabel* cs:1)}, anchor=south},
+            xmin=-1.6, xmax=1.8, ymin=-0.7, ymax=1.2,
+            xtick=\empty, ytick=\empty,
+            samples=200, domain=-1.5:1.5,
+            legend style={draw=none, at={(1.02,1)}, anchor=north west},
+        ]
+        \addplot[red, thick] {x^2 + 0.4*x^4};
+        \addlegendentry{$T > T_c$}
+        \addplot[blue, thick] {-x^2 + 0.6*x^4};
+        \addlegendentry{$T < T_c$}
+        \fill[magenta] (axis cs:0.913,-0.417) circle (2pt);
+        \fill[magenta] (axis cs:-0.913,-0.417) circle (2pt);
+        \node[magenta, font=\small] at (axis cs:-0.913,-0.56) {spin down};
+        \node[magenta, font=\small] at (axis cs:0.913,-0.56) {spin up};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Landau free energy. Above $T_c$ the only minimum is at $M = 0$; below $T_c$, the minima occur at a finite $\pm M$.}
+    \label{fig:landau-free-energy}
+\end{figure}
+
+For $T < T_c$, the minima in $f$ occur at a finite $M$. Setting $\pdv{f}{M} = 0$:
+\begin{align*}
+    2 \alpha M + 4 \beta M^3 &= 0 \\
+    M = 0 \quad \text{or} \quad M^2 &= - \frac{\alpha}{2 \beta} = \frac{\alpha_0 (T_c - T)}{2 \beta}
+\end{align*}
+For $T > T_c$, $\alpha > 0$ and only $M = 0$ is a solution. For $T < T_c$, $M = 0$ becomes a maximum, and the equilibrium (minimum $f$) states are
+\begin{equation}
+    \boxed{ M = \pm \sqrt{\frac{\alpha_0}{2 \beta}} \, (T_c - T)^{1/2} }
+    \label{eq:landau-magnetization}
+\end{equation}
+which reproduces the universal $(T_c - T)^{1/2}$ behavior in Figure~\ref{fig:magnetization-Tc}.
+
+\Note{
+    Substituting $M^2 = -\frac{\alpha}{2\beta}$ back into $f$ gives $f - f_0 = -\frac{\alpha^2}{4 \beta} = -\frac{\alpha_0^2 (T - T_c)^2}{4 \beta}$ below $T_c$, and $f = f_0$ above. $f$ and its first derivative (the entropy) are continuous at $T_c$, but the specific heat $c = -T \pdv[2]{f}{T}$ jumps by $\frac{\alpha_0^2 T_c}{2 \beta}$: exactly the signature of a second-order transition.
+}

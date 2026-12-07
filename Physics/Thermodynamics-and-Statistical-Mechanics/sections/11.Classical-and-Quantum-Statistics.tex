@@ -1,0 +1,907 @@
+\section{Classical and Quantum Statistics}
+
+Last section, we defined macrostates and microstates for distinguishable and indistinguishable particles. It is easy to tabulate microstates and macrostates for ``toy model'' systems of a handful of particles and energy levels. For real systems with $N \sim 10^{23}$ particles, we can no longer tabulate by hand. This is the topic of this section. \\[0.2cm]
+
+The central problem of statistical thermodynamics is the following. Consider a system of $N$ particles in which the total number of particles is fixed and the total energy is also fixed (i.e., in classical thermodynamic terms, an \textbf{isolated} system):
+\begin{equation}
+    \sum_{j=1}^{n} N_j = N, \qquad \sum_{j=1}^{n} N_j \epsilon_j = U
+    \label{eq:constraints-N-U}
+\end{equation}
+where $n$ is the total number of energy levels, $\epsilon_j$ is the energy of the $j$-th level, and $N_j$ is the occupancy of the $j$-th level (Figure~\ref{fig:states-levels}). From here on, we write $\epsilon_j$ for the energy of the $j$-th level.
+
+\Note[The Central Problem]{
+    How do we distribute $N$ particles amongst $n$ energy levels such that the thermodynamic probability (or entropy) is \textbf{maximized}? In other words, how do we determine the values of $N_1, N_2, N_3, \ldots, N_j, \ldots, N_n$ such that the entropy (total number of microstates) is maximized?
+}
+
+Critical to addressing the central problem is understanding the nature of the particles of the system. Are they distinguishable or indistinguishable? If the latter, do they obey quantum statistics, i.e., are they bosons or fermions? Answering these questions determines how microstates are tabulated. In this section we deal with 4 scenarios:
+\begin{enumerate}
+    \item Distinguishable particles
+    \item Indistinguishable particles (classical)
+    \item Fermions
+    \item Bosons
+\end{enumerate}
+(Note that fermions and bosons are, by definition, indistinguishable.)
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Distinguishable Particles (Boltzmann Statistics)  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Distinguishable Particles (Boltzmann Statistics)}
+
+To deal with real systems, we need to be able to deal mathematically with $10^{23}$ particles.
+
+\subsubsection{Review of Factorials}
+
+Suppose we have 3 distinguishable particles in a hat, $a$, $b$ and $c$, and we want to pick out 2 particles. How many combinations can we get? Listing all ordered outcomes,
+\[
+    (a,b), \ (a,c), \ (b,a), \ (b,c), \ (c,a), \ (c,b) \qquad \to \qquad 3! = 6
+\]
+This total, however, has overcounted: $(a,b)$ is equivalent to $(b,a)$, and so forth. The true unique combinations amount to a total of 3:
+\[
+    (a,b), \ (a,c), \ (b,c) \qquad \to \qquad 3
+\]
+To extend this to $N$ particles, where $N$ is huge, the number of ways to pick out $N_1$ particles from $N$ particles is
+\begin{equation}
+    \boxed{ \frac{N!}{N_1! \, (N - N_1)!} }
+    \label{eq:binomial-coefficient}
+\end{equation}
+For the toy model above, $N = 3$ and $N_1 = 2$, so $\frac{3!}{2! \, (3-2)!} = \frac{6}{2(1)} = 3$.
+
+\subsubsection{Counting Microstates for Distinguishable Particles}
+
+With the factorial tool in hand, we can now tabulate the number of microstates for each energy level in the case of distinguishable particles. Consider $N$ total particles, and suppose the first energy level has $g_1 = 2$ degenerate states. We want the number of ways to pick $N_1$ particles from $N$ and distribute them amongst the $g_1 = 2$ states.
+\begin{itemize}
+    \item The first part, the number of ways to pick $N_1$ particles from $N$, is $\frac{N!}{N_1! \, (N - N_1)!}$.
+    \item The second part, the number of unique ways to distribute the $N_1$ particles amongst $g_1$ degenerate states, is $(g_1)^{N_1}$, since each of the $N_1$ particles can go into any of the $g_1$ states.
+\end{itemize}
+Thus the total number of ways to pick $N_1$ from $N$ and uniquely distribute them amongst $g_1$ states is
+\[
+    \frac{N!}{N_1! \, (N - N_1)!} \, g_1^{N_1}
+\]
+
+\Example{Suppose we have 4 distinguishable particles ($N = 4$). We want to pick 2 out of the 4 ($N_1 = 2$) and distribute them amongst $g_1 = 2$ degenerate states.}{
+    Labeling the particles $a$, $b$, $c$, $d$, the number of ways to pick 2 is
+    \[
+        \frac{N!}{N_1! \, (N - N_1)!} = \frac{4!}{2! \, (4-2)!} = 6: \qquad (a,b), \ (a,c), \ (a,d), \ (b,c), \ (b,d), \ (c,d)
+    \]
+    Each of these 6 pairings is to be accommodated into the $g_1 = 2$ degenerate states of energy level 1:
+    \[
+        \frac{N!}{N_1! \, (N - N_1)!} \, g_1^{N_1} = 6 \cdot (2)^2 = \boxed{24}
+    \]
+    For example, the first pairing $(a,b)$ can be arranged in 4 ways:
+    \begin{center}
+        \begin{tikzpicture}
+            \foreach \i/\lft/\rgt in {0/ab/, 1//ab, 2/a/b, 3/b/a} {
+                \pic at (3.2*\i,0) {bin};
+                \pic at (3.2*\i+1,0) {bin};
+                \node[above, font=\small] at (3.2*\i+0.35,0) {$\lft$};
+                \node[above, font=\small] at (3.2*\i+1.35,0) {$\rgt$};
+            }
+        \end{tikzpicture}
+    \end{center}
+    and so forth for the remaining 5 pairings.
+}
+
+Thus far, we have only tabulated the number of ways to fill the first energy level with $N_1$ particles. We still have the levels $N_2, N_3, \ldots, N_j, \ldots, N_n$ to do. For the second energy level, we pick $N_2$ particles out of the remaining $(N - N_1)$ particles in the hat:
+\[
+    \frac{(N - N_1)! \, g_2^{N_2}}{N_2! \, (N - N_1 - N_2)!}
+\]
+Continuing on for all the energy levels, the total number of microstates is
+\[
+    W = \frac{N! \, g_1^{N_1}}{N_1! \, \cancel{(N - N_1)!}} \cdot \frac{\cancel{(N - N_1)!} \, g_2^{N_2}}{N_2! \, \cancel{(N - N_1 - N_2)!}} \cdot \frac{\cancel{(N - N_1 - N_2)!} \, g_3^{N_3}}{N_3! \, (N - N_1 - N_2 - N_3)!} \cdots
+\]
+
+\Theorem{Thermodynamic Probability for Boltzmann Statistics}{
+    \begin{equation}
+        W_B = \frac{N! \, g_1^{N_1} g_2^{N_2} g_3^{N_3} \cdots}{N_1! \, N_2! \, N_3! \cdots} = N! \prod_{j=1}^{n} \frac{g_j^{N_j}}{N_j!}
+        \label{eq:W-boltzmann}
+    \end{equation}
+}
+
+Recall that $W$ is the thermodynamic probability. We want to maximize $W$ to find the maximum in entropy, since $S = k_B \ln W$ (equation~\ref{eq:boltzmann-entropy}). $W = W(N_1, N_2, N_3, \ldots, N_j, \ldots, N_n)$ is a function of the occupation numbers, i.e., we can arbitrarily control the values of $N_1$, $N_2$, etc. However, how do we know which values of $N_1, N_2, N_3, \ldots$ will give us a maximum in $W$, under the constraints $\sum_j N_j \epsilon_j = U$ and $\sum_j N_j = N$? To solve this problem we will use \textbf{Lagrange multipliers}.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Lagrange Multipliers  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Lagrange Multipliers}
+
+Lagrange multipliers allow us to transform our ``difficult problem'' into a (maybe) ``less difficult problem''. For a function of a single variable, $f = f(x)$, the maximum is found via
+\[
+    \dv{f}{x} = 0 \quad \text{(i.e., slope} = 0\text{)}
+\]
+Going iteratively more complicated, consider a function of 2 variables, $f(x,y)$. Its total derivative must vanish at a maximum:
+\begin{equation}
+    \dd{f} = \left( \pdv{f}{x} \right)_y \dd{x} + \left( \pdv{f}{y} \right)_x \dd{y} = 0
+    \label{eq:lagrange-A}
+\end{equation}
+If $\dd{x}$ and $\dd{y}$ were completely independent, the maximum could be obtained by solving $\pdv{f}{x} = 0$ and $\pdv{f}{y} = 0$ separately. However, more often, $x$ and $y$ are not independent, but are related to each other via a \textbf{constraint}, $\phi(x,y) = \text{constant}$:
+\begin{equation}
+    \dd{\phi} = \left( \pdv{\phi}{x} \right)_y \dd{x} + \left( \pdv{\phi}{y} \right)_x \dd{y} = 0
+    \label{eq:lagrange-B}
+\end{equation}
+Rearranging equations~\ref{eq:lagrange-A} and \ref{eq:lagrange-B}:
+\[
+    \pdv{f}{x} \dd{x} = - \pdv{f}{y} \dd{y}, \qquad \pdv{\phi}{x} \dd{x} = - \pdv{\phi}{y} \dd{y}
+\]
+and dividing one by the other:
+\[
+    \frac{\pdv{f}{x}}{\pdv{\phi}{x}} = \frac{\pdv{f}{y}}{\pdv{\phi}{y}} = -\alpha
+\]
+The left side depends only on the $x$-derivatives and the right side only on the $y$-derivatives, so this separation only works if the ratio equals a constant, $-\alpha$. Therefore
+\[
+    \pdv{f}{x} = -\alpha \pdv{\phi}{x} \qquad \text{and} \qquad \pdv{f}{y} = -\alpha \pdv{\phi}{y}
+\]
+i.e., we now have 2 independent equations to solve that share a common constant $-\alpha$. The constant $\alpha$ is referred to as a \textbf{multiplier}. \\[0.2cm]
+
+For situations in which more than one constraint is present, we add another multiplier. Let $f(x,y)$ be subject to $\phi(x,y) = \text{constant}_1$ and $\psi(x,y) = \text{constant}_2$:
+\[
+    \pdv{f}{x} + \alpha \pdv{\phi}{x} + \beta \pdv{\psi}{x} = 0, \qquad
+    \pdv{f}{y} + \alpha \pdv{\phi}{y} + \beta \pdv{\psi}{y} = 0
+\]
+where $\beta$ is the multiplier associated with the constraint $\psi(x,y)$. In the example above we assumed $f$ was a function of 2 variables; we can generalize Lagrange multipliers to any number of variables.
+
+\Theorem{Method of Lagrange Multipliers}{
+    To find the extremum of $f = f(x_1, x_2, x_3, \ldots, x_j, \ldots, x_n)$ subject to the constraints $\phi(x_1, \ldots, x_n) = \text{constant}$ and $\psi(x_1, \ldots, x_n) = \text{constant}$, solve
+    \begin{equation}
+        \pdv{f}{x_i} + \alpha \pdv{\phi}{x_i} + \beta \pdv{\psi}{x_i} = 0, \qquad i = 1, 2, 3, \ldots, j, \ldots, n
+        \label{eq:lagrange-multipliers}
+    \end{equation}
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Derivation of the Boltzmann Distribution  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Derivation of the Boltzmann Distribution}
+
+We want to maximize the entropy, $S = k_B \ln W$. Let's use Lagrange multipliers to maximize $\ln W$. Starting from equation~\ref{eq:W-boltzmann}, we convert the product into a ``sum of logs'':
+\begin{align*}
+    \ln W &= \ln \left( N! \, \frac{g_1^{N_1}}{N_1!} \cdot \frac{g_2^{N_2}}{N_2!} \cdot \frac{g_3^{N_3}}{N_3!} \cdots \right) = \ln N! + \sum_{j=1}^{n} \ln \left( \frac{g_j^{N_j}}{N_j!} \right) \\
+    &= \ln N! + \sum_{j} N_j \ln g_j - \sum_{j} \ln N_j!
+\end{align*}
+Since the $N_j$'s are large in practice, we can use Stirling's approximation.
+
+\Theorem{Stirling's Approximation}{
+    For large $m$,
+    \begin{equation}
+        \ln m! \approx m \ln m - m
+        \label{eq:stirling}
+    \end{equation}
+}
+
+Hence
+\begin{equation}
+    \ln W = \ln N! + \sum_j N_j \ln g_j - \sum_j N_j \ln N_j + \sum_j N_j
+    \label{eq:lnW-boltzmann}
+\end{equation}
+We want to maximize $\ln W = \ln W(N_1, N_2, N_3, \ldots, N_j, \ldots, N_n)$. Substituting into Lagrange's equation (equation~\ref{eq:lagrange-multipliers}),
+\[
+    \pdv{\ln W}{N_i} + \alpha \pdv{\phi}{N_i} + \beta \pdv{\psi}{N_i} = 0, \qquad \text{where} \quad \phi = \sum_j N_j = N, \quad \psi = \sum_j \epsilon_j N_j = U
+\]
+\[
+    \pdv{N_i} \left[ \sum_j N_j \ln g_j - \sum_j N_j \ln N_j + \sum_j N_j \right] + \alpha \pdv{N_i} \left( \sum_j N_j \right) + \beta \pdv{N_i} \left( \sum_j \epsilon_j N_j \right) = 0
+\]
+Note the index $i$: we take the partial derivative with respect to the $i$-th variable, which is buried within the summations over $j = 1, 2, 3, \ldots, i, \ldots, n$. Consequently, all terms in the summations vanish, and only the term where $N_j = N_i$ remains:
+\begin{align*}
+    \ln g_i - \left( \ln N_i + N_i \left( \frac{1}{N_i} \right) \right) + 1 + \alpha (1) + \beta \epsilon_i &= 0 \\
+    \ln g_i - \ln N_i - 1 + 1 + \alpha + \beta \epsilon_i &= 0 \\
+    \ln \left( \frac{N_i}{g_i} \right) &= \alpha + \beta \epsilon_i
+\end{align*}
+\begin{equation}
+    \frac{N_i}{g_i} = e^{\alpha + \beta \epsilon_i}
+    \label{eq:boltzmann-alpha-beta}
+\end{equation}
+The ratio $\frac{N_i}{g_i}$ represents the \textbf{average number of particles per state} in the $i$-th energy level that maximizes $\ln W$, i.e., the entropy. However, we don't yet know what $\alpha$ and $\beta$ physically represent (recall that these are ``multipliers'' that arose from using Lagrange's method).
+
+\subsubsection{Physical Meaning of $\alpha$ and $\beta$}
+
+To determine the physical meaning of $\alpha$ and $\beta$, we need to return to classical thermodynamics. Rewriting the above as $\ln g_i - \ln N_i + \alpha + \beta \epsilon_i = 0$, and multiplying through by $N_i$ and summing over $i$:
+\[
+    \sum_i N_i \ln g_i - \sum_i N_i \ln N_i + \alpha \underbrace{\sum_i N_i}_{= N} + \beta \underbrace{\sum_i N_i \epsilon_i}_{= U} = 0
+\]
+We have seen the first two terms before: from equation~\ref{eq:lnW-boltzmann}, $\sum_i N_i \ln g_i - \sum_i N_i \ln N_i = \ln W - \ln N! - \sum_i N_i$. Substituting:
+\begin{align*}
+    \ln W - \ln N! - N &= -\alpha N - \beta U \\
+    \ln W &= \ln N! + (1 - \alpha) N - \beta U
+\end{align*}
+Recalling $S = k_B \ln W$,
+\[
+    S = \underbrace{k_B \left[ \ln N! + (1 - \alpha) N \right]}_{\text{constant} \, \equiv \, S_0} - \beta k_B U
+\]
+The bracketed expression contains nothing but constants; let's call it $S_0$:
+\begin{equation}
+    S = S_0 - \beta k_B U
+    \label{eq:S-beta-U}
+\end{equation}
+Recall from classical thermodynamics, $\dd{U} = T \dd{S} - P \dd{V}$, i.e.,
+\begin{equation}
+    \dd{S} = \frac{\dd{U}}{T} + \frac{P \dd{V}}{T}
+    \label{eq:dS-dU-dV}
+\end{equation}
+Written in this form, $S = S(U, V)$, and its total derivative is $\dd{S} = \left( \pdv{S}{U} \right)_V \dd{U} + \left( \pdv{S}{V} \right)_U \dd{V}$. Comparing with equation~\ref{eq:dS-dU-dV}:
+\[
+    \left( \pdv{S}{U} \right)_V = \frac{1}{T}, \qquad \left( \pdv{S}{V} \right)_U = \frac{P}{T}
+\]
+Using the first of these on equation~\ref{eq:S-beta-U}:
+\[
+    \pdv{U} \left( S_0 - \beta k_B U \right) = \frac{1}{T} \implies -\beta k_B = \frac{1}{T}
+\]
+\begin{equation}
+    \boxed{ \beta = -\frac{1}{k_B T} }
+    \label{eq:beta}
+\end{equation}
+Hence we can write
+\[
+    \frac{N_i}{g_i} = e^{\alpha - \epsilon_i / k_B T} = e^{\alpha} e^{-\epsilon_i / k_B T}
+\]
+What about $\alpha$? Rewriting, the number of particles in the $i$-th energy level is $N_i = g_i e^{\alpha} e^{-\epsilon_i / k_B T}$. Summing both sides over $i$, and recalling that $\alpha$ is a constant that can be pulled out of the summation:
+\[
+    \sum_i N_i = N = e^{\alpha} \sum_i g_i e^{-\epsilon_i / k_B T}
+    \implies
+    e^{\alpha} = \frac{N}{\sum_i g_i e^{-\epsilon_i / k_B T}}
+\]
+i.e., $e^{\alpha}$ is a ``normalization'' constant for the distribution function. Thus, we can write our distribution function as follows.
+
+\Theorem{Boltzmann Distribution}{
+    \begin{equation}
+        \frac{N_i}{g_i} = \frac{N e^{-\epsilon_i / k_B T}}{\sum_i g_i e^{-\epsilon_i / k_B T}} = \frac{N e^{-\epsilon_i / k_B T}}{Z}
+        \label{eq:boltzmann-distribution}
+    \end{equation}
+}
+
+\Definition{Partition Function}{
+    The summation in the denominator of the Boltzmann distribution is the \textbf{partition function}:
+    \begin{equation}
+        Z = \sum_i g_i e^{-\epsilon_i / k_B T}
+        \label{eq:partition-function}
+    \end{equation}
+    The partition function represents a ``sum over all states''.
+}
+
+In the continuum limit, the discrete sum becomes an integral, and we replace $g_i$ with the density of states $g(\epsilon)$ (equation~\ref{eq:density-of-states}):
+\begin{equation}
+    Z = \int g(\epsilon) e^{-\epsilon / k_B T} \dd{\epsilon}, \qquad \frac{N(\epsilon)}{g(\epsilon)} = \frac{N e^{-\epsilon / k_B T}}{Z}
+    \label{eq:partition-function-continuum}
+\end{equation}
+
+\Example{5 distinguishable particles are distributed over 3 energy levels, $\epsilon_1$, $\epsilon_2$ and $\epsilon_3$, with degeneracies $g_1 = 1$, $g_2 = 3$ and $g_3 = 5$. The system is prepared such that $N_1 = 2$, $N_2 = 2$ and $N_3 = 1$.
+\begin{enumerate}[label=(\alph*)]
+    \item Calculate the entropy of the system in the as-prepared state.
+    \item Write $Z$.
+    \item If the system does not evolve as it is brought into contact with a heat bath, calculate the temperature of the heat bath.
+\end{enumerate}
+}{
+    \begin{center}
+        \begin{tikzpicture}
+            \node[left] at (0,0.1) {$\epsilon_1$};
+            \node[left] at (0,0.7) {$\epsilon_2$};
+            \node[left] at (0,1.3) {$\epsilon_3$};
+            \pic at (0.2,0) {bin};
+            \foreach \x in {0,0.9,1.8} \pic at (0.2+\x,0.6) {bin};
+            \foreach \x in {0,0.9,1.8,2.7,3.6} \pic at (0.2+\x,1.2) {bin};
+            \node[right, font=\small] at (4.7,0.1) {$g_1 = 1$, $N_1 = 2$};
+            \node[right, font=\small] at (4.7,0.7) {$g_2 = 3$, $N_2 = 2$};
+            \node[right, font=\small] at (4.7,1.3) {$g_3 = 5$, $N_3 = 1$};
+        \end{tikzpicture}
+    \end{center}
+    \textbf{(a)} Using equation~\ref{eq:W-boltzmann},
+    \[
+        W_B = N! \prod_j \frac{g_j^{N_j}}{N_j!} = N! \, \frac{g_1^{N_1}}{N_1!} \cdot \frac{g_2^{N_2}}{N_2!} \cdot \frac{g_3^{N_3}}{N_3!} = 5! \left( \frac{1^2}{2!} \right) \left( \frac{3^2}{2!} \right) \left( \frac{5^1}{1!} \right) = 1350
+    \]
+    i.e., there are 1350 ways of distributing 5 distinguishable particles with $N_1 = 2$, $N_2 = 2$, $N_3 = 1$. Hence
+    \[
+        \boxed{ S = k_B \ln (1350) = 7.21 \, k_B }
+    \]
+    \textbf{(b)}
+    \[
+        Z = \sum_j g_j e^{-\epsilon_j / k_B T} = (1) e^{-\epsilon_1 / k_B T} + 3 e^{-\epsilon_2 / k_B T} + 5 e^{-\epsilon_3 / k_B T}
+    \]
+    \textbf{(c)} If the system does not evolve, the as-prepared state is already the equilibrium (Boltzmann) distribution. To find the temperature of the heat bath, we can use any of the 3 levels; using the 2nd level,
+    \[
+        \frac{N_2}{g_2} = \frac{N e^{-\epsilon_2 / k_B T}}{Z} \implies \frac{2}{3} = \frac{5 e^{-\epsilon_2 / k_B T}}{Z}
+    \]
+    Solving for $T$ this way is non-trivial and must be done numerically, as the $T$ dependence appears in the exponentials of both the numerator and the denominator.
+}
+
+\Note{
+    Alternatively, dividing the distribution for two levels cancels $Z$. For levels 2 and 1,
+    \[
+        \frac{N_2 / g_2}{N_1 / g_1} = \frac{2/3}{2} = \frac{1}{3} = e^{-(\epsilon_2 - \epsilon_1) / k_B T} \implies T = \frac{\epsilon_2 - \epsilon_1}{k_B \ln 3}
+    \]
+    Levels 3 and 1 similarly give $\epsilon_3 - \epsilon_1 = k_B T \ln 10$, so the as-prepared state can only be an equilibrium state if the level spacings satisfy $\frac{\epsilon_3 - \epsilon_1}{\epsilon_2 - \epsilon_1} = \frac{\ln 10}{\ln 3}$.
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Connecting Classical Thermodynamics to Statistical Thermodynamics via the Partition Function  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Connecting Classical and Statistical Thermodynamics via the Partition Function}
+
+Recall that classical thermodynamics is empirical, while statistical thermodynamics is theoretical. How do we know the statistical theory gives physically correct predictions? We ultimately need to compare with experiment. To do so, we want to further connect statistical thermodynamics with classical thermodynamics. Boltzmann's equation $S = k_B \ln W$ represents the first connection point. With the partition function, we can express other classical thermodynamic quantities in terms of $Z$ for Boltzmann statistics. \\[0.2cm]
+
+\textbf{Entropy.} Recall $W_B = N! \prod_j \frac{g_j^{N_j}}{N_j!}$, so
+\[
+    \ln W_B = \ln N! + \sum_j N_j \ln g_j - \sum_j \ln N_j!
+\]
+Using Stirling's approximation (the $-N$ and $+\sum_j N_j$ terms cancel):
+\begin{align*}
+    \ln W_B &= N \ln N - \cancel{N} + \sum_j N_j \ln g_j - \sum_j \left( N_j \ln N_j - \cancel{N_j} \right) \\
+    &= N \ln N - \sum_j N_j \ln \left( \frac{N_j}{g_j} \right)
+\end{align*}
+Substituting our distribution function, $\frac{N_j}{g_j} = \frac{N}{Z} e^{-\epsilon_j / k_B T}$:
+\begin{align*}
+    \ln W_B &= N \ln N - \sum_j N_j \ln \left( \frac{N}{Z} e^{-\epsilon_j / k_B T} \right) \\
+    &= N \ln N - \sum_j N_j \ln N + \sum_j N_j \ln Z + \sum_j \frac{N_j \epsilon_j}{k_B T} \\
+    &= N \ln N - N \ln N + N \ln Z + \frac{U}{k_B T} \\
+    &= N \ln Z + \frac{U}{k_B T}
+\end{align*}
+\begin{equation}
+    \boxed{ S = k_B \ln W_B = N k_B \ln Z + \frac{U}{T} }
+    \label{eq:S-boltzmann-Z}
+\end{equation}
+
+\textbf{Helmholtz free energy.} With $F = U - TS$:
+\[
+    F = U - T \left( N k_B \ln Z + \frac{U}{T} \right)
+\]
+\begin{equation}
+    \boxed{ F = -N k_B T \ln Z }
+    \label{eq:F-boltzmann-Z}
+\end{equation}
+
+\textbf{Chemical potential.} For open systems, $\dd{U} = T \dd{S} - P \dd{V} + \mu \dd{N}$ (Section~7). With $F = U - TS$,
+\begin{align*}
+    \dd{F} &= \dd{U} - T \dd{S} - S \dd{T} \\
+    &= \cancel{T \dd{S}} - P \dd{V} + \mu \dd{N} - \cancel{T \dd{S}} - S \dd{T} \\
+    &= -P \dd{V} - S \dd{T} + \mu \dd{N}
+\end{align*}
+If $T$ and $V$ are held constant, $\dd{V} = \dd{T} = 0$, hence
+\[
+    \mu = \left( \pdv{F}{N} \right)_{T,V} = \pdv{N} \left( -N k_B T \ln Z \right)
+\]
+\begin{equation}
+    \boxed{ \mu = -k_B T \ln Z }
+    \label{eq:mu-boltzmann-Z}
+\end{equation}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Fermi-Dirac Statistics  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Fermi-Dirac Statistics}
+
+Whereas Boltzmann statistics is appropriate for distinguishable particles, it cannot describe:
+\begin{enumerate}
+    \item Indistinguishable particles
+    \item Particles that obey \textbf{Pauli's exclusion principle}: no two fermions can have identical quantum numbers.
+\end{enumerate}
+Here, we will say that no two fermions can occupy the same state:
+\begin{center}
+    \begin{tikzpicture}
+        \pic at (0,0) {bin}; \pic at (1,0) {bin};
+        \fill[red] (0.35,0.12) circle (0.06); \fill[red] (1.35,0.12) circle (0.06);
+        \node[right, green!50!black] at (1.9,0.1) {$\checkmark$ allowed};
+        \pic at (5,0) {bin}; \pic at (6,0) {bin};
+        \fill[red] (5.25,0.12) circle (0.06); \fill[red] (5.45,0.12) circle (0.06);
+        \node[right, red] at (6.9,0.1) {$\times$ forbidden};
+    \end{tikzpicture}
+\end{center}
+
+Consider the $j$-th energy level of a system of fermions. It might look like this:
+\begin{center}
+    \begin{tikzpicture}
+        \node[left] at (0,0.1) {$\epsilon_j$};
+        \foreach \x in {0,1,2,3,4,5} \pic at (0.2+\x,0) {bin};
+        \foreach \x in {0,2,3,5} \fill[red] (0.55+\x,0.12) circle (0.06);
+        \node[right] at (6.2,0.1) {$g_j = 6$, \ $N_j = 4$};
+    \end{tikzpicture}
+\end{center}
+How do we tabulate all the microstates associated with distributing 4 particles amongst 6 degenerate states? Since only one particle per state is allowed, we can phrase the problem in terms of heads and tails: an occupied state is a ``head'' and an empty state is a ``tail''. Re-phrasing the problem: ``Above are 6 coins; how many different arrangements (microstates) correspond to having 4 heads and 2 tails?''
+\begin{equation}
+    W_j = \frac{g_j!}{N_j! \, (g_j - N_j)!}
+    \label{eq:W-j-FD}
+\end{equation}
+where the $N_j!$ accounts for overcounting, since the particles are indistinguishable: swapping two particles between states does not create a new microstate. For all $n$ energy levels, $W_{FD} = W_{FD}(N_1, N_2, N_3, \ldots, N_j, \ldots, N_n)$ is
+\[
+    W_{FD} = \frac{g_1!}{N_1! \, (g_1 - N_1)!} \cdot \frac{g_2!}{N_2! \, (g_2 - N_2)!} \cdot \frac{g_3!}{N_3! \, (g_3 - N_3)!} \cdots
+\]
+
+\Theorem{Thermodynamic Probability for Fermi-Dirac Statistics}{
+    \begin{equation}
+        W_{FD} = \prod_{j=1}^{n} \frac{g_j!}{N_j! \, (g_j - N_j)!}
+        \label{eq:W-FD}
+    \end{equation}
+}
+
+We want to maximize $W_{FD}$ to maximize the entropy, under the constraints of fixed total energy $U$ and fixed total particle number $N$:
+\begin{align*}
+    \ln W_{FD} &= \sum_{j=1}^{n} \ln \left( \frac{g_j!}{N_j! \, (g_j - N_j)!} \right) = \sum_j \left\{ \ln g_j! - \ln N_j! - \ln (g_j - N_j)! \right\}
+\end{align*}
+Using Stirling's approximation:
+\begin{align*}
+    \ln W_{FD} &= \sum_j \left\{ g_j \ln g_j - \cancel{g_j} - N_j \ln N_j + \cancel{N_j} - (g_j - N_j) \ln (g_j - N_j) + \cancel{(g_j - N_j)} \right\} \\
+    &= \sum_j \left\{ g_j \ln g_j - N_j \ln N_j - (g_j - N_j) \ln (g_j - N_j) \right\}
+\end{align*}
+Substituting into Lagrange's equation with the constraints $\phi = \sum_j N_j = N$ and $\psi = \sum_j N_j \epsilon_j = U$:
+\begin{multline*}
+    \pdv{N_i} \left\{ \sum_j \left[ g_j \ln g_j - N_j \ln N_j - (g_j - N_j) \ln (g_j - N_j) \right] \right\} \\
+    + \alpha \pdv{N_i} \left( \sum_j N_j \right) + \beta \pdv{N_i} \left( \sum_j \epsilon_j N_j \right) = 0
+\end{multline*}
+Again, everything in the summation vanishes when taking the derivative with respect to $N_i$, except for the term where $j = i$:
+\begin{align*}
+    -\ln N_i - \frac{N_i}{N_i} + \ln (g_i - N_i) - \frac{(g_i - N_i)}{(g_i - N_i)} (-1) + \alpha (1) + \beta \epsilon_i &= 0 \\
+    \ln \left( \frac{g_i - N_i}{N_i} \right) &= -\alpha - \beta \epsilon_i \\
+    \frac{N_i}{g_i} &= \frac{1}{e^{-\alpha - \beta \epsilon_i} + 1}
+\end{align*}
+From before, $\beta = -\frac{1}{k_B T}$. Let $\alpha = \frac{\mu}{k_B T}$, where $\mu$ is the chemical potential.
+
+\Theorem{Fermi-Dirac Distribution}{
+    \begin{equation}
+        \frac{N_i}{g_i} = \frac{1}{e^{(\epsilon_i - \mu) / k_B T} + 1}
+        \label{eq:fermi-dirac}
+    \end{equation}
+}
+
+Plotting the Fermi-Dirac distribution, $y = \frac{1}{e^x + 1}$ with $x = \frac{\epsilon_i - \mu}{k_B T}$, as a function of $\epsilon_i - \mu$:
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines=middle,
+            xlabel={$\epsilon_i - \mu$}, ylabel={$\frac{N_i}{g_i}$},
+            xlabel style={at={(ticklabel* cs:1)}, anchor=west},
+            ylabel style={at={(ticklabel* cs:1)}, anchor=south},
+            xmin=-4, xmax=4.5, ymin=0, ymax=1.35,
+            xtick={0}, ytick={0.5,1},
+            width=9cm, height=5.5cm,
+            samples=150, domain=-4:4,
+        ]
+        \addplot[blue, thick] coordinates {(-4,1) (0,1) (0,0) (4,0)};
+        \addplot[red, thick] {1/(exp(x/0.6)+1)};
+        \node[blue, font=\small] at (axis cs:-2.6,1.15) {$T = 0$};
+        \node[red, font=\small] at (axis cs:1.8,0.35) {$T > 0$};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{The Fermi-Dirac distribution. At $T = 0$ it is a step function; for $T > 0$ the step softens over a width of a few $k_B T$ around $\epsilon_i = \mu$. At $\epsilon_i = \mu$, $\frac{N_i}{g_i} = \frac{1}{2}$ for any $T > 0$.}
+    \label{fig:fermi-dirac}
+\end{figure}
+
+Let's consider the $T = 0$ scenario. Then $x = \frac{\epsilon_i - \mu}{0}$, so $x$ can be either $+\infty$ or $-\infty$, depending on whether $\epsilon_i > \mu$ or $\epsilon_i < \mu$:
+\begin{itemize}
+    \item For $\epsilon_i > \mu$: $x \to +\infty$, hence $y = \frac{1}{\infty + 1} = 0$.
+    \item For $\epsilon_i < \mu$: $x \to -\infty$, hence $y = \frac{1}{0 + 1} = 1$.
+\end{itemize}
+How do we interpret this step function in terms of the occupation of energy levels and states?
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.9]
+            \draw[->] (0,0) -- (0,3.2) node[above] {$\epsilon$};
+            \draw[->] (0,0) -- (4.6,0);
+            \node[left] at (0,0.4) {$\epsilon_1$}; \node[left] at (0,1.0) {$\epsilon_2$};
+            \node[left] at (0,2.0) {$\epsilon_j$}; \node[left] at (0,2.7) {$\epsilon_{j+1}$};
+            \pic at (0.2,0.3) {bin}; \fill[blue] (0.55,0.42) circle (0.06);
+            \foreach \x in {0,0.9,1.8} {\pic at (0.2+\x,0.9) {bin}; \fill[blue] (0.55+\x,1.02) circle (0.06);}
+            \node at (0.55,1.5) {$\vdots$};
+            \foreach \x in {0,0.9,1.8,3.0} {\pic at (0.2+\x,1.9) {bin}; \fill[blue] (0.55+\x,2.02) circle (0.06);}
+            \node at (2.85,2.0) {$\cdots$};
+            \foreach \x in {0,0.9,1.8,3.0} \pic at (0.2+\x,2.6) {bin};
+            \node at (2.85,2.7) {$\cdots$};
+            \draw[dashed, red] (0,2.35) -- (4.2,2.35) node[right] {$\mu = E_F$};
+        \end{tikzpicture}
+        \caption{$T = 0$}
+    \end{subfigure}
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.9]
+            \draw[->] (0,0) -- (0,3.2) node[above] {$\epsilon$};
+            \draw[->] (0,0) -- (4.6,0);
+            \node[left] at (0,0.4) {$\epsilon_1$}; \node[left] at (0,1.0) {$\epsilon_2$};
+            \node[left] at (0,2.0) {$\epsilon_j$}; \node[left] at (0,2.7) {$\epsilon_{j+1}$};
+            \pic at (0.2,0.3) {bin}; \fill[blue] (0.55,0.42) circle (0.06);
+            \foreach \x in {0,0.9,1.8} {\pic at (0.2+\x,0.9) {bin}; \fill[blue] (0.55+\x,1.02) circle (0.06);}
+            \node at (0.55,1.5) {$\vdots$};
+            \foreach \x in {0,0.9,1.8,3.0} \pic at (0.2+\x,1.9) {bin};
+            \foreach \x in {0,0.9,3.0} \fill[blue] (0.55+\x,2.02) circle (0.06);
+            \node at (2.85,2.0) {$\cdots$};
+            \foreach \x in {0,0.9,1.8,3.0} \pic at (0.2+\x,2.6) {bin};
+            \fill[blue] (2.35,2.72) circle (0.06);
+            \node at (2.85,2.7) {$\cdots$};
+            \draw[dashed, red] (0,2.35) -- (4.2,2.35) node[right] {$\mu$};
+        \end{tikzpicture}
+        \caption{$T > 0$}
+    \end{subfigure}
+    \caption{Occupation of the states of a system of fermions. (a) At $T = 0$, every state below $\mu = E_F$ holds exactly one fermion and every state above it is empty. (b) For $T > 0$, some states just above $\mu$ become occupied, and some just below $\mu$ become empty.}
+    \label{fig:fermi-occupation}
+\end{figure}
+
+At $T = 0$, all states below $\mu$ are occupied by a single fermion, and all states above $\mu$ are empty.
+
+\Definition{Fermi Energy}{
+    The chemical potential $\mu$ at $T = 0$ is called the \textbf{Fermi energy}, $E_F$. It is the energy of the highest occupied energy level at $T = 0$.
+}
+
+What about $T > 0$? The step function starts to soften, i.e., the probability of occupying an energy level just above the Fermi energy increases. Likewise, the probability of finding an empty level immediately below the Fermi energy increases (Figure~\ref{fig:fermi-occupation}b).
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Bose-Einstein Statistics  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Bose-Einstein Statistics}
+
+For indistinguishable particles that are \textbf{not} bound by Pauli's exclusion principle (i.e., bosons, with integer spin), multiple particles can occupy a single state: a state may hold 0, 1, 2, \ldots\ particles. To develop Bose-Einstein (BE) statistics, let's visualize the $j$-th energy level and its states as ``walls'' and ``particles'' instead:
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \node[left] at (-0.1,0.15) {$\epsilon_j$};
+        \fill[red] (0.24,0.12) circle (0.06);
+        \fill[red] (0.52,0.12) circle (0.06);
+        \fill[red] (0.80,0.12) circle (0.06);
+        \draw[very thick] (1.04,-0.05) -- (1.04,0.45);
+        \fill[red] (1.28,0.12) circle (0.06);
+        \draw[very thick] (1.52,-0.05) -- (1.52,0.45);
+        \fill[red] (1.76,0.12) circle (0.06);
+        \fill[red] (2.04,0.12) circle (0.06);
+        \draw[very thick] (2.28,-0.05) -- (2.28,0.45);
+        \draw[very thick] (2.76,-0.05) -- (2.76,0.45);
+        \fill[red] (3.00,0.12) circle (0.06);
+        \draw[very thick] (3.24,-0.05) -- (3.24,0.45);
+        \fill[red] (3.48,0.12) circle (0.06);
+        \fill[red] (3.76,0.12) circle (0.06);
+        \fill[red] (4.04,0.12) circle (0.06);
+        \fill[red] (4.32,0.12) circle (0.06);
+        \draw[very thick] (4.56,-0.05) -- (4.56,0.45);
+        \draw[very thick] (5.04,-0.05) -- (5.04,0.45);
+        \fill[red] (5.28,0.12) circle (0.06);
+        \foreach \m/\st in {0.52/1, 1.28/2, 1.90/3, 2.52/4, 3.00/5, 3.90/6, 4.80/7, 5.28/8}
+            \node[below, font=\scriptsize, blue] at (\m,-0.05) {\st};
+        \node[below, font=\small, blue] at (2.7,-0.45) {state};
+        \node[right] at (5.8,0.15) {$N_j = 12$, \ $g_j = 8$};
+    \end{tikzpicture}
+    \caption{The $j$-th energy level of a system of bosons drawn as $N_j = 12$ particles separated by $g_j - 1 = 7$ walls into $g_j = 8$ states. Rearranging the walls and particles generates every possible microstate.}
+    \label{fig:bose-walls}
+\end{figure}
+
+Another way to look at this problem: how many permutations and combinations can we get by rearranging ``walls'' and ``particles''? The total number of walls and particles is
+\[
+    \underbrace{N_j}_{\text{particles}} + \underbrace{(g_j - 1)}_{\text{walls}}
+\]
+hence
+\begin{equation}
+    W_j = \frac{(N_j + g_j - 1)!}{N_j! \, (g_j - 1)!}
+    \label{eq:W-j-BE}
+\end{equation}
+where the denominator accounts for overcounting, as the walls are identical, and the same with the particles. To account for all $n$ energy levels:
+\[
+    W_{BE} = \frac{(N_1 + g_1 - 1)!}{N_1! \, (g_1 - 1)!} \cdot \frac{(N_2 + g_2 - 1)!}{N_2! \, (g_2 - 1)!} \cdots \frac{(N_n + g_n - 1)!}{N_n! \, (g_n - 1)!}
+\]
+
+\Theorem{Thermodynamic Probability for Bose-Einstein Statistics}{
+    \begin{equation}
+        W_{BE} = \prod_{j=1}^{n} \frac{(N_j + g_j - 1)!}{N_j! \, (g_j - 1)!}
+        \label{eq:W-BE}
+    \end{equation}
+}
+
+Taking $\ln W_{BE}$ and using Stirling's approximation:
+\begin{align*}
+    \ln W_{BE} &= \sum_{j=1}^{n} \left\{ \ln (N_j + g_j - 1)! - \ln N_j! - \ln (g_j - 1)! \right\} \\
+    &= \sum_j \left\{ (N_j + g_j - 1) \ln (N_j + g_j - 1) - \cancel{(N_j + g_j - 1)} - N_j \ln N_j + \cancel{N_j} \right. \\
+    &\qquad \qquad \left. - \, (g_j - 1) \ln (g_j - 1) + \cancel{(g_j - 1)} \right\} \\
+    &= \sum_j \left\{ (N_j + g_j - 1) \ln (N_j + g_j - 1) - N_j \ln N_j - (g_j - 1) \ln (g_j - 1) \right\}
+\end{align*}
+We maximize $\ln W_{BE}$ under the constraints $\phi = \sum_j N_j = N$ and $\psi = \sum_j \epsilon_j N_j = U$:
+\begin{multline*}
+    \pdv{N_i} \left\{ \sum_j \left[ (N_j + g_j - 1) \ln (N_j + g_j - 1) - N_j \ln N_j - (g_j - 1) \ln (g_j - 1) \right] \right\} \\
+    + \alpha \pdv{N_i} \left( \sum_j N_j \right) + \beta \pdv{N_i} \left( \sum_j N_j \epsilon_j \right) = 0
+\end{multline*}
+For $i = j$, what remains after the derivative is
+\begin{align*}
+    \ln (N_i + g_i - 1) + \frac{(N_i + g_i - 1)}{(N_i + g_i - 1)} - \ln N_i - \frac{N_i}{N_i} + \alpha (1) + \beta \epsilon_i &= 0 \\
+    \ln \left( \frac{N_i + g_i - 1}{N_i} \right) &= -\alpha - \beta \epsilon_i
+\end{align*}
+Since $N_i + g_i \gg 1$, $N_i + g_i - 1 \approx N_i + g_i$. Therefore
+\[
+    \ln \left( 1 + \frac{g_i}{N_i} \right) = -\alpha - \beta \epsilon_i
+    \implies
+    \frac{N_i}{g_i} = \frac{1}{e^{-\alpha - \beta \epsilon_i} - 1}
+\]
+Again letting $\beta = -\frac{1}{k_B T}$ and $\alpha = \frac{\mu}{k_B T}$:
+
+\Theorem{Bose-Einstein Distribution}{
+    \begin{equation}
+        \frac{N_i}{g_i} = \frac{1}{e^{(\epsilon_i - \mu) / k_B T} - 1}
+        \label{eq:bose-einstein}
+    \end{equation}
+}
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines=middle,
+            xlabel={$\epsilon_i - \mu$}, ylabel={$\frac{N_i}{g_i}$},
+            xlabel style={at={(ticklabel* cs:1)}, anchor=west},
+            ylabel style={at={(ticklabel* cs:1)}, anchor=south},
+            xmin=-0.3, xmax=4.5, ymin=0, ymax=4,
+            xtick={0}, ytick=\empty,
+            width=9cm, height=5.5cm,
+            samples=150,
+        ]
+        \addplot[blue, thick, domain=0.12:4] {1/(exp(x/0.5)-1)};
+        \addplot[red, thick, domain=0.22:4] {1/(exp(x)-1)};
+        \node[blue, font=\small] at (axis cs:0.75,0.55) {$T_1$};
+        \node[red, font=\small] at (axis cs:1.6,0.95) {$T_2$};
+        \node[font=\small] at (axis cs:3.2,3.2) {$T_1 < T_2$};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{The Bose-Einstein distribution at two temperatures. The occupation per state diverges as $\epsilon_i \to \mu$, and the distribution is not defined for $\epsilon_i < \mu$ (it would give a negative occupation).}
+    \label{fig:bose-einstein}
+\end{figure}
+
+How do we visualize the distribution function in terms of occupied states? Near $T = 0$, the bosons pile into the lowest energy level(s); at high temperature they spread out over many levels, as in Figure~\ref{fig:bose-occupation}.
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.9]
+            \draw[->] (0,0) -- (0,3.0);
+            \draw[->] (0,0) -- (4.4,0);
+            \pic at (0.2,0.3) {bin};
+            \foreach \x in {0.3,0.42,0.54,0.66,0.78} \fill[red] (\x,0.42) circle (0.05);
+            \foreach \x in {0.36,0.5,0.64} \fill[red] (\x,0.55) circle (0.05);
+            \foreach \x in {0,0.9,1.8} \pic at (0.2+\x,0.9) {bin};
+            \foreach \x in {0.35,0.55,1.3,1.45,1.6,2.35} \fill[red] (\x,1.02) circle (0.05);
+            \node at (0.55,1.45) {$\vdots$};
+            \foreach \x in {0,0.9,1.8,3.0} \pic at (0.2+\x,1.9) {bin};
+            \node at (2.85,2.0) {$\cdots$};
+            \foreach \x in {0,0.9,1.8,3.0} \pic at (0.2+\x,2.5) {bin};
+            \node at (2.85,2.6) {$\cdots$};
+        \end{tikzpicture}
+        \caption{$T$ near \qty{0}{\kelvin}}
+    \end{subfigure}
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.9]
+            \draw[->] (0,0) -- (0,3.0);
+            \draw[->] (0,0) -- (4.4,0);
+            \pic at (0.2,0.3) {bin};
+            \foreach \x in {0.45,0.65} \fill[red] (\x,0.42) circle (0.05);
+            \foreach \x in {0,0.9,1.8} \pic at (0.2+\x,0.9) {bin};
+            \foreach \x in {0.45,0.65,1.45,2.25,2.45} \fill[red] (\x,1.02) circle (0.05);
+            \node at (0.55,1.45) {$\vdots$};
+            \foreach \x in {0,0.9,1.8,3.0} \pic at (0.2+\x,1.9) {bin};
+            \foreach \x in {0.55,1.35,1.55,3.35} \fill[red] (\x,2.02) circle (0.05);
+            \node at (2.85,2.0) {$\cdots$};
+            \foreach \x in {0,0.9,1.8,3.0} \pic at (0.2+\x,2.5) {bin};
+            \foreach \x in {1.45,3.35} \fill[red] (\x,2.62) circle (0.05);
+            \node at (2.85,2.6) {$\cdots$};
+        \end{tikzpicture}
+        \caption{$T \gg \qty{0}{\kelvin}$}
+    \end{subfigure}
+    \caption{Occupation of the states of a system of bosons. Any number of bosons may share a state.}
+    \label{fig:bose-occupation}
+\end{figure}
+
+For the BE distribution, the chemical potential takes on a less prominent role compared to FD statistics. Here $\mu$ can be somewhat arbitrary, as it is the reference point from which we measure the energies of the system (i.e., $\mu$ could represent the bottom of the ``well'' for the particle in a box).
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  The Maxwell-Boltzmann Distribution (Dilute Gas Limit)  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{The Maxwell-Boltzmann Distribution (Dilute Gas Limit)}
+
+We can define the dilute limit as follows. Consider the $j$-th energy level:
+\begin{center}
+    \begin{tikzpicture}
+        \node[left] at (0,0.1) {$\epsilon_j$};
+        \foreach \x in {0,1,2,3,4,5} \pic at (0.2+\x,0) {bin};
+        \node at (6.6,0.1) {$\cdots$};
+        \pic at (7.0,0) {bin};
+        \fill[red] (2.55,0.12) circle (0.06);
+        \fill[red] (7.35,0.12) circle (0.06);
+    \end{tikzpicture}
+\end{center}
+
+\Definition{Dilute Limit}{
+    The \textbf{dilute limit} is the limit in which most states in each energy level are unoccupied:
+    \begin{equation}
+        N_j \ll g_j
+        \label{eq:dilute-limit}
+    \end{equation}
+}
+
+In the dilute limit of indistinguishable particles, the quantum nature of the particles (boson vs.\ fermion) does not matter: most states are empty anyway, so we are not in conflict with Pauli's exclusion principle (and multiple occupation of a state almost never happens). \\[0.2cm]
+
+Let's examine FD statistics in the dilute limit. In $W_{FD} = \prod_j \frac{g_j!}{N_j! \, (g_j - N_j)!}$, focus on
+\[
+    \frac{g_j!}{(g_j - N_j)!} = \frac{g_j (g_j - 1)(g_j - 2) \cdots (g_j - N_j + 1) \cancel{(g_j - N_j)!}}{\cancel{(g_j - N_j)!}} = g_j (g_j - 1)(g_j - 2) \cdots (g_j - N_j + 1) \approx g_j^{N_j}
+\]
+since this is a product of $N_j$ factors, each $\approx g_j$ because $g_j \gg N_j$. Substituting back into $W_{FD}$:
+\[
+    W_{FD} \approx \prod_j \frac{g_j^{N_j}}{N_j!}
+\]
+For Bose-Einstein statistics we reach the same conclusion. Note that
+\[
+    (g_j + N_j - 1)! = (g_j + N_j - 1)(g_j + N_j - 2) \cdots (g_j + N_j - N_j) \, (g_j - 1)! \approx g_j^{N_j} (g_j - 1)!
+\]
+\[
+    \therefore \quad W_{BE} \approx \prod_j \frac{g_j^{N_j} \cancel{(g_j - 1)!}}{N_j! \, \cancel{(g_j - 1)!}} = \prod_j \frac{g_j^{N_j}}{N_j!} \qquad (N_j \ll g_j)
+\]
+
+\Theorem{Thermodynamic Probability for Maxwell-Boltzmann Statistics}{
+    The dilute limit of FD and BE statistics is called \textbf{Maxwell-Boltzmann (MB) statistics}:
+    \begin{equation}
+        W_{MB} = \prod_j \frac{g_j^{N_j}}{N_j!}
+        \label{eq:W-MB}
+    \end{equation}
+    Boltzmann statistics and Maxwell-Boltzmann statistics differ only by a factor of $N!$:
+    \begin{equation}
+        W_B = N! \, W_{MB}
+        \label{eq:W-B-W-MB}
+    \end{equation}
+}
+
+Since $W_B$ and $W_{MB}$ differ only by the constant factor $N!$, applying Lagrange's method yields the exact same distribution function that maximizes the entropy:
+\begin{equation}
+    \boxed{ f_j = \frac{N_j}{g_j} = \frac{N e^{-\epsilon_j / k_B T}}{Z} }
+    \label{eq:maxwell-boltzmann-distribution}
+\end{equation}
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines=middle,
+            xlabel={$\frac{\epsilon_j}{k_B T}$}, ylabel={$\frac{N_j}{g_j}$},
+            xlabel style={at={(ticklabel* cs:1)}, anchor=west},
+            ylabel style={at={(ticklabel* cs:1)}, anchor=south},
+            xmin=-0.8, xmax=4.5, ymin=0, ymax=1.5,
+            xtick=\empty, ytick={1}, yticklabels={$\frac{N}{Z}$},
+            width=8cm, height=5cm,
+            samples=100,
+        ]
+        \addplot[blue, thick, domain=0:4] {exp(-x)};
+        \addplot[blue, dashed, domain=-0.35:0] {exp(-x)};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{The Maxwell-Boltzmann distribution, $y = \frac{N}{Z} e^{-x}$ with $x = \frac{\epsilon_j}{k_B T}$. It is not defined for $x < 0$ (dashed).}
+    \label{fig:maxwell-boltzmann-distribution}
+\end{figure}
+
+\Note{
+    The same conclusion follows from the distributions themselves. $\frac{N_i}{g_i} \ll 1$ requires $e^{(\epsilon_i - \mu)/k_B T} \gg 1$, so the $\pm 1$ in the denominators of equations~\ref{eq:fermi-dirac} and \ref{eq:bose-einstein} is negligible and both reduce to
+    \[
+        \frac{N_i}{g_i} \approx e^{\mu / k_B T} e^{-\epsilon_i / k_B T}
+    \]
+    which is the MB distribution with $e^{\mu / k_B T} = \frac{N}{Z}$. Figure~\ref{fig:distributions-comparison} compares the three distributions.
+}
+
+
+%%%%%%%%%%%%%%%%%%%
+%  Summary  %
+%%%%%%%%%%%%%%%%%%%
+
+\subsection{Summary}
+
+We have 4 types of statistics and distributions, to be used in different circumstances:
+
+\begin{table}[h]
+    \centering
+    \renewcommand{\arraystretch}{2.6}
+    \begin{tabular}{l|p{3.6cm}|c|c}
+        Statistics & Particles & $W$ & $f_j = \frac{N_j}{g_j}$ \\
+        \hline
+        1. Boltzmann & Distinguishable & $\displaystyle N! \prod_j \frac{g_j^{N_j}}{N_j!}$ & $\displaystyle \frac{N e^{-\epsilon_j / k_B T}}{Z}$ \\
+        2. Maxwell-Boltzmann & Indistinguishable, in the \textbf{dilute} limit $N_j \ll g_j$ & $\displaystyle \prod_j \frac{g_j^{N_j}}{N_j!}$ & $\displaystyle \frac{N e^{-\epsilon_j / k_B T}}{Z}$ \\
+        3. Fermi-Dirac & Fermions (half-integer spin, e.g., spin $\frac{1}{2}$); Pauli exclusion & $\displaystyle \prod_j \frac{g_j!}{N_j! \, (g_j - N_j)!}$ & $\displaystyle \frac{1}{e^{(\epsilon_j - \mu) / k_B T} + 1}$ \\
+        4. Bose-Einstein & Bosons (integer spin); no Pauli exclusion & $\displaystyle \prod_j \frac{(N_j + g_j - 1)!}{N_j! \, (g_j - 1)!}$ & $\displaystyle \frac{1}{e^{(\epsilon_j - \mu) / k_B T} - 1}$
+    \end{tabular}
+    \caption{The four types of statistics.}
+    \label{tab:statistics-summary}
+\end{table}
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines=middle,
+            xlabel={$x = \frac{\epsilon - \mu}{k_B T}$}, ylabel={$\frac{N}{g}$},
+            xlabel style={at={(ticklabel* cs:1)}, anchor=west},
+            ylabel style={at={(ticklabel* cs:1)}, anchor=south},
+            xmin=-3, xmax=4.5, ymin=0, ymax=2.2,
+            xtick={0}, ytick={1},
+            width=10cm, height=6cm,
+            samples=150,
+        ]
+        \addplot[blue, thick, domain=-3:4] {1/(exp(x)+1)};
+        \addplot[red, thick, domain=0.38:4] {1/(exp(x)-1)};
+        \addplot[black, dashed, thick, domain=-0.75:4] {exp(-x)};
+        \node[blue, font=\small] at (axis cs:-2,0.82) {FD};
+        \node[red, font=\small] at (axis cs:0.75,1.75) {BE};
+        \node[font=\small] at (axis cs:-0.35,1.95) {MB};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{The Fermi-Dirac, Bose-Einstein and Maxwell-Boltzmann ($e^{-x}$) distributions. For $x \gg 1$ (the dilute limit, $\frac{N}{g} \ll 1$) all three agree.}
+    \label{fig:distributions-comparison}
+\end{figure}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Solving Problems in Quantum Statistics  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Solving Problems in Quantum Statistics}
+
+\Example{(Problem 13-2) Five identical non-interacting particles occupy the $k$-th energy level, which is 10-fold degenerate. How many possible microstates are there if:
+\begin{enumerate}[label=(\alph*)]
+    \item the particles are bosons?
+    \item the particles are fermions?
+\end{enumerate}
+}{
+    Here $g_k = 10$ and $N_k = 5$. \\[0.2cm]
+    \textbf{(a)} For bosons, using equation~\ref{eq:W-j-BE},
+    \[
+        W_{BE}^{k\text{th}} = \frac{(N_k + g_k - 1)!}{N_k! \, (g_k - 1)!} = \frac{(5 + 10 - 1)!}{5! \, (10 - 1)!} = \frac{14!}{5! \, 9!} = \boxed{2002}
+    \]
+    \textbf{(b)} For fermions, using equation~\ref{eq:W-j-FD},
+    \[
+        W_{FD}^{k\text{th}} = \frac{g_k!}{N_k! \, (g_k - N_k)!} = \frac{10!}{5! \, (10 - 5)!} = \boxed{252}
+    \]
+}
+
+\Example{(Problem 13-3) A model thermodynamic system in which the allowed non-degenerate levels have energies $0$, $E$, $2E$, \ldots\ consists of 4 particles with total energy $U = 6E$. Identify the possible distributions of particles and work out the average occupation numbers for the various energy levels when the particles are:
+\begin{enumerate}[label=(\alph*)]
+    \item bosons
+    \item fermions
+\end{enumerate}
+}{
+    We need $N = 4$ and $U = 6E$; let $N_0, N_1, \ldots, N_6$ be the occupation numbers of the levels $0, E, \ldots, 6E$ (no particle can be above $6E$). \\[0.2cm]
+    \textbf{(a)} Bosons: any number of particles may share a level. The possible distributions are the ways of writing $6$ as a sum of 4 non-negative integers (the energies of the particles, in units of $E$):
+    \begin{center}
+        \begin{tabular}{c|c|ccccccc}
+            & Particle energies & $N_0$ & $N_1$ & $N_2$ & $N_3$ & $N_4$ & $N_5$ & $N_6$ \\
+            \hline
+            1 & $6, 0, 0, 0$ & 3 & 0 & 0 & 0 & 0 & 0 & 1 \\
+            2 & $5, 1, 0, 0$ & 2 & 1 & 0 & 0 & 0 & 1 & 0 \\
+            3 & $4, 2, 0, 0$ & 2 & 0 & 1 & 0 & 1 & 0 & 0 \\
+            4 & $4, 1, 1, 0$ & 1 & 2 & 0 & 0 & 1 & 0 & 0 \\
+            5 & $3, 3, 0, 0$ & 2 & 0 & 0 & 2 & 0 & 0 & 0 \\
+            6 & $3, 2, 1, 0$ & 1 & 1 & 1 & 1 & 0 & 0 & 0 \\
+            7 & $3, 1, 1, 1$ & 0 & 3 & 0 & 1 & 0 & 0 & 0 \\
+            8 & $2, 2, 2, 0$ & 1 & 0 & 3 & 0 & 0 & 0 & 0 \\
+            9 & $2, 2, 1, 1$ & 0 & 2 & 2 & 0 & 0 & 0 & 0 \\
+            \hline
+            & Total & 12 & 9 & 7 & 4 & 2 & 1 & 1
+        \end{tabular}
+    \end{center}
+    Since the levels are non-degenerate and the particles are indistinguishable, each distribution is exactly one microstate, so $\Omega = \sum W = 9$. The average occupation number of each level is its total divided by $\Omega$:
+    \[
+        \bar{N}_0 = \frac{12}{9} = 1.33, \quad
+        \bar{N}_1 = \frac{9}{9} = 1, \quad
+        \bar{N}_2 = \frac{7}{9} = 0.78, \quad
+        \bar{N}_3 = \frac{4}{9} = 0.44,
+    \]
+    \[
+        \bar{N}_4 = \frac{2}{9} = 0.22, \quad
+        \bar{N}_5 = \bar{N}_6 = \frac{1}{9} = 0.11
+    \]
+    As a check, $\sum_j \bar{N}_j = \frac{36}{9} = 4 = N$. \\[0.2cm]
+    \textbf{(b)} Fermions: since the levels are non-degenerate, each level holds at most one particle, so the 4 particles must have 4 different energies summing to $6E$. The only possibility is $0 + E + 2E + 3E = 6E$:
+    \[
+        \bar{N}_0 = \bar{N}_1 = \bar{N}_2 = \bar{N}_3 = 1, \qquad \bar{N}_4 = \bar{N}_5 = \bar{N}_6 = 0
+    \]
+}

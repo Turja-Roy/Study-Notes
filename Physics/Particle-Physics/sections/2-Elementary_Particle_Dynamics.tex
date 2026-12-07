@@ -1,0 +1,1068 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  2. Elementary Particle Dynamics          %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Elementary Particle Dynamics}
+
+This chapter introduces the fundamental forces by which elementary particles interact, and the Feynman diagrams we use to represent these interactions. The treatment is qualitative and provides an overview of the theoretical landscape. Quantitative details come in later chapters.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  2.1 The Four Forces           %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{The Four Forces}
+
+As far as we know, there are just four fundamental forces in nature: strong, electromagnetic, weak, and gravitational.
+
+\begin{center}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Force} & \textbf{Strength} & \textbf{Theory} & \textbf{Mediator} \\
+\hline
+Strong & $10^0$ & Chromodynamics & Gluon \\
+Electromagnetic & $10^{-2}$ & Electrodynamics & Photon \\
+Weak & $10^{-13}$ & Flavor dynamics & $W$ and $Z$ \\
+Gravitational & $10^{-42}$ & Geometrodynamics & Graviton \\
+\hline
+\end{tabular}
+\end{center}
+
+\Note{
+    The ``strength'' of a force is intrinsically ambiguous - it depends on the nature of the source and distance. The numbers in the table should not be taken too literally.
+}
+
+\subsubsection{Historical Development}
+
+\textbf{Gravity}: Classical theory is Newton's law of universal gravitation. Relativistic generalization is Einstein's general relativity (``geometrodynamics''). A completely satisfactory quantum theory has yet to be worked out. For now, gravity is assumed too weak to play a significant role in elementary particle physics.
+
+\textbf{Electromagnetism}: The physical theory is electrodynamics. Maxwell gave its classical formulation over 100 years ago, already consistent with special relativity. The quantum theory (QED) was perfected by Tomonaga, Feynman, and Schwinger in the 1940s.
+
+\textbf{Weak forces}: Account for nuclear beta decay and decay of pions, muons, and strange particles. Unknown to classical physics. First theory by Fermi (1933), refined by Lee and Yang, Feynman and Gell-Mann in the 1950s, put into present form by Glashow, Weinberg, and Salam in the 1960s. Sometimes called ``flavordynamics.'' The GWS model treats weak and electromagnetic interactions as different manifestations of a single \textbf{electroweak} force (reducing four forces to three).
+
+\textbf{Strong forces}: Beyond Yukawa's pioneering work (1934), there was no real theory until the emergence of chromodynamics in the 1970s.
+
+\subsubsection{Force Mediation}
+
+Each force is mediated by the exchange of a particle:
+\begin{itemize}
+    \item Gravitational forces: mediated by the \textbf{graviton}
+    \item Electromagnetic forces: mediated by the \textbf{photon}
+    \item Strong forces: mediated by the \textbf{gluon}
+    \item Weak forces: mediated by the \textbf{intermediate vector bosons} ($W$ and $Z$)
+\end{itemize}
+
+These mediators transmit the force between one quark or lepton and another. In principle, the force between a bat and baseball is nothing but the combined interaction of the quarks and leptons in one with those in the other.
+
+\Note{
+    The strong force between two protons (which Yukawa took to be fundamental) must be regarded as a complicated interaction of six quarks. We must begin by analyzing forces between truly elementary particles.
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  2.2 Quantum Electrodynamics   %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Quantum Electrodynamics (QED)}
+
+Quantum electrodynamics is the oldest, simplest, and most successful dynamical theory. The others are self-consciously modeled on it.
+
+\subsubsection{The Primitive Vertex}
+
+All electromagnetic phenomena are ultimately reducible to the following elementary process:
+
+\begin{center}
+\begin{tikzpicture}
+    \begin{feynman}
+        \vertex (a) at (0,0);
+        \vertex (b) at (2,0);
+        \vertex (c) at (4,0);
+        \vertex (d) at (2,-1.5);
+        \diagram* {
+            (a) -- [fermion, edge label'=\(e\)] (b) -- [fermion, edge label'=\(e\)] (c),
+            (b) -- [photon, edge label=\(\gamma\)] (d)
+        };
+    \end{feynman}
+\end{tikzpicture}
+\end{center}
+
+Time flows horizontally to the right. This diagram reads: a charged particle $e$ enters, emits (or absorbs) a photon $\gamma$, and exits. The charged particle could be an electron, quark, or any lepton except a neutrino (which is neutral).
+
+\subsubsection{Combining Vertices - Møller Scattering}
+
+To describe more complicated processes, we combine two or more primitive vertices (like ``tinker toys''). We can snap them together photon-to-photon or electron-to-electron (preserving arrow directions).
+
+\textbf{Møller scattering} (electron-electron scattering):
+
+\begin{center}
+\begin{tikzpicture}
+    \begin{feynman}
+        \vertex (i1) at (0, 0.75);
+        \vertex (a) at (1.5, 0.75);
+        \vertex (f1) at (3, 0.75);
+        \vertex (i2) at (0, -0.75);
+        \vertex (b) at (1.5, -0.75);
+        \vertex (f2) at (3, -0.75);
+        \diagram* {
+            (i1) -- [fermion, edge label=\(e^-\)] (a) -- [fermion, edge label=\(e^-\)] (f1),
+            (i2) -- [fermion, edge label=\(e^-\)] (b) -- [fermion, edge label=\(e^-\)] (f2),
+            (a) -- [photon, edge label=\(\gamma\)] (b)
+        };
+    \end{feynman}
+\end{tikzpicture}
+\end{center}
+
+Two electrons enter, a photon passes between them, and two exit. This describes the interaction between two electrons (classically: Coulomb repulsion of like charges). The interaction is ``mediated by the exchange of a photon.''
+
+\Note{
+    We need not say which electron emits and which absorbs the photon - the diagram represents both orderings.
+}
+
+\subsubsection{Antiparticles and Bhabha Scattering}
+
+A particle line running \textbf{backward in time} (arrow pointing left) is interpreted as the corresponding \textbf{antiparticle} going forward. The photon is its own antiparticle.
+
+\textbf{Bhabha scattering} ($e^+ + e^- \to e^+ + e^-$):
+
+An electron and positron annihilate to form a photon, which produces a new electron-positron pair. This represents the interaction of two opposite charges (Coulomb attraction).
+
+There is also a second diagram for Bhabha scattering (photon exchange). Both diagrams must be included in the analysis.
+
+\subsubsection{More Processes}
+
+Using two vertices we can construct diagrams describing:
+\begin{itemize}
+    \item \textbf{Pair annihilation}: $e^- + e^+ \to \gamma + \gamma$
+    \item \textbf{Pair production}: $\gamma + \gamma \to e^- + e^+$
+    \item \textbf{Compton scattering}: $e^- + \gamma \to e^- + \gamma$
+\end{itemize}
+
+\textbf{Pair Annihilation} ($e^- + e^+ \to \gamma + \gamma$):
+
+\begin{center}
+\begin{tikzpicture}
+    \begin{feynman}
+        \vertex (i1) at (0, 0.75) {\(e^-\)};
+        \vertex (a) at (1.5, 0);
+        \vertex (f1) at (3, 0.75) {\(\gamma\)};
+        \vertex (i2) at (0, -0.75) {\(e^+\)};
+        \vertex (f2) at (3, -0.75) {\(\gamma\)};
+        \diagram* {
+            (i1) -- [fermion] (a) -- [photon] (f1),
+            (i2) -- [anti fermion] (a) -- [photon] (f2)
+        };
+    \end{feynman}
+\end{tikzpicture}
+\end{center}
+
+An electron and positron annihilate at the vertex, producing two photons.
+
+\textbf{Pair Production} ($\gamma + \gamma \to e^- + e^+$):
+
+\begin{center}
+\begin{tikzpicture}
+    \begin{feynman}
+        \vertex (i1) at (0, 0.75) {$\gamma$};
+        \vertex (a) at (1.5, 0);
+        \vertex (f1) at (3, 0.75) {$e^-$};
+        \vertex (i2) at (0, -0.75) {$\gamma$};
+        \vertex (f2) at (3, -0.75) {$e^+$};
+        \diagram* {
+            (i1) -- [photon] (a) -- [fermion] (f1),
+            (i2) -- [photon] (a) -- [anti fermion] (f2)
+        };
+    \end{feynman}
+\end{tikzpicture}
+\end{center}
+
+Two photons collide and create an electron-positron pair. This is the time-reverse of pair annihilation.
+
+\textbf{Compton Scattering} ($e^- + \gamma \to e^- + \gamma$):
+
+\begin{center}
+\begin{tikzpicture}
+    \begin{feynman}
+        \vertex (i1) at (0, 0);
+        \vertex (a) at (1.5, 0);
+        \vertex (b) at (3, 0);
+        \vertex (f1) at (4.5, 0);
+        \vertex (i2) at (1.5, 1.5) {$\gamma$};
+        \vertex (f2) at (3, 1.5) {$\gamma$};
+        \diagram* {
+            (i1) -- [fermion, edge label'=$e^-$] (a) -- [fermion] (b) -- [fermion, edge label'=$e^-$] (f1),
+            (i2) -- [photon] (a),
+            (b) -- [photon] (f2)
+        };
+    \end{feynman}
+\end{tikzpicture}
+\end{center}
+
+A photon scatters off an electron. There is also a second diagram where the electron emits first, then absorbs.
+
+\Note{
+    Bhabha and Møller scattering are related by \textbf{crossing symmetry}. In terms of Feynman diagrams, crossing symmetry corresponds to twisting or rotating the figure.
+}
+
+\subsubsection{Higher-Order Diagrams}
+
+With four vertices we obtain many more diagrams. For example, Møller scattering has multiple four-vertex contributions. The ``innards'' are irrelevant as far as the observed process is concerned.
+
+\textbf{Internal lines}: those which begin and end within the diagram, representing \textbf{virtual particles} that are not observed (and cannot be observed without changing the process).
+
+\textbf{External lines}: those that enter or leave the diagram, representing \textbf{real} (observable) particles.
+
+The external lines tell you what physical process is occurring; the internal lines describe the mechanism.
+
+\subsubsection{Rules for QED Feynman Diagrams}
+
+At the qualitative level, the game is simple - but don't inadvertently embellish the rules!
+
+\textbf{Allowed}:
+\begin{itemize}
+    \item The primitive $e-e-\gamma$ vertex
+    \item Combining vertices photon-to-photon or electron-to-electron
+    \item Arrows reversed (antiparticles)
+\end{itemize}
+
+\textbf{Not allowed in QED}:
+\begin{itemize}
+    \item Three or four photon vertices
+    \item Photon-photon coupling directly
+    \item Snapping a photon line onto an electron line wrongly
+\end{itemize}
+
+\Note{
+    Feynman diagrams are purely symbolic; they do not represent particle trajectories (as in a bubble chamber). Horizontal dimension is time, but vertical spacing does not correspond to physical separation.
+}
+
+\subsubsection{Quantitative Calculations}
+
+Quantitatively, each Feynman diagram stands for a particular number, calculated using the \textbf{Feynman rules} (Chapter 6).
+
+\textbf{Procedure}:
+\begin{enumerate}
+    \item Draw all diagrams with appropriate external lines
+    \item Evaluate contribution of each using Feynman rules
+    \item Add them all up
+\end{enumerate}
+
+The sum of all Feynman diagrams with given external lines represents the actual physical process.
+
+\textbf{Problem}: There are infinitely many Feynman diagrams for any particular reaction!
+
+\textbf{Solution}: Each vertex introduces a factor of $\alpha = e^2/\hbar c = 1/137$ (the fine structure constant). Because this is small, diagrams with more vertices contribute less to the final result and may be ignored. In QED, calculations rarely include diagrams with more than four vertices. Answers are approximate but valid to six significant digits!
+
+\subsubsection{Conservation Laws and Virtual Particles}
+
+The Feynman rules enforce conservation of energy and momentum at each vertex, and hence for the diagram as a whole.
+
+The primitive QED vertex by itself does not represent a possible physical process - calculation assigns it zero. The reason: $e^- \to e^- + \gamma$ would violate energy conservation. In the center-of-mass frame the electron is at rest with energy $mc^2$. It cannot decay into a photon plus recoiling electron (the latter alone would require energy greater than $mc^2$).
+
+Similarly, $e^- + e^+ \to \gamma$ is kinematically forbidden. In the CM system, total momentum before collision is zero, but final momentum cannot be zero (photons always travel at speed of light). An electron-positron pair can annihilate to make \textbf{two} photons, but not one.
+
+\textbf{Within} a larger diagram, these figures are perfectly acceptable because:
+\begin{itemize}
+    \item Energy and momentum must be conserved at each vertex
+    \item A \textbf{virtual particle} does not carry the same mass as the corresponding free particle
+    \item Virtual particles can have any mass
+\end{itemize}
+
+We say virtual particles \textbf{do not lie on their mass shell}.
+
+\Note{
+    In special relativity, energy $E$, momentum $p$, and mass $m$ of a free particle are related by $E^2 - p^2c^2 = m^2c^4$. But for virtual particles, $E^2 - p^2c^2$ can take on any value.
+}
+
+External lines represent real particles and carry the ``correct'' mass.
+
+\Example{Quarks and the Neutral Pion}{
+    The charged particle could be a quark. Consider $u\bar{u}$ pair annihilation producing two photons:
+    \[
+        u\bar{u} \to \gamma + \gamma
+    \]
+    
+    Due to quark confinement, this won't occur as a scattering experiment, but if the quarks are bound as a meson (e.g., $\pi^0$), this diagram represents the \textbf{decay} $\pi^0 \to \gamma + \gamma$.
+    
+    This is not truly a decay - it's pair annihilation where the pair happen to be bound as a meson. This explains why $\pi^0$ has a lifetime 9 orders of magnitude smaller than $\pi^\pm$: it decays electromagnetically, whereas $\pi^\pm$ must await weak interactions.
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  2.3 Quantum Chromodynamics    %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Quantum Chromodynamics (QCD)}
+
+In chromodynamics, \textbf{color} plays the role of charge, and the fundamental process is:
+\[
+    q \to q + g \quad \text{(quark $\to$ quark + gluon)}
+\]
+
+\Note{
+    Since leptons do not carry color, they do not participate in strong interactions.
+}
+
+\subsubsection{The Primitive Vertex}
+
+The force between two quarks (responsible for binding quarks into hadrons and indirectly holding neutrons and protons together in nuclei) is described in lowest order by:
+
+\begin{center}
+\begin{tikzpicture}
+    \begin{feynman}
+        \vertex (i1) at (0, 0.75);
+        \vertex (a) at (1.5, 0.75);
+        \vertex (f1) at (3, 0.75);
+        \vertex (i2) at (0, -0.75);
+        \vertex (b) at (1.5, -0.75);
+        \vertex (f2) at (3, -0.75);
+        \diagram* {
+            (i1) -- [fermion, edge label=$q$] (a) -- [fermion, edge label=$q$] (f1),
+            (i2) -- [fermion, edge label=$q$] (b) -- [fermion, edge label=$q$] (f2),
+            (a) -- [gluon, edge label=$g$] (b)
+        };
+    \end{feynman}
+\end{tikzpicture}
+\end{center}
+
+The force between quarks is ``mediated'' by gluon exchange.
+
+\subsubsection{Color Charge}
+
+At this level, chromodynamics resembles electrodynamics. Important differences:
+
+\textbf{Electric charge vs. Color}:
+\begin{itemize}
+    \item One kind of electric charge (positive or negative)
+    \item Three kinds of color: red, green, blue
+\end{itemize}
+
+In the fundamental process $q \to q + g$, the \textbf{color} of the quark may change (but not its flavor). For example:
+\[
+    u(\text{blue}) \to u(\text{red}) + g(\text{blue}, \bar{\text{red}})
+\]
+
+Since color is conserved, the gluon must carry away the difference - one unit of blueness and minus one unit of redness.
+
+\textbf{Gluons are bicolored}: carrying one positive unit of color and one negative unit. There are $3 \times 3 = 9$ possibilities, but for technical reasons (Chapter 8) there are actually only \textbf{eight} gluons.
+
+\subsubsection{Gluon Self-Coupling}
+
+Since gluons themselves carry color (unlike the photon, which is electrically neutral), they couple directly to other gluons. In addition to the quark-gluon vertex, we have primitive gluon-gluon vertices:
+
+\textbf{Three-gluon vertex:}
+\begin{center}
+\begin{tikzpicture}
+    \begin{feynman}
+        \vertex (a) at (0, 0);
+        \vertex (i1) at (-1.5, 0);
+        \vertex (f1) at (1.2, 0.9);
+        \vertex (f2) at (1.2, -0.9);
+        \diagram* {
+            (i1) -- [gluon] (a),
+            (a) -- [gluon] (f1),
+            (a) -- [gluon] (f2)
+        };
+    \end{feynman}
+\end{tikzpicture}
+\end{center}
+
+\textbf{Four-gluon vertex:}
+\begin{center}
+\begin{tikzpicture}
+    \begin{feynman}
+        \vertex (a) at (0, 0);
+        \vertex (i1) at (-1.2, 0.8);
+        \vertex (i2) at (-1.2, -0.8);
+        \vertex (f1) at (1.2, 0.8);
+        \vertex (f2) at (1.2, -0.8);
+        \diagram* {
+            (i1) -- [gluon] (a) -- [gluon] (f1),
+            (i2) -- [gluon] (a) -- [gluon] (f2)
+        };
+    \end{feynman}
+\end{tikzpicture}
+\end{center}
+
+This direct gluon-gluon coupling makes chromodynamics more complicated than electrodynamics, but also far richer, allowing the possibility of \textbf{glueballs} (bound states of interacting gluons, with no quarks).
+
+\subsubsection{The Running Coupling Constant}
+
+Another difference: the size of the coupling constant. Each vertex in QED introduces $\alpha = 1/137$ (small). The corresponding coupling constant for strong forces, $\alpha_s$, is greater than 1 (big!). 
+
+Instead of contributing less and less, more complex diagrams contribute more and more, and Feynman's procedure apparently fails.
+
+\textbf{Asymptotic Freedom}: One great triumph of QCD was the discovery that the coupling ``constant'' is not constant at all, but depends on separation distance (a \textbf{running} coupling constant). 
+
+\begin{itemize}
+    \item At large distances (nuclear physics): $\alpha_s > 1$ (big)
+    \item At short distances (less than proton size): $\alpha_s$ becomes quite small
+\end{itemize}
+
+This means within a proton or pion, quarks rattle around without interacting much. This behavior was found experimentally in deep inelastic scattering. Asymptotic freedom rescued the Feynman calculus as a legitimate tool for QCD in the high-energy regime.
+
+\subsubsection{Vacuum Polarization and Screening}
+
+Even in electrodynamics, the effective coupling depends on distance from the source.
+
+\textbf{Classical analogy}: A positive point charge $q$ embedded in a dielectric medium. Molecular dipoles are attracted/repelled, creating a ``halo'' of negative charge that partially cancels the field:
+\[
+    q_{\text{eff}} = \frac{q}{\epsilon}
+\]
+where $\epsilon$ is the dielectric constant.
+
+Closer than the nearest molecule, there is no screening - you see the full charge $q$. The effective charge increases at very small distances.
+
+\textbf{QED vacuum polarization}: In quantum electrodynamics, the vacuum itself behaves like a dielectric. It sprouts positron-electron pairs (virtual bubble diagrams). The virtual electron is attracted toward $q$, the virtual positron repelled away - resulting in vacuum polarization that partially screens the charge.
+
+Too close to $q$, the screening disappears. The role of ``intermolecular spacing'' is the Compton wavelength of the electron:
+\[
+    \lambda_c = \frac{h}{mc} = 2.43 \times 10^{-10} \text{ cm}
+\]
+
+For distances smaller than this, the effective charge increases. The unscreened (``close-up'') charge is not what we measure in ordinary experiments. What we call ``the charge of the electron'' is the fully screened effective charge.
+
+\subsubsection{QCD Vacuum Polarization}
+
+The same happens in QCD, with an important added ingredient. We have:
+\begin{enumerate}
+    \item Quark-quark-gluon vertex (leads to increasing coupling at short distances)
+    \item Direct gluon-gluon vertices (gluon loops)
+\end{enumerate}
+
+The effects are opposite! A competition occurs:
+\begin{itemize}
+    \item Quark polarization diagrams drive $\alpha_s$ up at short distances (depends on number of flavors, $f$)
+    \item Gluon polarization drives $\alpha_s$ down (depends on number of colors, $n$)
+\end{itemize}
+
+The critical parameter:
+\[
+    a = 2f - 11n
+\]
+
+\begin{itemize}
+    \item If $a > 0$: effective coupling increases at short distances (like QED)
+    \item If $a < 0$: coupling decreases at short distances
+\end{itemize}
+
+In the Standard Model, $f = 6$ and $n = 3$, so $a = -21$. The QCD coupling \textbf{decreases at short distances}. This is the origin of \textbf{asymptotic freedom}.
+
+\subsubsection{Quark Confinement}
+
+Final distinction: Many particles carry electric charge, but no naturally occurring particles carry color. Quarks are confined in colorless packages of two (mesons) and three (baryons).
+
+Processes we observe in the lab are necessarily indirect and complicated manifestations of chromodynamics. It is as though our only access to electrodynamics came from van der Waals forces between neutral molecules.
+
+\Example{Proton-Proton Force}{
+    The strong force between two protons involves (among many others) a diagram showing the remnants of Yukawa's pion-exchange model, but the process is enormously more complex than Yukawa imagined.
+}
+
+\textbf{Confinement}: If QCD is correct, it must explain why quarks can only exist in colorless combinations. Presumably, the potential energy increases without limit as quarks are pulled apart, so it would require infinite energy (or enough to create new quark-antiquark pairs) to separate them completely.
+
+No one has provided a conclusive proof that QCD implies confinement. The difficulty: confinement involves long-range behavior, precisely the regime where the Feynman calculus fails.
+
+\Note{
+    There are indications that a ``phase transition'' occurs at extremely high densities, leading to deconfinement and the \textbf{quark-gluon plasma}. Free quarks may have existed in the first moments after the Big Bang.
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  2.4 Weak Interactions         %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Weak Interactions}
+
+There is no particular name for the ``stuff'' that produces weak forces (like electric charge produces electromagnetic forces and color produces strong forces). Some call it ``weak charge.'' 
+
+\textbf{All quarks and all leptons carry it.}
+\begin{itemize}
+    \item Leptons have no color (no strong interactions)
+    \item Neutrinos have no charge (no electromagnetic forces)
+    \item All join in weak interactions
+\end{itemize}
+
+Two kinds of weak interactions:
+\begin{itemize}
+    \item \textbf{Charged}: mediated by the $W$s
+    \item \textbf{Neutral}: mediated by the $Z$
+\end{itemize}
+
+\subsubsection{Neutral Weak Interactions}
+
+The fundamental neutral vertex is:
+\[
+    f \to f + Z
+\]
+where $f$ can be any lepton or any quark.
+
+\textbf{Examples}:
+
+\textbf{Neutrino-electron scattering} ($\nu_\mu + e^- \to \nu_\mu + e^-$)
+
+\begin{center}
+\begin{tikzpicture}
+    \begin{feynman}
+        \vertex (i1) at (0, 0.75);
+        \vertex (a) at (1.5, 0.75);
+        \vertex (f1) at (3, 0.75);
+        \vertex (i2) at (0, -0.75);
+        \vertex (b) at (1.5, -0.75);
+        \vertex (f2) at (3, -0.75);
+        \diagram* {
+            (i1) -- [fermion, edge label=$\nu_\mu$] (a) -- [fermion, edge label=$\nu_\mu$] (f1),
+            (i2) -- [fermion, edge label=$e^-$] (b) -- [fermion, edge label=$e^-$] (f2),
+            (a) -- [boson, edge label=$Z^0$] (b)
+        };
+    \end{feynman}
+\end{tikzpicture}
+\end{center}
+
+\textbf{Neutrino-proton scattering} ($\nu_\mu + p \to \nu_\mu + p$): Two ``spectator'' quarks go along for the ride, bound to the struck quark by strong forces (gluon exchange, not drawn).
+
+\begin{center}
+\begin{tikzpicture}
+    \begin{feynman}
+        \vertex (i1) at (0, 0.75);
+        \vertex (a) at (1.5, 0.75);
+        \vertex (f1) at (3, 0.75);
+        \vertex (i2) at (0, -0.75);
+        \vertex (b) at (1.5, -0.75);
+        \vertex (f2) at (3, -0.75);
+        \diagram* {
+            (i1) -- [fermion, edge label=$\nu_\mu$] (a) -- [fermion, edge label=$\nu_\mu$] (f1),
+            (i2) -- [fermion, edge label=$q$] (b) -- [fermion, edge label=$q$] (f2),
+            (a) -- [boson, edge label=$Z^0$] (b)
+        };
+    \end{feynman}
+\end{tikzpicture}
+\end{center}
+
+\Note{
+    Although charged weak interactions were known from the start (beta decay), the theoretical possibility of neutral weak processes was not appreciated until 1958. The GWS model includes them as essential ingredients. Their existence was first confirmed in neutrino scattering experiments at CERN in 1973.
+}
+
+\textbf{Interference with electromagnetism}:
+
+Any process mediated by the photon could also be mediated by the $Z$. For example, electron-electron scattering has both photon-exchange and $Z$-exchange diagrams.
+
+Presumably there is a minute correction to Coulomb's law from the $Z$, but the photon-mediated process overwhelmingly dominates.
+
+Experiments at DESY studied $e^- + e^+ \to \mu^- + \mu^+$ at very high energy and found unmistakable evidence of $Z$ contribution. In atomic physics, neutral weak contamination can be teased out by exploiting the fact that weak interactions violate conservation of parity (mirror symmetry).
+
+To observe a pure neutral weak interaction, one must resort to neutrino scattering (no competing electromagnetic mechanism) - and neutrino experiments are notoriously difficult.
+
+\subsubsection{Charged Weak Interactions - Leptons}
+
+Primitive vertices for strong, electromagnetic, and neutral weak interactions all share the feature that the same quark or lepton comes out as went in. In QCD the color may change, but flavor never does.
+
+\textbf{Charged weak interactions are the only ones that change flavor}, and in this sense the only ones capable of causing a ``true'' decay (as opposed to repackaging quarks or hidden pair production/annihilation).
+
+The fundamental charged vertex:
+\[
+    \ell^- \to \nu_\ell + W^-
+\]
+
+A negative lepton ($e^-$, $\mu^-$, or $\tau^-$) converts into the corresponding neutrino with emission of $W^-$ (or absorption of $W^+$).
+
+\Example{Muon Decay}{
+    The decay $\mu^- \to e^- + \bar{\nu}_e + \nu_\mu$ is represented by:
+    
+    \begin{center}
+    \begin{tikzpicture}
+        \begin{feynman}
+            \vertex (i1) at (0, 0) {$\mu^-$};
+            \vertex (a) at (1.5, 0);
+            \vertex (b) at (3, 0);
+            \vertex (f1) at (3, 0.9) {$\nu_\mu$};
+            \vertex (f2) at (4.5, 0.6) {$\bar{\nu}_e$};
+            \vertex (f3) at (4.5, -0.6) {$e^-$};
+            \diagram* {
+                (i1) -- [fermion] (a) -- [fermion] (f1),
+                (a) -- [boson, edge label=$W^-$] (b),
+                (b) -- [anti fermion] (f2),
+                (b) -- [fermion] (f3)
+            };
+        \end{feynman}
+    \end{tikzpicture}
+    \end{center}
+    
+    This is the cleanest of all charged weak interactions (studied in detail in Chapter 10).
+}
+
+\textbf{Conservation of generation}: The leptonic weak vertices connect members of the same generation:
+\begin{itemize}
+    \item $e^- \to \nu_e$ (with $W^-$)
+    \item $\mu^- \to \nu_\mu$ (with $W^-$)
+    \item But $e^-$ never goes to $\nu_\mu$, nor $\mu^-$ to $\nu_e$
+\end{itemize}
+
+This enforces conservation of electron number, muon number, and tau number (though neutrino oscillations show this is not absolute).
+
+\subsubsection{Charged Weak Interactions - Quarks}
+
+Tempting to suppose the same rule applies to quarks:
+\[
+    q^{-1/3} \to q^{+2/3} + W^-
+\]
+
+A quark with charge $-1/3$ (i.e., $d$, $s$, or $b$) converts to the corresponding quark with charge $+2/3$ (i.e., $u$, $c$, or $t$), with emission of $W^-$. The outgoing quark carries the same color but different flavor.
+
+The far end of the $W$ line can couple to leptons (\textbf{semileptonic} process) or to other quarks (purely \textbf{hadronic} process).
+
+\textbf{Most important semileptonic process}: $d + \bar{\nu}_e \to u + e^-$
+
+Due to quark confinement, this never occurs as shown. However, with $u$ and $d$ bound together by strong force, this represents:
+
+\textbf{Pion decay}: $\pi^- \to e^- + \bar{\nu}_e$ (more commonly $\pi^- \to \mu^- + \bar{\nu}_\mu$, same diagram with $\mu$ replacing $e$)
+
+\begin{center}
+\begin{tikzpicture}
+    \begin{feynman}
+        \vertex (i1) at (0, 0.5) {$\bar{u}$};
+        \vertex (i2) at (0, -0.5) {$d$};
+        \vertex (a) at (1.2, 0);
+        \vertex (b) at (2.7, 0);
+        \vertex (f1) at (4, 0.6) {$\bar{\nu}_\mu$};
+        \vertex (f2) at (4, -0.6) {$\mu^-$};
+        \diagram* {
+            (i1) -- [anti fermion] (a),
+            (i2) -- [fermion] (a),
+            (a) -- [boson, edge label=$W^-$] (b),
+            (b) -- [anti fermion] (f1),
+            (b) -- [fermion] (f2)
+        };
+    \end{feynman}
+\end{tikzpicture}
+\end{center}
+
+\textbf{Neutron beta decay}: $n \to p + e^- + \bar{\nu}_e$
+
+\begin{center}
+\begin{tikzpicture}
+    \begin{feynman}
+        \vertex (i1) at (0, 0) {$d$};
+        \vertex (a) at (1.5, 0);
+        \vertex (b) at (3, 0);
+        \vertex (f1) at (3, 0.9) {$u$};
+        \vertex (f2) at (4.5, 0.6) {$\bar{\nu}_e$};
+        \vertex (f3) at (4.5, -0.6) {$e^-$};
+        \diagram* {
+            (i1) -- [fermion] (a) -- [fermion] (f1),
+            (a) -- [boson, edge label=$W^-$] (b),
+            (b) -- [anti fermion] (f2),
+            (b) -- [fermion] (f3)
+        };
+    \end{feynman}
+\end{tikzpicture}
+\end{center}
+
+Apart from strong interaction contamination (spectator quarks), the decay of the neutron is identical in structure to muon decay and closely related to pion decay. Before the quark model, these appeared to be three very different processes!
+
+\textbf{Purely hadronic weak interaction}: $\Delta^0 \to p + \pi^-$ (also proceeds by strong interaction, so weak mechanism is immeasurably small).
+
+\subsubsection{The Cabibbo-GIM-KM Mechanism}
+
+The simple story is too simple. If the fundamental quark vertex operates only within each generation, we cannot account for \textbf{strangeness-changing weak interactions}, such as:
+\begin{itemize}
+    \item $\Lambda \to p + \pi^-$
+    \item $\Omega^- \to \Lambda + K^-$
+\end{itemize}
+
+These involve conversion of a strange quark into an up quark.
+
+\textbf{Solution} (Cabibbo 1963, GIM 1970, Kobayashi-Maskawa 1973):
+
+Quark generations are ``skewed'' for weak interactions. Instead of:
+\[
+    \begin{pmatrix} u \\ d \end{pmatrix}, \quad \begin{pmatrix} c \\ s \end{pmatrix}, \quad \begin{pmatrix} t \\ b \end{pmatrix}
+\]
+
+the weak force couples the pairs:
+\[
+    \begin{pmatrix} u \\ d' \end{pmatrix}, \quad \begin{pmatrix} c \\ s' \end{pmatrix}, \quad \begin{pmatrix} t \\ b' \end{pmatrix}
+\]
+
+where $d'$, $s'$, and $b'$ are linear combinations of physical quarks $d$, $s$, and $b$:
+\[
+    \begin{pmatrix} d' \\ s' \\ b' \end{pmatrix} = \begin{pmatrix}
+        V_{ud} & V_{us} & V_{ub} \\
+        V_{cd} & V_{cs} & V_{cb} \\
+        V_{td} & V_{ts} & V_{tb}
+    \end{pmatrix} \begin{pmatrix} d \\ s \\ b \end{pmatrix}
+\]
+
+This $3 \times 3$ \textbf{Kobayashi-Maskawa (KM) matrix} describes the mixing. If it were the unit matrix, no cross-generational transitions could occur. But experimentally:
+\[
+    |V| \approx \begin{pmatrix}
+        0.974 & 0.227 & 0.004 \\
+        0.227 & 0.973 & 0.042 \\
+        0.008 & 0.042 & 0.999
+    \end{pmatrix}
+\]
+
+$V_{ud}$ measures the coupling of $u$ to $d$, $V_{us}$ the coupling of $u$ to $s$, etc. The fact that $V_{us} \neq 0$ permits strangeness-changing processes like $\Lambda$ and $\Omega^-$ decay.
+
+\Note{
+    Neutrino oscillations involve cross-generational couplings in the lepton sector, so we may have a ``KM matrix'' for leptons as well (Chapter 11).
+}
+
+\subsubsection{Weak and Electromagnetic Couplings of $W$ and $Z$}
+
+There are also direct couplings of $W$ and $Z$ to one another in GWS theory (like gluon-gluon couplings in QCD):
+\begin{itemize}
+    \item $WWZ$ vertex
+    \item $WWZZ$ vertex  
+    \item $WWZ\gamma$ vertex
+\end{itemize}
+
+Moreover, because the $W$ is charged, it couples to the photon:
+\begin{itemize}
+    \item $WW\gamma$ vertex
+    \item $WW\gamma\gamma$ vertex
+\end{itemize}
+
+These interactions are critical for internal consistency of the theory but of limited practical importance at this stage.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  2.5 Decays and Conservation   %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Decays and Conservation Laws}
+
+\subsubsection{General Principles}
+
+One of the most striking properties of elementary particles is their tendency to disintegrate. We might call it a universal principle:
+
+\textbf{Every particle decays into lighter particles, unless prevented from doing so by some conservation law.}
+
+\textbf{Stable particles}:
+\begin{itemize}
+    \item \textbf{Photon}: zero mass, nothing lighter to decay into
+    \item \textbf{Electron}: lightest charged particle, conserved by charge conservation
+    \item \textbf{Proton}: lightest baryon, saved by baryon number conservation
+    \item \textbf{Lightest neutrino}: saved by lepton number conservation
+\end{itemize}
+
+Similarly: positron, antiproton, lightest antineutrino are stable.
+
+Most particles spontaneously disintegrate - even the neutron (though it becomes stable in the protective environment of many atomic nuclei). Our world is populated mainly by protons, neutrons, electrons, photons, and neutrinos. More exotic things are created by collisions but don't last long.
+
+Each unstable species has a characteristic mean lifetime $\tau$:
+\begin{itemize}
+    \item Muon: $\tau = 2.2 \times 10^{-6}$ s
+    \item $\pi^+$: $\tau = 2.6 \times 10^{-8}$ s
+    \item $\pi^0$: $\tau = 8.3 \times 10^{-17}$ s
+\end{itemize}
+
+\Note{
+    The lifetime $\tau$ is related to half-life by $t_{1/2} = (\ln 2)\tau = 0.693\tau$. The half-life is the time for half the particles in a large sample to disintegrate.
+}
+
+\textbf{Branching ratios}: Most particles exhibit several decay modes. For example, $K^+$:
+\begin{itemize}
+    \item 64\%: $K^+ \to \mu^+ + \nu_\mu$
+    \item 21\%: $K^+ \to \pi^+ + \pi^0$
+    \item 6\%: $K^+ \to \pi^+ + \pi^+ + \pi^-$
+    \item 5\%: $K^+ \to e^+ + \nu_e + \pi^0$
+\end{itemize}
+
+One goal of elementary particle theory is to calculate these lifetimes and branching ratios.
+
+\subsubsection{Identifying the Interaction Type}
+
+A given decay is governed by one of the three fundamental forces:
+\begin{itemize}
+    \item $\Delta^{++} \to p + \pi^+$: \textbf{strong}
+    \item $\pi^0 \to \gamma + \gamma$: \textbf{electromagnetic}
+    \item $\Sigma^- \to n + e^- + \bar{\nu}_e$: \textbf{weak}
+\end{itemize}
+
+\textbf{How to tell}:
+\begin{itemize}
+    \item If a photon comes out: electromagnetic
+    \item If a neutrino emerges: weak
+    \item Neither photon nor neutrino: harder to say (e.g., $\Sigma^- \to n + \pi^-$ is weak, but $\Delta^- \to n + \pi^-$ is strong)
+\end{itemize}
+
+\textbf{Experimental difference}: Typical lifetimes:
+\begin{itemize}
+    \item Strong decay: $\sim 10^{-23}$ s
+    \item Electromagnetic decay: $\sim 10^{-16}$ s
+    \item Weak decay: $\sim 10^{-13}$ s to 15 minutes
+\end{itemize}
+
+Vast separation: about $10^7$ between strong and electromagnetic, at least $10^3$ between electromagnetic and weak.
+
+For a given interaction type, decay proceeds more rapidly the larger the mass difference (like a ball rolling faster down a steeper hill). This kinematic effect accounts for the enormous range in weak interaction lifetimes.
+
+\Example{Neutron Lifetime}{
+    The proton and electron together are so close to the neutron's mass that $n \to p + e^- + \bar{\nu}_e$ barely proceeds at all. The neutron lifetime is greater by far than any other unstable particle. Experimentally, though, there is vast separation in lifetime between strong, electromagnetic, and weak decays.
+}
+
+\Note{
+    Particle physicists classify anything with lifetime greater than $\sim 10^{-17}$ s as a ``stable'' particle, thinking in terms of $10^{-23}$ s as the ``normal'' unit of time!
+}
+
+\textbf{Why $10^{-23}$ s?} This is about the time it takes light to cross a proton (diameter $\sim 10^{-15}$ m). You cannot determine such a short lifetime with a stopwatch or by measuring track length. Instead, make a histogram of mass measurements and invoke the uncertainty principle:
+\[
+    \Delta E \Delta t \sim \frac{\hbar}{2}
+\]
+
+With $\Delta E = (\Delta m)c^2$ and $\Delta t = \tau$:
+\[
+    \tau \gtrsim \frac{\hbar}{2(\Delta m)c^2}
+\]
+
+The spread in mass is a measure of the particle's lifetime (technically a lower bound, but for short-lived particles we're presumably right up against the uncertainty limit).
+
+\subsubsection{Conservation Laws}
+
+Conservation laws permit certain reactions and forbid others. To begin with:
+
+\textbf{Kinematic conservation laws}:
+\begin{itemize}
+    \item Conservation of energy and momentum (Chapter 3)
+    \item Conservation of angular momentum (Chapter 4)
+\end{itemize}
+
+These apply to all interactions - strong, electromagnetic, weak, and anything else - since they derive from special relativity itself.
+
+Our concern now is with \textbf{dynamical conservation laws} that follow from the structure of fundamental vertices.
+
+\subsubsection{The Fundamental Vertices}
+
+\begin{center}
+\begin{tabular}{ccc}
+Strong & EM & Weak \\
+$q - q - g$ & $e - e - \gamma$ & $f - f - Z$, $\ell - \nu - W$
+\end{tabular}
+\end{center}
+
+Since all physical processes are obtained by combining these, anything conserved at each vertex must be conserved for reactions as a whole.
+
+\textbf{1. Charge}
+
+All three interactions conserve electric charge. In weak interactions, the lepton/quark that comes out may have different charge, but the difference is carried by the $W$.
+
+\textbf{2. Color}
+
+Electromagnetic and weak interactions do not affect color. At a strong vertex the quark color changes, but the difference is carried by the gluon. Direct gluon-gluon couplings also conserve color.
+
+Since naturally occurring particles are always colorless, the observable manifestation of color conservation is trivial: zero in, zero out.
+
+\textbf{3. Baryon Number}
+
+In all primitive vertices, if a quark goes in, a quark comes out. The total number of quarks is constant. We count antiquarks as negative (e.g., at $q + \bar{q} \to g$, quark number is zero before and after).
+
+We never see individual quarks, only:
+\begin{itemize}
+    \item Baryons (quark number 3)
+    \item Antibaryons (quark number $-3$)
+    \item Mesons (quark number 0)
+\end{itemize}
+
+More convenient to speak of \textbf{baryon number} (1 for baryons, $-1$ for antibaryons, 0 for everything else). Baryon number is $\frac{1}{3}$ the quark number.
+
+\Note{
+    There is no analogous conservation of meson number. Since mesons carry zero quark number, a collision/decay can produce as many mesons as it likes, consistent with energy conservation.
+}
+
+\textbf{4. Lepton Number}
+
+\begin{itemize}
+    \item Strong forces do not touch leptons
+    \item EM interaction: same particle comes out (with photon)
+    \item Weak interactions: if a lepton goes in, a lepton comes out (not necessarily the same one)
+\end{itemize}
+
+Lepton number is absolutely conserved. Until recently, no cross-generation mixing appeared among leptons, so electron number, muon number, and tau number were all separately conserved. This remains true in most cases, but neutrino oscillations show it is not absolute.
+
+\textbf{5. Flavor}
+
+Quark flavor is conserved at strong or electromagnetic vertex, but \textbf{not at a weak vertex}, where an up-quark may turn into a down or strange quark, with nothing picking up the lost upness or supplying the gained downness/strangeness.
+
+Because weak forces are so weak, we say flavors are \textbf{approximately conserved}.
+
+This approximate conservation led Gell-Mann to introduce strangeness. He ``explained'' that strange particles are always produced in pairs:
+\[
+    \pi^- + p \to K^0 + \Lambda \quad \text{(allowed)}
+\]
+\[
+    \pi^- + p \to K^0 + n \quad \text{(forbidden by strangeness conservation)}
+\]
+
+The latter is a possible weak interaction but will never be seen in the lab because it must compete against enormously more probable strong processes that conserve strangeness.
+
+In decays, nonconservation of strangeness is conspicuous because for many particles this is the only way to decay (no competition from strong/electromagnetic processes).
+
+\Example{Lambda Decay}{
+    The $\Lambda$ is the lightest strange baryon. To decay, it must go to $n$ (or $p$) plus something. But the lightest strange meson is the $K$, and $n$ (or $p$) plus $K$ weighs substantially more than $\Lambda$.
+    
+    If $\Lambda$ decays at all (and it does: $\Lambda \to p + \pi^-$ 64\% of the time, $\Lambda \to n + \pi^0$ 36\%), then strangeness cannot be conserved, and the reaction must proceed by weak interaction.
+    
+    By contrast, $\Delta^0$ (strangeness zero) can go to $p + \pi^-$ or $n + \pi^0$ by strong interaction, and its lifetime is accordingly much shorter.
+}
+
+\textbf{Similar conservation for quarks}: There would be conservation of generation type (upness-plus-downness, strangeness-plus-charm, beauty-plus-truth), but intergenerational mixing is obvious. Still, because off-diagonal KM matrix elements are small, cross-generational decays are suppressed, and processes requiring two such crossings are extremely rare - hence an old rule ``forbidding'' decays with $|\Delta S| = 2$.
+
+\textbf{6. The OZI Rule}
+
+One very peculiar case: decay of the $J/\psi$ meson ($\psi = c\bar{c}$). The $\psi$ has an anomalously long lifetime ($\sim 10^{-20}$ s). Why?
+
+Not conservation of charm (net charm of $\psi$ is zero). The lifetime is short enough that decay is clearly due to strong interactions. But why is it a thousand times slower than a strong decay ``ought'' to be?
+
+\textbf{The OZI rule} (Okubo, Zweig, Iizuka):
+
+The $\phi$ meson ($s\bar{s}$, strange analog to $\psi$) decays much more often into two $K$'s than three $\pi$'s, despite the fact that three-pion decay is energetically favored (two $K$'s: 990 MeV; three $\pi$'s: 415 MeV).
+
+In the three-pion diagram, the diagram can be cut in two by snipping only gluon lines. \textbf{The OZI rule states that such processes are suppressed.}
+
+Not absolutely forbidden ($\phi \to 3\pi$ does occur), but far less likely than otherwise supposed.
+
+\textbf{Qualitative understanding}: The OZI rule is related to asymptotic freedom. In an OZI-suppressed diagram, the gluons must be ``hard'' (high energy), since they carry the energy to make the hadrons. But asymptotic freedom says gluons couple weakly at high energies (short ranges). By contrast, in OZI-allowed processes the gluons are typically ``soft'' (low energy), and in this regime the coupling is strong.
+
+\Example{The $J/\psi$ Meson}{
+    The same rule applies, suppressing $\psi \to 3\pi$. The decay into two charmed $D$ mesons (analogs to $K$, with charmed quarks instead of strange) would be favored. But there's a twist: the $D$'s are too heavy! A pair of $D$'s weighs more than the $\psi$.
+    
+    So $\psi \to D + \bar{D}$ is kinematically forbidden, while $\psi \to 3\pi$ is OZI suppressed. This happy combination gives the $\psi$ its unusual longevity.
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  2.6 Unification Schemes       %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Unification Schemes}
+
+\subsubsection{Historical Precedent - Electromagnetism}
+
+At one time, electricity and magnetism were two distinct subjects:
+\begin{itemize}
+    \item Electricity: pith balls, batteries, lightning
+    \item Magnetism: lodestones, bar magnets, North Pole
+\end{itemize}
+
+\textbf{1820}: Oersted noticed an electric current could deflect a magnetic compass needle.
+
+\textbf{1830}: Faraday discovered a moving magnet could generate an electric current in a nearby loop of wire.
+
+By the time Maxwell put the whole theory together, electricity and magnetism were properly regarded as two aspects of a single subject: \textbf{electromagnetism}.
+
+\subsubsection{Electroweak Unification}
+
+Einstein dreamed of combining gravity with electrodynamics in a single unified field theory. This program was not successful, but a similar vision inspired Glashow, Weinberg, and Salam to join the weak and electromagnetic forces.
+
+\textbf{The GWS Theory}:
+\begin{itemize}
+    \item Starts with four massless mediators
+    \item Three acquire mass by the \textbf{Higgs mechanism}, becoming $W^+$, $W^-$, $Z$
+    \item One remains massless: the photon
+\end{itemize}
+
+Although experimentally a reaction mediated by $W$ or $Z$ is quite different from one mediated by $\gamma$, they are both manifestations of a single \textbf{electroweak} interaction.
+
+The relative weakness of the weak force is attributable to the enormous mass of the intermediate vector bosons. Its intrinsic strength is somewhat greater than the electromagnetic force (Chapter 9).
+
+\subsubsection{Grand Unification}
+
+Beginning in the early 1970s, many worked on combining the strong force (chromodynamics) with the electroweak force (GWS). Several schemes for \textbf{grand unification} are on the table.
+
+\textbf{Key observation}:
+
+The strong coupling constant $\alpha_s$ decreases at short distances (high energy). So does the weak coupling $\alpha_w$, but at a slower rate. Meanwhile, the electromagnetic coupling $\alpha_e$ (smallest of the three) increases.
+
+\textbf{Could they all converge to a common limiting value at extremely high energy?}
+
+This is the promise of grand unified theories (GUTs). From the functional form of running coupling constants, we can estimate the energy at which unification occurs:
+\[
+    E_{\text{GUT}} \sim 10^{15} \text{ GeV}
+\]
+
+This is astronomically higher than any currently accessible energy (mass of $Z$ is 90 GeV). Nevertheless, it's exciting: the observed difference in strength among the three interactions is an ``accident'' resulting from the fact that we work at low energies where the unity of forces is obscured.
+
+If we could get close enough to see the ``true'' strong, electric, and weak charges without screening effects of vacuum polarization, we would find they are all equal!
+
+\subsubsection{Predictions of GUTs}
+
+\textbf{1. Proton Decay}
+
+GUTs predict the proton is unstable, though its half-life is fantastically long (at least $10^{19}$ times the age of the universe).
+
+Conservation of charge and color are more ``fundamental'' than conservation of baryon number and lepton number, because charge is the ``source'' for electrodynamics and color for chromodynamics. If these were not conserved, QED and QCD would need complete reformulation.
+
+But baryon number and lepton number do not function as sources for any interaction, and their conservation has no deep dynamical significance.
+
+In grand unified theories, new interactions are contemplated permitting decays such as:
+\[
+    p \to e^+ + \pi^0
+\]
+in which baryon number and lepton number change.
+
+Several major experiments have searched for these rare proton decays, but so far results are negative.
+
+\subsubsection{Ultimate Unification}
+
+If grand unification works, all of elementary particle physics will be reduced to the action of a single force. The final step will be to bring in gravity, vindicating Einstein's dream with the ultimate unification.
+
+At this point, \textbf{superstring theory} is the most promising approach.
+
+\Note{
+    See Section 12.2 for more on grand unification, and Section 12.4 for supersymmetry and superstrings.
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Summary                       %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Chapter Summary}
+
+\textbf{The Four Forces}:
+\begin{itemize}
+    \item Strong (chromodynamics): mediated by gluons
+    \item Electromagnetic (electrodynamics): mediated by photons
+    \item Weak (flavor dynamics): mediated by $W$ and $Z$ bosons
+    \item Gravitational (geometrodynamics): mediated by gravitons
+\end{itemize}
+
+\textbf{QED}:
+\begin{itemize}
+    \item Primitive vertex: charged particle emits/absorbs photon
+    \item Virtual particles do not lie on mass shell
+    \item Feynman diagrams combine to represent physical processes
+    \item Each vertex contributes factor $\alpha = 1/137$
+\end{itemize}
+
+\textbf{QCD}:
+\begin{itemize}
+    \item Color plays role of charge (three colors: red, green, blue)
+    \item Eight gluons (bicolored)
+    \item Gluon self-coupling (unlike photon)
+    \item Running coupling constant and asymptotic freedom
+    \item Quark confinement (not yet proven from QCD)
+\end{itemize}
+
+\textbf{Weak Interactions}:
+\begin{itemize}
+    \item Neutral: mediated by $Z$
+    \item Charged: mediated by $W$, change flavor
+    \item Cabibbo-GIM-KM mechanism for cross-generational transitions
+    \item Only interaction that violates parity
+\end{itemize}
+
+\textbf{Conservation Laws}:
+\begin{itemize}
+    \item Charge (all interactions)
+    \item Color (strong interactions)
+    \item Baryon number (all interactions)
+    \item Lepton number (approximately - violated by neutrino oscillations)
+    \item Flavor (approximately - violated by weak interactions)
+    \item OZI rule (suppression of certain strong decays)
+\end{itemize}
+
+\textbf{Unification}:
+\begin{itemize}
+    \item Electroweak unification (GWS theory)
+    \item Grand unification (strong + electroweak)
+    \item Ultimate unification (+ gravity)
+\end{itemize}

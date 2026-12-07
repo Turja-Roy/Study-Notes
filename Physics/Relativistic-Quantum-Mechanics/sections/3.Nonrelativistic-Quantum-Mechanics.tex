@@ -1,0 +1,2742 @@
+\section{Nonrelativistic Quantum Mechanics}\label{sec:nrqm}
+
+Quantum mechanics replaces the classical state, a point in phase space, with a vector in a complex Hilbert space.
+
+\subsubsection*{Classical State vs Quantum State}
+
+In Newtonian mechanics, a spinless particle in one dimension is fixed at time $t$ by two numbers, $x(t)$ and $p(t)$, a point in phase space moving under Hamilton's equations \cref{eq:hamilton-equations}. Quantum mechanics replaces that point with a vector $\ket{\psi}$ in a linear state space, whose components depend on the basis chosen: \[
+    \ket{\psi} = \sum_n c_n \ket{n} \quad \text{(discrete basis)},
+    \qquad
+    \ket{\psi} = \int \psi(x) \ket{x} \dd{x} \quad \text{(continuous basis)}
+\]
+Common choices are the position, momentum and energy bases.
+
+The Hamiltonian survives the transition because it still generates time evolution. In classical mechanics that was \cref{eq:poisson-evolution}, $\dv*{f}{t} = \{f, \HH\}$; quantization replaces the Poisson bracket by a commutator, \[
+    \{\ ,\ \} \longrightarrow \frac{1}{i\hbar}[\ ,\ ]
+    \qquad \implies \qquad
+    \dv{f}{t} = \frac{1}{i\hbar}\left[ f, \hat{\HH} \right]
+\]
+and the state evolves by the \textbf{Schrodinger equation}
+\begin{equation}
+    i\hbar \dv{}{t}\ket{\psi} = \hat{\HH}\ket{\psi}
+    \label{eq:schrodinger-abstract}
+\end{equation}
+
+\subsubsection*{Where the Nonrelativistic Equation Fails}
+
+With the nonrelativistic energy $E = p^2/2m + V$ and the substitutions
+\begin{equation}
+    E \to i\hbar \partial_t, \qquad \vec{p} \to -i\hbar\vec{\nabla}
+    \label{eq:quantum-substitutions}
+\end{equation}
+the free-particle equation reads \[
+    \underbrace{ i\hbar \partial_t \psi }_{1^{\text{st}}\text{ order in time}}
+    = \underbrace{ - \frac{\hbar^2}{2m} \nabla^2 \psi }_{2^{\text{nd}}\text{ order in space}}
+\]
+Time and space enter differently, as Galilean relativity allows and special relativity forbids. Replacing $E = p^2/2m$ by $E^2 = \vec{p}^{\,2}c^2 + m^2c^4$ changes the wave equation, the role of spin, and the meaning of the negative-energy solutions.
+
+
+\subsection{Postulates of Quantum Mechanics}
+
+\subsubsection{Postulate 1: State Space}
+Every physical state is represented by a vector $\ket{\psi}$ in a complex Hilbert space.
+
+We choose a normalization scheme such that $\braket{\psi}{\psi} = 1$. States differing by an overall complex factor describe the same physics. The inner product is linear in the ket and antilinear in the bra:
+\begin{align}
+    \bra{\phi}\left( \ket{a \psi_1} + \ket{b \psi_2} \right) &= a\braket{\phi}{\psi_1} + b\braket{\phi}{\psi_2} \\
+    \left( \bra{a \phi_1} + \bra{b \phi_2} \right)\ket{\psi} &= a^{*}\braket{\phi_1}{\psi} + b^{*}\braket{\phi_2}{\psi}
+\end{align}
+
+\Definition{Hilbert Space}{
+    A Hilbert space is a complete inner product space. It is a vector space with an inner product that allows length and angle to be measured. Completeness means that every Cauchy sequence of vectors in the space converges to a limit that is also within the space.
+}
+
+\subsubsection{Postulate 2: Observables}
+Every measurable quantity (observables) is represented by a Hermitian operator.
+\begin{equation}
+    \text{If } \hat{A} = (\hat{A}^{*})^T = \hat{A}^\dagger, \text{ then } \bra{\psi} \hat{A} \ket{\psi} \in \mathbb{R}
+    \label{eq:hermitian-operator}
+\end{equation}
+
+\Theorem{}{
+    Hermitian operators have real eigenvalues and orthogonal eigenvectors.
+    \begin{equation}
+        \hat{A} \ket{a_n} = a_n \ket{a_n}
+        \label{eq:eigenvalue-equation}
+    \end{equation}
+    where, $a_n$ are eigenvalues and $\ket{a_n}$ are eigenvectors of $\hat{A}$.
+    \begin{equation}
+        \braket{a_m}{a_n} = \delta_{mn}
+        \label{eq:orthonormal-basis}
+    \end{equation}
+}
+Both follow from Hermiticity in two lines. Take $\hat{A}\ket{a_n} = a_n\ket{a_n}$ and $\hat{A}\ket{a_m} = a_m\ket{a_m}$, then
+\begin{align*}
+    \bra{a_m}\hat{A}\ket{a_n} &= a_n\braket{a_m}{a_n} && \text{[act to the right]} \\
+    \bra{a_m}\hat{A}\ket{a_n} &= a_m^{*}\braket{a_m}{a_n} && \text{[act to the left, using } \hat{A}^\dagger = \hat{A}] \\
+    \implies \quad 0 &= (a_n - a_m^{*})\braket{a_m}{a_n}
+\end{align*}
+Setting $m = n$ with $\braket{a_n}{a_n} \neq 0$ gives $a_n = a_n^{*}$, so the eigenvalues are real. With real eigenvalues and $a_n \neq a_m$, the bracket forces $\braket{a_m}{a_n} = 0$.
+
+\subsubsection{Postulate 3: Measurement}
+We can expand any state $\ket{\psi}$ in terms of the eigenvectors of an observable $\hat{A}$:
+\begin{equation}
+    \ket{\psi} = \sum_n c_n \ket{a_n}
+    \label{eq:state-expansion}
+\end{equation}
+And the probability of measuring the eigenvalue $a_n$ is given by
+\begin{equation}
+    P(a_n) = \lvert c_n \rvert^2 = \lvert \braket{a_n}{\psi} \rvert^2
+    \label{eq:born-rule}
+\end{equation}
+\begin{equation}
+    \text{Expectation value: } \langle A \rangle = \bra{\psi}\hat{A}\ket{\psi}
+    \label{eq:expectation-def}
+\end{equation}
+\begin{align*}
+    \langle A \rangle &= \bra{\psi}\hat{A}\ket{\psi}, \quad \ket{\psi} = \sum_n c_n \ket{a_n}, \quad \bra{\psi} = \sum_m c_m^{*} \bra{a_m} \\
+    \langle A \rangle &= \sum_m \sum_n c_m^{*} c_n \bra{a_m} \underbrace{\hat{A}\ket{a_n}}_{a_n\ket{a_n}} \\
+    &= \sum_m \sum_n c_m^{*} c_n a_n \underbrace{\braket{a_m}{a_n}}_{\delta_{mn}}
+\end{align*}
+\begin{equation}
+    \boxed{ \langle A \rangle = \sum_n a_n \lvert c_n \rvert^2 }
+    \label{eq:expectation_value}
+\end{equation}
+the ordinary average of the eigenvalues weighted by their probabilities. Immediately after a measurement returning $a_n$, the state collapses to $\ket{a_n}$, i.e.\ to $\hat{P}_n\ket{\psi}/\sqrt{P(a_n)}$ with the projector $\hat{P}_n = \ket{a_n}\bra{a_n}$.
+
+\subsubsection{Postulate 4: Time Evolution}
+The system evolves in time according to the Schrodinger equation:
+\begin{equation}
+    \underbrace{i \hbar \dv{}{t}}_{\mathclap{\text{Time evolution operator}}} \ket{\psi(t)} = \underbrace{\hat{\HH}}_{\mathclap{\text{Hamiltonian operator}}} \ket{\psi(t)}
+    \label{eq:schrodinger-postulate}
+\end{equation}
+where \[
+    \hat{\HH} = \frac{\hat{p}^2}{2m} + V(\hat{x})
+\]
+Here $\hat{\HH}$, $\hat{p}$ are operators, not variables anymore. The Hamiltonian is Hermitian, so it has real eigenvalues and orthogonal eigenvectors, \[
+    \hat{\HH} \ket{E_n} = E_n \ket{E_n}
+\]
+If $\hat{\HH}$ is independent of time, \cref{eq:schrodinger-postulate} integrates to
+\begin{equation}
+    \ket{\psi(t)} = e^{-i\hat{\HH}t/\hbar} \ket{\psi(0)}
+    \label{eq:time-evolution-operator}
+\end{equation}
+Expanding the initial state in energy eigenstates, $\ket{\psi(0)} = \sum_n c_n\ket{E_n}$, each term just picks up a phase:
+\begin{equation}
+    \ket{\psi(t)} = \sum_n c_n e^{-iE_n t/\hbar}\ket{E_n}
+    \label{eq:energy-expansion-evolution}
+\end{equation}
+which is why the energy eigenstates are called \textbf{stationary states}: their probabilities $\lvert c_n \rvert^2$ never change.
+
+\subsubsection{Postulate 5: Composite Systems}
+If $\ket{\psi} \in \HH_1$ and $\ket{\phi} \in \HH_2$, then $\ket{\Psi} = \ket{\psi} \otimes \ket{\phi} \in \HH_{12}$.
+\begin{align*}
+    \HH_1 &\equiv \text{Hilbert space 1} \quad;\qquad \ket{\psi} \in \HH_1 \\
+    \HH_2 &\equiv \text{Hilbert space 2} \quad;\qquad \ket{\phi} \in \HH_2
+\end{align*}
+\begin{equation}
+    \HH_{12} = \HH_1 \underbrace{\otimes}_{\mathclap{\text{Tensor product}}} \HH_2
+    \label{eq:tensor-product}
+\end{equation}
+\begin{equation}
+    \ket{\Psi} = \ket{\psi} \otimes \ket{\phi} \in \HH_{12}
+    \label{eq:tensor-product-state}
+\end{equation}
+Spin and orbital degrees of freedom are combined this way, and dimensions multiply: \[ 
+    \dim\HH_{12} = \dim\HH_1 \cdot \dim\HH_2
+\]
+
+\Example{
+    $\displaystyle \ket{\psi} = \frac{3}{5}\ket{+} + \frac{4i}{5}\ket{-}$
+}{
+    Check normalization: \[
+        \braket{\psi}{\psi} = 1
+    \]
+    \begin{align*}
+        \braket{\psi}{\psi} &= \left( \frac{3}{5}\bra{+} - \frac{4i}{5}\bra{-} \right) \left( \frac{3}{5}\ket{+} + \frac{4i}{5}\ket{-} \right) \\
+                            &= \frac{9}{25} \braket{+}{+} + \frac{16}{25} \braket{-}{-} \\
+                            &= \frac{9}{25} + \frac{16}{25} = 1
+    \end{align*}
+    \begin{align*}
+        P(+) &= \lvert \braket{+}{\psi} \rvert^2 = \left\lvert \frac{3}{5} \right\rvert^2 = \frac{9}{25} \\
+        P(-) &= \lvert \braket{-}{\psi} \rvert^2 = \left\lvert \frac{4i}{5} \right\rvert^2 = \frac{16}{25}
+    \end{align*}
+    The phase $i$ drops out of these probabilities, but it would matter for an observable that is not
+    diagonal in $\{\ket{+},\ket{-}\}$.
+}
+
+\Example{\[
+        \ket{\psi} = \frac{1}{2}\ket{1} + \frac{\sqrt{3}}{2}e^{i\pi/6}\ket{2}
+    \]
+    Observable $\hat{A}$
+    \begin{align*}
+        \hat{A} \ket{1} &= a_1 \ket{1} \\
+        \hat{A} \ket{2} &= a_2 \ket{2}
+    \end{align*}
+}{\vspace{-1cm}
+    \begin{align*}
+        P(a_1) &= \lvert \braket{1}{\psi} \rvert^2 = \left\lvert \bra{1}\left( \frac{1}{2}\ket{1} + \frac{\sqrt{3}}{2} e^{i\pi/6} \ket{2} \right) \right\rvert^2 \\
+        P(a_1) &= \left\lvert \frac{1}{2} \right\rvert^2 = \frac{1}{4} \\
+        P(a_2) &= \left\lvert \braket{2}{\psi} \right\rvert^2 = \left\lvert \frac{\sqrt{3}}{2} e^{i\pi/6} \right\rvert^2 = \frac{3}{4}
+    \end{align*}
+    \begin{align*}
+        \langle A \rangle &= a_1 P(a_1) + a_2 P(a_2) = \frac{1}{4} a_1 + \frac{3}{4} a_2
+    \end{align*}
+    The matrix representation of $\hat{A}$ in the basis $\{ \ket{1}, \ket{2} \}$ is \[
+        A = \begin{pmatrix}
+            a_1 & 0 \\
+            0 & a_2
+        \end{pmatrix}
+    \]
+    and the same expectation value comes out of the matrix sandwich,
+    \[
+        \bra{\psi}\hat{A}\ket{\psi}
+        = \begin{pmatrix} \frac{1}{2} & \frac{\sqrt{3}}{2}e^{-i\pi/6} \end{pmatrix}
+        \begin{pmatrix} a_1 & 0 \\ 0 & a_2 \end{pmatrix}
+        \begin{pmatrix} \frac{1}{2} \\ \frac{\sqrt{3}}{2}e^{i\pi/6} \end{pmatrix}
+        = \frac{1}{4}a_1 + \frac{3}{4}a_2 \underbrace{e^{-i\pi/6}e^{i\pi/6}}_{1}
+    \]
+    The phase cancels because $\hat{A}$ is diagonal here.
+}
+
+\Example{
+    Let's choose two dimensional Hilbert spaces $\HH_1$ and $\HH_2$ that are orthonormal and represent it as \[
+        \ket{1} = \begin{pmatrix} 1 \\ 0 \end{pmatrix} \quad\quad
+        \ket{2} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}
+    \]
+}{
+    Recall, \[ 
+        \braket{1}{1} = 1, \quad \braket{2}{2} = 1, \quad \braket{1}{2} = \braket{2}{1} = 0
+    \]
+    \begin{align*}
+        \ket{\psi(t=0)} &= \frac{1}{\sqrt{5}} \begin{pmatrix} 1 \\ 2 \end{pmatrix}
+        =  \frac{1}{\sqrt{5}}\ket{1} + \frac{2}{\sqrt{5}}\ket{2} \\
+        &= \frac{1}{\sqrt{5}} \begin{pmatrix} 1 \\ 0 \end{pmatrix} + \frac{2}{\sqrt{5}} \begin{pmatrix} 0 \\ 1 \end{pmatrix}
+    \end{align*}
+    There is an observable \[
+        A = \begin{pmatrix}
+            3 & 0 \\
+            0 & -1
+        \end{pmatrix}
+    \]
+    Now,
+    \begin{gather*}
+        A^{\dagger} \overset{?}{=} A \\
+        (A^{*})^T = \begin{pmatrix}
+            3 & 0 \\
+            0 & -1
+        \end{pmatrix} = A
+    \end{gather*}
+    So,
+    \begin{align*}
+        A \ket{1} &= \begin{pmatrix}
+            3 & 0 \\
+            0 & -1
+        \end{pmatrix} \begin{pmatrix} 1 \\ 0 \end{pmatrix} = 3 \ket{1} = 3 \begin{pmatrix} 1 \\ 0 \end{pmatrix} \\
+        A \ket{2} &= \begin{pmatrix}
+            3 & 0 \\
+            0 & -1
+        \end{pmatrix} \begin{pmatrix} 0 \\ 1 \end{pmatrix} = -1 \ket{2} = -1 \begin{pmatrix} 0 \\ 1 \end{pmatrix}
+    \end{align*}
+    What's the probability of measuring $3$?
+    \begin{align*}
+        P(3) &= \left\lvert \braket{1}{\psi(0)} \right\rvert^2 \\
+        &= \left\lvert \bra{1} \left( \frac{1}{\sqrt{5}} \ket{1} + \frac{2}{\sqrt{5}} \ket{2} \right) \right\rvert^2 \\
+        &= \left\lvert \frac{1}{\sqrt{5}} \underbrace{\braket{1}{1}}_{1} + \frac{2}{\sqrt{5}} \underbrace{\braket{1}{2}}_{0} \right\rvert^2 \\
+        &= \left\lvert \frac{1}{\sqrt{5}} \right\rvert^2 = \frac{1}{5} \\
+        P(-1) &= \left\lvert \braket{2}{\psi(0)} \right\rvert^2 \\
+        &= \left\lvert \frac{1}{\sqrt{5}} \underbrace{\braket{2}{1}}_{0} + \frac{2}{\sqrt{5}} \underbrace{\braket{2}{2}}_{1} \right\rvert^2 \\
+        &= \left\lvert \frac{2}{\sqrt{5}} \right\rvert^2 = \frac{4}{5} \\
+        \langle A \rangle &= 3 \cdot \frac{1}{5} + (-1) \cdot \frac{4}{5} = -\frac{1}{5}
+    \end{align*}
+    Now we can define the hamiltonian operator $\hat{\HH}$ as \[
+        \hat{\HH} = \begin{pmatrix}
+            E_1 & 0 \\
+            0 & E_2
+        \end{pmatrix}
+    \]
+    \[
+        \ket{\psi(t)} = \frac{1}{\sqrt{5}} e^{-iE_1 t/\hbar} \ket{1} + \frac{2}{\sqrt{5}} e^{-iE_2 t/\hbar} \ket{2}
+    \]
+    The probabilities for $A$ never change, since only phases moved. An observable with off-diagonal matrix elements would see the relative phase $e^{-i(E_2-E_1)t/\hbar}$.
+}
+
+\Example{Projectors and collapse in a three-state system}{
+    Let $\hat{A}$ have orthonormal eigenstates $\ket{1},\ket{2},\ket{3}$ with eigenvalues $a_1,a_2,a_3$, and \[
+        \ket{\psi} = \frac{1}{2}\ket{1} + \frac{1}{2}\ket{2} + \frac{1}{\sqrt{2}}\ket{3},
+        \qquad
+        \braket{\psi}{\psi} = \frac{1}{4} + \frac{1}{4} + \frac{1}{2} = 1
+    \]
+    The projector onto $\ket{2}$ is $\hat{P}_2 = \ket{2}\bra{2}$, so \[
+        P(a_2) = \bra{\psi}\ket{2}\bra{2}\ket{\psi} = \braket{2}{\psi}^{*} \braket{2}{\psi} = \lvert \braket{2}{\psi} \rvert^2 = \left\lvert \frac{1}{2} \right\rvert^2 = \frac{1}{4}
+    \]
+    and if that result is obtained, the state immediately after the measurement is \[
+        \frac{\hat{P}_2\ket{\psi}}{\sqrt{P(a_2)}} = \frac{(1/2)\ket{2}}{1/2} = \ket{2}
+    \]
+}
+
+\Example{A two-level Hamiltonian}{
+    \[
+        \hat{\HH} = \begin{pmatrix} E_0 & \Delta \\ \Delta & E_0 \end{pmatrix} = E_0 I + \Delta\sigma_x
+    \]
+    The eigenstates of $\sigma_x$ are $\ket{\pm x} = \frac{1}{\sqrt{2}}(1, \pm 1)^{\mathsf{T}}$, so
+    \[
+        \hat{\HH}\ket{+x} = (E_0 + \Delta)\ket{+x}, \qquad \hat{\HH}\ket{-x} = (E_0 - \Delta)\ket{-x}
+    \]
+    Start in $\ket{\psi(0)} = (1,0)^{\mathsf{T}} = \frac{1}{\sqrt{2}}(\ket{+x} + \ket{-x})$. Each
+    eigenstate picks up its own phase by \cref{eq:energy-expansion-evolution}:
+    \begin{align*}
+        \ket{\psi(t)} &= \frac{1}{\sqrt{2}}\left[ e^{-i(E_0+\Delta)t/\hbar}\ket{+x} + e^{-i(E_0-\Delta)t/\hbar}\ket{-x} \right] \\
+        &= e^{-iE_0t/\hbar}\frac{1}{\sqrt{2}}\left[ e^{-i\Delta t/\hbar}\ket{+x} + e^{i\Delta t/\hbar}\ket{-x} \right] \\
+        &= e^{-iE_0t/\hbar} \begin{pmatrix} \cos(\Delta t/\hbar) \\ -i\sin(\Delta t/\hbar) \end{pmatrix}
+    \end{align*}
+    so the system oscillates between the basis states with
+    \[
+        P_2(t) = \sin^2\left( \frac{\Delta t}{\hbar} \right)
+    \]
+    Off-diagonal elements $\Delta$ drive transitions between the basis states.
+}
+
+
+\subsection{Dirac Notation $\leftrightarrow$ Wave Functions}
+
+Let's imagine we have a complete orthonormal basis such that \[
+    \{ \ket{n} \}, \qquad \braket{m}{n} = \delta_{mn}
+\]
+\[
+    \sum_n \ket{n}\bra{n} = I \quad \implies \quad
+    \sum_n \begin{pmatrix} a_n \\ b_n \end{pmatrix} \begin{pmatrix} a_n^{*} & b_n^{*} \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}
+\]
+\begin{align*}
+    \ket{\psi} &= I \ket{\psi} \\
+    &= \sum_n \ket{n} \underbrace{\braket{n}{\psi}}_{\psi_n} \\
+    &= \sum_n \psi_n \ket{n}
+\end{align*}
+Inserting a complete set of basis states (the identity operator) is called the resolution of identity.
+
+\subsubsection{Continuous Position Basis}
+
+\begin{gather*}
+    \hat{x}\ket{x} = x\ket{x} \\
+    \braket{x}{x'} = \delta(x-x')
+\end{gather*}
+The Kronecker delta of the discrete case becomes a Dirac delta, and sums become integrals:
+\begin{align*}
+    \int_{-\infty}^{\infty} \ket{x} \bra{x} \dd{x} &= I \\
+    \ket{\psi} &= \int_{-\infty}^{\infty} \ket{x} \braket{x}{\psi} \dd{x} \\
+    &= \int_{-\infty}^{\infty} \psi(x) \ket{x} \dd{x}
+\end{align*}
+so the wavefunction is just the position-basis component of the abstract state,
+\begin{equation}
+    \boxed{ \psi(x) = \braket{x}{\psi} }
+    \label{eq:wavefunction-def}
+\end{equation}
+Inner products become the familiar overlap integrals:
+\begin{align*}
+    \braket{\phi}{\psi} &= \bra{\phi} \left( \int \ket{x} \bra{x} \dd{x} \right) \ket{\psi} \\
+    &= \int \braket{\phi}{x} \braket{x}{\psi} \dd{x} \\
+    &= \int \phi^{*}(x) \psi(x) \dd{x}
+\end{align*}
+Wave mechanics is Dirac notation written in one particular basis.
+
+\Example{Probability in an interval}{
+    A particle in $0 < x < L$ has $\psi(x) = \sqrt{2/L}\,\sin(\pi x/L)$. The probability of finding it in
+    the left half is not $\psi(L/4)$ or an average of $\psi$; it is the integral of the density,
+    \begin{align*}
+        P(0 < x < L/2) &= \int_0^{L/2} \lvert\psi(x)\rvert^2 \dd{x}
+        = \frac{2}{L}\int_0^{L/2} \sin^2\left( \frac{\pi x}{L} \right) \dd{x}
+    \end{align*}
+    Using $\sin^2 u = \frac{1}{2}(1 - \cos 2u)$,
+    \begin{align*}
+        P &= \frac{2}{L} \cdot \frac{1}{2}\int_0^{L/2}\left[ 1 - \cos\left( \frac{2\pi x}{L} \right) \right]\dd{x}
+        = \frac{1}{L}\left[ x - \frac{L}{2\pi}\sin\left( \frac{2\pi x}{L} \right) \right]_0^{L/2} \\
+        &= \frac{1}{L}\left[ \frac{L}{2} - \frac{L}{2\pi}\underbrace{\sin\pi}_{0} \right] = \frac{1}{2}
+    \end{align*}
+    In Dirac notation this is $\bra{\psi}\hat{P}_L\ket{\psi}$ with the projector
+    $\hat{P}_L = \int_0^{L/2}\ket{x}\bra{x}\dd{x}$.
+}
+
+\subsubsection{Momentum Basis and Fourier Transform}
+
+Momentum eigenstates satisfy the same structure, \[
+    \hat{p}\ket{p} = p\ket{p}, \qquad \braket{p}{p'} = \delta(p - p'), \qquad \int \ket{p}\bra{p}\dd{p} = I
+\]
+and the position-space wavefunction of a momentum eigenstate is the plane wave
+\begin{equation}
+    \braket{x}{p} = \frac{1}{\sqrt{2\pi\hbar}}e^{ipx/\hbar}
+    \label{eq:momentum-eigenfunction}
+\end{equation}
+Inserting the momentum resolution of identity into $\psi(x) = \braket{x}{\psi}$ turns the change of basis into a Fourier transform:
+\begin{align}
+    \psi(x) &= \braket{x}{\psi} = \int \braket{x}{p}\braket{p}{\psi}\dd{p} = \int \braket{p}{\psi} \frac{1}{\sqrt{2\pi\hbar}} e^{ipx/\hbar} \dd{p} \nonumber \\
+    \psi(x) &= \frac{1}{\sqrt{2\pi\hbar}}\int \varphi(p)e^{ipx/\hbar}\dd{p}
+    \label{eq:inverse-fourier-transform}
+\end{align}
+\begin{equation}
+    \varphi(p) = \braket{p}{\psi} = \frac{1}{\sqrt{2\pi\hbar}}\int \psi(x)e^{-ipx/\hbar}\dd{x}
+    \label{eq:fourier-transform}
+\end{equation}
+Position and momentum descriptions carry the same information in two bases.
+
+
+\subsection{Operators in the Position Representation}
+
+In the position basis the two basic operators act as
+\begin{equation}
+    \hat{x}\psi(x) = x\psi(x), \qquad \hat{p}\psi(x) = -i\hbar\dv{\psi}{x}
+    \label{eq:position-rep-operators}
+\end{equation}
+The momentum rule is forced by \cref{eq:momentum-eigenfunction}: acting on a momentum eigenstate,
+\[
+    -i\hbar\dv{}{x}\left( \frac{1}{\sqrt{2\pi\hbar}}e^{ipx/\hbar} \right)
+    = -i\hbar \cdot \frac{ip}{\hbar} \cdot \underbrace{\frac{1}{\sqrt{2\pi\hbar}}e^{ipx/\hbar}}_{\braket{x}{p}}
+    = p\braket{x}{p}
+\]
+so the derivative operator does return the eigenvalue $p$.
+
+\subsubsection{The Canonical Commutator}
+
+Commutators are computed by acting on an arbitrary test function and comparing. With the product rule on the second term,
+\begin{align*}
+    [\hat{x}, \hat{p}]\psi &= (\hat{x}\hat{p} - \hat{p}\hat{x}) \psi \\
+    &= \left( \hat{x}\left( -i\hbar\dv{}{x} \right) - \left( -i\hbar\dv{}{x} \right)\hat{x} \right) \psi \\
+    &= - i\hbar x \dv{\psi}{x} + i\hbar \dv{}{x}\left( x\psi \right) \\
+    &= -i\hbar x\psi' + i\hbar\left( \psi + x\psi' \right) \\
+    &= i\hbar\psi
+\end{align*}
+Since $\psi$ was arbitrary,
+\begin{equation}
+    \boxed{ [\hat{x}, \hat{p}] = i\hbar }
+    \label{eq:canonical-commutator}
+\end{equation}
+This is the quantum image of the classical $\{x,p\} = 1$ under $\{\ ,\ \} \to \frac{1}{i\hbar}[\ ,\ ]$.
+
+\subsubsection{Uncertainty Principle}
+
+For any two Hermitian operators,
+\begin{equation}
+    \Delta A\,\Delta B \geq \frac{1}{2}\left\lvert \left\langle \left[ \hat{A}, \hat{B} \right] \right\rangle \right\rvert
+    \label{eq:uncertainty-general}
+\end{equation}
+and with \cref{eq:canonical-commutator},
+\begin{equation}
+    \boxed{ \Delta x\,\Delta p \geq \frac{\hbar}{2} }
+    \label{eq:uncertainty-xp}
+\end{equation}
+No state beats this bound: it constrains states, not measuring instruments.
+
+\subsubsection{Expectation Values as Integrals}
+
+Insert the position resolution of identity twice into $\langle A \rangle = \bra{\psi}\hat{A}\ket{\psi}$:
+\begin{align*}
+    \langle A \rangle &= \int\dd{x}\int\dd{x'} \braket{\psi}{x}\bra{x}\hat{A}\ket{x'}\braket{x'}{\psi}
+    = \int\dd{x}\int\dd{x'} \psi^{*}(x)\,A(x,x')\,\psi(x')
+\end{align*}
+with the kernel $A(x,x') = \bra{x}\hat{A}\ket{x'}$. For a multiplicative operator such as $V(\hat{x})$ the kernel is local, $\bra{x}V(\hat{x})\ket{x'} = V(x)\delta(x-x')$, and one integral collapses: \[
+    \langle V \rangle = \int V(x)\lvert\psi(x)\rvert^2\dd{x},
+    \qquad
+    \langle p \rangle = \int \psi^{*}(x)\left( -i\hbar\dv{}{x} \right)\psi(x)\dd{x}
+\]
+
+\Example{Gaussian packet saturates the bound}{
+    Let $\psi(x) = Ae^{-x^2/(4\sigma^2)}$. Normalization uses $\int e^{-ax^2}\dd{x} = \sqrt{\pi/a}$ with $a = 1/(2\sigma^2)$: \[
+        1 = \lvert A \rvert^2\int e^{-x^2/(2\sigma^2)}\dd{x} = \lvert A \rvert^2\sqrt{2\pi}\,\sigma
+        \quad \implies \quad
+        A = \frac{1}{(2\pi\sigma^2)^{1/4}}
+    \]
+    The density is even, so $\langle x \rangle = 0$, and \[
+        \langle x^2 \rangle = \int x^2\lvert\psi\rvert^2\dd{x} = \sigma^2
+        \quad \implies \quad
+        \Delta x = \sigma
+    \]
+    Fourier transforming with \cref{eq:fourier-transform} gives another Gaussian, of width $\Delta p = \hbar/(2\sigma)$, so \[
+        \Delta x\,\Delta p = \frac{\hbar}{2}
+    \]
+    Gaussians are the minimum-uncertainty states.
+}
+
+\Example{Commuting observables share eigenstates}{
+    If $[\hat{A},\hat{B}] = 0$ the two can be diagonalized together, so states may be labelled by both quantum numbers. For angular momentum $[\hat{L}^2, \hat{L}_z] = 0$, hence the labels $\ket{\ell m}$ in \cref{sec:nrqm-angular}. But $[\hat{L}_x, \hat{L}_y] = i\hbar\hat{L}_z \neq 0$, so no state has definite $L_x$ and $L_y$ at once.
+}
+
+
+\subsection{Ehrenfest Theorem}
+
+\Theorem{Ehrenfest Theorem}{
+    The expectation value of an observable evolves according to
+    \begin{equation}
+        \dv{}{t}\langle A \rangle = \frac{1}{i\hbar}\left\langle \left[ \hat{A}, \hat{\HH} \right] \right\rangle + \left\langle \pdv{\hat{A}}{t} \right\rangle
+        \label{eq:ehrenfest-theorem}
+    \end{equation}
+}
+
+\underline{\textbf{Proof}}: \\
+Take $\hat{A}$ with no explicit time dependence and differentiate $\langle A \rangle = \bra{\psi}\hat{A}\ket{\psi}$: \[
+    \dv{}{t}\langle A \rangle = \left( \dv{}{t}\bra{\psi} \right)\hat{A}\ket{\psi} + \bra{\psi}\hat{A}\left( \dv{}{t}\ket{\psi} \right)
+\]
+The Schrodinger equation \cref{eq:schrodinger-abstract} and its adjoint give \[
+    \dv{}{t}\ket{\psi} = -\frac{i}{\hbar}\hat{\HH}\ket{\psi},
+    \qquad
+    \dv{}{t}\bra{\psi} = +\frac{i}{\hbar}\bra{\psi}\hat{\HH}
+\]
+so the two terms combine into a commutator:
+\begin{align*}
+    \dv{}{t}\langle A \rangle &= \frac{i}{\hbar}\bra{\psi}\hat{\HH}\hat{A}\ket{\psi} - \frac{i}{\hbar}\bra{\psi}\hat{A}\hat{\HH}\ket{\psi} \\
+                              &= \frac{i}{\hbar}\left\langle \hat{\HH}\hat{A} - \hat{A}\hat{\HH} \right\rangle
+    \intertext{
+        If $\hat{A}$ has explicit time dependence, add the term $\langle \pdv*{\hat{A}}{t} \rangle$ to get
+    }
+    \dv{}{t}\langle A \rangle &= \frac{1}{i\hbar}\left\langle \left[ \hat{A}, \hat{\HH} \right] \right\rangle + \left\langle \pdv{\hat{A}}{t} \right\rangle 
+\end{align*}
+exactly \cref{eq:poisson-evolution} with $\{\ ,\ \} \to \frac{1}{i\hbar}[\ ,\ ]$.
+
+\Note{
+    If an observable commutes with the Hamiltonian and has no explicit time dependence, then it is conserved: \[
+        \boxed{ \left[ A,H \right] = 0 } \qquad\text{and}\qquad
+        \boxed{ \pdv{\hat{A}}{t} = 0 }
+    \]
+    $\hat{A}$ and $\hat{\HH}$ are simultaneously observable, and the system can be prepared in a state of definite $A$ that will never change.
+}
+
+\subsubsection*{Recovering Newton's Law}
+
+For $\displaystyle \hat{\HH} = \frac{\hat{p}^2}{2m} + V(\hat{x})$ take $\hat{A} = \hat{x}$. Since $\hat{x}$ commutes with $V(\hat{x})$, \[
+    \left[ \hat{x}, \hat{\HH} \right] = \frac{1}{2m}\left[ \hat{x}, \hat{p}^2 \right]
+\]
+and the commutator expands with $[\hat{x},\hat{p}^2] = [\hat{x},\hat{p}]\hat{p} + \hat{p}[\hat{x},\hat{p}] = 2i\hbar\hat{p}$, so
+\begin{equation}
+    \dv{}{t}\langle x \rangle = \frac{1}{i\hbar}\cdot\frac{2i\hbar\langle p \rangle}{2m} = \frac{\langle p \rangle}{m}
+    \label{eq:ehrenfest-x}
+\end{equation}
+Now take $\hat{A} = \hat{p}$, which commutes with the kinetic term, leaving $[\hat{p}, V(\hat{x})]$. In position space, \[
+    [\hat{p}, V]\psi = -i\hbar\dv{}{x}(V\psi) + i\hbar V\dv{\psi}{x} = -i\hbar\dv{V}{x}\psi
+\]
+so
+\begin{equation}
+    \dv{}{t}\langle p \rangle = -\left\langle \dv{V}{x} \right\rangle
+    \label{eq:ehrenfest-p}
+\end{equation}
+Newton's second law holds for the averages: a packet narrow enough that $\dv*{V}{x}$ barely varies across it follows a classical trajectory.
+
+
+\subsection{Schrodinger Equation in Wavefunction Form}
+
+Putting $\displaystyle \hat{p} = -i\hbar\dv{}{x}$ into $\displaystyle \hat{\HH} = \frac{\hat{p}^2}{2m} + V$ turns \cref{eq:schrodinger-postulate} into a partial differential equation,
+\begin{equation}
+    i\hbar\pdv{\psi}{t} = -\frac{\hbar^2}{2m}\pdv[2]{\psi}{x} + V(x,t)\psi
+    \label{eq:schrodinger-wave}
+\end{equation}
+For time-independent $V$, separate variables with $\psi(x,t) = u(x)T(t)$: \[
+    i\hbar u\dv{T}{t} = T\left[ -\frac{\hbar^2}{2m}\dv[2]{u}{x} + V(x)u \right]
+    \quad \xrightarrow{\ \div\, uT\ } \quad
+    \underbrace{\frac{i\hbar}{T}\dv{T}{t}}_{\text{function of } t}
+    = \underbrace{\frac{1}{u}\left[ -\frac{\hbar^2}{2m}\dv[2]{u}{x} + V(x)u \right]}_{\text{function of } x}
+\]
+A function of $t$ equals a function of $x$ only if both are the same constant, call it $E$. The time half integrates immediately, \[
+    i\hbar\dv{T}{t} = ET \quad \implies \quad T(t) = e^{-iEt/\hbar}
+\]
+and the space half is the \textbf{time-independent Schrodinger equation}
+\begin{equation}
+    \boxed{ -\frac{\hbar^2}{2m}\dv[2]{u}{x} + V(x)u = Eu }
+    \label{eq:tise}
+\end{equation}
+which is just $\hat{\HH}\ket{E} = E\ket{E}$ in the position basis.
+
+
+\subsection{The Free Particle}
+
+With $V = 0$ the Hamiltonian is $\displaystyle \hat{\HH} = \frac{\hat{p}^2}{2m}$, and in position space $\displaystyle \hat{p}^2 = -\hbar^2\dv[2]{}{x}$, so \cref{eq:schrodinger-wave} reads \[
+    i\hbar\pdv{\psi}{t} = -\frac{\hbar^2}{2m}\pdv[2]{\psi}{x}
+\]
+A state of definite momentum should be a plane wave, so try $\psi = Ae^{i(kx - \omega t)}$ and compute both sides:
+\begin{align*}
+    \pdv{\psi}{t} &= -i\omega\psi && \implies && i\hbar\pdv{\psi}{t} = \hbar\omega\psi \\
+    \pdv[2]{\psi}{x} &= -k^2\psi && \implies && -\frac{\hbar^2}{2m}\pdv[2]{\psi}{x} = \frac{\hbar^2k^2}{2m}\psi
+\end{align*}
+Equating the two,
+\begin{equation}
+    \hbar\omega = \frac{\hbar^2k^2}{2m}
+    \qquad \text{i.e.} \qquad
+    E = \frac{p^2}{2m} \quad \text{with} \quad E = \hbar\omega, \ p = \hbar k
+    \label{eq:free-dispersion}
+\end{equation}
+The substitutions fix no dispersion relation by themselves; the Hamiltonian supplies it, and that is the input which changes relativistically.
+
+Solving the stationary equation instead,
+\[
+    \dv[2]{u}{x} + k^2u = 0, \qquad k^2 = \frac{2mE}{\hbar^2}
+    \quad \implies \quad
+    u(x) = Ae^{ikx} + Be^{-ikx}
+\]
+right- and left-moving waves with $p = \pm\hbar k$. These states are not normalizable: a definite momentum means a completely delocalized particle, consistent with \cref{eq:uncertainty-xp}.
+
+\subsubsection{Probability Current}
+
+The density $\rho = \lvert\psi\rvert^2 = \psi^{*}\psi$ obeys a continuity equation, which we derive the same way as \cref{eq:current-conservation} in field theory. Differentiate, \[
+    \pdv{\rho}{t} = \pdv{\psi^{*}}{t}\psi + \psi^{*}\pdv{\psi}{t}
+\]
+and take $\pdv*{\psi}{t}$ from \cref{eq:schrodinger-wave} and its complex conjugate (real $V$):
+\[
+    \pdv{\psi}{t} = \frac{i\hbar}{2m}\pdv[2]{\psi}{x} - \frac{i}{\hbar}V\psi,
+    \qquad
+    \pdv{\psi^{*}}{t} = -\frac{i\hbar}{2m}\pdv[2]{\psi^{*}}{x} + \frac{i}{\hbar}V\psi^{*}
+\]
+Substituting, the potential terms cancel because $V$ is real:
+\begin{align*}
+    \pdv{\rho}{t} &= \left( -\frac{i\hbar}{2m}\psi^{*\prime\prime} + \frac{i}{\hbar}V\psi^{*} \right)\psi
+    + \psi^{*}\left( \frac{i\hbar}{2m}\psi'' - \frac{i}{\hbar}V\psi \right) \\
+    &= \frac{i\hbar}{2m}\left( \psi^{*}\psi'' - \psi^{*\prime\prime}\psi \right)
+\end{align*}
+The bracket is a total derivative, since $\displaystyle \pdv{}{x}\left( \psi^{*}\psi' - \psi\psi^{*\prime} \right) = \psi^{*}\psi'' - \psi\psi^{*\prime\prime}$, so
+\begin{gather}
+    \pdv{\rho}{t} + \pdv{j}{x} = 0 \nonumber \\
+    \boxed{ j = \frac{\hbar}{2mi}\left( \psi^{*}\pdv{\psi}{x} - \psi\pdv{\psi^{*}}{x} \right) }
+    \label{eq:probability-current}
+\end{gather}
+Probability is locally conserved. For a plane wave $\psi = Ae^{i(kx-\omega t)}$, $\psi' = ik\psi$ and $\psi^{*\prime} = -ik\psi^{*}$, so
+\begin{equation}
+    j = \frac{\hbar}{2mi}\left( ik\lvert\psi\rvert^2 + ik\lvert\psi\rvert^2 \right) = \frac{\hbar k}{m}\lvert \psi \rvert^2 = v\rho
+    \label{eq:plane-wave-current}
+\end{equation}
+density times the classical velocity $v = p/m$. Note $\rho \geq 0$; the Klein--Gordon equation will not provide a positive density.
+
+\Example{Wave packets move at the group velocity}{
+    A normalizable free state superposes plane waves, \[
+        \psi(x,t) = \frac{1}{\sqrt{2\pi}}\int a(k)e^{i(kx - \omega(k)t)}\dd{k}
+    \]
+    If $a(k)$ is sharply peaked at $k_0$, expand $\omega(k) \approx \omega(k_0) + (k-k_0)\dv*{\omega}{k}$; the envelope then travels at the group velocity \[
+        v_g = \dv{\omega}{k}\bigg|_{k_0} = \dv{}{k}\left( \frac{\hbar k^2}{2m} \right)\bigg|_{k_0} = \frac{\hbar k_0}{m} = \frac{p_0}{m}
+    \]
+    the classical particle velocity, whereas the individual phase fronts move at $\omega/k = v_g/2$.
+}
+
+
+\subsection{Infinite Square Well}
+
+A particle confined to $0 < x < L$ by walls of infinite height, \[
+    V(x) = \begin{cases} 0, & 0 < x < L \\ \infty, & x \leq 0 \text{ or } x \geq L \end{cases}
+\]
+Infinite walls force $\psi = 0$ outside, and continuity then demands \[
+    \psi(0) = 0, \qquad \psi(L) = 0
+\]
+Inside the well \cref{eq:tise} is the free equation, so \[
+    \psi(x) = A\sin kx + B\cos kx, \qquad k^2 = \frac{2mE}{\hbar^2}
+\]
+The boundary conditions give
+\begin{align*}
+    \psi(0) = 0 \quad &\implies \quad B = 0 \\
+    \psi(L) = 0 \quad &\implies \quad A\sin(kL) = 0
+\end{align*}
+Since $A = 0$ would empty the well, we need $\sin(kL) = 0$, i.e.\ $kL = n\pi$:
+\begin{equation}
+    k_n = \frac{n\pi}{L}, \qquad
+    \boxed{ E_n = \frac{\hbar^2\pi^2 n^2}{2mL^2} }, \qquad n = 1, 2, 3, \dots
+    \label{eq:infinite-well-energies}
+\end{equation}
+Quantization comes from the boundary conditions, as for standing waves on a string. Here $n = 0$ is excluded (it gives $\psi \equiv 0$), so the particle cannot be at rest: $E_1 > 0$ is forced by
+\cref{eq:uncertainty-xp}.
+
+Normalizing $\psi_n^2(x)=1$:
+\begin{align*}
+    1 = \int_0^L \lvert \psi_n(x) \rvert^2\dd{x} &= \lvert A_n \rvert^2\int_0^L \sin^2\left( \frac{n\pi x}{L} \right)\dd{x} \\
+                                              &= \lvert A_n \rvert^2\frac{1}{2}\int_0^L\left[ 1 - \cos\left( \frac{2n\pi x}{L} \right) \right]\dd{x} \\
+                                              &= \lvert A_n \rvert^2\frac{1}{2}\left[ x - \frac{L}{2n\pi}\sin\left( \frac{2n\pi x}{L} \right) \right]_0^L
+                                              = \lvert A_n \rvert^2\frac{L}{2} \\
+    A_n &= \sqrt{\frac{2}{L}}
+\end{align*}
+\begin{equation}
+    \boxed{ \psi_n(x) = \sqrt{\frac{2}{L}}\sin\left( \frac{n\pi x}{L} \right) }
+    \label{eq:infinite-well-states}
+\end{equation}
+
+\Example{Position and momentum in the well}{
+    The density $\lvert \psi_1 \rvert^2$ is symmetric about $L/2$, so $\langle x \rangle = L/2$. For momentum,
+    \begin{align*}
+        \langle p \rangle &= \int_0^L \psi_n^{*}\left( -i\hbar\dv{}{x} \right)\psi_n \dd{x}
+        = -i\hbar\frac{2}{L}\frac{n\pi}{L}\int_0^L \sin\left( \frac{n\pi x}{L} \right)\cos\left( \frac{n\pi x}{L} \right)\dd{x}
+    \end{align*}
+    and with $\sin\theta\cos\theta = \frac{1}{2}\sin 2\theta$ the integral vanishes over a whole number of half-periods, so $\langle p \rangle = 0$. Yet \[
+        \langle p^2 \rangle = 2mE_n = \frac{\hbar^2 n^2\pi^2}{L^2} \neq 0
+    \]
+    The particle has zero average momentum (it is equally likely to be moving either way) but nonzero kinetic energy: $\psi_n$ is a standing wave, the sum of two counter-propagating plane waves.
+}
+
+
+\subsection{Finite Wells and Boundary Conditions}
+
+\subsubsection{Boundary Conditions}
+
+For a \emph{finite} step the matching rules follow from the equation itself. Integrate \cref{eq:tise} across a thin slab around a boundary at $x = a$: \[
+    -\frac{\hbar^2}{2m}\int_{a-\epsilon}^{a+\epsilon} \psi''\dd{x} + \int_{a-\epsilon}^{a+\epsilon}(V - E)\psi\dd{x} = 0
+\]
+The first integral is exact, \[
+    \int_{a-\epsilon}^{a+\epsilon} \psi''\dd{x} = \psi'(a+\epsilon) - \psi'(a-\epsilon)
+\]
+For the second part, suppose $V$ is finite and $\psi$ is bounded. So, $\lvert V(x) \rvert \leq V_{max}$ and $\lvert \psi(x) \rvert \leq M$, then using the triangle inequality $\lvert a + b \rvert \leq \lvert a \rvert \lvert b \rvert$:
+\begin{align*}
+    \lvert (V(x) - E)\psi(x) \rvert &\leq (V_{max} + \lvert E \rvert)M \equiv K \\
+    \left| \int_{a-\epsilon}^{a+\epsilon} (V-E)\psi \dd{x} \right| &\leq \int_{a-\epsilon}^{a+\epsilon} \lvert (V-E)\psi \rvert \dd{x} \\
+    \lim_{\epsilon \to 0} \left| \int_{a-\epsilon}^{a+\epsilon} (V-E)\psi \dd{x} \right| &\leq \lim_{\epsilon \to 0} \int_{a-\epsilon}^{a+\epsilon} K \dd{x} = \lim_{\epsilon \to 0} K(2\epsilon) = 0
+\end{align*}
+
+Hence
+\begin{equation}
+    \psi'(a^{+}) = \psi'(a^{-}), \qquad \psi(a^{+}) = \psi(a^{-})
+    \label{eq:matching-conditions}
+\end{equation}
+$\psi$ itself must be continuous too, otherwise $\psi'$ would contain a delta function and $\psi''$ its derivative, which no finite $V$ could balance.
+
+\subsubsection{Finite Square Well}
+
+Take the symmetric attractive well \[
+    V(x) = \begin{cases} -V_0, & \lvert x \rvert < a \\ 0, & \lvert x \rvert \geq a \end{cases}, \qquad V_0 > 0
+\]
+Bound states have $-V_0 < E < 0$. Inside, the energy is above the potential and the solution oscillates; outside, it is below and the solution decays:
+\begin{align*}
+    \lvert x \rvert < a: \qquad& \psi'' + k^2\psi = 0, \quad k^2 = \frac{2m(E+V_0)}{\hbar^2} \\
+    \lvert x \rvert > a: \qquad& \psi'' - \kappa^2\psi = 0, \quad \kappa^2 = \frac{-2mE}{\hbar^2}
+\end{align*}
+Because $V$ is even, the solutions split into even and odd families. For the even ones, \[
+    \psi_{\text{in}} = A\cos kx, \qquad \psi_{\text{out}} = Be^{-\kappa x} \quad (x > a)
+\]
+Matching value and slope at $x = a$ using \cref{eq:matching-conditions},
+\begin{align*}
+    A\cos ka &= Be^{-\kappa a} \\
+    -Ak\sin ka &= -\kappa Be^{-\kappa a}
+\end{align*}
+Dividing the second by the first eliminates the amplitudes:
+\begin{equation}
+    k\tan(ka) = \kappa
+    \label{eq:finite-well-even}
+\end{equation}
+and the odd solutions $\psi_{\text{in}} = A\sin kx$, $\psi_{\text{out}} = Be^{-\kappa x}$ give
+\begin{equation}
+    -k\cot(ka) = \kappa
+    \label{eq:finite-well-odd}
+\end{equation}
+These transcendental equations fix the allowed $E$. They have finitely many solutions, so unlike the infinite well, a finite well holds only a finite number of bound states, though in one dimension there is always at least one.
+
+
+\subsection{Steps, Barriers, and Tunneling}
+
+\subsubsection{Potential Step}
+
+Let \[ 
+    V(x) = \begin{cases} 0, & x < 0 \\ V_0, & x > 0 \end{cases}, \qquad E > V_0
+\]
+Now, sending a particle wave from the left, part of it reflects and part transmits:
+\begin{align*}
+    x < 0: \qquad& \psi_{\text{I}} = Ae^{ik_1x} + Be^{-ik_1x} && k_1 = \frac{\sqrt{2mE}}{\hbar} \\
+    x > 0: \qquad& \psi_{\text{II}} = Ce^{ik_2x} && k_2 = \frac{\sqrt{2m(E-V_0)}}{\hbar}
+\end{align*}
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \draw[->] (-3,0) -- (3,0) node[right] {$x$};
+        \draw[->] (0,-2) -- (0,1.8) node[above] {$\psi(x)$};
+        \draw[thick] (0,-1.5) -- (0,1.5) node[above] at (1.5,1.2) {$V_0$};
+        \draw[dashed] (0,1.2) -- (3,1.2);
+        \draw[domain=-3:0,smooth,variable=\x,blue] plot ({\x},{sin(2*\x r)})
+            node[above,blue] at (-2, 1) {$Ae^{ik_1x}$};
+        \draw[domain=-3:0,smooth,variable=\x,red] plot ({\x},{-sin(2*\x r)})
+            node[below,red] at (-2, -1) {$Be^{-ik_1x}$};
+        \draw[domain=0:3,smooth,variable=\x,green] plot ({\x},{0.5*sin(1.5*\x r)})
+            node[below right,green!50!black] at (2, 1) {$Ce^{ik_2x}$};
+        \node[above] at (-1.5,-2) {I} node[above] at (1.5,-2) {II};
+    \end{tikzpicture}
+    \caption{Potential step at $x = 0$ with incident (blue), reflected (red), and transmitted (green) waves.}
+    \label{fig:potential-step}
+\end{figure}
+Matching at $x = 0$:
+\begin{align*}
+    \psi:\quad & A + B = C \\
+    \psi':\quad & ik_1(A - B) = ik_2C
+\end{align*}
+Divide through by $A$ and define $\displaystyle r = \frac{B}{A}$, $\displaystyle t = \frac{C}{A}$: \[
+    1 + r = t, \qquad k_1(1 - r) = k_2 t
+\]
+Substituting the first into the second and solving, \[
+    k_1(1-r) = k_2(1+r) \quad \implies \quad k_1 - k_2 = r(k_1 + k_2)
+\]
+\begin{equation}
+    r = \frac{k_1 - k_2}{k_1 + k_2}  \quad , \quad t = \frac{2k_1}{k_1 + k_2} 
+    \label{eq:step-amplitudes}
+\end{equation}
+The measurable quantities are current ratios, using \cref{eq:probability-current} with $j \propto k\lvert\text{amplitude}\rvert^2$:
+\[
+    j_A = \frac{\hbar k_1}{m}\lvert A \rvert^2 ,\qquad
+    j_B = \frac{\hbar k_1}{m}\lvert B \rvert^2 ,\qquad
+    j_C = \frac{\hbar k_2}{m}\lvert C \rvert^2
+\]
+So, the probabilities of reflection and transmission are
+\begin{align*}
+    R &= \frac{j_B}{j_A} = \frac{\lvert B \rvert^2}{\lvert A \rvert^2} = \lvert r \rvert^2 \\
+    T &= \frac{j_C}{j_A} = \frac{k_2\lvert C \rvert^2}{k_1\lvert A \rvert^2} = \frac{k_2}{k_1}\lvert t \rvert^2
+\end{align*}
+\begin{equation}
+    \boxed{ 
+        R = \left( \frac{k_1-k_2}{k_1+k_2} \right)^2,
+        \qquad
+        T = \frac{4k_1k_2}{(k_1+k_2)^2}
+    } \label{eq:step-RT}
+\end{equation}
+and $R + T = 1$. Classically nothing reflects when $E > V_0$; here the change of wavelength at the step reflects part of the wave.
+
+\Example{Hard wall}{
+    For an infinite wall at $x = 0$ the condition is $\psi(0) = 0$, so with $\psi = Ae^{ikx} + Be^{-ikx}$, \[
+        A + B = 0 \quad \implies \quad B = -A, \qquad r = -1, \qquad R = \lvert r \rvert^2 = 1
+    \]
+    Everything reflects, and the wave becomes a standing wave $\psi = A(e^{ikx} - e^{-ikx}) = 2iA\sin kx$. The minus sign is a phase shift of $\pi$ on reflection.
+}
+
+\subsubsection{Tunneling Through a Barrier}
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \fill[gray!15] (0,-1.5) rectangle (1.2,1.5);
+        \draw[thick] (0,-1.5) -- (0,1.5);
+        \draw[thick] (1.2,-1.5) -- (1.2,1.5);
+        \draw[dashed] (0,1.5) -- (1.2,1.5) node[midway,above] {$V_0$};
+        \draw[->] (-3.3,0) -- (4.8,0) node[right] {$x$};
+        \draw[->] (-3.3,-1.5) -- (-3.3,1.8) node[above] {$\psi(x)$};
+        \draw (0,0.06) -- (0,-0.06) node[below left] {$0$};
+        \draw (1.2,0.06) -- (1.2,-0.06) node[below right] {$a$};
+        \draw[domain=-3:0,smooth,samples=100,variable=\x,blue]
+            plot ({\x},{1.0912*cos((2*\x+0.3969) r)})
+            node[above,blue] at (-1.5, 1) {$\psi_{\rm I}$};
+        \draw[domain=0:1.2,smooth,samples=40,variable=\x,red]
+            plot ({\x},{0.2475*cosh(0.7*(\x-1.2))-0.7071*sinh(0.7*(\x-1.2))})
+            node[red] at (0.6,0.9) {$\psi_{\rm II}$};
+        \draw[domain=1.2:4.5,smooth,samples=100,variable=\x,green!50!black]
+            plot ({\x},{0.35*cos((2*(\x-1.2)+0.7854) r)})
+            node[above,green!50!black] at (3,0.5) {$\psi_{\rm III}$};
+        \node at (-1.6,-1.5) {I} node at (0.6,-1.5) {II} node at (3,-1.5) {III};
+    \end{tikzpicture}
+    \caption{Tunneling through a potential barrier of height $V_0$ and width $a$. The wavefunction decays inside the barrier but does not vanish, allowing some amplitude to transmit to the other side.}
+    \label{fig:}
+\end{figure}
+
+Now, let \[ 
+    V(x) = \begin{cases} 0, & x < 0 \\ V_0, & 0 < x < a \\ 0, & x > a \end{cases}, \qquad E < V_0
+\]
+Inside the barrier, the classical turning condition is violated and the solutions are real exponentials (decaying). We can write the general solution in each region as:
+\begin{align*}
+    x < 0: \qquad& \psi_{\text{I}} = Ae^{ikx} + Be^{-ikx}, && k = \frac{\sqrt{2mE}}{\hbar} \\
+    0 < x < a: \qquad& \psi_{\text{II}} = Ce^{\kappa x} + De^{-\kappa x}, && \kappa = \frac{\sqrt{2m(V_0-E)}}{\hbar} \\
+    x > a: \qquad& \psi_{\text{III}} = Fe^{ikx}, && k = \frac{\sqrt{2mE}}{\hbar}
+\end{align*}
+where $A$ is incident, $B$ is reflected, and $F$ is transmitted.
+
+It is cleanest to match at the far edge first and work backwards. At $x = a$:
+\begin{gather*}
+    Ce^{\kappa a} + De^{-\kappa a} = Fe^{ika} \\
+    \kappa Ce^{\kappa a} - \kappa De^{-\kappa a} = ikFe^{ika}
+    \implies
+    Ce^{\kappa a} - De^{-\kappa a} = \frac{ik}{\kappa} Fe^{ika}
+\end{gather*}
+Dividing the second by $\kappa$ and adding/subtracting the two equations isolates $C$ and $D$:
+\begin{align*}
+    2Ce^{\kappa a} &= Fe^{ika}\left( 1 + \frac{ik}{\kappa} \right)
+    && \implies &
+    C &= \frac{Fe^{ika}}{2}\left( 1 + \frac{ik}{\kappa} \right)e^{-\kappa a} \\
+    2De^{-\kappa a} &= Fe^{ika}\left( 1 - \frac{ik}{\kappa} \right)
+    && \implies &
+    D &= \frac{Fe^{ika}}{2}\left( 1 - \frac{ik}{\kappa} \right)e^{\kappa a}
+\end{align*}
+Now, continuity of $\psi$ gives $A + B = C + D$ at $x=0$:
+\begin{align*}
+    A + B &= \frac{Fe^{ika}}{2} \left[ \left( 1 + \frac{ik}{\kappa} \right)e^{-\kappa a} + \left( 1 - \frac{ik}{\kappa} \right)e^{\kappa a} \right] \\
+          &= Fe^{ika} \left[ \underbrace{ \frac{e^{\kappa a} + e^{-\kappa a}}{2} }_{\cosh(\kappa a)} - \underbrace{ \frac{ik}{\kappa} \frac{e^{\kappa a} - e^{-\kappa a}}{2} }_{\sinh(\kappa a)} \right] \\
+          &= Fe^{ika} \left[ \cosh(\kappa a) - \frac{ik}{\kappa}\sinh(\kappa a) \right]
+\end{align*}
+Continuity of $\psi'$ gives $ik(A - B) = \kappa(C - D)$, and we already have $C - D$ from above:
+\begin{align*}
+    A - B &= \kappa \frac{Fe^{ika}}{ik} \left[ \underbrace{ \frac{e^{-\kappa a} - e^{\kappa a}}{2} }_{-\sinh(\kappa a)} + \frac{ik}{\kappa} \underbrace{ \frac{e^{-\kappa a} + e^{\kappa a}}{2} }_{\cosh(\kappa a)} \right] \\
+          &= Fe^{ika} \left[ \cosh(\kappa a) + i \frac{\kappa}{k} \sinh(\kappa a) \right]
+\end{align*}
+Adding the two results eliminates $B$: \[
+    2A = Fe^{ika}\left[ 2\cosh(\kappa a) + i\left( \frac{\kappa}{k} - \frac{k}{\kappa} \right)\sinh(\kappa a) \right]
+\]
+\begin{equation}
+    \frac{A}{F} = e^{ika}\left[ \cosh(\kappa a) + \frac{i}{2}\left( \frac{\kappa}{k} - \frac{k}{\kappa} \right)\sinh(\kappa a) \right]
+    \label{eq:barrier-ratio}
+\end{equation}
+The phase $e^{ika}$ has unit modulus, so squaring and using $\cosh^2 = 1 + \sinh^2$,
+\begin{align*}
+    \left\lvert \frac{A}{F} \right\rvert^2
+    &= \cosh^2(\kappa a) + \frac{1}{4}\left( \frac{\kappa}{k} - \frac{k}{\kappa} \right)^2\sinh^2(\kappa a) \\
+    &= 1 + \left[ 1 + \frac{1}{4}\left( \frac{\kappa}{k} - \frac{k}{\kappa} \right)^2 \right]\sinh^2(\kappa a) \\
+    &= 1 + \frac{1}{4}\left( \frac{\kappa}{k} + \frac{k}{\kappa} \right)^2\sinh^2(\kappa a)
+\end{align*}
+using $1 + \frac{1}{4}(u - u^{-1})^2 = \frac{1}{4}(u + u^{-1})^2$. Restoring $k^2 = \frac{2mE}{\hbar^2}$ and $\kappa^2 = \frac{2m(V_0-E)}{\hbar^2}$, \[
+    \left( \frac{\kappa}{k} + \frac{k}{\kappa} \right)^2 = \frac{(\kappa^2 + k^2)^2}{\kappa^2k^2}
+    = \frac{(2mV_0/\hbar^2)^2}{\left[ 2m(V_0-E)/\hbar^2 \right]\left[ 2mE/\hbar^2 \right]}
+    = \frac{V_0^2}{E(V_0 - E)}
+\]
+Since $k$ is the same on both sides, $\displaystyle T = \left| \frac{F}{A} \right| ^2$ and
+\begin{equation}
+    \boxed{ T = \left[ 1 + \frac{V_0^2\sinh^2(\kappa a)}{4E(V_0-E)} \right]^{-1} }
+    \label{eq:barrier-transmission}
+\end{equation}
+For a thick or high barrier, $\kappa a \gg 1$ and $\sinh^2(\kappa a) \approx \frac{1}{4}e^{2\kappa a}$, so
+\begin{equation}
+    \boxed{ T \approx \frac{16E(V_0-E)}{V_0^2}e^{-2\kappa a} }
+    \label{eq:barrier-transmission-thick}
+\end{equation}
+The exponential factor dominates.
+
+\Example{Exponential sensitivity}{
+    With $\kappa a = 5$, $e^{-2\kappa a} = e^{-10} \approx 4.5\times10^{-5}$. Doubling the width gives $e^{-20} \approx 2.1\times10^{-9}$, smaller by four orders of magnitude. This sensitivity underlies scanning tunneling microscopy and the wide spread of alpha-decay lifetimes.
+}
+
+
+\subsection{Delta-Function Potential}
+
+The one case where the derivative genuinely jumps. Take \[
+    V(x) = -\alpha\delta(x), \qquad \alpha > 0
+\]
+and look for a bound state, $E < 0$, write \[
+    E = -\frac{\hbar^2\kappa^2}{2m}, \qquad \kappa > 0
+\]
+Away from the origin $V = 0$, so \[
+    - \frac{\hbar^2}{2m} \psi'' = E\psi \quad \implies \quad
+    \psi'' - \kappa^2\psi = 0
+\]
+whose normalizable solution decaying on both sides is
+\begin{equation}
+    \psi(x) = Ae^{-\kappa\lvert x \rvert}
+    \label{eq:delta-bound-state}
+\end{equation}
+Now integrate the Schrodinger equation across the origin, exactly as in \cref{eq:matching-conditions}, but keeping the delta term since it no longer vanishes: \[
+    -\frac{\hbar^2}{2m}\left[ \psi'(0^{+}) - \psi'(0^{-}) \right] - \alpha\psi(0) = 0
+    \quad \implies \quad
+    \psi'(0^{+}) - \psi'(0^{-}) = -\frac{2m\alpha}{\hbar^2}\psi(0)
+\]
+For \cref{eq:delta-bound-state} the slopes on the two sides are \[
+    \psi'(0^{+}) = -\kappa A, \qquad \psi'(0^{-}) = +\kappa A
+    \quad \implies \quad
+    -2\kappa A = -\frac{2m\alpha}{\hbar^2}A
+\]
+\begin{equation}
+    \kappa = \frac{m\alpha}{\hbar^2}
+    \qquad \implies \qquad
+    \boxed{ E = -\frac{m\alpha^2}{2\hbar^2} }
+    \label{eq:delta-energy}
+\end{equation}
+Exactly one bound state, with an energy fixed entirely by the strength $\alpha$. Normalizing,
+\begin{align*}
+    1 &= \lvert A \rvert^2 \int_{-\infty}^{\infty} e^{-2\kappa \lvert x \rvert} \dd{x}
+    = 2 \lvert A \rvert^2 \int_{0}^{\infty} e^{-2\kappa x} \dd{x} \\
+    1 &= \frac{\lvert A \rvert^2}{\kappa} \quad \implies \quad A = \sqrt{\kappa}
+\end{align*}
+So the final wavefunction is
+\begin{equation}
+    \boxed{ \psi(x) = \sqrt{\kappa}\,e^{-\kappa\lvert x \rvert} }
+    \label{eq:delta-wavefunction}
+\end{equation}
+
+
+\subsection{First Quantization}
+
+\subsubsection*{Canonical Quantization Rule}
+
+The recipe has three separate steps:
+\begin{enumerate}
+    \item Choose the classical variables and Hamiltonian;
+    \item Promote the variables to noncommuting operators, \[
+            x \to \hat{x},\quad p \to \hat{p},\qquad \text{ with } \{x,p\} = 1 \quad\to\quad [\hat{x},\hat{p}] = i\hbar
+    \]
+    \item Choose a representation in which those operators act on functions.
+\end{enumerate}
+So
+\begin{equation}
+    H = \frac{p^2}{2m} + V(x)
+    \quad \longrightarrow \quad
+    \hat{\HH} = \frac{\hat{p}^2}{2m} + V(\hat{x})
+    \quad \xrightarrow{\ \text{position basis}\ } \quad
+    \hat{\HH} = -\frac{\hbar^2}{2m}\dv[2]{}{x} + V(x)
+    \label{eq:first-quantization}
+\end{equation}
+The abstract commutator is the invariant statement; the differential form is a choice of basis.
+
+In the momentum basis, $\varphi(p) = \braket{p}{\psi}$, the roles swap, \[ 
+    \hat{p}\varphi(p) = p\varphi(p) \quad\text{ and }\quad \hat{x}\varphi(p) = i\hbar\dv{\varphi}{p}
+\]
+
+\Note[Checkpoint]{
+    The classical Hamiltonian is a \emph{guide} for building an operator on a Hilbert space; the postulates supply the interpretation. That the guess works is an experimental fact, not a theorem.
+}
+
+\subsubsection*{Electromagnetic Minimal Coupling}
+
+For a charged particle the classical Hamiltonian was \cref{eq:charged-hamiltonian}, so the same recipe gives
+\begin{equation}
+    \hat{\HH} = \frac{1}{2m}\left( -i\hbar\vec{\nabla} - q\vec{A} \right)^2 + q\Phi
+    \label{eq:minimal-coupling-qm}
+\end{equation}
+the nonrelativistic ancestor of the covariant rule $p^\mu \to p^\mu - qA^\mu$ from \cref{sec:cft}.
+
+\Example{Operator ordering in the minimally coupled Hamiltonian}{
+    In one dimension, with $A(x)$ a function and $\dv*{}{x}$ an operator, the square must be expanded carefully. Acting on a test function,
+    \begin{align*}
+        \left( -i\hbar\dv{}{x} - qA \right)^2\psi
+        &= \left( -i\hbar\dv{}{x} - qA \right)\left( -i\hbar\psi' - qA\psi \right)
+    \end{align*}
+    Term by term,
+    \begin{align*}
+        -i\hbar\dv{}{x}\left( -i\hbar\psi' - qA\psi \right) &= -\hbar^2\psi'' + i\hbar q\left( A'\psi + A\psi' \right) \\
+        -qA\left( -i\hbar\psi' - qA\psi \right) &= i\hbar qA\psi' + q^2A^2\psi
+    \end{align*}
+    Adding, \[
+        \left( -i\hbar\dv{}{x} - qA \right)^2\psi = -\hbar^2\psi'' + i\hbar qA'\psi + 2i\hbar qA\psi' + q^2A^2\psi
+    \]
+    The $A'$ term exists only because $\dv*{}{x}$ and $A(x)$ do not commute. The same ordering issue returns in the Dirac equation with minimal coupling.
+}
+
+
+\subsection{The Simple Harmonic Oscillator}
+
+Quantizing $H = p^2/2m + \frac{1}{2}m\omega^2x^2$ gives
+\begin{equation}
+    \hat{\HH} = \frac{\hat{p}^2}{2m} + \frac{1}{2}m\omega^2\hat{x}^2
+    \label{eq:sho-hamiltonian}
+\end{equation}
+Every free field in \cref{sec:cft} is a collection of oscillators, one per mode, so the algebra below becomes the algebra of particle creation.
+
+\subsubsection{Ladder Operators}
+
+One route is to put \cref{eq:sho-hamiltonian} into \cref{eq:tise} and solve the differential equation by power series, which produces Hermite polynomials. The oscillator also allows a purely algebraic route that uses nothing but the commutator \cref{eq:canonical-commutator}. Classically the Hamiltonian is a sum of two squares, and a sum of squares factors into a complex number times its conjugate, \[
+    H = \frac{1}{2m}\left( p^2 + m^2\omega^2x^2 \right) = \frac{1}{2m}\left( m\omega x - ip \right)\left( m\omega x + ip \right)
+\]
+The combination $m\omega x + ip$ is already natural classically. With Hamilton's equations $\dot{x} = p/m$ and $\dot{p} = -m\omega^2x$, \[
+    \dv{}{t}\left( m\omega x + ip \right) = \omega p - im\omega^2 x = -i\omega\left( m\omega x + ip \right)
+\]
+so it simply rotates as $e^{-i\omega t}$ in the complex plane, carrying the whole motion in one complex number with $H = \lvert m\omega x + ip \rvert^2/2m$.
+
+For operators the cross terms no longer cancel, because $\hat{x}\hat{p} \neq \hat{p}\hat{x}$. Expanding in order,
+\begin{align*}
+    \left( m\omega\hat{x} - i\hat{p} \right)\left( m\omega\hat{x} + i\hat{p} \right)
+    &= m^2\omega^2\hat{x}^2 + im\omega\,\hat{x}\hat{p} - im\omega\,\hat{p}\hat{x} + \hat{p}^2 \\
+    &= \hat{p}^2 + m^2\omega^2\hat{x}^2 + im\omega\left[ \hat{x},\hat{p} \right] \\
+    &= \hat{p}^2 + m^2\omega^2\hat{x}^2 - m\hbar\omega
+\end{align*}
+so the factorization survives at the cost of a constant, \[
+    \hat{\HH} = \frac{1}{2m}\left( m\omega\hat{x} - i\hat{p} \right)\left( m\omega\hat{x} + i\hat{p} \right) + \frac{\hbar\omega}{2}
+\]
+Writing $\frac{1}{2m} = \hbar\omega\cdot\frac{1}{2m\hbar\omega}$ and putting one factor of $1/\sqrt{2m\hbar\omega}$ into each bracket pulls out the energy scale $\hbar\omega$ and leaves dimensionless operators. This motivates the definitions
+\begin{align}
+    \hat{a} &= \sqrt{\frac{m\omega}{2\hbar}}\,\hat{x} + \frac{i}{\sqrt{2m\hbar\omega}}\,\hat{p} \label{eq:ladder-def-a} \\
+    \hat{a}^\dagger &= \sqrt{\frac{m\omega}{2\hbar}}\,\hat{x} - \frac{i}{\sqrt{2m\hbar\omega}}\,\hat{p} \label{eq:ladder-def-adjoint}
+\end{align}
+in terms of which $\hat{\HH} = \hbar\omega\left( \hat{a}^\dagger\hat{a} + \frac{1}{2} \right)$. Since $\hat{x}$ and $\hat{p}$ are Hermitian, the factor of $i$ makes $\hat{a}$ and $\hat{a}^\dagger$ adjoints of each other but not Hermitian, so neither is an observable. Everything they do follows from their commutator.
+
+Write $\hat{a} = \alpha\hat{x} + \beta\hat{p}$ and $\hat{a}^\dagger = \alpha\hat{x} - \beta\hat{p}$ with $\alpha = \sqrt{m\omega/2\hbar}$, $\beta = i/\sqrt{2m\hbar\omega}$. Then, using bilinearity and $[\hat{x},\hat{x}] = [\hat{p},\hat{p}] = 0$,
+\begin{align*}
+    \left[ \hat{a}, \hat{a}^\dagger \right]
+    &= \left[ \alpha\hat{x} + \beta\hat{p},\ \alpha\hat{x} - \beta\hat{p} \right] \\
+    &= -\alpha\beta[\hat{x},\hat{p}] + \alpha\beta[\hat{p},\hat{x}]
+    = -2\alpha\beta\,[\hat{x},\hat{p}]
+    = -2\alpha\beta(i\hbar)
+\end{align*}
+and since $\alpha\beta = \sqrt{m\omega/2\hbar}\cdot i/\sqrt{2m\hbar\omega} = i/(2\hbar)$,
+\begin{equation}
+    \boxed{ \left[ \hat{a}, \hat{a}^\dagger \right] = -2i\hbar\left( \frac{i}{2\hbar} \right) = 1 }
+    \label{eq:ladder-commutator}
+\end{equation}
+Inverting \cref{eq:ladder-def-a,eq:ladder-def-adjoint},
+\begin{align}
+    \hat{x} &= \sqrt{\frac{\hbar}{2m\omega}}\left( \hat{a} + \hat{a}^\dagger \right) \label{eq:x-from-ladder} \\
+    \hat{p} &= -i\sqrt{\frac{m\hbar\omega}{2}}\left( \hat{a} - \hat{a}^\dagger \right) \label{eq:p-from-ladder}
+\end{align}
+As a check, substituting these into \cref{eq:sho-hamiltonian} recovers the factorized form. The kinetic and potential terms are
+\begin{align*}
+    \frac{\hat{p}^2}{2m} &= \frac{1}{2m}\left( -i\sqrt{\frac{m\hbar\omega}{2}} \right)^2\left( \hat{a} - \hat{a}^\dagger \right)^2
+    = -\frac{\hbar\omega}{4}\left( \hat{a} - \hat{a}^\dagger \right)^2 \\
+    \frac{1}{2}m\omega^2\hat{x}^2 &= \frac{1}{2}m\omega^2\frac{\hbar}{2m\omega}\left( \hat{a} + \hat{a}^\dagger \right)^2
+    = \frac{\hbar\omega}{4}\left( \hat{a} + \hat{a}^\dagger \right)^2
+\end{align*}
+Expanding both squares \emph{without} assuming the operators commute,
+\begin{align*}
+    \left( \hat{a} + \hat{a}^\dagger \right)^2 &= \hat{a}^2 + \hat{a}\hat{a}^\dagger + \hat{a}^\dagger\hat{a} + (\hat{a}^\dagger)^2 \\
+    \left( \hat{a} - \hat{a}^\dagger \right)^2 &= \hat{a}^2 - \hat{a}\hat{a}^\dagger - \hat{a}^\dagger\hat{a} + (\hat{a}^\dagger)^2
+\end{align*}
+so the difference keeps only the cross terms,
+\[
+    \hat{\HH} = \frac{\hbar\omega}{4}\left[ \left( \hat{a} + \hat{a}^\dagger \right)^2 - \left( \hat{a} - \hat{a}^\dagger \right)^2 \right]
+    = \frac{\hbar\omega}{2}\left( \hat{a}\hat{a}^\dagger + \hat{a}^\dagger\hat{a} \right)
+\]
+Finally use \cref{eq:ladder-commutator} to write $\hat{a}\hat{a}^\dagger = \hat{a}^\dagger\hat{a} + 1$:
+\begin{equation}
+    \boxed{ \hat{\HH} = \hbar\omega\left( \hat{N} + \frac{1}{2} \right) }, \qquad \boxed{ \hat{N} = \hat{a}^\dagger\hat{a} }
+    \label{eq:sho-number-form}
+\end{equation}
+The problem reduces to diagonalizing the number operator $\hat{N}$.
+
+\subsubsection{Spectrum}
+
+We can start with how $\hat{N}$ acts on the ladder operators:
+\begin{align*}
+    \left[ \hat{N}, \hat{a}^\dagger \right] &= \left[ \hat{a}^{\dagger}\hat{a}, \hat{a}^{\dagger} \right] = \hat{a}^\dagger\cancelto{1}{\left[ \hat{a}, \hat{a}^\dagger \right]} + \cancelto{0}{\left[ \hat{a}^\dagger, \hat{a}^\dagger \right]}\hat{a} = \hat{a}^\dagger \\
+    \left[ \hat{N}, \hat{a} \right] &= \left[ \hat{a}^{\dagger}\hat{a}, \hat{a} \right] = \hat{a}^\dagger\cancelto{0}{\left[ \hat{a}, \hat{a} \right]} + \cancelto{-1}{\left[ \hat{a}^\dagger, \hat{a} \right]}\hat{a} = -\hat{a}
+\end{align*}
+Rearranged, $\hat{N}\hat{a}^\dagger = \hat{a}^\dagger(\hat{N} + 1)$ and $\hat{N}\hat{a} = \hat{a}(\hat{N} - 1)$: moving $\hat{N}$ past a ladder operator shifts it by one. Now suppose $\hat{N}\ket{n} = n\ket{n}$ and act with $\hat{N}$ on $\hat{a}^\dagger\ket{n}$ and $\hat{a}\ket{n}$:
+\begin{align*}
+    \hat{N}\left( \hat{a}^\dagger\ket{n} \right) &= \hat{a}^\dagger\left( \hat{N} + 1 \right)\ket{n} = (n+1)\,\hat{a}^\dagger\ket{n} \\
+    \hat{N}\left( \hat{a}\ket{n} \right) &= \hat{a}\left( \hat{N} - 1 \right)\ket{n} = (n-1)\,\hat{a}\ket{n}
+\end{align*}
+So $\hat{a}^\dagger\ket{n}$ is again an eigenvector of $\hat{N}$, with eigenvalue $n+1$, and must be proportional to $\ket{n+1}$: \[ 
+    \hat{a}^{\dagger}\ket{n} \propto \ket{n+1}, \qquad
+    \hat{a}\ket{n} \propto \ket{n-1}
+\]
+Since $\hat{\HH} = \hbar\omega(\hat{N} + \frac{1}{2})$, each step changes the energy by exactly $\hbar\omega$: $\hat{a}^\dagger$ climbs the ladder one quantum at a time and $\hat{a}$ descends it, hence the names \textbf{raising} and \textbf{lowering} operators.
+
+The proportionality constants follow from taking norms. Writing $\hat{a}\ket{n} = c_n\ket{n-1}$ with $\ket{n-1}$ normalized, the squared norm of the left side is $(\hat{a}\ket{n})^\dagger(\hat{a}\ket{n}) = \bra{n}\hat{a}^\dagger\hat{a}\ket{n}$, so
+\[
+    \lvert c_n \rvert^2 = \bra{n}\hat{a}^\dagger\hat{a}\ket{n} = \bra{n}\hat{N}\ket{n} = n
+    \quad \implies \quad
+    \hat{a}\ket{n} = \sqrt{n}\ket{n-1}
+\]
+choosing $c_n$ real and positive (the phase is a convention). Similarly, writing $\hat{a}^\dagger\ket{n} = d_n\ket{n+1}$ and using $\hat{a}\hat{a}^\dagger = \hat{N} + 1$ from \cref{eq:ladder-commutator},
+\[
+    \lvert d_n \rvert^2 = \bra{n}\hat{a}\hat{a}^\dagger\ket{n} = \bra{n}\left( \hat{N} + 1 \right)\ket{n} = n+1
+    \quad \implies \quad
+    \hat{a}^\dagger\ket{n} = \sqrt{n+1}\ket{n+1}
+\]
+The first result also says the eigenvalues cannot be negative, since $n = \lVert \hat{a}\ket{n} \rVert^2 \geq 0$. Repeated lowering, however, subtracts one each time, $\hat{a}^k\ket{n} \propto \ket{n-k}$, and would eventually reach a negative eigenvalue unless the sequence stops. It can only stop by hitting the zero vector, and $\hat{a}\ket{n_{\min}} = 0$ requires $\lVert \hat{a}\ket{n_{\min}} \rVert^2 = n_{\min} = 0$. So $n$ must be a non-negative integer, and the lowest state satisfies
+\begin{equation}
+    \hat{a}\ket{0} = 0
+    \label{eq:ground-state-condition}
+\end{equation}
+Starting from $\ket{0}$ and climbing with $\hat{a}^\dagger\ket{n} = \sqrt{n+1}\ket{n+1}$ (\cref{fig:sho-ladder}),
+\[
+    \ket{1} = \hat{a}^\dagger\ket{0}, \qquad
+    \ket{2} = \frac{\hat{a}^\dagger}{\sqrt{2}}\ket{1} = \frac{(\hat{a}^\dagger)^2}{\sqrt{2\cdot1}}\ket{0}, \qquad
+    \ket{3} = \frac{\hat{a}^\dagger}{\sqrt{3}}\ket{2} = \frac{(\hat{a}^\dagger)^3}{\sqrt{3\cdot2\cdot1}}\ket{0}, \qquad \dots
+\]
+and with $\hat{\HH}\ket{n} = \hbar\omega(n + \frac{1}{2})\ket{n}$ the full spectrum is
+\begin{equation}
+    \boxed{ E_n = \hbar\omega\left( n + \frac{1}{2} \right) }, \qquad \ket{n} = \frac{(\hat{a}^\dagger)^n}{\sqrt{n!}}\ket{0}
+    \label{eq:sho-spectrum}
+\end{equation}
+Evenly spaced levels, and a zero-point energy $\hbar\omega/2$ that cannot be removed: $n = 0$ still has $\hat{x}$ and $\hat{p}$ spread out enough to satisfy \cref{eq:uncertainty-xp}.
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \draw[->] (0,0) -- (0,4.5) node[above] {$E$};
+        \foreach \n in {0,1,2,3} {
+            \draw[thick] (0.6,{\n+0.5}) -- (3,{\n+0.5}) node[right] {$\ket{\n}$, \ $\hbar\omega\left( \n + \tfrac{1}{2} \right)$};
+        }
+        \foreach \n [evaluate=\n as \m using int(\n+1)] in {0,1,2} {
+            \draw[->,blue] (1.2,{\n+0.55}) -- (1.2,{\n+1.45}) node[midway,left] {$\sqrt{\m}$};
+            \draw[->,red] (2.4,{\n+1.45}) -- (2.4,{\n+0.55}) node[midway,right] {$\sqrt{\m}$};
+        }
+        \node at (1.8,4.1) {$\vdots$};
+    \end{tikzpicture}
+    \caption{Oscillator ladder. $\hat{a}^\dagger$ (blue) raises $\ket{n}$ by $\hbar\omega$ with factor $\sqrt{n+1}$; $\hat{a}$ (red) lowers with factor $\sqrt{n}$ and annihilates $\ket{0}$.}
+    \label{fig:sho-ladder}
+\end{figure}
+
+
+\subsubsection{Ground-State Wavefunction}
+
+Condition \cref{eq:ground-state-condition} is a first-order differential equation in the position basis. With $\hat{p} = -i\hbar\dv*{}{x}$ the momentum term of $\hat{a}$ becomes $\frac{i}{\sqrt{2m\hbar\omega}}(-i\hbar)\dv*{}{x} = \sqrt{\frac{\hbar}{2m\omega}}\dv*{}{x}$, so
+\[
+    \left( \sqrt{\frac{m\omega}{2\hbar}}\,x + \sqrt{\frac{\hbar}{2m\omega}}\dv{}{x} \right)\psi_0 = 0
+    \quad \implies \quad
+    \left( \frac{m\omega}{\hbar}x + \dv{}{x} \right)\psi_0 = 0
+\]
+after multiplying by $\sqrt{2m\omega/\hbar}$. Separating variables and integrating,
+\[
+    \frac{1}{\psi_0}\dv{\psi_0}{x} = -\frac{m\omega}{\hbar}x
+    \quad \implies \quad
+    \ln\psi_0 = -\frac{m\omega}{2\hbar}x^2 + \text{const}
+    \quad \implies \quad
+    \psi_0 = Ae^{-m\omega x^2/(2\hbar)}
+\]
+The normalization uses $\int e^{-\alpha x^2}\dd{x} = \sqrt{\pi/\alpha}$ with $\alpha = m\omega/\hbar$ (the square of $\psi_0$ has twice the exponent),
+\[
+    1 = \lvert A \rvert^2\int_{-\infty}^{\infty} e^{-m\omega x^2/\hbar}\dd{x} = \lvert A \rvert^2\sqrt{\frac{\pi\hbar}{m\omega}}
+    \quad \implies \quad
+    A = \left( \frac{m\omega}{\pi\hbar} \right)^{1/4}
+\]
+\begin{equation}
+    \boxed{ \psi_0(x) = \left( \frac{m\omega}{\pi\hbar} \right)^{1/4}e^{-m\omega x^2/(2\hbar)} }
+    \label{eq:sho-ground-state}
+\end{equation}
+A Gaussian, so by the earlier example the oscillator ground state is a minimum-uncertainty state.
+
+The excited states are this Gaussian times Hermite polynomials, generated by $\displaystyle \hat{a}^\dagger = \sqrt{\frac{m\omega}{2\hbar}}\,x - \sqrt{\frac{\hbar}{2m\omega}}\dv{}{x}$. For the first one, use $\displaystyle \dv{\psi_0}{x} = -\frac{m\omega}{\hbar}x\,\psi_0$:
+\[
+    \psi_1 = \hat{a}^\dagger\psi_0 = \sqrt{\frac{\hbar}{2m\omega}}\left( \frac{m\omega}{\hbar}x - \dv{}{x} \right)\psi_0
+    = \sqrt{\frac{\hbar}{2m\omega}}\cdot\frac{2m\omega}{\hbar}x\,\psi_0
+    = \sqrt{\frac{2m\omega}{\hbar}}\,x\,\psi_0
+\]
+odd where $\psi_0$ was even, with a single node at $x = 0$.
+
+\subsubsection{Matrix Elements and Expectation Values}
+
+Because $\hat{x}$ and $\hat{p}$ are built from $\hat{a}, \hat{a}^\dagger$, their matrix elements connect only neighbouring levels. Using \cref{eq:x-from-ladder} and the ladder actions,
+\[
+    \bra{m}\hat{x}\ket{n} = \sqrt{\frac{\hbar}{2m\omega}}\left( \bra{m}\hat{a}\ket{n} + \bra{m}\hat{a}^\dagger\ket{n} \right)
+    = \sqrt{\frac{\hbar}{2m\omega}}\left( \sqrt{n}\braket{m}{n-1} + \sqrt{n+1}\braket{m}{n+1} \right)
+\]
+and orthonormality turns the inner products into Kronecker deltas:
+\begin{equation}
+    \bra{m}\hat{x}\ket{n} = \sqrt{\frac{\hbar}{2m\omega}}\left( \sqrt{n}\,\delta_{m,n-1} + \sqrt{n+1}\,\delta_{m,n+1} \right)
+    \label{eq:x-matrix-elements}
+\end{equation}
+The same steps with \cref{eq:p-from-ladder} give \[
+    \bra{m}\hat{p}\ket{n} = -i\sqrt{\frac{m\hbar\omega}{2}}\left( \sqrt{n}\,\delta_{m,n-1} - \sqrt{n+1}\,\delta_{m,n+1} \right)
+\]
+The $\Delta n = \pm 1$ selection rule recurs in atomic transitions and in scattering. As a matrix in the basis $\ket{0},\ket{1},\ket{2},\dots$ (rows $m$, columns $n$), $\hat{x}$ has entries only on the two off-diagonals:
+\[
+    x = \sqrt{\frac{\hbar}{2m\omega}}\begin{pmatrix}
+        0 & \sqrt{1} & 0 & 0 & \cdots \\
+        \sqrt{1} & 0 & \sqrt{2} & 0 & \cdots \\
+        0 & \sqrt{2} & 0 & \sqrt{3} & \cdots \\
+        0 & 0 & \sqrt{3} & 0 & \cdots \\
+        \vdots & \vdots & \vdots & \vdots & \ddots
+     \end{pmatrix}
+\]
+
+\Example{Oscillator expectation values and the virial theorem}{
+    In the state $\ket{n}$, $\langle x \rangle = 0$ because $\hat{a}$ and $\hat{a}^\dagger$ map $\ket{n}$ to $\ket{n\mp1}$, both orthogonal to $\ket{n}$. For $\hat{x}^2$, expand with \cref{eq:x-from-ladder}, keeping the order of the operators: \[
+        \hat{x}^2 = \frac{\hbar}{2m\omega}\left( \hat{a}^2 + \hat{a}\hat{a}^\dagger + \hat{a}^\dagger\hat{a} + (\hat{a}^\dagger)^2 \right)
+    \]
+    $\hat{a}^2\ket{n} \propto \ket{n-2}$ and $(\hat{a}^\dagger)^2\ket{n} \propto \ket{n+2}$ are orthogonal to $\ket{n}$, so only the middle two survive in $\bra{n}\cdots\ket{n}$, with $\bra{n}\hat{a}^\dagger\hat{a}\ket{n} = n$ and $\bra{n}\hat{a}\hat{a}^\dagger\ket{n} = n+1$: \[
+        \langle x^2 \rangle_n = \frac{\hbar}{2m\omega}\left( n + (n+1) \right) = \frac{\hbar}{2m\omega}(2n+1)
+    \]
+    The same argument with \cref{eq:p-from-ladder}, where $\hat{p}^2 = -\frac{m\hbar\omega}{2}\left( \hat{a}^2 - \hat{a}\hat{a}^\dagger - \hat{a}^\dagger\hat{a} + (\hat{a}^\dagger)^2 \right)$, gives \[
+        \langle p^2 \rangle_n = \frac{m\hbar\omega}{2}(2n+1)
+    \]
+    Hence the average potential and kinetic energies are
+    \[
+        \langle V \rangle = \frac{1}{2}m\omega^2\langle x^2 \rangle_n = \frac{\hbar\omega}{4}(2n+1) = \frac{E_n}{2},
+        \qquad
+        \langle T \rangle = \frac{\langle p^2 \rangle_n}{2m} = \frac{\hbar\omega}{4}(2n+1) = \frac{E_n}{2}
+    \]
+    Kinetic and potential energy share equally, the quantum version of the classical virial theorem. Since $\langle x \rangle = \langle p \rangle = 0$, also $\Delta x\,\Delta p = \sqrt{\langle x^2 \rangle\langle p^2 \rangle} = \frac{\hbar}{2}(2n+1)$, which saturates \cref{eq:uncertainty-xp} only for $n = 0$.
+}
+
+
+\subsubsection{Coherent States}
+
+The states closest to classical motion are eigenstates of the lowering operator,
+\begin{equation}
+    \hat{a}\ket{\alpha} = \alpha\ket{\alpha}, \qquad \alpha \in \mathbb{C}
+    \label{eq:coherent-def}
+\end{equation}
+Expand $\ket{\alpha} = \sum_n c_n\ket{n}$ and apply $\hat{a}$. The $n = 0$ term is killed by $\hat{a}\ket{0} = 0$, and shifting the index $m = n-1$, \[
+    \hat{a}\ket{\alpha} = \sum_{n\geq1} c_n\sqrt{n}\ket{n-1} = \sum_{m\geq0} c_{m+1}\sqrt{m+1}\ket{m}
+\]
+Matching coefficients with $\alpha\sum_m c_m\ket{m}$ gives the recursion $c_{m+1} = \alpha c_m/\sqrt{m+1}$. Iterating,
+\[
+    c_1 = \alpha c_0, \qquad
+    c_2 = \frac{\alpha c_1}{\sqrt{2}} = \frac{\alpha^2}{\sqrt{2\cdot1}}c_0, \qquad
+    c_3 = \frac{\alpha c_2}{\sqrt{3}} = \frac{\alpha^3}{\sqrt{3\cdot2\cdot1}}c_0
+    \quad \implies \quad
+    c_n = \frac{\alpha^n}{\sqrt{n!}}c_0
+\]
+Normalizing with the exponential series,
+\[
+    1 = \sum_n \lvert c_n \rvert^2 = \lvert c_0 \rvert^2\sum_n \frac{\lvert\alpha\rvert^{2n}}{n!} = \lvert c_0 \rvert^2 e^{\lvert\alpha\rvert^2}
+    \quad \implies \quad
+    c_0 = e^{-\lvert\alpha\rvert^2/2}
+\]
+\begin{equation}
+    \boxed{ \ket{\alpha} = e^{-\lvert\alpha\rvert^2/2}\sum_{n=0}^{\infty}\frac{\alpha^n}{\sqrt{n!}}\ket{n} }
+    \label{eq:coherent-state}
+\end{equation}
+The probability of finding $n$ quanta is \[
+    P(n) = \lvert c_n \rvert^2 = \frac{ e^{-\lvert\alpha\rvert^2}\lvert\alpha\rvert^{2n} }{n!}
+\]
+which is a Poisson distribution with mean \[
+    \langle N \rangle = \bra{\alpha}\hat{a}^\dagger\hat{a}\ket{\alpha} = \alpha^{*}\alpha = \lvert\alpha\rvert^2
+\]
+
+Why ``classical'': let \cref{eq:coherent-state} evolve. Each $\ket{n}$ picks up $e^{-iE_nt/\hbar} = e^{-i\omega t/2}e^{-in\omega t}$, and the $e^{-in\omega t}$ combines with $\alpha^n$:
+\[
+    \ket{\alpha}(t) = e^{-i\omega t/2}e^{-\lvert\alpha\rvert^2/2}\sum_n \frac{\left( \alpha e^{-i\omega t} \right)^n}{\sqrt{n!}}\ket{n} = e^{-i\omega t/2}\ket{\alpha e^{-i\omega t}}
+\]
+The state stays coherent, with its label rotating as $\alpha(t) = \alpha e^{-i\omega t}$, exactly like the classical $m\omega x + ip$. Then by \cref{eq:x-from-ladder},
+\[
+    \langle x \rangle(t) = \sqrt{\frac{\hbar}{2m\omega}}\left( \alpha(t) + \alpha^{*}(t) \right) = \sqrt{\frac{2\hbar}{m\omega}}\,\lvert\alpha\rvert\cos(\omega t - \arg\alpha)
+\]
+which oscillates like a classical particle. These describe laser light, and the same language applies to field modes.
+
+\subsubsection{From One Oscillator to Field Modes}
+
+Three features carry into field theory:
+\begin{enumerate}
+    \item a classical Hamiltonian becomes an operator Hamiltonian;
+    \item that operator is diagonalized by changing variables from $\hat{x},\hat{p}$ to $\hat{a},\hat{a}^\dagger$;
+    \item the spectrum is counted by an integer, energy entering one quantum at a time.
+\end{enumerate}
+Decomposing a free field into normal modes gives one oscillator per mode,
+\begin{equation}
+    \hat{\HH}_{\text{field}} = \sum_k \hbar\omega_k\left( \hat{a}_k^\dagger\hat{a}_k + \frac{1}{2} \right)
+    \label{eq:field-oscillators}
+\end{equation}
+where $\hat{a}_k^\dagger$ raises the occupation of mode $k$. In the single oscillator $n$ counted quanta of excitation; in field theory the occupation numbers count \emph{particles}. That is the step from first to second quantization.
+
+\Note{
+    The phrase ``first quantization'' usually means quantizing particle coordinates: $x,p \to \hat{x},\hat{p}$. The later phrase ``second quantization'' is historically awkward but useful: it means promoting field amplitudes to operators and using creation and annihilation operators to describe variable particle number.
+}
+
+
+\subsection{Angular Momentum}\label{sec:nrqm-angular}
+
+\subsubsection{Orbital Angular Momentum}
+
+In three dimensions orbital angular momentum is built from position and momentum exactly as classically,
+\[
+    \hat{\vec{L}} = \hat{\vec{r}} \times \hat{\vec{p}}
+\]
+which component by component reads
+\[
+    \hat{L}_x = \hat{y}\hat{p}_z - \hat{z}\hat{p}_y, \qquad
+    \hat{L}_y = \hat{z}\hat{p}_x - \hat{x}\hat{p}_z, \qquad
+    \hat{L}_z = \hat{x}\hat{p}_y - \hat{y}\hat{p}_x
+\]
+There is no ordering ambiguity here, since each product pairs a coordinate with a \emph{different} momentum component. The only nonzero commutators among the coordinates are the three-dimensional version of \cref{eq:canonical-commutator},
+\[
+    \left[ \hat{x}_i, \hat{p}_j \right] = i\hbar\delta_{ij},
+    \qquad
+    \left[ \hat{x}_i, \hat{x}_j \right] = \left[ \hat{p}_i, \hat{p}_j \right] = 0
+\]
+Expanding $[\hat{L}_x, \hat{L}_y]$ by bilinearity gives four terms,
+\begin{align*}
+    \left[ \hat{L}_x, \hat{L}_y \right] &= \left[ \hat{y}\hat{p}_z, \hat{z}\hat{p}_x \right] - \underbrace{\left[ \hat{y}\hat{p}_z, \hat{x}\hat{p}_z \right]}_{0} - \underbrace{\left[ \hat{z}\hat{p}_y, \hat{z}\hat{p}_x \right]}_{0} + \left[ \hat{z}\hat{p}_y, \hat{x}\hat{p}_z \right] \\
+    \left[ \hat{L}_x, \hat{L}_y \right] &= \hat{y}\left[ \hat{p}_z, \hat{z} \right]\hat{p}_x + \hat{x}\left[ \hat{z}, \hat{p}_z \right]\hat{p}_y \\
+                                        &= \hat{y}(-i\hbar)\hat{p}_x + \hat{x}(i\hbar)\hat{p}_y \\
+                                        &= i\hbar\left( \hat{x}\hat{p}_y - \hat{y}\hat{p}_x \right) = i\hbar\hat{L}_z
+\end{align*}
+The other two follow by cyclic permutation $x \to y \to z \to x$, and together
+\begin{equation}
+    \left[ \hat{L}_i, \hat{L}_j \right] = i\hbar\epsilon_{ijk}\hat{L}_k
+    \label{eq:angular-momentum-algebra}
+\end{equation}
+The components do not commute, so by \cref{eq:uncertainty-general} they cannot be measured together. Define the squared magnitude
+\[
+    \hat{L}^2 = \hat{L}_x^2 + \hat{L}_y^2 + \hat{L}_z^2
+\]
+This one \emph{does} commute with each component. For $\hat{L}_z$, use $[\hat{A}^2,\hat{B}] = \hat{A}[\hat{A},\hat{B}] + [\hat{A},\hat{B}]\hat{A}$ together with $[\hat{L}_x,\hat{L}_z] = -i\hbar\hat{L}_y$ and $[\hat{L}_y,\hat{L}_z] = i\hbar\hat{L}_x$:
+\begin{align*}
+    \left[ \hat{L}_x^2, \hat{L}_z \right] &= \hat{L}_x(-i\hbar\hat{L}_y) + (-i\hbar\hat{L}_y)\hat{L}_x = -i\hbar\left( \hat{L}_x\hat{L}_y + \hat{L}_y\hat{L}_x \right) \\
+    \left[ \hat{L}_y^2, \hat{L}_z \right] &= \hat{L}_y(i\hbar\hat{L}_x) + (i\hbar\hat{L}_x)\hat{L}_y = +i\hbar\left( \hat{L}_x\hat{L}_y + \hat{L}_y\hat{L}_x \right) \\
+    \left[ \hat{L}_z^2, \hat{L}_z \right] &= 0
+\end{align*}
+Adding the three lines,
+\[
+    \left[ \hat{L}^2, \hat{L}_z \right] = 0
+\]
+and the same holds for $\hat{L}_x$ and $\hat{L}_y$ by symmetry. Commuting Hermitian operators share a complete set of eigenstates, so we can pick $\hat{L}^2$ and one component, conventionally $\hat{L}_z$, and diagonalize both at once. Their eigenvalues are real, and since $\hat{\vec{L}} = \hat{\vec{r}}\times\hat{\vec{p}}$ has the units of $\hbar$, it is convenient to pull out the right power of $\hbar$ and write them with two dimensionless numbers $\lambda$ and $m$:
+\[
+    \hat{L}^2\ket{\lambda m} = \hbar^2\lambda\ket{\lambda m},
+    \qquad
+    \hat{L}_z\ket{\lambda m} = \hbar m\ket{\lambda m}
+\]
+At this point $\lambda$ and $m$ are just labels; nothing says yet which values occur. One constraint comes for free. Since $\hat{L}_x$ and $\hat{L}_y$ are Hermitian, $\bra{\psi}\hat{L}_x^2\ket{\psi} = \lVert \hat{L}_x\ket{\psi} \rVert^2 \geq 0$, and likewise for $\hat{L}_y$. Then
+\begin{align*}
+    \bra{\lambda m}\left( \hat{L}^2 - \hat{L}_z^2 \right)\ket{\lambda m}
+    &= \bra{\lambda m}\left( \hat{L}_x^2 + \hat{L}_y^2 \right)\ket{\lambda m} \geq 0 \\
+    \hbar^2\left( \lambda - m^2 \right) &\geq 0
+\end{align*}
+\begin{equation}
+    m^2 \leq \lambda
+    \label{eq:angular-momentum-bound}
+\end{equation}
+Physically: the square of one component cannot exceed the square of the whole vector. For fixed $\lambda$, $m$ is therefore bounded above and below. The ladder operators below turn this bound into the actual spectrum.
+
+\subsubsection{Angular Momentum Ladder Operators}
+
+The spectrum is found the same way as the oscillator's: build operators that step $m$ up and down, then use the bound $m^2 \leq \lambda$ to force the ladder to end. Define
+\begin{equation}
+    \hat{L}_\pm = \hat{L}_x \pm i\hat{L}_y,
+    \qquad
+    \left[ \hat{L}_z, \hat{L}_\pm \right] = \pm\hbar\hat{L}_\pm
+    \label{eq:angular-ladder}
+\end{equation}
+where the commutator follows from \cref{eq:angular-momentum-algebra}:
+\begin{align*}
+    \left[ \hat{L}_z, \hat{L}_\pm \right]
+    &= \left[ \hat{L}_z, \hat{L}_x \right] \pm i\left[ \hat{L}_z, \hat{L}_y \right] \\
+    &= i\hbar\hat{L}_y \pm i\left( -i\hbar\hat{L}_x \right) \\
+    &= \pm\hbar\left( \hat{L}_x \pm i\hat{L}_y \right) = \pm\hbar\hat{L}_\pm
+\end{align*}
+Also, since $\hat{L}^2$ commutes with $\hat{L}_x$ and $\hat{L}_y$ separately,
+\[
+    \left[ \hat{L}^2, \hat{L}_\pm \right] = 0
+\]
+Exactly as for $\hat{N}$ and $\hat{a}^\dagger$, the commutator rearranges to $\hat{L}_z\hat{L}_\pm = \hat{L}_\pm(\hat{L}_z \pm \hbar)$. Acting on an eigenstate,
+\begin{align*}
+    \hat{L}_z\left( \hat{L}_\pm\ket{\lambda m} \right) &= \hat{L}_\pm\left( \hat{L}_z \pm \hbar \right)\ket{\lambda m} = \hbar(m\pm1)\,\hat{L}_\pm\ket{\lambda m} \\
+    \hat{L}^2\left( \hat{L}_\pm\ket{\lambda m} \right) &= \hat{L}_\pm\hat{L}^2\ket{\lambda m} = \hbar^2\lambda\,\hat{L}_\pm\ket{\lambda m}
+\end{align*}
+So $\hat{L}_\pm$ raises or lowers $m$ by one unit and leaves $\lambda$ alone:
+\[
+    \hat{L}_\pm\ket{\lambda m} \propto \ket{\lambda, m\pm1}
+\]
+For the proportionality constant, note that $\hat{L}_x, \hat{L}_y$ are Hermitian, so $\hat{L}_\pm^\dagger = \hat{L}_\mp$. The product of the two is
+\begin{align*}
+    \hat{L}_\mp\hat{L}_\pm
+    &= \left( \hat{L}_x \mp i\hat{L}_y \right)\left( \hat{L}_x \pm i\hat{L}_y \right) \\
+    &= \hat{L}_x^2 + \hat{L}_y^2 \pm i\left( \hat{L}_x\hat{L}_y - \hat{L}_y\hat{L}_x \right) \\
+    &= \hat{L}^2 - \hat{L}_z^2 \pm i\left( i\hbar\hat{L}_z \right) = \hat{L}^2 - \hat{L}_z^2 \mp \hbar\hat{L}_z
+\end{align*}
+so the squared norm of $\hat{L}_\pm\ket{\lambda m}$ is
+\begin{align*}
+    \left\lVert \hat{L}_\pm\ket{\lambda m} \right\rVert^2
+    &= \bra{\lambda m}\hat{L}_\mp\hat{L}_\pm\ket{\lambda m} \\
+    &= \hbar^2\left[ \lambda - m^2 \mp m \right] = \hbar^2\left[ \lambda - m(m\pm1) \right]
+\end{align*}
+Repeated raising increases $m$ by one each time while $\lambda$ stays fixed, which would eventually break $m^2 \leq \lambda$. The only way out is that the ladder reaches a top rung $m_{\max}$ where $\hat{L}_+$ gives the zero vector instead of a new state. Likewise lowering must hit a bottom rung $m_{\min}$. Setting the squared norm to zero at each end,
+\begin{align*}
+    \hat{L}_+\ket{\lambda, m_{\max}} = 0 \quad &\implies \quad \lambda = m_{\max}(m_{\max}+1) \\
+    \hat{L}_-\ket{\lambda, m_{\min}} = 0 \quad &\implies \quad \lambda = m_{\min}(m_{\min}-1)
+\end{align*}
+Both equal the same $\lambda$, so
+\begin{align*}
+    m_{\max}^2 + m_{\max} &= m_{\min}^2 - m_{\min} \\
+    \left( m_{\max}^2 - m_{\min}^2 \right) + \left( m_{\max} + m_{\min} \right) &= 0 \\
+    \left( m_{\max} + m_{\min} \right)\left( m_{\max} - m_{\min} + 1 \right) &= 0
+\end{align*}
+The second factor is at least $1$ because $m_{\max} \geq m_{\min}$, so the first must vanish: $m_{\min} = -m_{\max}$. The ladder is symmetric about zero. Call its top rung $\ell \equiv m_{\max}$; then
+\begin{equation}
+    \lambda = \ell(\ell+1), \qquad
+    m = -\ell, -\ell+1, \dots, \ell-1, \ell
+    \label{eq:angular-spectrum}
+\end{equation}
+This is why the $\hat{L}^2$ eigenvalue is $\hbar^2\ell(\ell+1)$ and not $\hbar^2\ell^2$: the extra $\hbar^2\ell$ is the $\langle L_x^2 + L_y^2 \rangle$ that is left over even in the top state $m = \ell$. Since $\ell$ fixes $\lambda$, it is standard to label states by $\ell$ instead, $\ket{\ell m} \equiv \ket{\lambda = \ell(\ell+1), m}$:
+\begin{equation}
+    \hat{L}^2\ket{\ell m} = \hbar^2\ell(\ell+1)\ket{\ell m},
+    \qquad
+    \hat{L}_z\ket{\ell m} = \hbar m\ket{\ell m}
+    \label{eq:angular-eigenvalues}
+\end{equation}
+Choosing the ladder coefficient real and positive, and substituting $\lambda = \ell(\ell+1)$ into the squared norm,
+\begin{equation}
+    \hat{L}_\pm\ket{\ell m} = \hbar\sqrt{\ell(\ell+1) - m(m\pm1)}\,\ket{\ell, m\pm1}
+    \label{eq:angular-ladder-action}
+\end{equation}
+Getting from $m_{\min} = -\ell$ to $m_{\max} = +\ell$ takes $2\ell$ unit steps, so $2\ell$ must be an integer, and the algebra alone allows
+\[
+    \ell = 0, \tfrac{1}{2}, 1, \tfrac{3}{2}, 2, \dots
+\]
+with $2\ell+1$ states for each $\ell$. The orbital case keeps only the integers, as shown below.
+
+\Example{Counting states for $\ell = 2$}{
+    The allowed values are
+    \[
+        m = -2,-1,0,1,2
+    \]
+    which is $2\ell+1 = 5$ states, with $L_z$ eigenvalues
+    \[
+        -2\hbar,\ -\hbar,\ 0,\ \hbar,\ 2\hbar
+    \]
+    All five share the same $L^2 = \hbar^2\ell(\ell+1) = 6\hbar^2$. Note $\lvert L_z \rvert_{\max} = 2\hbar < \sqrt{6}\hbar$: the vector can never point exactly along $z$, since $L_x$ and $L_y$ cannot both vanish.
+}
+
+\subsubsection{Position-Space Angular Momentum}
+
+In position space,
+\[
+    \hat{\vec{p}} = -i\hbar\vec{\nabla}
+    \quad \implies \quad
+    \hat{\vec{L}} = -i\hbar\,\vec{r}\times\vec{\nabla}
+\]
+The $z$ component takes its simplest form in spherical coordinates,
+\[
+    x = r\sin\theta\cos\varphi, \qquad y = r\sin\theta\sin\varphi, \qquad z = r\cos\theta
+\]
+Only $x$ and $y$ depend on $\varphi$, with
+\[
+    \pdv{x}{\varphi} = -r\sin\theta\sin\varphi = -y,
+    \qquad
+    \pdv{y}{\varphi} = r\sin\theta\cos\varphi = x,
+    \qquad
+    \pdv{z}{\varphi} = 0
+\]
+so by the chain rule
+\[
+    \pdv{}{\varphi} = \pdv{x}{\varphi}\pdv{}{x} + \pdv{y}{\varphi}\pdv{}{y} = x\pdv{}{y} - y\pdv{}{x}
+\]
+which is exactly the combination in $\hat{L}_z = -i\hbar(x\,\partial_y - y\,\partial_x)$:
+\begin{equation}
+    \hat{L}_z = -i\hbar\left( x\pdv{}{y} - y\pdv{}{x} \right) = -i\hbar\pdv{}{\varphi}
+    \label{eq:Lz-spherical}
+\end{equation}
+The eigenvalue equation is then a first-order ODE,
+\[
+    -i\hbar\dv{\Phi}{\varphi} = \hbar m\Phi
+    \quad \implies \quad
+    \dv{\Phi}{\varphi} = im\Phi
+    \quad \implies \quad
+    \Phi(\varphi) = e^{im\varphi}
+\]
+But $\varphi$ and $\varphi + 2\pi$ are the same point, so the wavefunction must be single-valued,
+\[
+    \Phi(\varphi + 2\pi) = \Phi(\varphi)
+    \quad \implies \quad
+    e^{2\pi i m} = 1
+    \quad \implies \quad
+    m \in \mathbb{Z}
+\]
+For orbital angular momentum $m$, and hence $\ell$, is an integer. The half-integers allowed by the algebra are not excluded in general; spin will use them.
+
+\subsubsection{Spherical Harmonics}
+
+The simultaneous position-space eigenfunctions of $\hat{L}^2$ and $\hat{L}_z$ are the spherical harmonics,
+\[
+    Y_\ell^m(\theta,\varphi) = \braket{\theta,\varphi}{\ell m}
+\]
+satisfying
+\begin{align*}
+    \hat{L}^2 Y_\ell^m(\theta,\varphi) &= \hbar^2\ell(\ell+1)\,Y_\ell^m(\theta,\varphi) \\
+    \hat{L}_z Y_\ell^m(\theta,\varphi) &= \hbar m\,Y_\ell^m(\theta,\varphi)
+\end{align*}
+They are orthonormal on the unit sphere, with the solid-angle element $\dd{\Omega} = \sin\theta\dd{\theta}\dd{\varphi}$:
+\[
+    \int_0^{2\pi}\int_0^{\pi} Y_\ell^{m*}(\theta,\varphi)\,Y_{\ell'}^{m'}(\theta,\varphi)\sin\theta\dd{\theta}\dd{\varphi} = \delta_{\ell\ell'}\delta_{mm'}
+\]
+The first few are
+\[
+    Y_0^0 = \frac{1}{\sqrt{4\pi}}, \qquad
+    Y_1^0 = \sqrt{\frac{3}{4\pi}}\cos\theta, \qquad
+    Y_1^{\pm1} = \mp\sqrt{\frac{3}{8\pi}}\sin\theta\,e^{\pm i\varphi}
+\]
+Each carries the $e^{im\varphi}$ dependence required by \cref{eq:Lz-spherical}; for example
+\[
+    \hat{L}_z Y_1^{\pm1} = -i\hbar\pdv{}{\varphi}\left( \mp\sqrt{\frac{3}{8\pi}}\sin\theta\,e^{\pm i\varphi} \right) = -i\hbar(\pm i)\,Y_1^{\pm1} = \pm\hbar\,Y_1^{\pm1}
+\]
+and $Y_0^0$, a constant, is annihilated by every component: an $\ell = 0$ state carries no angular momentum.
+
+\subsubsection{Central Potentials}
+
+For a spherically symmetric potential $V(r)$,
+\begin{equation}
+    \hat{\HH} = -\frac{\hbar^2}{2m}\nabla^2 + V(r)
+    \label{eq:central-hamiltonian}
+\end{equation}
+$\hat{L}^2$ and $\hat{L}_z$ act only on the angles and $V$ depends only on $r$, so
+\[
+    \left[ \hat{\HH}, \hat{L}^2 \right] = 0,
+    \qquad
+    \left[ \hat{\HH}, \hat{L}_z \right] = 0
+\]
+and we can seek simultaneous eigenfunctions of all three,
+\[
+    \psi(r,\theta,\varphi) = R(r)\,Y_\ell^m(\theta,\varphi)
+\]
+The Laplacian separates into a radial part and the angular momentum,
+\[
+    \nabla^2 = \frac{1}{r^2}\pdv{}{r}\left( r^2\pdv{}{r} \right) - \frac{\hat{L}^2}{\hbar^2r^2}
+\]
+On $\psi$ the angular part is replaced by its eigenvalue $\hbar^2\ell(\ell+1)$, and $Y_\ell^m$ cancels from the time-independent Schrodinger equation:
+\[
+    -\frac{\hbar^2}{2m}\left[ \frac{1}{r^2}\dv{}{r}\left( r^2\dv{R}{r} \right) - \frac{\ell(\ell+1)}{r^2}R \right] + V(r)R = ER
+\]
+The first-derivative term is removed by defining
+\[
+    u(r) = rR(r)
+\]
+Substituting $R = u/r$ into the radial derivative,
+\begin{align*}
+    \dv{R}{r} &= \frac{u'}{r} - \frac{u}{r^2} \\
+    r^2\dv{R}{r} &= ru' - u \\
+    \frac{1}{r^2}\dv{}{r}\left( ru' - u \right) &= \frac{1}{r^2}\left( u' + ru'' - u' \right) = \frac{u''}{r}
+\end{align*}
+Every term of the equation then carries a single $1/r$, and multiplying through by $r$ turns the radial problem into a one-dimensional one:
+\begin{equation}
+    -\frac{\hbar^2}{2m}\dv[2]{u}{r} + \left[ V(r) + \frac{\hbar^2\ell(\ell+1)}{2mr^2} \right]u = Eu
+    \label{eq:radial-equation}
+\end{equation}
+The extra term,
+\[
+    V_{\text{cent}}(r) = \frac{\hbar^2\ell(\ell+1)}{2mr^2}
+\]
+is the \textbf{centrifugal barrier}. It is not a new force but the angular part of the kinetic energy, the same term as the centrifugal piece in \cref{sec:cft}.
+
+
+\subsection{The Stern--Gerlach Experiment}\label{sec:stern-gerlach}
+
+Spin was not predicted first and then confirmed; it was forced on us by an experiment that refused to match either classical physics or the orbital angular momentum of \cref{sec:nrqm-angular}. The experiment measures one component of an atom's magnetic moment, so the story starts with where magnetic moments come from. Throughout this subsection $m_e$ is the electron mass, $M$ the mass of the atom, and $m_\ell$, $m_s$ the magnetic quantum numbers.
+
+\subsubsection{Magnetic Moment of an Orbiting Charge}
+
+Classically, a charge $q$ of mass $m$ moving on a circle of radius $r$ with speed $v$ is a current loop. It passes any point once per period $T = 2\pi r/v$, so
+\[
+    I = \frac{q}{T} = \frac{qv}{2\pi r}
+\]
+and the magnetic moment of a loop is current times area,
+\[
+    \mu = IA = \frac{qv}{2\pi r}\cdot\pi r^2 = \frac{qvr}{2}
+\]
+The orbital angular momentum of the same motion is $L = mvr$, so $vr = L/m$ and the two are proportional, with the direction fixed by the right-hand rule:
+\begin{equation}
+    \vec{\mu} = \frac{q}{2m}\vec{L}
+    \label{eq:orbital-moment}
+\end{equation}
+The ratio $q/2m$ is the \textbf{gyromagnetic ratio}. For an electron, $q = -e$, so its moment points \emph{opposite} to its angular momentum (\cref{fig:current-loop}).
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \draw[thick] (0,0) ellipse (1.6 and 0.45);
+        \draw[->,very thick,red] (-1.6,0) arc (180:300:1.6 and 0.45);
+        \fill[red] ({1.6*cos(300)},{0.45*sin(300)}) circle (2.5pt) node[below right] {$-e$};
+        \draw[dashed] (0,0) -- (1.6,0) node[midway,above] {$r$};
+        \draw[->,thick] (0,0) -- (0,1.6) node[above] {$\vec{L}$};
+        \draw[->,thick,blue] (0,0) -- (0,-1.3) node[below] {$\vec{\mu}$};
+        \node[red,right] at (1.7,-0.4) {$\vec{v}$};
+    \end{tikzpicture}
+    \caption{An electron on a circular orbit. Counterclockwise motion seen from above gives $\vec{L}$ up; the conventional current flows the other way, so $\vec{\mu} = -\frac{e}{2m_e}\vec{L}$ points down.}
+    \label{fig:current-loop}
+\end{figure}
+
+Quantum mechanically \cref{eq:orbital-moment} carries over as an operator relation, and since $L_z = \hbar m_\ell$ from \cref{eq:angular-eigenvalues},
+\[
+    \mu_z = -\frac{e}{2m_e}L_z = -\frac{e\hbar}{2m_e}m_\ell
+\]
+The natural unit is the \textbf{Bohr magneton},
+\begin{equation}
+    \mu_B = \frac{e\hbar}{2m_e} \approx 9.27\times10^{-24}\ \text{J/T} \approx 5.79\times10^{-5}\ \text{eV/T},
+    \qquad
+    \mu_z = -\mu_B\,m_\ell
+    \label{eq:bohr-magneton}
+\end{equation}
+so measuring $\mu_z$ is the same as measuring $L_z$.
+
+\subsubsection{Force in an Inhomogeneous Field}
+
+A magnetic moment in a field has potential energy
+\[
+    U = -\vec{\mu}\cdot\vec{B}
+\]
+In a \emph{uniform} field $\vec{F} = -\vec{\nabla}U = 0$: there is only the torque $\vec{\tau} = \vec{\mu}\times\vec{B}$, which makes $\vec{\mu}$ precess about $\vec{B}$ without moving the atom. To push on the moment the field must vary in space. For a fixed moment,
+\[
+    \vec{F} = -\vec{\nabla}U = \vec{\nabla}\left( \vec{\mu}\cdot\vec{B} \right) = \mu_x\vec{\nabla}B_x + \mu_y\vec{\nabla}B_y + \mu_z\vec{\nabla}B_z
+\]
+The magnet is built so that $\vec{B}$ is large and mostly along $z$, with a strong gradient $\pdv*{B_z}{z}$ (\cref{fig:sg-apparatus}(b)). The large $B_z$ makes $\mu_x$ and $\mu_y$ precess rapidly about $z$, so they average to zero over the flight, and by the left--right symmetry of the pole pieces $\pdv*{B_z}{x} = 0$ along the beam. What survives is
+\begin{equation}
+    F_z = \mu_z\pdv{B_z}{z}
+    \label{eq:sg-force}
+\end{equation}
+An atom of mass $M$ and speed $v$ spends a time $t = D/v$ in a magnet of length $D$, and starting with no transverse velocity it is displaced by
+\begin{equation}
+    \Delta z = \frac{1}{2}\frac{F_z}{M}t^2 = \frac{\mu_z}{2M}\pdv{B_z}{z}\frac{D^2}{v^2}
+    \label{eq:sg-deflection}
+\end{equation}
+(plus a further drift, also proportional to $\mu_z$, on the way to the screen). The key point: \emph{the vertical position on the screen is a measurement of $\mu_z$}.
+
+The atoms must be neutral. A bare electron moving at $10^6\ \text{m/s}$ through $1\ \text{T}$ feels a Lorentz force $evB \sim 10^{-13}\ \text{N}$, while a moment of one $\mu_B$ in a gradient of $10^3\ \text{T/m}$ feels $\sim10^{-20}\ \text{N}$; the tiny magnetic-moment force would be swamped.
+
+\begin{figure}[h]
+    \centering
+    \begin{minipage}{0.6\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.9]
+            \draw[thick,fill=orange!20] (0,-0.5) rectangle (1,0.5);
+            \node at (0.5,0) {\small oven};
+            \draw[very thick] (1.8,0.6) -- (1.8,0.08);
+            \draw[very thick] (1.8,-0.08) -- (1.8,-0.6);
+            \node[above] at (1.8,0.6) {\small slit};
+            \fill[gray!40] (2.6,0.35) rectangle (5.4,1.1);
+            \node at (4,0.75) {N};
+            \fill[gray!40] (2.6,-0.35) rectangle (5.4,-1.1);
+            \node at (4,-0.75) {S};
+            \draw[thick,blue] (1,0) -- (2.6,0);
+            \draw[thick,blue] (2.6,0) .. controls (4,0) .. (5.4,0.15) -- (7.5,0.7);
+            \draw[thick,blue] (2.6,0) .. controls (4,0) .. (5.4,-0.15) -- (7.5,-0.7);
+            \draw[thick] (7.5,-1.3) -- (7.5,1.3) node[above] {\small screen};
+            \fill[blue] (7.5,0.7) circle (2.5pt);
+            \fill[blue] (7.5,-0.7) circle (2.5pt);
+            \draw[<->] (2.6,-1.35) -- (5.4,-1.35) node[midway,below] {\small $D$};
+            \draw[->] (0.2,-1.9) -- (1,-1.9) node[right] {\small $y$};
+            \draw[->] (0.2,-1.9) -- (0.2,-1.1) node[above] {\small $z$};
+            \node at (-0.4,1.3) {(a)};
+        \end{tikzpicture}
+    \end{minipage}%
+    \begin{minipage}{0.38\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.9]
+            \fill[gray!40] (-1.2,1.5) -- (1.2,1.5) -- (1.2,0.9) -- (0,0.35) -- (-1.2,0.9) -- cycle;
+            \node at (0,1.15) {N};
+            \fill[gray!40] (-1.2,-1.3) -- (1.2,-1.3) -- (1.2,-0.4) -- (0.4,-0.4) -- (0.4,-0.7) -- (-0.4,-0.7) -- (-0.4,-0.4) -- (-1.2,-0.4) -- cycle;
+            \node at (0,-1.05) {S};
+            \foreach \x in {-0.95,-0.5,0.5,0.95} {
+                \draw[->,red!70!black] (0,0.35) .. controls ({0.4*\x},0) .. (\x,-0.4);
+            }
+            \draw[->,red!70!black] (0,0.35) -- (0,-0.7);
+            \draw[fill=white] (0,-0.1) circle (3pt);
+            \fill (0,-0.1) circle (1pt);
+            \draw[->] (1.5,-0.7) -- (1.5,0.3) node[midway,right,align=left] {\small $\lvert\vec{B}\rvert$\\[-2pt]\small grows};
+            \node at (-1.4,1.7) {(b)};
+        \end{tikzpicture}
+    \end{minipage}
+    \caption{(a) Side view of the Stern--Gerlach apparatus: a collimated beam of neutral atoms from an oven crosses an inhomogeneous magnet of length $D$ and lands on a screen. (b) Cross-section of the pole pieces, beam ($\odot$) coming out of the page. Field lines crowd toward the knife edge, so $\lvert\vec{B}\rvert$ grows with $z$ across the beam.}
+    \label{fig:sg-apparatus}
+\end{figure}
+
+\subsubsection{Classical and Orbital Predictions}
+
+Atoms leave the oven with their moments pointing in random directions. Classically $\mu_z = \mu\cos\theta$ can take any value between $-\mu$ and $+\mu$, and isotropy fixes its distribution. The fraction of directions in a solid angle is
+\[
+    \frac{\dd{\Omega}}{4\pi} = \frac{\sin\theta\dd{\theta}\dd{\varphi}}{4\pi}
+    \quad \xrightarrow{\ \int\dd{\varphi}\ } \quad
+    \frac{1}{2}\sin\theta\dd{\theta}
+\]
+and with $u = \cos\theta$, $\dd{u} = -\sin\theta\dd{\theta}$, this is
+\[
+    P(u)\dd{u} = \frac{1}{2}\dd{u}, \qquad -1 \leq u \leq 1
+\]
+uniform in $\cos\theta$. Since $\Delta z \propto \mu_z = \mu u$, the classical prediction is a \emph{continuous} band of uniform density on the screen.
+
+With orbital angular momentum quantized, $\mu_z = -\mu_B m_\ell$ takes only the $2\ell+1$ values $m_\ell = -\ell,\dots,\ell$, so the beam should split into $2\ell+1$ discrete spots: always an \emph{odd} number, and for $\ell = 0$ a single undeflected spot (\cref{fig:sg-screens}).
+
+\subsubsection{The Observation and Electron Spin}
+
+Stern and Gerlach (1922) used silver. Silver ($Z = 47$) has 46 electrons in closed shells, whose orbital and magnetic contributions cancel, plus one valence electron in a $5s$ state, $\ell = 0$. The orbital moment of the whole atom is therefore zero, and the orbital theory predicts no splitting at all.
+
+They found \textbf{two} spots, symmetric about the undeflected position, with a splitting corresponding to
+\[
+    \mu_z = \pm\mu_B
+\]
+Neither a continuous band nor an odd number of spots: the atom has a magnetic moment that is quantized, but with an \emph{even} number of orientations, which no integer $\ell$ can give.
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \foreach \x in {0,2.6,5.2,7.8} {
+            \draw[thick,fill=gray!5] (\x,-1.2) rectangle ({\x+1.4},1.2);
+            \draw[gray,dashed] (\x,0) -- ({\x+1.4},0);
+        }
+        \fill[blue!50] (0.55,-0.85) rectangle (0.85,0.85);
+        \fill[blue] (3.3,0) ellipse (0.28 and 0.12);
+        \foreach \z in {-0.8,0,0.8} { \fill[blue] (5.9,\z) ellipse (0.28 and 0.12); }
+        \foreach \z in {-0.8,0.8} { \fill[blue] (8.5,\z) ellipse (0.28 and 0.12); }
+        \node[align=center] at (0.7,-1.75) {\small classical\\[-2pt] \small (continuous)};
+        \node[align=center] at (3.3,-1.75) {\small orbital $\ell = 0$\\[-2pt] \small (1 spot)};
+        \node[align=center] at (5.9,-1.75) {\small orbital $\ell = 1$\\[-2pt] \small (3 spots)};
+        \node[align=center] at (8.5,-1.75) {\small observed, Ag\\[-2pt] \small (2 spots)};
+        \draw[->] (-0.5,-0.8) -- (-0.5,0.8) node[above left] {\small $\Delta z \propto \mu_z$};
+    \end{tikzpicture}
+    \caption{Screen patterns. A classical moment with random orientation gives a continuous band; orbital angular momentum gives $2\ell+1$ spots, one for silver's $\ell = 0$ ground state. Silver actually gives two.}
+    \label{fig:sg-screens}
+\end{figure}
+
+At the time the result was read as confirming the ``space quantization'' of the old Bohr--\hspace{0pt}Sommerfeld theory, which (incorrectly) gave silver's valence electron an orbital angular momentum with two allowed orientations. The correct reading came with Uhlen\-beck and Gouds\-mit (1925), who proposed that the electron itself carries an intrinsic angular momentum $\vec{S}$, and was made unambiguous by Phipps and Taylor (1927), who repeated the experiment with ground-state hydrogen ($\ell = 0$, one electron) and again found two beams.
+
+Read the result with the angular momentum algebra of \cref{sec:nrqm-angular}, which allowed $\ell = \frac{1}{2}, \frac{3}{2}, \dots$ until single-valuedness removed them for orbital motion. An intrinsic angular momentum is not a function of $\varphi$, so that argument does not apply. The number of beams counts the values of $m_s$:
+\[
+    2s + 1 = 2 \quad \implies \quad s = \frac{1}{2}, \qquad m_s = \pm\frac{1}{2}, \qquad S_z = \pm\frac{\hbar}{2}
+\]
+For the size of the moment, write the spin version of \cref{eq:orbital-moment} with an unknown factor $g_s$,
+\[
+    \vec{\mu}_S = -g_s\frac{e}{2m_e}\vec{S}
+    \quad \implies \quad
+    \mu_z = -g_s\frac{e}{2m_e}\left( \pm\frac{\hbar}{2} \right) = \mp\frac{g_s}{2}\mu_B
+\]
+Matching the measured $\mu_z = \pm\mu_B$,
+\begin{equation}
+    g_s = 2, \qquad \vec{\mu}_S = -\frac{e}{m_e}\vec{S}
+    \label{eq:sg-g-factor}
+\end{equation}
+twice the orbital value $g_\ell = 1$. Nonrelativistic quantum mechanics has to put $g_s = 2$ in by hand; the Dirac equation will \emph{predict} it (and quantum electrodynamics corrects it slightly, to $g_s \approx 2.0023$).
+
+\Example{Size of the splitting}{
+    Take representative values: silver, $M = 108\ \text{u} = 1.79\times10^{-25}\ \text{kg}$; oven speed $v \approx 550\ \text{m/s}$; gradient $\pdv*{B_z}{z} \approx 10^3\ \text{T/m}$; magnet length $D = 3.5\ \text{cm}$. With $\mu_z = \mu_B$, the acceleration is
+    \[
+        a = \frac{\mu_B}{M}\pdv{B_z}{z} = \frac{9.27\times10^{-24}\times10^{3}}{1.79\times10^{-25}}\ \text{m/s}^2 \approx 5.2\times10^{4}\ \text{m/s}^2
+    \]
+    and the time in the magnet is $t = D/v \approx 6.4\times10^{-5}\ \text{s}$. By \cref{eq:sg-deflection},
+    \[
+        \Delta z = \frac{1}{2}at^2 \approx \frac{1}{2}\left( 5.2\times10^{4} \right)\left( 4.1\times10^{-9} \right)\ \text{m} \approx 0.1\ \text{mm}
+    \]
+    so the two spots are only about $0.2\ \text{mm}$ apart, which is why the gradient has to be so large.
+}
+
+\subsubsection{Sequential Stern--Gerlach Experiments}
+
+Treat a Stern--Gerlach magnet oriented along $\hat{n}$ as a filter, SG$\hat{n}$: it splits the beam into $+n$ and $-n$, and we may block either output. Chaining filters (\cref{fig:sg-sequential}) shows how spin states behave.
+\begin{enumerate}[label=(\alph*)]
+    \item SG$\hat{z}$, keep $+z$, then SG$\hat{z}$ again: every atom comes out $+z$. The first measurement prepared a state, and repeating the measurement reproduces it.
+    \item SG$\hat{z}$, keep $+z$, then SG$\hat{x}$: half come out $+x$ and half $-x$. A definite $S_z$ says nothing about $S_x$.
+    \item SG$\hat{z}$, keep $+z$, SG$\hat{x}$, keep $+x$, then SG$\hat{z}$ again: half come out $-z$, although every $-z$ atom was removed at the start. The $S_x$ measurement destroyed the earlier $S_z$ information.
+\end{enumerate}
+Result (c) rules out the picture of an atom that carries definite values of both $S_z$ and $S_x$ which the magnets merely read off. Measuring one component disturbs the other.
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[sg/.style={draw,thick,fill=gray!10,minimum width=1.3cm,minimum height=0.8cm}]
+        % (a)
+        \node at (-1.3,0) {(a)};
+        \draw[->,thick] (-0.8,0) -- (0,0);
+        \node[sg] at (0.65,0) {SG$\hat{z}$};
+        \draw[->,thick] (1.3,0.2) -- (2.6,0.2) node[midway,above] {\scriptsize $+z$};
+        \draw[thick] (1.3,-0.2) -- (1.8,-0.2) node[midway,below] {\scriptsize $-z$};
+        \draw[very thick] (1.8,-0.38) -- (1.8,-0.02);
+        \node[sg] at (3.25,0.2) {SG$\hat{z}$};
+        \draw[->,thick] (3.9,0.4) -- (4.8,0.4) node[right] {\small $+z$: 100\%};
+        \draw[->,thick] (3.9,0) -- (4.8,0) node[right] {\small $-z$: 0\%};
+        % (b)
+        \begin{scope}[yshift=-1.9cm]
+            \node at (-1.3,0) {(b)};
+            \draw[->,thick] (-0.8,0) -- (0,0);
+            \node[sg] at (0.65,0) {SG$\hat{z}$};
+            \draw[->,thick] (1.3,0.2) -- (2.6,0.2) node[midway,above] {\scriptsize $+z$};
+            \draw[thick] (1.3,-0.2) -- (1.8,-0.2) node[midway,below] {\scriptsize $-z$};
+            \draw[very thick] (1.8,-0.38) -- (1.8,-0.02);
+            \node[sg] at (3.25,0.2) {SG$\hat{x}$};
+            \draw[->,thick] (3.9,0.4) -- (4.8,0.4) node[right] {\small $+x$: 50\%};
+            \draw[->,thick] (3.9,0) -- (4.8,0) node[right] {\small $-x$: 50\%};
+        \end{scope}
+        % (c)
+        \begin{scope}[yshift=-3.8cm]
+            \node at (-1.3,0) {(c)};
+            \draw[->,thick] (-0.8,0) -- (0,0);
+            \node[sg] at (0.65,0) {SG$\hat{z}$};
+            \draw[->,thick] (1.3,0.2) -- (2.6,0.2) node[midway,above] {\scriptsize $+z$};
+            \draw[thick] (1.3,-0.2) -- (1.8,-0.2) node[midway,below] {\scriptsize $-z$};
+            \draw[very thick] (1.8,-0.38) -- (1.8,-0.02);
+            \node[sg] at (3.25,0.2) {SG$\hat{x}$};
+            \draw[->,thick] (3.9,0.4) -- (5.2,0.4) node[midway,above] {\scriptsize $+x$};
+            \draw[thick] (3.9,0) -- (4.4,0) node[midway,below] {\scriptsize $-x$};
+            \draw[very thick] (4.4,-0.18) -- (4.4,0.18);
+            \node[sg] at (5.85,0.4) {SG$\hat{z}$};
+            \draw[->,thick] (6.5,0.6) -- (7.4,0.6) node[right] {\small $+z$: 50\%};
+            \draw[->,thick] (6.5,0.2) -- (7.4,0.2) node[right] {\small $-z$: 50\%};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Sequential Stern--Gerlach experiments; a bar marks a blocked beam. (a) Repeating a measurement reproduces its result. (b) A $+z$ beam splits evenly along $x$. (c) Selecting $+x$ regenerates the $-z$ component that was removed.}
+    \label{fig:sg-sequential}
+\end{figure}
+
+\subsubsection{From Filters to Spin Operators}
+
+These three results are enough to reconstruct the spin-$\frac{1}{2}$ formalism. Since SG$\hat{z}$ has exactly two outputs and (a) shows each is reproduced on repetition, $\ket{+z}$ and $\ket{-z}$ form an orthonormal basis of a \emph{two}-dimensional state space. Every other spin state is a combination of them, in particular
+\[
+    \ket{+x} = a\ket{+z} + b\ket{-z}
+\]
+Result (b), and its reverse (a $+x$ beam splits evenly along $z$), require
+\[
+    \lvert\braket{+z}{+x}\rvert^2 = \lvert a \rvert^2 = \frac{1}{2},
+    \qquad
+    \lvert\braket{-z}{+x}\rvert^2 = \lvert b \rvert^2 = \frac{1}{2}
+\]
+An overall phase is unobservable, and the relative phase between $\ket{+z}$ and $\ket{-z}$ can be absorbed into the definition of $\ket{-z}$, so choose $a = b = 1/\sqrt{2}$. Then $\ket{-x}$ must be orthogonal to $\ket{+x}$:
+\[
+    \ket{\pm x} = \frac{1}{\sqrt{2}}\left( \ket{+z} \pm \ket{-z} \right)
+\]
+Now a magnet along $y$. Experimentally SG$\hat{y}$ splits both a $\pm z$ beam and a $\pm x$ beam evenly. The first condition gives $\ket{+y} = \frac{1}{\sqrt{2}}(\ket{+z} + e^{i\delta}\ket{-z})$ with some phase $\delta$, and the second fixes it:
+\[
+    \lvert\braket{+x}{+y}\rvert^2 = \frac{1}{4}\left\lvert 1 + e^{i\delta} \right\rvert^2 = \frac{1}{4}\left( 2 + 2\cos\delta \right) = \frac{1}{2}
+    \quad \implies \quad
+    \cos\delta = 0
+    \quad \implies \quad
+    \delta = \pm\frac{\pi}{2}
+\]
+so
+\[
+    \ket{\pm y} = \frac{1}{\sqrt{2}}\left( \ket{+z} \pm i\ket{-z} \right)
+\]
+With real coefficients only $\delta = 0$ or $\pi$ is possible, which would make $\ket{+y}$ coincide with $\ket{\pm x}$. Three mutually ``evenly splitting'' axes in a two-dimensional space need \emph{complex} amplitudes: the experiment forces complex numbers into quantum mechanics.
+
+Finally, build the operators. Inserting the completeness relation of its own orthonormal eigenbasis \cref{eq:orthonormal-basis}, any observable is its eigenvalues times projectors,
+\[
+    \hat{A} = \hat{A}\sum_n\ket{a_n}\bra{a_n} = \sum_n a_n\ket{a_n}\bra{a_n}
+\]
+so with eigenvalues $\pm\hbar/2$,
+\[
+    \hat{S}_n = \frac{\hbar}{2}\left( \ket{+n}\bra{+n} - \ket{-n}\bra{-n} \right)
+\]
+In the $z$ basis, $\ket{+z} = (1,0)^{\mathsf{T}}$ and $\ket{-z} = (0,1)^{\mathsf{T}}$, each projector is a column times its conjugate row:
+\begin{align*}
+    \ket{+x}\bra{+x} - \ket{-x}\bra{-x}
+    &= \frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} - \frac{1}{2}\begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \\
+    \ket{+y}\bra{+y} - \ket{-y}\bra{-y}
+    &= \frac{1}{2}\begin{pmatrix} 1 & -i \\ i & 1 \end{pmatrix} - \frac{1}{2}\begin{pmatrix} 1 & i \\ -i & 1 \end{pmatrix} = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix} \\
+    \ket{+z}\bra{+z} - \ket{-z}\bra{-z}
+    &= \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} - \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}
+\end{align*}
+These are exactly the Pauli matrices, so $\hat{\vec{S}} = \frac{\hbar}{2}\vec{\sigma}$. Starting from nothing but the counting of spots and the probabilities of sequential filters, we have arrived at the spin-$\frac{1}{2}$ formalism developed next.
+
+
+\subsection{Spin One-Half}
+
+Spin is the intrinsic angular momentum revealed by \cref{sec:stern-gerlach}, not built from $\vec{r}\times\vec{p}$. It obeys the same algebra \cref{eq:angular-momentum-algebra} but allows half-integer eigenvalues. For spin one-half,
+\begin{equation}
+    \hat{\vec{S}} = \frac{\hbar}{2}\vec{\sigma},
+    \qquad
+    \sigma_x = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix},
+    \quad
+    \sigma_y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix},
+    \quad
+    \sigma_z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}
+    \label{eq:pauli-matrices}
+\end{equation}
+Multiplying out one pair,
+\[
+    \sigma_x\sigma_y = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix} = \begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix} = i\sigma_z,
+    \qquad
+    \sigma_y\sigma_x = -i\sigma_z
+\]
+and similarly for the other pairs, while each $\sigma_i^2 = I$. Together,
+\[
+    \sigma_i\sigma_j = \delta_{ij}I + i\epsilon_{ijk}\sigma_k
+\]
+so $[\sigma_i,\sigma_j] = 2i\epsilon_{ijk}\sigma_k$, hence $[\hat{S}_i,\hat{S}_j] = \frac{\hbar^2}{4}\cdot2i\epsilon_{ijk}\sigma_k = i\hbar\epsilon_{ijk}\hat{S}_k$. Also $\hat{S}^2 = \frac{\hbar^2}{4}(\sigma_x^2 + \sigma_y^2 + \sigma_z^2) = \frac{3}{4}\hbar^2 I = \hbar^2 s(s+1)I$ with $s = \frac{1}{2}$. The Hilbert space is just $\mathbb{C}^2$:
+\[
+    \ket{+z} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}, \qquad
+    \ket{-z} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}, \qquad
+    \hat{S}_z\ket{\pm z} = \pm\frac{\hbar}{2}\ket{\pm z}
+\]
+and a general state is $\ket{\chi} = \alpha\ket{+z} + \beta\ket{-z}$ with $\lvert\alpha\rvert^2 + \lvert\beta\rvert^2 = 1$.
+
+\subsubsection{Eigenstates Along Other Axes}\label{sec:spin-other-axes}
+
+Diagonalize $\sigma_x$: the equation $\sigma_x(a,b)^{\mathsf{T}} = \lambda(a,b)^{\mathsf{T}}$ reads $b = \lambda a$ and $a = \lambda b$, so $a = \lambda^2 a$, $\lambda^2 = 1$ and $\lambda = \pm1$. For $\lambda = +1$, $b = a$; for $\lambda = -1$, $b = -a$. Normalizing, $\lvert a \rvert^2 + \lvert b \rvert^2 = 2\lvert a \rvert^2 = 1$ gives $a = 1/\sqrt{2}$, so
+\begin{equation}
+    \ket{\pm x} = \frac{1}{\sqrt{2}}\left( \ket{+z} \pm \ket{-z} \right)
+    \label{eq:spin-x-states}
+\end{equation}
+The same procedure with $\sigma_y$, whose eigen-equation reads $-ib = \lambda a$ and $ia = \lambda b$, gives $b = ia$ for $\lambda = +1$ and $b = -ia$ for $\lambda = -1$:
+\begin{equation}
+    \ket{\pm y} = \frac{1}{\sqrt{2}}\left( \ket{+z} \pm i\ket{-z} \right)
+    \label{eq:spin-y-states}
+\end{equation}
+Adding and subtracting the two states in \cref{eq:spin-x-states} expresses the $z$ basis in the $x$ basis,
+\[
+    \ket{+z} = \frac{1}{\sqrt{2}}\left( \ket{+x} + \ket{-x} \right), \qquad
+    \ket{-z} = \frac{1}{\sqrt{2}}\left( \ket{+x} - \ket{-x} \right)
+\]
+so $\lvert\braket{\pm x}{+z}\rvert^2 = \frac{1}{2}$: a particle with definite $S_z$ has completely indefinite $S_x$, and vice versa.
+
+\Example{Sequential Stern--Gerlach measurements}{
+    Prepare $\ket{+z}$ and measure $S_x$: since $\ket{+z} = \frac{1}{\sqrt{2}}(\ket{+x} + \ket{-x})$, each outcome has probability $\frac{1}{2}$. Keep the $+x$ beam, so the state is now $\ket{+x}$, and measure $S_z$ again: since $\ket{+x} = \frac{1}{\sqrt{2}}(\ket{+z} + \ket{-z})$, both outcomes again have probability $\frac{1}{2}$. The intermediate measurement destroyed the definite $S_z$: incompatible observables disturb one another.
+}
+
+\Example{Spin direction of a general state}{
+    Any normalized spinor can be written (up to a phase) as
+    \[
+        \ket{\chi} = \begin{pmatrix} \cos(\theta/2) \\ e^{i\varphi}\sin(\theta/2) \end{pmatrix}
+    \]
+    Write $c = \cos(\theta/2)$, $s = \sin(\theta/2)$. Then $\langle\sigma_z\rangle = c^2 - s^2 = \cos\theta$ directly, and for the off-diagonal matrices,
+    \begin{align*}
+        \langle\sigma_x\rangle &= \begin{pmatrix} c & e^{-i\varphi}s \end{pmatrix}\begin{pmatrix} e^{i\varphi}s \\ c \end{pmatrix} = cs\left( e^{i\varphi} + e^{-i\varphi} \right) = 2cs\cos\varphi = \sin\theta\cos\varphi \\
+        \langle\sigma_y\rangle &= \begin{pmatrix} c & e^{-i\varphi}s \end{pmatrix}\begin{pmatrix} -ie^{i\varphi}s \\ ic \end{pmatrix} = -ics\left( e^{i\varphi} - e^{-i\varphi} \right) = 2cs\sin\varphi = \sin\theta\sin\varphi
+    \end{align*}
+    using $2cs = \sin\theta$. So $\ket{\chi}$ is spin-up along $\hat{n} = (\sin\theta\cos\varphi, \sin\theta\sin\varphi, \cos\theta)$: every spinor corresponds to a direction in real space.
+}
+
+\subsubsection{Spin in a Magnetic Field}
+
+A magnetic moment $\vec{\mu} = \gamma_s\hat{\vec{S}}$ (for the electron $\gamma_s = -g_se/2m_e \approx -e/m_e$ by \cref{eq:sg-g-factor}) in a field $\vec{B} = B_0\hat{z}$ has
+\begin{equation}
+    \hat{\HH} = -\vec{\mu}\cdot\vec{B} = -\gamma_s B_0\hat{S}_z
+    \label{eq:spin-hamiltonian}
+\end{equation}
+so $\ket{\pm z}$ are energy eigenstates, with $\hat{\HH}\ket{\pm z} = -\gamma_sB_0(\pm\frac{\hbar}{2})\ket{\pm z}$, i.e.\ $E_\pm = \mp\gamma_sB_0\hbar/2$, and a superposition accumulates a relative phase by \cref{eq:energy-expansion-evolution}.
+
+\Example{Spin precession}{
+    Start along $+x$: $\ket{\chi(0)} = \frac{1}{\sqrt{2}}(\ket{+z} + \ket{-z})$. Each term evolves with its own phase $e^{-iE_\pm t/\hbar} = e^{\pm i\Omega t/2}$,
+    \[
+        \ket{\chi(t)} = \frac{1}{\sqrt{2}}\left( e^{i\Omega t/2}\ket{+z} + e^{-i\Omega t/2}\ket{-z} \right),
+        \qquad \Omega = \gamma_sB_0
+    \]
+    With $\bra{+x} = \frac{1}{\sqrt{2}}(\bra{+z} + \bra{-z})$, the amplitude to find it still along $+x$ is
+    \[
+        \braket{+x}{\chi(t)} = \frac{1}{2}\left( e^{i\Omega t/2} + e^{-i\Omega t/2} \right) = \cos\left( \frac{\Omega t}{2} \right)
+    \]
+    so
+    \[
+        P(+x; t) = \cos^2\left( \frac{\Omega t}{2} \right), \qquad P(-x; t) = \sin^2\left( \frac{\Omega t}{2} \right)
+    \]
+    Pulling out the overall phase, $\ket{\chi(t)} \propto \frac{1}{\sqrt{2}}(\ket{+z} + e^{-i\Omega t}\ket{-z})$, which is the spinor of the previous example with $\theta = \pi/2$, $\varphi = -\Omega t$. Hence $\langle\sigma_x\rangle = \cos\Omega t$, $\langle\sigma_y\rangle = -\sin\Omega t$, $\langle\sigma_z\rangle = 0$. The field never changes the $S_z$ probabilities, but the growing relative phase rotates the spin in the $xy$ plane at frequency $\Omega$: Larmor precession.
+}
+
+\subsection{Spin Rotations}\label{sec:spin-rotations}
+
+We already know that the Hamiltonian generates time evolution, $e^{-i\hat{\HH}t/\hbar}$ \cref{eq:time-evolution-operator}. In the same way, momentum generates translations and angular momentum generates rotations. For orbital motion we can derive the rotation operator from what a rotation does to $\psi(\vec{r})$. A spinor is not a function of position, so we cannot do that for spin. Instead we take the generator we find for $\hat{\vec{L}}$ and use the same form for $\hat{\vec{S}}$.
+
+\subsubsection{Rotation Generators}
+
+Start with translations. With $\hat{p} = -i\hbar\,d/dx$, the exponential of momentum is just a Taylor series, \[
+    e^{-i\hat{p}a/\hbar}\psi(x) = e^{-a\,d/dx}\psi(x) = \sum_{k=0}^{\infty} \frac{(-a)^k}{k!}\dv[k]{\psi}{x} = \psi(x - a)
+\]
+which is the same function shifted to the right by $a$. So momentum generates translations.
+
+Now rotate a state (actively) by a small angle $\delta\theta$ about $z$. The new wavefunction at $\vec{r}$ is the old one at the point that got carried to $\vec{r}$, i.e.\ $\psi'(\vec{r}) = \psi(R^{-1}\vec{r})$. To first order $R^{-1}$ turns by $-\delta\theta$, \[
+    R^{-1}: \quad (x, y) \longrightarrow (x + \delta\theta\,y,\ y - \delta\theta\,x)
+\]
+Expanding,
+\begin{align*}
+    \psi'(x,y,z) &= \psi\left( x + \delta\theta\,y,\ y - \delta\theta\,x,\ z \right) \\
+                 &= \psi + \delta\theta\left( y\pdv{\psi}{x} - x\pdv{\psi}{y} \right) + \order{\delta\theta^2} \\
+                 &= \left( 1 - \frac{i}{\hbar}\delta\theta\,\hat{L}_z \right)\psi + \order{\delta\theta^2}
+\end{align*}
+where we used $x\,\partial_y - y\,\partial_x = \frac{i}{\hbar}\hat{L}_z$ from \cref{eq:Lz-spherical}. A finite rotation is $N$ small rotations by $\theta/N$, with $N \to \infty$: \[
+    \hat{U}_z(\theta) = \lim_{N\to\infty}\left( 1 - \frac{i}{\hbar}\frac{\theta}{N}\hat{L}_z \right)^N = e^{-i\theta\hat{L}_z/\hbar}
+\]
+In spherical coordinates $\hat{L}_z = -i\hbar\,\partial_\varphi$, so $\hat{U}_z(\theta) = e^{-\theta\partial_\varphi}$, and the same Taylor argument as for translations gives \[
+    \hat{U}_z(\theta)\psi(\varphi) = \psi(\varphi - \theta)
+\]
+The whole wavefunction is turned by $\theta$ about $z$. About an arbitrary axis $\hat{n}$, the generator is $\hat{n}\cdot\hat{\vec{L}}$.
+
+For spin there is no $\psi(R^{-1}\vec{r})$ to expand, so we carry over the generator instead. The thing that makes this legitimate is the commutation relation. Rotations about different axes do not commute, and the commutator tells us by how much. Write a small rotation as $e^{\varepsilon X_i}$ with $X_i = -i\hat{J}_i/\hbar$, and do four turns: about $x$, then $y$, then back about $x$, then back about $y$. To second order in $\varepsilon$ the two pairs are
+\begin{align*}
+    e^{\varepsilon X}e^{\varepsilon Y} &= 1 + \varepsilon(X + Y) + \varepsilon^2B + \order{\varepsilon^3} \\
+    e^{-\varepsilon X}e^{-\varepsilon Y} &= 1 - \varepsilon(X + Y) + \varepsilon^2B + \order{\varepsilon^3}, \qquad B = \tfrac{1}{2}X^2 + XY + \tfrac{1}{2}Y^2
+\end{align*}
+and their product is
+\begin{align*}
+    e^{\varepsilon X}e^{\varepsilon Y}e^{-\varepsilon X}e^{-\varepsilon Y}
+    &= 1 + \varepsilon^2\left[ 2B - (X + Y)^2 \right] + \order{\varepsilon^3} \\
+    &= 1 + \varepsilon^2\left[ X^2 + 2XY + Y^2 - X^2 - XY - YX - Y^2 \right] + \order{\varepsilon^3} \\
+    &= 1 + \varepsilon^2\left[ X, Y \right] + \order{\varepsilon^3}
+\end{align*}
+With $[X, Y] = -\frac{1}{\hbar^2}[\hat{J}_x, \hat{J}_y] = -\frac{i}{\hbar}\hat{J}_z$ from \cref{eq:angular-momentum-algebra}, \[
+    \hat{U}_x(\varepsilon)\hat{U}_y(\varepsilon)\hat{U}_x(-\varepsilon)\hat{U}_y(-\varepsilon) = 1 - \frac{i\varepsilon^2}{\hbar}\hat{J}_z + \order{\varepsilon^3} = \hat{U}_z(\varepsilon^2) + \order{\varepsilon^3}
+\]
+So the four turns leave a net rotation by $\varepsilon^2$ about $z$. A rigid body does the same thing. Its $3\times3$ generators are $T_i = \dv*{R_i}{\theta}\rvert_{\theta=0}$,
+\[
+    T_x = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & -1 \\ 0 & 1 & 0 \end{pmatrix}, \qquad
+    T_y = \begin{pmatrix} 0 & 0 & 1 \\ 0 & 0 & 0 \\ -1 & 0 & 0 \end{pmatrix}, \qquad
+    T_z = \begin{pmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}
+\]
+and multiplying out,
+\[
+    T_xT_y - T_yT_x = \begin{pmatrix} 0 & 0 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} - \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} = T_z
+\]
+the same algebra as the $X_i$. That means any Hermitian triple obeying \cref{eq:angular-momentum-algebra} ($\hat{\vec{L}}$, $\hat{\vec{S}}$, or their sum) composes the way rotations do, and we can use it to rotate states:
+\begin{equation}
+    \hat{U}(\hat{n},\theta) = \exp\left( -\frac{i}{\hbar}\theta\,\hat{n}\cdot\hat{\vec{J}} \right)
+    \label{eq:rotation-operator}
+\end{equation}
+
+\subsubsection{Summing the Exponential}
+
+For spin one-half, $\hat{\vec{J}} = \hat{\vec{S}} = \frac{\hbar}{2}\vec{\sigma}$, so a rotation by $\theta$ about $\hat{n}$ acts on a spinor as
+\begin{equation}
+    U(\hat{n},\theta) = \exp\left( -\frac{i}{\hbar}\theta\,\hat{n}\cdot\hat{\vec{S}} \right)
+    = \exp\left( -\frac{i\theta}{2}\,\hat{n}\cdot\vec{\sigma} \right)
+    \label{eq:spin-rotation}
+\end{equation}
+To sum the series we need powers of $\hat{n}\cdot\vec{\sigma}$. Using $\sigma_i\sigma_j = \delta_{ij}I + i\epsilon_{ijk}\sigma_k$, the $\epsilon_{ijk}$ part is antisymmetric in $i,j$ while $n_in_j$ is symmetric, so it drops out: \[
+    (\hat{n}\cdot\vec{\sigma})^2 = n_in_j\sigma_i\sigma_j = n_in_j\delta_{ij}I + \underbrace{i\epsilon_{ijk}n_in_j\sigma_k}_{0} = \lvert\hat{n}\rvert^2 I = I
+\]
+So even powers of $\hat{n}\cdot\vec{\sigma}$ are $I$, odd powers are $\hat{n}\cdot\vec{\sigma}$, and the exponential splits into two series: \[
+    U = \sum_{k} \frac{1}{k!}\left( -\frac{i\theta}{2} \right)^k(\hat{n}\cdot\vec{\sigma})^k
+    = I\underbrace{\sum_{j} \frac{(-1)^j}{(2j)!}\left( \frac{\theta}{2} \right)^{2j}}_{\cos(\theta/2)}
+    - i(\hat{n}\cdot\vec{\sigma})\underbrace{\sum_{j} \frac{(-1)^j}{(2j+1)!}\left( \frac{\theta}{2} \right)^{2j+1}}_{\sin(\theta/2)}
+\]
+\begin{equation}
+    \boxed{ U(\hat{n},\theta) = I\cos\frac{\theta}{2} - i(\hat{n}\cdot\vec{\sigma})\sin\frac{\theta}{2} }
+    \label{eq:spin-rotation-closed}
+\end{equation}
+Written out, with $c \equiv \cos(\theta/2)$, $s \equiv \sin(\theta/2)$ and $\hat{n}\cdot\vec{\sigma} = \begin{pmatrix} n_z & n_x - in_y \\ n_x + in_y & -n_z \end{pmatrix}$, \[
+    U(\hat{n},\theta) = \begin{pmatrix} c - isn_z & -is(n_x - in_y) \\ -is(n_x + in_y) & c + isn_z \end{pmatrix}
+\]
+and for the three coordinate axes
+\begin{equation}
+    U_x(\theta) = \begin{pmatrix} c & -is \\ -is & c \end{pmatrix}, \qquad
+    U_y(\theta) = \begin{pmatrix} c & -s \\ s & c \end{pmatrix}, \qquad
+    U_z(\theta) = \begin{pmatrix} e^{-i\theta/2} & 0 \\ 0 & e^{i\theta/2} \end{pmatrix}
+    \label{eq:spin-rotation-axes}
+\end{equation}
+$U$ is unitary. Since $\hat{n}\cdot\vec{\sigma}$ is Hermitian and squares to $I$, the cross terms cancel: \[
+    U^\dagger U = \left( cI + is\,\hat{n}\cdot\vec{\sigma} \right)\left( cI - is\,\hat{n}\cdot\vec{\sigma} \right) = c^2I + s^2(\hat{n}\cdot\vec{\sigma})^2 = \left( c^2 + s^2 \right)I = I
+\]
+Its determinant is one: \[
+    \det U = (c - isn_z)(c + isn_z) - (-is)^2(n_x - in_y)(n_x + in_y) = c^2 + s^2n_z^2 + s^2\left( n_x^2 + n_y^2 \right) = 1
+\]
+Unitary $2\times2$ matrices with unit determinant form the group $SU(2)$. Each one has the form \[
+    \begin{pmatrix} a & -b^* \\ b & a^* \end{pmatrix}, \qquad \lvert a\rvert^2 + \lvert b\rvert^2 = 1
+\]
+here with $a = c - isn_z$ and $b = -is(n_x + in_y)$. That is three real parameters, $(\hat{n}, \theta)$, the same count as an ordinary rotation.
+
+\subsubsection{Rotating Spin States}
+
+Act on $\ket{+z}$. A rotation about $y$ tilts the spin from $z$ toward $x$: \[
+    U_y(\theta)\ket{+z} = \begin{pmatrix} c & -s \\ s & c \end{pmatrix}\begin{pmatrix} 1 \\ 0 \end{pmatrix} = \begin{pmatrix} \cos(\theta/2) \\ \sin(\theta/2) \end{pmatrix}
+\]
+At $\theta = \pi/2$ this is $\frac{1}{\sqrt{2}}(\ket{+z} + \ket{-z}) = \ket{+x}$ \cref{eq:spin-x-states}, and at $\theta = \pi$ it is $\ket{-z}$ (turning the apparatus upside down flips the spin). Now follow it with a rotation by $\varphi$ about $z$:
+\begin{align*}
+    U_z(\varphi)U_y(\theta)\ket{+z} &= \begin{pmatrix} e^{-i\varphi/2} & 0 \\ 0 & e^{i\varphi/2} \end{pmatrix}\begin{pmatrix} \cos(\theta/2) \\ \sin(\theta/2) \end{pmatrix} \\
+    &= e^{-i\varphi/2}\begin{pmatrix} \cos(\theta/2) \\ e^{i\varphi}\sin(\theta/2) \end{pmatrix}
+\end{align*}
+Up to the overall phase, this is the spinor from the spin-direction example in \cref{sec:spin-other-axes}: spin-up along $\hat{n} = (\sin\theta\cos\varphi, \sin\theta\sin\varphi, \cos\theta)$. So every spin state is just $\ket{+z}$ rotated (\cref{fig:bloch-sphere}). Counting parameters: two complex amplitudes are four real numbers, normalization removes one and the unobservable overall phase removes another, which leaves the two angles of a direction. As a check, $\varphi = \theta = \pi/2$ gives $\frac{1}{\sqrt{2}}(1, i)^{\mathsf{T}} = \ket{+y}$ up to the phase, as in \cref{eq:spin-y-states}.
+
+\begin{figure}[h]
+    \centering
+    \tdplotsetmaincoords{70}{115}
+    \begin{tikzpicture}[scale=2.3, tdplot_main_coords, >=latex]
+        \def\thv{55}
+        \def\phv{60}
+        \draw[tdplot_screen_coords, thick, gray!70] (0,0) circle (1);
+        \tdplotdrawarc[gray!60]{(0,0,0)}{1}{0}{360}{}{}
+        \draw[->] (0,0,0) -- (1.45,0,0) node[anchor=north east] {$x$};
+        \draw[->] (0,0,0) -- (0,1.4,0) node[anchor=west] {$y$};
+        \draw[->] (0,0,0) -- (0,0,1.4) node[anchor=south] {$z$};
+        \tdplotsetcoord{P}{1}{\thv}{\phv}
+        \draw[dashed, gray] (0,0,0) -- (Pxy) -- (P);
+        \draw[->, very thick, red!70!black] (0,0,0) -- (P) node[anchor=south west] {$\hat{n}$};
+        \tdplotdrawarc[->]{(0,0,0)}{0.35}{0}{\phv}{anchor=north}{$\varphi$}
+        \tdplotsetthetaplanecoords{\phv}
+        \tdplotdrawarc[tdplot_rotated_coords, ->]{(0,0,0)}{0.5}{0}{\thv}{anchor=south west}{$\theta$}
+        \fill (0,0,1) circle (0.7pt) node[anchor=south east] {$\ket{+z}$};
+        \fill (0,0,-1) circle (0.7pt) node[anchor=north] {$\ket{-z}$};
+        \fill (1,0,0) circle (0.7pt) node[anchor=south east] {$\ket{+x}$};
+        \fill (0,1,0) circle (0.7pt) node[anchor=north] {$\ket{+y}$};
+    \end{tikzpicture}
+    \caption{Every spin-$\frac{1}{2}$ state is $\ket{+z}$ rotated: $U_z(\varphi)U_y(\theta)\ket{+z}$ is spin-up along $\hat{n}(\theta,\varphi)$. Opposite points are orthogonal states ($\ket{+z}$ and $\ket{-z}$ are $180^\circ$ apart, not $90^\circ$), since $\lvert\braket{+\hat{n}}{+\hat{n}'}\rvert^2 = \cos^2(\Theta/2)$ for directions an angle $\Theta$ apart. This is the half-angle of \cref{eq:spin-rotation} again.}
+    \label{fig:bloch-sphere}
+\end{figure}
+
+\Example{Larmor precession is a rotation}{
+    With $\Omega = \gamma_sB_0$ the Hamiltonian \cref{eq:spin-hamiltonian} is $\hat{\HH} = -\Omega\hat{S}_z$, so the time-evolution operator \cref{eq:time-evolution-operator} is
+    \[
+        e^{-i\hat{\HH}t/\hbar} = \exp\left( \frac{i}{\hbar}\Omega t\,\hat{S}_z \right) = \exp\left( -\frac{i}{\hbar}(-\Omega t)\hat{S}_z \right) = U_z(-\Omega t)
+    \]
+    This is a rotation by $-\Omega t$ about the field, which is why the precession example found $\varphi = -\Omega t$. A field along any $\hat{n}$ rotates the spin about $\hat{n}$ in the same way. NMR and MRI use exactly this to steer spins. A field pulse along $x$ that rotates by $\pi$ gives $U_x(\pi) = -i\sigma_x$, and
+    \[
+        U_x(\pi)\ket{+z} = -i\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} 1 \\ 0 \end{pmatrix} = -i\ket{-z}
+    \]
+    so it flips the spin (a $\pi$ pulse). A pulse half as long leaves the spin in the $xy$ plane (a $\pi/2$ pulse).
+}
+
+\subsubsection{Rotating the Spin Operators}
+
+A rotation changes expectation values through $\bra{\chi'}\sigma_i\ket{\chi'} = \bra{\chi}U^\dagger\sigma_iU\ket{\chi}$, so we need $U^\dagger\sigma_iU$. Take $U_z(\theta) = cI - is\sigma_z$ and use $\sigma_x\sigma_z = -i\sigma_y$, $\sigma_z\sigma_x = i\sigma_y$, $\sigma_z\sigma_y = -i\sigma_x$:
+\begin{align*}
+    \sigma_xU_z &= c\sigma_x - is\,\sigma_x\sigma_z = c\sigma_x - s\sigma_y \\
+    U_z^\dagger\sigma_xU_z &= \left( cI + is\sigma_z \right)\left( c\sigma_x - s\sigma_y \right) \\
+                           &= c^2\sigma_x - cs\,\sigma_y + isc\,\sigma_z\sigma_x - is^2\sigma_z\sigma_y \\
+                           &= c^2\sigma_x - cs\,\sigma_y - sc\,\sigma_y - s^2\sigma_x \\
+                           &= \left( c^2 - s^2 \right)\sigma_x - 2sc\,\sigma_y = \cos\theta\,\sigma_x - \sin\theta\,\sigma_y
+\end{align*}
+The same steps give $U_z^\dagger\sigma_yU_z = \sin\theta\,\sigma_x + \cos\theta\,\sigma_y$, and $\sigma_z$ commutes with $U_z$. These are the rows of the ordinary rotation matrix $R_z(\theta)$. In general,
+\begin{equation}
+    U^\dagger(\hat{n},\theta)\,\sigma_i\,U(\hat{n},\theta) = R_{ij}(\hat{n},\theta)\,\sigma_j,
+    \qquad
+    R_z(\theta) = \begin{pmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{pmatrix}
+    \label{eq:spin-adjoint-rotation}
+\end{equation}
+Taking expectation values, $\langle\sigma_i\rangle \to R_{ij}\langle\sigma_j\rangle$, so the spin expectation vector turns like a classical vector. For $\ket{+x}$, $\langle\vec{\sigma}\rangle = (1,0,0)$ becomes $(\cos\theta, \sin\theta, 0)$.
+
+Notice that the map $U \mapsto R$ is quadratic in $U$, so $U$ and $-U$ give the same $R$. Shifting $\theta \to \theta + 2\pi$ flips the sign of both $\cos(\theta/2)$ and $\sin(\theta/2)$ in \cref{eq:spin-rotation-closed}, so \[
+    U(\hat{n},\theta + 2\pi) = -U(\hat{n},\theta), \qquad R(\hat{n},\theta + 2\pi) = R(\hat{n},\theta)
+\]
+Each rotation of space corresponds to \emph{two} spin matrices, $\pm U$. We say $SU(2)$ is a double cover of the rotation group $SO(3)$. The Lorentz transformation of Dirac spinors, $S^{-1}\gamma^\mu S = \Lambda^\mu{}_\nu\gamma^\nu$ in \cref{eq:spinor-transformation}, has the same structure as \cref{eq:spin-adjoint-rotation}, with boosts added to the rotations.
+
+\subsubsection{Rotation by \texorpdfstring{$2\pi$}{2π}}
+
+At $\theta = 2\pi$, \cref{eq:spin-rotation-closed} has $\cos\pi = -1$ and $\sin\pi = 0$: \[
+    U(\hat{n}, 2\pi) = -I, \qquad U(\hat{n}, 4\pi) = +I
+\]
+This holds for any angular momentum $j$, not just one-half. Take $z$ along the rotation axis. On the multiplet, $\hat{U}_z(2\pi)\ket{jm} = e^{-2\pi im}\ket{jm}$, and since $m$ differs from $j$ by an integer, $e^{-2\pi im} = e^{-2\pi ij}$ for every $m$:
+\begin{equation}
+    \hat{U}(\hat{n}, 2\pi) = e^{-2\pi ij}\,I = (-1)^{2j}\,I =
+    \begin{cases}
+        +I & j = 0, 1, 2, \dots \\
+        -I & j = \frac{1}{2}, \frac{3}{2}, \dots
+    \end{cases}
+    \label{eq:two-pi-rotation}
+\end{equation}
+For orbital angular momentum, $e^{2\pi im} = 1$ is the same condition we found below \cref{eq:Lz-spherical} by asking for a single-valued wavefunction: a function on space has to come back to itself after a full turn. A spinor is not a function on space, so it does not have to. We also never see the sign directly, because probabilities and expectation values are bilinear: \[
+    \bra{\chi}(-1)\hat{A}(-1)\ket{\chi} = \bra{\chi}\hat{A}\ket{\chi}
+\]
+The sign only shows up when a rotated part of a beam interferes with an unrotated part.
+
+\Example{Neutron interferometry and the $4\pi$ period}{
+    A beam of neutrons (spin one-half) is split into two paths of equal amplitude and recombined. Path 1 is field-free. Along path 2 a magnetic field rotates the spin by an adjustable angle $\theta$ about $z$. For a spin state $\ket{\chi}$ coming in, the amplitude in one output port is
+    \[
+        \ket{\text{out}} = \frac{1}{2}\left( \ket{\chi} + U_z(\theta)\ket{\chi} \right)
+    \]
+    so the intensity relative to the incoming beam is
+    \begin{align*}
+        \frac{I(\theta)}{I_0} = \braket{\text{out}}{\text{out}}
+        &= \frac{1}{4}\left( \braket{\chi}{\chi} + \bra{\chi}U\ket{\chi} + \bra{\chi}U^\dagger\ket{\chi} + \bra{\chi}U^\dagger U\ket{\chi} \right) \\
+        &= \frac{1}{2}\left( 1 + \operatorname{Re}\bra{\chi}U\ket{\chi} \right)
+    \end{align*}
+    With $U = \cos(\theta/2)I - i\sin(\theta/2)\sigma_z$, $\bra{\chi}U\ket{\chi} = \cos(\theta/2) - i\sin(\theta/2)\langle\sigma_z\rangle$, and $\langle\sigma_z\rangle$ is real. So for \emph{any} incoming spin state,
+    \[
+        \frac{I(\theta)}{I_0} = \frac{1}{2}\left( 1 + \cos\frac{\theta}{2} \right) = \cos^2\frac{\theta}{4}
+    \]
+    The pattern repeats every $4\pi$, not $2\pi$ (\cref{fig:neutron-4pi}). After one full turn of the spin the port is completely dark, and a second full turn makes it bright again. Rauch et al.\ and Werner et al.\ (1975) saw this $4\pi$ period by varying the field strength.
+}
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=11cm, height=5cm,
+            axis lines=left,
+            xmin=0, xmax=13.3, ymin=0, ymax=1.15,
+            xtick={0,3.14159,6.28319,9.42478,12.56637},
+            xticklabels={$0$,$\pi$,$2\pi$,$3\pi$,$4\pi$},
+            ytick={0,0.5,1},
+            xlabel={spin rotation angle $\theta$}, ylabel={$I/I_0$},
+            clip=false]
+            \addplot[blue!70!black, very thick, domain=0:12.56637, samples=120] {cos(deg(x/4))^2};
+            \addplot[gray, dashed] coordinates {(6.28319,0) (6.28319,1.05)};
+            \addplot[gray, dashed] coordinates {(12.56637,0) (12.56637,1.05)};
+            \node[font=\small, anchor=south] at (axis cs:6.28319,1.07) {one full turn: dark};
+            \node[font=\small, anchor=south] at (axis cs:12.56637,1.07) {two full turns: bright};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Output intensity of a neutron interferometer when the spin in one arm is rotated by $\theta$. A $2\pi$ rotation multiplies that arm's spinor by $-1$ and the interference becomes fully destructive; the period is $4\pi$.}
+    \label{fig:neutron-4pi}
+\end{figure}
+
+
+\subsection{Adding Angular Momenta}\label{sec:adding-angular-momenta}
+
+So far we have dealt with one angular momentum at a time. But an electron in an atom has both $\hat{\vec{L}}$ and $\hat{\vec{S}}$, and a hydrogen atom has an electron spin and a proton spin. The interactions between them, such as spin--orbit coupling $\xi(r)\,\hat{\vec{L}}\cdot\hat{\vec{S}}$ or hyperfine coupling $\hat{\vec{S}}_e\cdot\hat{\vec{S}}_p$, do not commute with $\hat{L}_z$ and $\hat{S}_z$ separately. So the product states $\ket{\ell m_\ell}\ket{s m_s}$ are not their eigenstates. They do commute with the \emph{total} angular momentum, and that is the operator we want to diagonalize. In this subsection we build its eigenstates and look at the level patterns these couplings give.
+
+Take two angular momenta $\hat{\vec{J}}_1$ and $\hat{\vec{J}}_2$ acting on different factors of a tensor product of dimension $(2j_1+1)(2j_2+1)$ (Postulate 5, \cref{eq:tensor-product}). For example, $\hat{\vec{J}}_1 = \hat{\vec{L}}$ acts on position and $\hat{\vec{J}}_2 = \hat{\vec{S}}$ on spin. The total angular momentum $\hat{\vec{J}}_1\otimes I + I\otimes\hat{\vec{J}}_2$ is written $\hat{\vec{J}}_1 + \hat{\vec{J}}_2$. Operators on different factors commute, $[\hat{J}_{1i}, \hat{J}_{2j}] = 0$, so the cross terms drop out of the commutator: \[
+    \left[ \hat{J}_i, \hat{J}_j \right] = \left[ \hat{J}_{1i}, \hat{J}_{1j} \right] + \underbrace{\left[ \hat{J}_{1i}, \hat{J}_{2j} \right] + \left[ \hat{J}_{2i}, \hat{J}_{1j} \right]}_{0} + \left[ \hat{J}_{2i}, \hat{J}_{2j} \right] = i\hbar\epsilon_{ijk}\left( \hat{J}_{1k} + \hat{J}_{2k} \right)
+\]
+\begin{equation}
+    \hat{\vec{J}} = \hat{\vec{J}}_1 + \hat{\vec{J}}_2,
+    \qquad
+    \left[ \hat{J}_i, \hat{J}_j \right] = i\hbar\epsilon_{ijk}\hat{J}_k
+    \label{eq:total-angular-momentum}
+\end{equation}
+So $\hat{\vec{J}}$ is again an angular momentum, and everything from \cref{sec:nrqm-angular} applies to it: $\hat{J}^2$ has eigenvalues $\hbar^2j(j+1)$, $\hat{J}_z$ has $\hbar m$ with $m = -j, \dots, j$ \cref{eq:angular-spectrum}, and $\hat{J}_\pm$ act by \cref{eq:angular-ladder-action}. We still need to find which values of $j$ occur and how the states $\ket{jm}$ are built from products.
+
+\subsubsection{Uncoupled and Coupled Bases}
+
+Two different sets of commuting operators label the same space:
+\begin{align*}
+    \text{uncoupled:} &\quad \hat{J}_1^2,\ \hat{J}_{1z},\ \hat{J}_2^2,\ \hat{J}_{2z} &&\longrightarrow\quad \ket{j_1m_1}\ket{j_2m_2} \\
+    \text{coupled:} &\quad \hat{J}_1^2,\ \hat{J}_2^2,\ \hat{J}^2,\ \hat{J}_z &&\longrightarrow\quad \ket{jm}
+\end{align*}
+$\hat{J}_1^2$ commutes with every component of $\hat{\vec{J}}_1$ and trivially with $\hat{\vec{J}}_2$, and the same for $\hat{J}_2^2$. So they commute with everything here, $j_1$ and $j_2$ stay fixed, and we usually leave them out of the coupled label. $\hat{J}_z = \hat{J}_{1z} + \hat{J}_{2z}$ is already diagonal on products, \[
+    \hat{J}_z\ket{j_1m_1}\ket{j_2m_2} = \left( \hat{J}_{1z}\ket{j_1m_1} \right)\ket{j_2m_2} + \ket{j_1m_1}\left( \hat{J}_{2z}\ket{j_2m_2} \right) = \hbar(m_1 + m_2)\ket{j_1m_1}\ket{j_2m_2}
+\]
+so a product state has a definite $m = m_1 + m_2$. The problem is $\hat{J}^2$. Expanding the square (the two vectors commute, so $\hat{\vec{J}}_1\cdot\hat{\vec{J}}_2 = \hat{\vec{J}}_2\cdot\hat{\vec{J}}_1$), \[
+    \hat{J}^2 = \left( \hat{\vec{J}}_1 + \hat{\vec{J}}_2 \right)\cdot\left( \hat{\vec{J}}_1 + \hat{\vec{J}}_2 \right) = \hat{J}_1^2 + \hat{J}_2^2 + 2\,\hat{\vec{J}}_1\cdot\hat{\vec{J}}_2
+\]
+and the $x$ and $y$ parts of the dot product can be written with ladder operators. Multiplying out,
+\begin{align*}
+    \hat{J}_{1+}\hat{J}_{2-} &= \hat{J}_{1x}\hat{J}_{2x} + \hat{J}_{1y}\hat{J}_{2y} + i\left( \hat{J}_{1y}\hat{J}_{2x} - \hat{J}_{1x}\hat{J}_{2y} \right) \\
+    \hat{J}_{1-}\hat{J}_{2+} &= \hat{J}_{1x}\hat{J}_{2x} + \hat{J}_{1y}\hat{J}_{2y} - i\left( \hat{J}_{1y}\hat{J}_{2x} - \hat{J}_{1x}\hat{J}_{2y} \right)
+\end{align*}
+and adding the two lines,
+\begin{equation}
+    \hat{\vec{J}}_1\cdot\hat{\vec{J}}_2 = \hat{J}_{1z}\hat{J}_{2z} + \frac{1}{2}\left( \hat{J}_{1+}\hat{J}_{2-} + \hat{J}_{1-}\hat{J}_{2+} \right)
+    \label{eq:j1-dot-j2}
+\end{equation}
+The ladder terms raise $m_1$ and lower $m_2$ (or the other way around), keeping $m_1 + m_2$ fixed. So $\hat{J}^2$ mixes product states that have the same $m$ but different $(m_1, m_2)$. Another way to see it: $\hat{J}_{1z}$ does not commute with $\hat{J}^2$. With $[\hat{J}_{1x}, \hat{J}_{1z}] = -i\hbar\hat{J}_{1y}$ and $[\hat{J}_{1y}, \hat{J}_{1z}] = i\hbar\hat{J}_{1x}$, \[
+    \left[ \hat{\vec{J}}_1\cdot\hat{\vec{J}}_2, \hat{J}_{1z} \right] = \left[ \hat{J}_{1x}, \hat{J}_{1z} \right]\hat{J}_{2x} + \left[ \hat{J}_{1y}, \hat{J}_{1z} \right]\hat{J}_{2y} = i\hbar\left( \hat{J}_{1x}\hat{J}_{2y} - \hat{J}_{1y}\hat{J}_{2x} \right) = i\hbar\left( \hat{\vec{J}}_1\times\hat{\vec{J}}_2 \right)_z
+\]
+The same computation gives $[\hat{\vec{J}}_1\cdot\hat{\vec{J}}_2, \hat{J}_{2z}] = -i\hbar(\hat{\vec{J}}_1\times\hat{\vec{J}}_2)_z$, so only the sum $\hat{J}_z$ commutes with $\hat{J}^2$. By \cref{eq:uncertainty-general}, a state of definite $j$ in general has no definite $m_1$ or $m_2$. The two bases really are different.
+
+\subsubsection{Allowed Values of \texorpdfstring{$j$}{j}}
+
+To find which $j$ occur, count product states by $m$. Plot each one as a point $(m_1, m_2)$ (\cref{fig:j-counting}). States with the same $m = m_1 + m_2$ lie on a diagonal. Now go down the diagonals from the top:
+\begin{itemize}
+    \item The largest value, $m = j_1 + j_2$, has exactly one state. Nothing has larger $m$, so this state is the top of a multiplet with $j = j_1 + j_2$. That multiplet takes one state from every $m$, all the way down to $-(j_1 + j_2)$.
+    \item At $m = j_1 + j_2 - 1$ there are two states. One combination belongs to $j = j_1 + j_2$; the orthogonal one is the top of a new multiplet with $j = j_1 + j_2 - 1$.
+    \item Every time the count goes up by one, a new multiplet starts.
+\end{itemize}
+Take $j_1 \geq j_2$. The count goes up by one per step until a diagonal spans the full height $2j_2 + 1$ of the grid, at $m = j_1 - j_2$, and after that it stays flat: \[
+    n(m) =
+    \begin{cases}
+        j_1 + j_2 - \lvert m\rvert + 1, & j_1 - j_2 \leq \lvert m\rvert \leq j_1 + j_2 \\
+        2j_2 + 1, & \lvert m\rvert \leq j_1 - j_2
+    \end{cases}
+\]
+The number of multiplets with total $j$ is the number of new tops at $m = j$, which is $n(j) - n(j+1)$. This is $1$ for $j_1 - j_2 \leq j \leq j_1 + j_2$ and $0$ below that, where $n$ is flat. Therefore
+\begin{equation}
+    \boxed{ j = j_1 + j_2,\ j_1 + j_2 - 1,\ \dots,\ \lvert j_1 - j_2 \rvert \qquad \text{(each once)} }
+    \label{eq:j-range}
+\end{equation}
+The count checks out. The sum of $2j + 1$ over this range has $2j_2 + 1$ terms in arithmetic progression, from $2(j_1 - j_2) + 1$ to $2(j_1 + j_2) + 1$, with average $2j_1 + 1$, so \[
+    \sum_{j = \lvert j_1 - j_2\rvert}^{j_1 + j_2}(2j+1) = (2j_2 + 1)(2j_1 + 1) \quad \checkmark
+\]
+which is the dimension of the product space. Writing $j_1\otimes j_2$ for the product space and $\oplus$ for the multiplets inside it, \[
+    \tfrac{1}{2}\otimes\tfrac{1}{2} = 1\oplus0, \qquad
+    1\otimes\tfrac{1}{2} = \tfrac{3}{2}\oplus\tfrac{1}{2}, \qquad
+    1\otimes1 = 2\oplus1\oplus0, \qquad
+    2\otimes1 = 3\oplus2\oplus1
+\]
+with dimensions $4 = 3 + 1$, $6 = 4 + 2$, $9 = 5 + 3 + 1$, $15 = 7 + 5 + 3$. Three spins one-half need the rule twice: \[
+    \tfrac{1}{2}\otimes\tfrac{1}{2}\otimes\tfrac{1}{2} = \left( 1\oplus0 \right)\otimes\tfrac{1}{2} = \left( \tfrac{3}{2}\oplus\tfrac{1}{2} \right)\oplus\tfrac{1}{2}
+\]
+That is eight states, and $j = \frac{1}{2}$ now shows up twice.
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[x=0.85cm, y=0.85cm, >=latex]
+        \foreach \M/\xa/\ya/\xb/\yb in {3/2/1/2/1, 2/2/0/1/1, 1/2/-1/0/1, 0/1/-1/-1/1, -1/0/-1/-2/1, -2/-1/-1/-2/0, -3/-2/-1/-2/-1} {
+            \draw[gray, dashed] ({\xb-0.4},{\yb+0.4}) -- ({\xa+0.4},{\ya-0.4}) node[anchor=north west, inner sep=1pt, font=\scriptsize, gray!80!black] {$\M$};
+        }
+        \foreach \mo in {-2,...,2} {
+            \foreach \mt in {-1,0,1} {
+                \fill (\mo,\mt) circle (2.2pt);
+            }
+            \node[font=\scriptsize] at (\mo,1.75) {$\mo$};
+        }
+        \foreach \mt in {-1,0,1} {
+            \node[font=\scriptsize] at (-3.1,\mt) {$\mt$};
+        }
+        \node at (0,2.3) {$m_1$};
+        \node[font=\scriptsize, gray!80!black, anchor=north] at (0,-2.0) {diagonals labelled by $m = m_1 + m_2$};
+        \node at (-3.7,0) {$m_2$};
+        \begin{scope}[xshift=7.6cm, yshift=-0.6cm]
+            \foreach \m in {-3,...,3} {
+                \fill[blue!70!black] ({0.7*\m},0) circle (2.2pt);
+                \node[font=\scriptsize] at ({0.7*\m},-0.6) {$\m$};
+            }
+            \foreach \m in {-2,...,2} {
+                \fill[red!70!black] ({0.7*\m},0.7) circle (2.2pt);
+            }
+            \foreach \m in {-1,...,1} {
+                \fill[green!50!black] ({0.7*\m},1.4) circle (2.2pt);
+            }
+            \node[anchor=east, font=\small] at (-2.4,0) {$j = 3$};
+            \node[anchor=east, font=\small] at (-2.4,0.7) {$j = 2$};
+            \node[anchor=east, font=\small] at (-2.4,1.4) {$j = 1$};
+            \node at (0,-1.15) {$m$};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Counting states for $j_1 = 2$, $j_2 = 1$. Left: the 15 product states $\ket{j_1m_1}\ket{j_2m_2}$; each dashed diagonal has fixed $m = m_1 + m_2$ (labelled at its end) and holds $1, 2, 3, 3, 3, 2, 1$ states. Right: the same column heights filled by the multiplets $j = 3, 2, 1$, each a row of $2j+1$ states. A new row starts wherever the count rises.}
+    \label{fig:j-counting}
+\end{figure}
+
+\subsubsection{Two Spin-One-Half Particles}
+
+Write $\ket{\uparrow} \equiv \ket{+z}$, $\ket{\downarrow} \equiv \ket{-z}$ and $\ket{\uparrow\downarrow} \equiv \ket{\uparrow}_1\ket{\downarrow}_2$, and let $\hat{\vec{S}} = \hat{\vec{S}}_1 + \hat{\vec{S}}_2$. The product basis $\ket{\uparrow\uparrow}, \ket{\uparrow\downarrow}, \ket{\downarrow\uparrow}, \ket{\downarrow\downarrow}$ has $m = 1, 0, 0, -1$, and by \cref{eq:j-range} $\frac{1}{2}\otimes\frac{1}{2} = 1\oplus0$.
+
+The top state is unique, $\ket{1,1} = \ket{\uparrow\uparrow}$. Lower it with $\hat{S}_- = \hat{S}_{1-} + \hat{S}_{2-}$ and compute both sides. On the coupled side, \cref{eq:angular-ladder-action} with $j = m = 1$ gives $\hbar\sqrt{2 - 0} = \sqrt{2}\hbar$. On the product side, each $\hat{S}_{i-}$ flips its own spin with coefficient $\hbar\sqrt{\frac{3}{4} + \frac{1}{4}} = \hbar$:
+\begin{align*}
+    \hat{S}_-\ket{1,1} &= \sqrt{2}\hbar\ket{1,0} && \text{[coupled side]} \\
+    \left( \hat{S}_{1-} + \hat{S}_{2-} \right)\ket{\uparrow\uparrow} &= \hbar\left( \ket{\downarrow\uparrow} + \ket{\uparrow\downarrow} \right) && \text{[product side]}
+\end{align*}
+so $\ket{1,0} = \frac{1}{\sqrt{2}}(\ket{\uparrow\downarrow} + \ket{\downarrow\uparrow})$. Lowering once more, $\hat{S}_-\ket{1,0} = \sqrt{2}\hbar\ket{1,-1}$ while \[
+    \left( \hat{S}_{1-} + \hat{S}_{2-} \right)\frac{1}{\sqrt{2}}\left( \ket{\uparrow\downarrow} + \ket{\downarrow\uparrow} \right) = \frac{\hbar}{\sqrt{2}}\left( \ket{\downarrow\downarrow} + \ket{\downarrow\downarrow} \right) = \sqrt{2}\hbar\ket{\downarrow\downarrow}
+\]
+so $\ket{1,-1} = \ket{\downarrow\downarrow}$, as it should be. The remaining $m = 0$ state is the orthogonal combination. We pick its sign so that $\ket{\uparrow\downarrow}$ comes with a positive coefficient:
+\begin{equation}
+    \underbrace{
+        \begin{aligned}
+            \ket{1,1} &= \ket{\uparrow\uparrow} \\
+            \ket{1,0} &= \tfrac{1}{\sqrt{2}}\left( \ket{\uparrow\downarrow} + \ket{\downarrow\uparrow} \right) \\
+            \ket{1,-1} &= \ket{\downarrow\downarrow}
+        \end{aligned}
+    }_{\text{triplet, } s = 1}
+    \qquad\qquad
+    \underbrace{
+        \ket{0,0} = \tfrac{1}{\sqrt{2}}\left( \ket{\uparrow\downarrow} - \ket{\downarrow\uparrow} \right)
+    }_{\text{singlet, } s = 0}
+    \label{eq:triplet-singlet}
+\end{equation}
+Both ladder operators kill the singlet, e.g.\ $\hat{S}_-\ket{0,0} = \frac{\hbar}{\sqrt{2}}(\ket{\downarrow\downarrow} - \ket{\downarrow\downarrow}) = 0$, so it is a one-state multiplet. Rearranging $\hat{S}^2 = \hat{S}_1^2 + \hat{S}_2^2 + 2\hat{\vec{S}}_1\cdot\hat{\vec{S}}_2$ with $s_1 = s_2 = \frac{1}{2}$, the spin--spin coupling is diagonal in this basis:
+\begin{equation}
+    \hat{\vec{S}}_1\cdot\hat{\vec{S}}_2 = \frac{1}{2}\left( \hat{S}^2 - \hat{S}_1^2 - \hat{S}_2^2 \right) = \frac{\hbar^2}{2}\left[ s(s+1) - \frac{3}{2} \right] =
+    \begin{cases}
+        +\frac{1}{4}\hbar^2 & \text{triplet} \\
+        -\frac{3}{4}\hbar^2 & \text{singlet}
+    \end{cases}
+    \label{eq:s1-dot-s2}
+\end{equation}
+We can also check this directly by applying \cref{eq:j1-dot-j2} to the two $m = 0$ products. $\hat{S}_{1z}\hat{S}_{2z}$ gives $-\frac{\hbar^2}{4}$ on both. $\hat{S}_{1-}\hat{S}_{2+}$ turns $\ket{\uparrow\downarrow}$ into $\hbar^2\ket{\downarrow\uparrow}$, and $\hat{S}_{1+}\hat{S}_{2-}$ does the reverse: \[
+    \hat{\vec{S}}_1\cdot\hat{\vec{S}}_2\ket{\uparrow\downarrow} = -\frac{\hbar^2}{4}\ket{\uparrow\downarrow} + \frac{\hbar^2}{2}\ket{\downarrow\uparrow},
+    \qquad
+    \hat{\vec{S}}_1\cdot\hat{\vec{S}}_2\ket{\downarrow\uparrow} = \frac{\hbar^2}{2}\ket{\uparrow\downarrow} - \frac{\hbar^2}{4}\ket{\downarrow\uparrow}
+\]
+In the basis $\{\ket{\uparrow\downarrow}, \ket{\downarrow\uparrow}\}$ the $m = 0$ block is \[
+    \hat{\vec{S}}_1\cdot\hat{\vec{S}}_2 \to \frac{\hbar^2}{4}\begin{pmatrix} -1 & 2 \\ 2 & -1 \end{pmatrix}
+\]
+with eigenvectors $\frac{1}{\sqrt{2}}(1, \pm1)^{\mathsf{T}}$ and eigenvalues $\frac{\hbar^2}{4}(-1 \pm 2) = \frac{\hbar^2}{4}, -\frac{3\hbar^2}{4}$. These are the triplet and singlet again, this time from diagonalizing a $2\times2$ matrix.
+
+Under exchange $1 \leftrightarrow 2$ the triplet is symmetric and the singlet is antisymmetric. With $\hat{\vec{S}}_i = \frac{\hbar}{2}\vec{\sigma}_i$, \cref{eq:s1-dot-s2} says $\vec{\sigma}_1\cdot\vec{\sigma}_2 = 1$ on the triplet and $-3$ on the singlet, so the exchange operator can be written \[
+    \hat{P}_{12} = \frac{1}{2}\left( 1 + \vec{\sigma}_1\cdot\vec{\sigma}_2 \right) = \begin{cases} +1 & \text{triplet} \\ -1 & \text{singlet} \end{cases}
+\]
+For two electrons the full state has to be antisymmetric. So a spin triplet goes with an antisymmetric spatial wavefunction and a singlet with a symmetric one. This is how spin ends up affecting atomic energies through the spatial wavefunction (ortho- and parahelium).
+
+\Example{The singlet looks the same along every axis}{
+    Substitute $\ket{\uparrow} = \frac{1}{\sqrt{2}}(\ket{+x} + \ket{-x})$ and $\ket{\downarrow} = \frac{1}{\sqrt{2}}(\ket{+x} - \ket{-x})$ from \cref{sec:spin-other-axes}, and abbreviate $\ket{+-}_x \equiv \ket{+x}_1\ket{-x}_2$:
+    \begin{align*}
+        \ket{\uparrow\downarrow} &= \frac{1}{2}\left( \ket{++}_x - \ket{+-}_x + \ket{-+}_x - \ket{--}_x \right) \\
+        \ket{\downarrow\uparrow} &= \frac{1}{2}\left( \ket{++}_x + \ket{+-}_x - \ket{-+}_x - \ket{--}_x \right)
+    \end{align*}
+    In the difference the $\ket{++}_x$ and $\ket{--}_x$ terms cancel:
+    \[
+        \ket{0,0} = \frac{1}{\sqrt{2}}\left( \ket{\uparrow\downarrow} - \ket{\downarrow\uparrow} \right) = \frac{1}{\sqrt{2}}\left( -\ket{+-}_x + \ket{-+}_x \right) = -\frac{1}{\sqrt{2}}\left( \ket{+-}_x - \ket{-+}_x \right)
+    \]
+    which is the same form, up to an overall sign. In general the singlet has $\hat{\vec{J}}\ket{0,0} = 0$, so in the series for any rotation \cref{eq:rotation-operator} only the $k = 0$ term survives and $\hat{U}\ket{0,0} = \ket{0,0}$. If we measure both spins along any common axis, they always come out opposite. This perfect anticorrelation for every choice of axis is where the EPR argument and Bell's inequalities start.
+}
+
+\Example{The hydrogen 21~cm line}{
+    In the $1s$ ground state of hydrogen, the magnetic interaction between the electron and proton spins has the form
+    \[
+        \hat{\HH}_{\text{hf}} = \frac{A}{\hbar^2}\hat{\vec{S}}_e\cdot\hat{\vec{S}}_p
+    \]
+    where $A$ is an energy fixed by the $1s$ wavefunction at the nucleus. By \cref{eq:s1-dot-s2},
+    \[
+        E_{\text{triplet}} = +\frac{A}{4}\ \ (\text{3 states}), \qquad E_{\text{singlet}} = -\frac{3A}{4}\ \ (\text{1 state}), \qquad \Delta E = A
+    \]
+    The degeneracy-weighted average is $3\cdot\frac{A}{4} - \frac{3A}{4} = 0$, so the coupling splits the level without moving its center. The measured splitting is $\Delta E \approx 5.9\times10^{-6}\ \text{eV}$, so a triplet-to-singlet transition emits
+    \[
+        \nu = \frac{\Delta E}{h} = \frac{5.9\times10^{-6}\ \text{eV}}{4.14\times10^{-15}\ \text{eV\,s}} \approx 1420\ \text{MHz},
+        \qquad
+        \lambda = \frac{c}{\nu} \approx 21\ \text{cm}
+    \]
+    This is the radio line used to map neutral hydrogen across the galaxy.
+}
+
+\subsubsection{Clebsch--Gordan Coefficients}
+
+In general a coupled state is a combination of products. Inserting the completeness of the product basis,
+\begin{equation}
+    \ket{jm} = \sum_{m_1,m_2}\ket{j_1m_1}\ket{j_2m_2}\braket{j_1m_1;j_2m_2}{jm}
+    \label{eq:clebsch-gordan}
+\end{equation}
+The expansion coefficients $\braket{j_1m_1;j_2m_2}{jm}$ are the \textbf{Clebsch--Gordan coefficients}. They have three properties:
+\begin{enumerate}[label=(\roman*)]
+    \item They vanish unless $m = m_1 + m_2$. To see this, sandwich the zero operator $\hat{J}_z - \hat{J}_{1z} - \hat{J}_{2z}$, letting $\hat{J}_z$ act to the right and $\hat{J}_{1z} + \hat{J}_{2z}$ to the left:
+        \[
+            0 = \bra{j_1m_1;j_2m_2}\left( \hat{J}_z - \hat{J}_{1z} - \hat{J}_{2z} \right)\ket{jm} = \hbar\left( m - m_1 - m_2 \right)\braket{j_1m_1;j_2m_2}{jm}
+        \]
+    \item They vanish unless $\lvert j_1 - j_2\rvert \leq j \leq j_1 + j_2$, by \cref{eq:j-range}.
+    \item Both bases are orthonormal, so the coefficients form a unitary matrix. We take the ladder coefficients of \cref{eq:angular-ladder-action} real and positive, and use the \textbf{Condon--Shortley} convention $\braket{j_1j_1;j_2,j-j_1}{jj} > 0$ (in each top state, the term with $m_1 = j_1$ is positive). Then all the coefficients are real, and the matrix is orthogonal.
+\end{enumerate}
+Their squares are probabilities: in the state $\ket{jm}$, a measurement of $\hat{J}_{1z}$ gives $\hbar m_1$ with probability $\lvert\braket{j_1m_1;j_2m_2}{jm}\rvert^2$. We compute them the same way we did for two spins:
+\begin{enumerate}[label=\arabic*.]
+    \item Start at the top, $\ket{j_1 + j_2, j_1 + j_2} = \ket{j_1j_1}\ket{j_2j_2}$.
+    \item Apply $\hat{J}_- = \hat{J}_{1-} + \hat{J}_{2-}$ repeatedly, using \cref{eq:angular-ladder-action} on both sides, to fill the $j = j_1 + j_2$ multiplet.
+    \item At $m = j_1 + j_2 - 1$, take the combination orthogonal to $\ket{j_1 + j_2, j_1 + j_2 - 1}$, with the Condon--Shortley sign. This is the top of $j = j_1 + j_2 - 1$. Lower it.
+    \item Keep going, one new orthogonal state per step in $m$, down to $j = \lvert j_1 - j_2\rvert$.
+\end{enumerate}
+
+\Example{Combining $\ell = 1$ with spin one-half}{
+    For a $p$ electron, $\hat{\vec{J}} = \hat{\vec{L}} + \hat{\vec{S}}$ and $1\otimes\frac{1}{2} = \frac{3}{2}\oplus\frac{1}{2}$, six states in total. The ladder coefficients we need, from \cref{eq:angular-ladder-action}, are
+    \[
+        \hat{L}_-\ket{1,1} = \sqrt{2}\hbar\ket{1,0}, \quad
+        \hat{L}_-\ket{1,0} = \sqrt{2}\hbar\ket{1,-1}, \quad
+        \hat{S}_-\ket{\uparrow} = \hbar\ket{\downarrow}, \quad
+        \hat{S}_-\ket{\downarrow} = 0
+    \]
+    \[
+        \hat{J}_-\ket{\tfrac{3}{2},\tfrac{3}{2}} = \hbar\sqrt{\tfrac{15}{4} - \tfrac{3}{4}}\ket{\tfrac{3}{2},\tfrac{1}{2}} = \sqrt{3}\hbar\ket{\tfrac{3}{2},\tfrac{1}{2}}, \qquad
+        \hat{J}_-\ket{\tfrac{3}{2},\tfrac{1}{2}} = \hbar\sqrt{\tfrac{15}{4} + \tfrac{1}{4}}\ket{\tfrac{3}{2},-\tfrac{1}{2}} = 2\hbar\ket{\tfrac{3}{2},-\tfrac{1}{2}}
+    \]
+    The top state is $\ket{\frac{3}{2},\frac{3}{2}} = \ket{1,1}\ket{\uparrow}$. Lowering once,
+    \begin{align*}
+        \sqrt{3}\hbar\ket{\tfrac{3}{2},\tfrac{1}{2}} &= \left( \hat{L}_- + \hat{S}_- \right)\ket{1,1}\ket{\uparrow} = \sqrt{2}\hbar\ket{1,0}\ket{\uparrow} + \hbar\ket{1,1}\ket{\downarrow} \\
+        \ket{\tfrac{3}{2},\tfrac{1}{2}} &= \sqrt{\tfrac{1}{3}}\ket{1,1}\ket{\downarrow} + \sqrt{\tfrac{2}{3}}\ket{1,0}\ket{\uparrow}
+    \end{align*}
+    and lowering again,
+    \begin{align*}
+        2\hbar\ket{\tfrac{3}{2},-\tfrac{1}{2}} &= \left( \hat{L}_- + \hat{S}_- \right)\left[ \sqrt{\tfrac{1}{3}}\ket{1,1}\ket{\downarrow} + \sqrt{\tfrac{2}{3}}\ket{1,0}\ket{\uparrow} \right] \\
+        &= \sqrt{\tfrac{2}{3}}\hbar\ket{1,0}\ket{\downarrow} + \tfrac{2}{\sqrt{3}}\hbar\ket{1,-1}\ket{\uparrow} + \sqrt{\tfrac{2}{3}}\hbar\ket{1,0}\ket{\downarrow} \\
+        &= 2\sqrt{\tfrac{2}{3}}\hbar\ket{1,0}\ket{\downarrow} + \tfrac{2}{\sqrt{3}}\hbar\ket{1,-1}\ket{\uparrow}
+    \end{align*}
+    using $\sqrt{\frac{1}{3}}\sqrt{2} = \sqrt{\frac{2}{3}}$ and $\sqrt{\frac{2}{3}}\sqrt{2} = \frac{2}{\sqrt{3}}$. The bottom state is $\ket{\frac{3}{2},-\frac{3}{2}} = \ket{1,-1}\ket{\downarrow}$.
+
+    The $m = \frac{1}{2}$ subspace is spanned by $\ket{1,1}\ket{\downarrow}$ and $\ket{1,0}\ket{\uparrow}$. The top of $j = \frac{1}{2}$ is orthogonal to $\ket{\frac{3}{2},\frac{1}{2}}$, with the $m_\ell = \ell$ term positive:
+    \[
+        \ket{\tfrac{1}{2},\tfrac{1}{2}} = \sqrt{\tfrac{2}{3}}\ket{1,1}\ket{\downarrow} - \sqrt{\tfrac{1}{3}}\ket{1,0}\ket{\uparrow}
+    \]
+    With $\hat{J}_-\ket{\frac{1}{2},\frac{1}{2}} = \hbar\sqrt{\frac{3}{4} + \frac{1}{4}}\ket{\frac{1}{2},-\frac{1}{2}} = \hbar\ket{\frac{1}{2},-\frac{1}{2}}$,
+    \begin{align*}
+        \hbar\ket{\tfrac{1}{2},-\tfrac{1}{2}} &= \left( \hat{L}_- + \hat{S}_- \right)\left[ \sqrt{\tfrac{2}{3}}\ket{1,1}\ket{\downarrow} - \sqrt{\tfrac{1}{3}}\ket{1,0}\ket{\uparrow} \right] \\
+        &= \tfrac{2}{\sqrt{3}}\hbar\ket{1,0}\ket{\downarrow} - \sqrt{\tfrac{2}{3}}\hbar\ket{1,-1}\ket{\uparrow} - \tfrac{1}{\sqrt{3}}\hbar\ket{1,0}\ket{\downarrow} \\
+        &= \tfrac{1}{\sqrt{3}}\hbar\ket{1,0}\ket{\downarrow} - \sqrt{\tfrac{2}{3}}\hbar\ket{1,-1}\ket{\uparrow}
+    \end{align*}
+}
+All six states together:
+\begin{equation}
+    \begin{aligned}
+        \ket{\tfrac{3}{2},\tfrac{3}{2}} &= \ket{1,1}\ket{\uparrow} \\
+        \ket{\tfrac{3}{2},\tfrac{1}{2}} &= \sqrt{\tfrac{1}{3}}\ket{1,1}\ket{\downarrow} + \sqrt{\tfrac{2}{3}}\ket{1,0}\ket{\uparrow} \\
+        \ket{\tfrac{3}{2},-\tfrac{1}{2}} &= \sqrt{\tfrac{2}{3}}\ket{1,0}\ket{\downarrow} + \sqrt{\tfrac{1}{3}}\ket{1,-1}\ket{\uparrow} \\
+        \ket{\tfrac{3}{2},-\tfrac{3}{2}} &= \ket{1,-1}\ket{\downarrow} \\
+        \ket{\tfrac{1}{2},\tfrac{1}{2}} &= \sqrt{\tfrac{2}{3}}\ket{1,1}\ket{\downarrow} - \sqrt{\tfrac{1}{3}}\ket{1,0}\ket{\uparrow} \\
+        \ket{\tfrac{1}{2},-\tfrac{1}{2}} &= \sqrt{\tfrac{1}{3}}\ket{1,0}\ket{\downarrow} - \sqrt{\tfrac{2}{3}}\ket{1,-1}\ket{\uparrow}
+    \end{aligned}
+    \label{eq:cg-one-half}
+\end{equation}
+Reading off the second line: an electron in $\ket{\frac{3}{2},\frac{1}{2}}$ is found with $L_z = +\hbar$ (and spin down) with probability $\frac{1}{3}$, and with $L_z = 0$ (spin up) with probability $\frac{2}{3}$. The two $m = \frac{1}{2}$ rows are orthogonal, $\sqrt{\frac{1}{3}}\sqrt{\frac{2}{3}} - \sqrt{\frac{2}{3}}\sqrt{\frac{1}{3}} = 0$, and so are the two $m = -\frac{1}{2}$ rows.
+
+\Example{The same states from diagonalizing $\hat{\vec{L}}\cdot\hat{\vec{S}}$}{
+    Since $\hat{J}^2 = \hat{L}^2 + \hat{S}^2 + 2\hat{\vec{L}}\cdot\hat{\vec{S}}$ with $\hat{L}^2 = 2\hbar^2$ and $\hat{S}^2 = \frac{3}{4}\hbar^2$ fixed, the coupled states are the eigenvectors of $\hat{\vec{L}}\cdot\hat{\vec{S}}$. Work in the $m = \frac{1}{2}$ basis $\{\ket{1,1}\ket{\downarrow}, \ket{1,0}\ket{\uparrow}\}$ and use \cref{eq:j1-dot-j2}. The diagonal term $\hat{L}_z\hat{S}_z$ gives $\hbar\cdot(-\frac{\hbar}{2}) = -\frac{\hbar^2}{2}$ on the first state and $0$ on the second. The off-diagonal element comes from
+    \[
+        \frac{1}{2}\hat{L}_+\hat{S}_-\ket{1,0}\ket{\uparrow} = \frac{1}{2}\left( \sqrt{2}\hbar \right)\left( \hbar \right)\ket{1,1}\ket{\downarrow} = \frac{\hbar^2}{\sqrt{2}}\ket{1,1}\ket{\downarrow}
+    \]
+    so
+    \[
+        \hat{\vec{L}}\cdot\hat{\vec{S}} \to \hbar^2\begin{pmatrix} -\frac{1}{2} & \frac{1}{\sqrt{2}} \\ \frac{1}{\sqrt{2}} & 0 \end{pmatrix},
+        \qquad
+        \det\begin{pmatrix} -\frac{1}{2} - \lambda & \frac{1}{\sqrt{2}} \\ \frac{1}{\sqrt{2}} & -\lambda \end{pmatrix} = \lambda^2 + \frac{\lambda}{2} - \frac{1}{2} = 0
+    \]
+    with roots $\lambda = \frac{1}{2}$ and $\lambda = -1$.
+    \begin{itemize}
+        \item $\lambda = \frac{1}{2}$: the first row reads $-a + \frac{b}{\sqrt{2}} = 0$, so $b = \sqrt{2}a$ and the normalized vector is $(\sqrt{\frac{1}{3}}, \sqrt{\frac{2}{3}})$. That is $\ket{\frac{3}{2},\frac{1}{2}}$.
+        \item $\lambda = -1$: the first row reads $\frac{a}{2} + \frac{b}{\sqrt{2}} = 0$, so $b = -\frac{a}{\sqrt{2}}$ and the vector is $(\sqrt{\frac{2}{3}}, -\sqrt{\frac{1}{3}})$. That is $\ket{\frac{1}{2},\frac{1}{2}}$.
+    \end{itemize}
+    The eigenvalues match $j(j+1) = \ell(\ell+1) + s(s+1) + 2\lambda = \frac{11}{4} + 2\lambda$, which is $\frac{15}{4}$ for $j = \frac{3}{2}$ and $\frac{3}{4}$ for $j = \frac{1}{2}$ $\checkmark$
+}
+
+\subsubsection{Spin--Orbit Coupling}
+
+An electron moving through the electric field of the nucleus sees, in its own rest frame, a magnetic field proportional to its orbital angular momentum. That field acts on the spin moment \cref{eq:sg-g-factor}. Including the relativistic (Thomas) correction, for a central potential $V(r)$,
+\begin{equation}
+    \hat{\HH}_{\text{SO}} = \xi(r)\,\hat{\vec{L}}\cdot\hat{\vec{S}}, \qquad \xi(r) = \frac{1}{2m_e^2c^2}\frac{1}{r}\dv{V}{r}
+    \label{eq:spin-orbit}
+\end{equation}
+From the commutator above, $\hat{\vec{L}}\cdot\hat{\vec{S}}$ does not commute with $\hat{L}_z$ or $\hat{S}_z$. It does commute with $\hat{J}^2$, $\hat{J}_z$, $\hat{L}^2$ and $\hat{S}^2$, because it can be written with squares only:
+\begin{equation}
+    \hat{\vec{L}}\cdot\hat{\vec{S}} = \frac{1}{2}\left( \hat{J}^2 - \hat{L}^2 - \hat{S}^2 \right)
+    \quad \implies \quad
+    \hat{\vec{L}}\cdot\hat{\vec{S}}\ket{jm} = \frac{\hbar^2}{2}\left[ j(j+1) - \ell(\ell+1) - s(s+1) \right]\ket{jm}
+    \label{eq:LS-eigenvalue}
+\end{equation}
+For $s = \frac{1}{2}$ there are two values, $j = \ell \pm \frac{1}{2}$:
+\begin{align*}
+    j = \ell + \tfrac{1}{2}: &\quad \frac{\hbar^2}{2}\left[ \left( \ell + \tfrac{1}{2} \right)\left( \ell + \tfrac{3}{2} \right) - \ell(\ell+1) - \tfrac{3}{4} \right] = \frac{\hbar^2}{2}\left[ \ell^2 + 2\ell + \tfrac{3}{4} - \ell^2 - \ell - \tfrac{3}{4} \right] = \frac{\hbar^2}{2}\ell \\
+    j = \ell - \tfrac{1}{2}: &\quad \frac{\hbar^2}{2}\left[ \left( \ell - \tfrac{1}{2} \right)\left( \ell + \tfrac{1}{2} \right) - \ell(\ell+1) - \tfrac{3}{4} \right] = \frac{\hbar^2}{2}\left[ \ell^2 - \tfrac{1}{4} - \ell^2 - \ell - \tfrac{3}{4} \right] = -\frac{\hbar^2}{2}(\ell+1)
+\end{align*}
+For $\ell = 1$ these are the $\frac{1}{2}\hbar^2$ and $-\hbar^2$ we just found. Every level with $\ell \geq 1$ splits into a doublet, labelled $n\ell_j$ in spectroscopic notation ($2p_{3/2}$, $2p_{1/2}$, \dots), separated by $(2\ell+1)\frac{\hbar^2}{2}\langle\xi\rangle$. Weighting by the degeneracies $2j + 1 = 2\ell + 2$ and $2\ell$, \[
+    (2\ell + 2)\cdot\frac{\ell}{2} + 2\ell\cdot\left( -\frac{\ell + 1}{2} \right) = \ell(\ell+1) - \ell(\ell+1) = 0
+\]
+so, as for the hyperfine doublet, the centre of the level does not move. For an electron in an attractive Coulomb potential, $\frac{1}{r}\dv*{V}{r} > 0$, so $\langle\xi\rangle > 0$ and $j = \ell + \frac{1}{2}$ is the higher level.
+
+\Example{The sodium D lines}{
+    Sodium's valence electron is excited from $3s$ ($\ell = 0$, only $j = \frac{1}{2}$, no splitting) to $3p$. Spin--orbit coupling splits $3p$ into $3p_{3/2}$ (4 states, shifted by $+\frac{1}{2}\hbar^2\langle\xi\rangle$) and $3p_{1/2}$ (2 states, shifted by $-\hbar^2\langle\xi\rangle$). So the yellow emission is a doublet (\cref{fig:sodium-levels}): D$_2$ at $589.0\ \text{nm}$ from $3p_{3/2}$ and D$_1$ at $589.6\ \text{nm}$ from $3p_{1/2}$. The splitting is
+    \[
+        \Delta E = hc\left( \frac{1}{\lambda_2} - \frac{1}{\lambda_1} \right) \approx \frac{hc\,\Delta\lambda}{\lambda^2} = \frac{(1240\ \text{eV\,nm})(0.6\ \text{nm})}{(589\ \text{nm})^2} \approx 2.1\times10^{-3}\ \text{eV}
+    \]
+    about a thousandth of the $2.1\ \text{eV}$ photon energy. It fixes $\frac{3}{2}\hbar^2\langle\xi\rangle \approx 2.1\ \text{meV}$ for the $3p$ orbital.
+}
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[>=latex]
+        \draw[thick] (2.4,0) -- (4.6,0) node[right] {$3s_{1/2}$};
+        \draw[thick, dashed] (0,3) -- (1.4,3);
+        \node[left, align=right, font=\small] at (0,3) {$3p$\\[-2pt]without SO};
+        \draw[thin, gray] (1.4,3) -- (2.4,3.5);
+        \draw[thin, gray] (1.4,3) -- (2.4,2.0);
+        \draw[thick] (2.4,3.5) -- (4.6,3.5) node[right, font=\small] {$3p_{3/2}$, 4 states, $+\frac{1}{2}\hbar^2\langle\xi\rangle$};
+        \draw[thick] (2.4,2.0) -- (4.6,2.0) node[right, font=\small] {$3p_{1/2}$, 2 states, $-\hbar^2\langle\xi\rangle$};
+        \draw[->, thick, orange!80!black] (3.0,3.5) -- (3.0,0.05) node[pos=0.6, left, font=\small] {D$_2$};
+        \draw[->, thick, orange!80!black] (4.0,2.0) -- (4.0,0.05) node[pos=0.5, right, font=\small] {D$_1$};
+    \end{tikzpicture}
+    \caption{Spin--orbit splitting of sodium's $3p$ level (not to scale: the $3p$--$3s$ gap is $2.1\ \text{eV}$, the splitting $2.1\ \text{meV}$). The offsets $+\frac{1}{2}$ and $-1$ (in units of $\hbar^2\langle\xi\rangle$), weighted by 4 and 2 states, average to zero.}
+    \label{fig:sodium-levels}
+\end{figure}
+
+In a relativistic theory we do not have to add spin--orbit coupling by hand. The Dirac equation gives it at the next order of the same expansion that leads to the Pauli equation \cref{eq:pauli-equation}, together with the relativistic kinetic correction $-\vec{p}^{\,4}/8m^3c^2$ from \cref{sec:kg-dirac} and a contact (Darwin) term. For hydrogen the three combine so that the Dirac energies depend only on $n$ and $j$ (\cref{sec:kgd-coulomb}). For example $2s_{1/2}$ and $2p_{1/2}$ come out exactly degenerate, until the quantum-electrodynamic Lamb shift separates them. This is why relativistic states are labelled by $j$, not $\ell$.
+
+\subsubsection{The Land\'e \texorpdfstring{$g$}{g}-Factor}
+
+With $g_\ell = 1$ \cref{eq:orbital-moment} and $g_s = 2$ \cref{eq:sg-g-factor}, an electron's total magnetic moment is \[
+    \hat{\vec{\mu}} = -\frac{e}{2m_e}\left( \hat{\vec{L}} + 2\hat{\vec{S}} \right) = -\frac{\mu_B}{\hbar}\left( \hat{\vec{L}} + 2\hat{\vec{S}} \right)
+\]
+Because $g_s \neq g_\ell$, $\hat{\vec{\mu}}$ is not parallel to $\hat{\vec{J}}$. Put the atom in a weak field $\vec{B} = B\hat{z}$, weak meaning the Zeeman energy is small compared with the spin--orbit splitting. Then $j$ and $m_j$ are still good quantum numbers, and the energy shift is $\bra{jm_j}(-\hat{\mu}_zB)\ket{jm_j}$. Classically, $\vec{L}$ and $\vec{S}$ precess quickly about the conserved $\vec{J}$, so only the component of $\vec{L} + 2\vec{S}$ along $\vec{J}$ survives the time average: \[
+    \left\langle \hat{\vec{L}} + 2\hat{\vec{S}} \right\rangle = \frac{\left\langle \left( \hat{\vec{L}} + 2\hat{\vec{S}} \right)\cdot\hat{\vec{J}} \right\rangle}{\hbar^2j(j+1)}\left\langle \hat{\vec{J}} \right\rangle
+\]
+The quantum version of this, the \textbf{projection theorem}, holds for any vector operator within a multiplet of fixed $j$. To evaluate the numerator, write $\hat{\vec{L}} + 2\hat{\vec{S}} = \hat{\vec{J}} + \hat{\vec{S}}$. Since $\hat{\vec{L}} = \hat{\vec{J}} - \hat{\vec{S}}$ and $\hat{\vec{J}}\cdot\hat{\vec{S}} = \hat{\vec{S}}\cdot\hat{\vec{J}}$ (summed over components, $[\hat{J}_i, \hat{S}_i] = [\hat{S}_i, \hat{S}_i] = 0$), \[
+    \hat{L}^2 = \hat{J}^2 - 2\hat{\vec{S}}\cdot\hat{\vec{J}} + \hat{S}^2
+    \quad \implies \quad
+    \hat{\vec{S}}\cdot\hat{\vec{J}} = \frac{1}{2}\left( \hat{J}^2 + \hat{S}^2 - \hat{L}^2 \right)
+\]
+so \[
+    \left\langle \left( \hat{\vec{J}} + \hat{\vec{S}} \right)\cdot\hat{\vec{J}} \right\rangle = \hbar^2\left[ j(j+1) + \frac{1}{2}\left( j(j+1) + s(s+1) - \ell(\ell+1) \right) \right]
+\]
+Dividing by $\hbar^2j(j+1)$ and using $\langle\hat{J}_z\rangle = \hbar m_j$ gives $\langle\hat{\mu}_z\rangle = -g_J\mu_Bm_j$, and the Zeeman shift is
+\begin{equation}
+    \boxed{ g_J = 1 + \frac{j(j+1) + s(s+1) - \ell(\ell+1)}{2j(j+1)},
+    \qquad
+    \Delta E_Z = g_J\mu_BBm_j }
+    \label{eq:lande-g}
+\end{equation}
+Pure spin ($\ell = 0$, $j = s = \frac{1}{2}$) gives $g_J = 1 + \frac{3/4 + 3/4}{3/2} = 2$, and pure orbital motion ($s = 0$, $j = \ell$) gives $g_J = 1$, as they should. For a $p$ electron, \[
+    g\left( p_{3/2} \right) = 1 + \frac{\frac{15}{4} + \frac{3}{4} - 2}{\frac{15}{2}} = \frac{4}{3},
+    \qquad
+    g\left( p_{1/2} \right) = 1 + \frac{\frac{3}{4} + \frac{3}{4} - 2}{\frac{3}{2}} = \frac{2}{3}
+\]
+
+\Example{Checking $g_J$ with the Clebsch--Gordan states}{
+    $\hat{L}_z + 2\hat{S}_z$ is diagonal in the product basis, so its expectation value in a coupled state is just the probability-weighted average over the products in \cref{eq:cg-one-half}. For $\ket{\frac{3}{2},\frac{1}{2}}$, the probabilities are $\frac{1}{3}$ for $\ket{1,1}\ket{\downarrow}$ and $\frac{2}{3}$ for $\ket{1,0}\ket{\uparrow}$:
+    \begin{align*}
+        \langle\hat{L}_z\rangle &= \tfrac{1}{3}(\hbar) + \tfrac{2}{3}(0) = \tfrac{1}{3}\hbar, \qquad
+        \langle\hat{S}_z\rangle = \tfrac{1}{3}\left( -\tfrac{\hbar}{2} \right) + \tfrac{2}{3}\left( \tfrac{\hbar}{2} \right) = \tfrac{1}{6}\hbar \\
+        \langle\hat{L}_z + 2\hat{S}_z\rangle &= \tfrac{1}{3}\hbar + \tfrac{1}{3}\hbar = \tfrac{2}{3}\hbar = g\left( p_{3/2} \right)m_j\hbar = \tfrac{4}{3}\cdot\tfrac{1}{2}\hbar \quad \checkmark
+    \end{align*}
+    For $\ket{\frac{1}{2},\frac{1}{2}}$ the probabilities are swapped, $\frac{2}{3}$ and $\frac{1}{3}$:
+    \begin{align*}
+        \langle\hat{L}_z\rangle &= \tfrac{2}{3}\hbar, \qquad
+        \langle\hat{S}_z\rangle = \tfrac{2}{3}\left( -\tfrac{\hbar}{2} \right) + \tfrac{1}{3}\left( \tfrac{\hbar}{2} \right) = -\tfrac{1}{6}\hbar \\
+        \langle\hat{L}_z + 2\hat{S}_z\rangle &= \tfrac{2}{3}\hbar - \tfrac{1}{3}\hbar = \tfrac{1}{3}\hbar = g\left( p_{1/2} \right)m_j\hbar = \tfrac{2}{3}\cdot\tfrac{1}{2}\hbar \quad \checkmark
+    \end{align*}
+    Both match \cref{eq:lande-g}.
+}
+
+Now back to Stern--Gerlach (\cref{sec:stern-gerlach}). Silver's ground state is $5s_{1/2}$, so $g_J = 2$ and $\langle\hat{\mu}_z\rangle = -2\mu_Bm_j = \mp\mu_B$, which gives the two spots. In a $p_{3/2}$ level the four sublevels are spaced by $\frac{4}{3}\mu_BB$, and in $p_{1/2}$ the two are spaced by $\frac{2}{3}\mu_BB$. These unequal, fractional spacings are the ``anomalous'' Zeeman effect, which was a puzzle until electron spin with $g_s = 2$ explained it.
+
+
+\subsection{Toward Relativistic Quantum Mechanics}\label{sec:nrqm-toward-rqm}
+
+Everything in this section is built on the nonrelativistic energy and the substitutions \cref{eq:quantum-substitutions}, \[
+    E = \frac{p^2}{2m}, \qquad E \to i\hbar\partial_t, \qquad \vec{p} \to -i\hbar\vec{\nabla}
+    \qquad \implies \qquad
+    i\hbar\partial_t\psi = -\frac{\hbar^2}{2m}\nabla^2\psi
+\]
+Two properties of this equation were used all the time, usually without saying so:
+\begin{enumerate}[label=(\alph*)]
+    \item \textbf{First order in time.} $\psi(\vec{x},0)$ alone fixes $\psi(\vec{x},t) = e^{-i\hat{\HH}t/\hbar}\psi(\vec{x},0)$ by \cref{eq:time-evolution-operator}. This is Postulate 4: the state at one instant is all there is to know.
+    \item \textbf{A positive conserved density.} $\rho = \lvert\psi\rvert^2 \geq 0$ obeys \cref{eq:probability-current}, so $\int\rho$ stays equal to one and the Born rule is consistent. The derivation needed (a): its key step replaced $\partial_t\psi$ by the right-hand side of the equation, and we can only do that because the equation gives us $\partial_t\psi$ directly.
+\end{enumerate}
+Relativity adds one more requirement: the equation has to have the same form in every inertial frame. The Schrodinger equation does not.
+
+\subsubsection*{The Schrodinger Equation Under a Boost}
+
+Let $S'$ move with speed $v$ along $x$. Rewrite the derivatives in $S'$ coordinates by the chain rule with \cref{eq:lt-t,eq:lt-x}:
+\begin{align*}
+    \pdv{}{t} &= \pdv{t'}{t}\pdv{}{t'} + \pdv{x'}{t}\pdv{}{x'} = \gamma\left( \partial_{t'} - v\,\partial_{x'} \right) \\
+    \pdv{}{x} &= \pdv{t'}{x}\pdv{}{t'} + \pdv{x'}{x}\pdv{}{x'} = \gamma\left( \partial_{x'} - \frac{v}{c^2}\partial_{t'} \right)
+\end{align*}
+Substituting into the free equation $i\hbar\partial_t\psi = -\frac{\hbar^2}{2m}\partial_x^2\psi$,
+\begin{align*}
+    i\hbar\gamma\left( \partial_{t'} - v\,\partial_{x'} \right)\psi &= -\frac{\hbar^2\gamma^2}{2m}\left( \partial_{x'} - \frac{v}{c^2}\partial_{t'} \right)^2\psi \\
+    &= -\frac{\hbar^2\gamma^2}{2m}\left[ \partial_{x'}^2 \underbrace{- \frac{2v}{c^2}\partial_{x'}\partial_{t'} + \frac{v^2}{c^4}\partial_{t'}^2}_{\text{new terms}} \right]\psi
+\end{align*}
+In \cref{eq:wave-eq-galilean} the wave equation broke under a Galilean boost. Here the Schrodinger equation breaks under a Lorentz boost. The moving observer finds a mixed derivative and a second time derivative $\partial_{t'}^2$. No redefinition $\psi \to e^{iS}\psi$ can remove the $\partial_{t'}^2$ term, since multiplying by a function does not change its coefficient. As $c \to \infty$, $\gamma \to 1$ and both new terms vanish. The leftover $-i\hbar v\,\partial_{x'}\psi$ is the Galilean boost, which a phase does absorb.
+
+The reason is simple: a Lorentz boost mixes $\partial_t$ and $\partial_x$ the same way it mixes $t$ and $x$. So a covariant equation must have time and space derivatives of the same order. There are two ways to make them equal (\cref{fig:rqm-routes}).
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[box/.style={draw, thick, rounded corners, align=center, inner sep=5pt, fill=gray!5}, >=latex]
+        \node[box] (S) at (0,0) {Schrodinger\\[2pt] $i\hbar\partial_t\psi = -\frac{\hbar^2}{2m}\nabla^2\psi$\\[2pt] \small order 1 in $t$, 2 in $\vec{x}$};
+        \node[box] (KG) at (7.3,1.7) {Klein--Gordon\\[2pt] $\left( \Box + \mu^2 \right)\psi = 0$\\[2pt] \small order 2 in $t$, 2 in $\vec{x}$\\ \small density can be negative};
+        \node[box] (D) at (7.3,-1.7) {Dirac\\[2pt] $i\hbar\partial_t\psi = \left( c\vec{\alpha}\cdot\hat{\vec{p}} + \beta mc^2 \right)\psi$\\[2pt] \small order 1 in $t$, 1 in $\vec{x}$\\ \small $\rho = \psi^\dagger\psi \geq 0$, needs matrices};
+        \draw[->, thick] (S.east) -- (KG.west) node[midway, above, sloped, font=\small] {raise $\partial_t$};
+        \draw[->, thick] (S.east) -- (D.west) node[midway, below, sloped, font=\small] {lower $\vec{\nabla}$};
+    \end{tikzpicture}
+    \caption{The two ways to give time and space derivatives the same order.}
+    \label{fig:rqm-routes}
+\end{figure}
+
+\subsubsection*{Attempt 1: Quantize the Relativistic Energy Relation}
+
+Raise the time derivative: apply the same substitutions to $E^2 = \vec{p}^{\,2}c^2 + m^2c^4$ \cref{eq:energy-momentum}. Squaring the operators, $E^2 \to (i\hbar\partial_t)^2 = -\hbar^2\partial_t^2$ and $\vec{p}^{\,2} \to (-i\hbar\vec{\nabla})^2 = -\hbar^2\nabla^2$, so \[
+    -\hbar^2\partial_t^2\psi = -\hbar^2c^2\nabla^2\psi + m^2c^4\psi
+    \quad \xrightarrow{\ \text{divide by } -\hbar^2c^2\ } \quad
+    \left( \frac{1}{c^2}\partial_t^2 - \nabla^2 + \frac{m^2c^2}{\hbar^2} \right)\psi = 0
+\]
+This is the Klein--Gordon equation \cref{eq:klein-gordon} of \cref{sec:cft}, $(\Box + \mu^2)\psi = 0$. It is manifestly covariant: $\Box$ is the invariant d'Alembertian \cref{eq:dalembertian}, so in the boosted frame $\Box' = \Box$ and the equation keeps its form.
+
+But we lose property (a) right away. A second-order equation needs both $\psi(\vec{x},0)$ and $\partial_t\psi(\vec{x},0)$, two independent functions, before it predicts anything. Property (b) goes with it. Differentiating $\lvert\psi\rvert^2$ as in \cref{eq:probability-current}, \[
+    \partial_t\lvert\psi\rvert^2 = \psi^*\partial_t\psi + \psi\,\partial_t\psi^*
+\]
+but the Klein--Gordon equation only tells us $\partial_t^2\psi$, so there is nothing to turn the right side into $-\vec{\nabla}\cdot\vec{j}$. The example below shows $\lvert\psi\rvert^2$ actually failing. The trick behind \cref{eq:probability-current}, multiplying by $\psi^*$ and subtracting the complex conjugate, still gives a conserved current (worked out in \cref{eq:kg-current}): \[
+    \rho_{KG} = \frac{i\hbar}{2mc^2}\left( \psi^*\partial_t\psi - \psi\,\partial_t\psi^* \right), \qquad \partial_t\rho_{KG} + \vec{\nabla}\cdot\vec{j}_{KG} = 0
+\]
+This density contains $\partial_t\psi$, which is free initial data, so we can choose $\rho_{KG}(\vec{x},0)$ to be negative. For a plane wave $\psi = e^{-i(Et - \vec{p}\cdot\vec{x})/\hbar}$, $\partial_t\psi = -\frac{iE}{\hbar}\psi$ and \[
+    \rho_{KG} = \frac{i\hbar}{2mc^2}\left( -\frac{iE}{\hbar} - \frac{iE}{\hbar} \right)\lvert\psi\rvert^2 = \frac{E}{mc^2}\lvert\psi\rvert^2
+\]
+with $E = \pm\sqrt{\vec{p}^{\,2}c^2 + m^2c^4}$ \cref{eq:energy-branches}. For a slow positive-energy particle, $E \approx mc^2$ and $\rho_{KG} \approx \lvert\psi\rvert^2$ \cref{eq:kg-nr-limit}, which is why the Schrodinger density worked. On the negative branch $\rho_{KG} < 0$, so it cannot be a probability. The fix (Pauli and Weisskopf), worked out in \cref{sec:kg-dirac}, is to read $\rho_{KG}$ as the density of the $U(1)$ Noether charge \cref{eq:u1-current}, a signed charge rather than a probability.
+
+\Example{Mixing the two energy branches}{
+    Superpose the two branches at the same momentum, with $E = +\sqrt{\vec{p}^{\,2}c^2 + m^2c^4}$ and $\omega = E/\hbar$:
+    \[
+        \psi = e^{i\vec{p}\cdot\vec{x}/\hbar}\left( ae^{-i\omega t} + be^{i\omega t} \right)
+    \]
+    Then
+    \[
+        \lvert\psi\rvert^2 = \lvert a\rvert^2 + \lvert b\rvert^2 + ab^*e^{-2i\omega t} + a^*be^{2i\omega t} = \lvert a\rvert^2 + \lvert b\rvert^2 + 2\lvert ab\rvert\cos(2\omega t - \delta), \qquad \delta = \arg(ab^*)
+    \]
+    This is uniform in space but oscillates in time at $2\omega \geq 2mc^2/\hbar$. In a periodic box no current can carry anything in or out (the fluxes through opposite faces cancel), and yet $\int\lvert\psi\rvert^2$ oscillates. So $\lvert\psi\rvert^2$ is not conserved. For $\rho_{KG}$, $\partial_t\psi = -i\omega e^{i\vec{p}\cdot\vec{x}/\hbar}(ae^{-i\omega t} - be^{i\omega t})$, so
+    \begin{align*}
+        \psi^*\partial_t\psi &= -i\omega\left( a^*e^{i\omega t} + b^*e^{-i\omega t} \right)\left( ae^{-i\omega t} - be^{i\omega t} \right) \\
+        &= -i\omega\left( \lvert a\rvert^2 - \lvert b\rvert^2 \right) - i\omega\left( ab^*e^{-2i\omega t} - a^*be^{2i\omega t} \right)
+    \end{align*}
+    The last bracket has the form $z - z^*$, which is purely imaginary, so the second term is real. It then drops out of $\psi^*\partial_t\psi - \psi\,\partial_t\psi^* = 2i\operatorname{Im}(\psi^*\partial_t\psi)$:
+    \[
+        \psi^*\partial_t\psi - \psi\,\partial_t\psi^* = -2i\omega\left( \lvert a\rvert^2 - \lvert b\rvert^2 \right),
+        \qquad
+        \rho_{KG} = \frac{E}{mc^2}\left( \lvert a\rvert^2 - \lvert b\rvert^2 \right)
+    \]
+    This is constant, as conservation requires, and negative whenever the negative-energy part dominates.
+}
+
+\subsubsection*{Attempt 2: Keep the Equation First Order}
+
+Lower the space derivatives instead. An equation $i\hbar\partial_t\psi = \hat{\HH}\psi$ that is first order in time keeps property (a). For Hermitian $\hat{\HH}$ the norm $\int\lvert\psi\rvert^2$ is also conserved automatically, since $e^{-i\hat{\HH}t/\hbar}$ is unitary. Covariance then asks for $\hat{\HH}$ to be first order in $\vec{\nabla}$. The obvious candidate is the positive root. It expands as in the nonrelativistic-energy example of \cref{sec:kg-dirac}, with $\vec{p}^{\,2} \to -\hbar^2\nabla^2$: \[
+    \hat{\HH}_+ = \sqrt{-\hbar^2c^2\nabla^2 + m^2c^4} = mc^2 - \frac{\hbar^2}{2m}\nabla^2 - \frac{\hbar^4}{8m^3c^2}\nabla^4 - \cdots
+\]
+It keeps only $E_+$, which is nice, but it has derivatives of every order. An infinite series of derivatives is nonlocal: we saw $e^{-a\,d/dx}\psi(x) = \psi(x - a)$, and $e^{-\theta\partial_\varphi}$ turned a wavefunction in \cref{sec:spin-rotations}. So $\hat{\HH}_+\psi$ at $\vec{x}$ depends on $\psi$ over a region of size $\hbar/mc$. With $\partial_t$ to first order but $\vec{\nabla}$ to all orders, this is nowhere near manifestly covariant. Dirac's idea was different: find an operator \emph{linear} in $\hat{\vec{p}}$ whose square is $\hat{\vec{p}}^{\,2}c^2 + m^2c^4$.
+
+For a massless particle, the spin algebra already gives us one. With $\sigma_i\sigma_j = \delta_{ij}I + i\epsilon_{ijk}\sigma_k$ and commuting $\hat{p}_i$, the antisymmetric part drops out against the symmetric $\hat{p}_i\hat{p}_j$. This is the same step that gave $(\hat{n}\cdot\vec{\sigma})^2 = I$ in \cref{sec:spin-rotations}: \[
+    (\vec{\sigma}\cdot\hat{\vec{p}})^2 = \sigma_i\sigma_j\hat{p}_i\hat{p}_j = \delta_{ij}\hat{p}_i\hat{p}_jI + \underbrace{i\epsilon_{ijk}\hat{p}_i\hat{p}_j\sigma_k}_{0} = \hat{\vec{p}}^{\,2}I
+\]
+So $\hat{\HH} = c\,\vec{\sigma}\cdot\hat{\vec{p}}$ squares to $c^2\hat{\vec{p}}^{\,2}$, and \[
+    i\hbar\partial_t\psi = c\,\vec{\sigma}\cdot\hat{\vec{p}}\,\psi, \qquad \psi = \begin{pmatrix} \psi_1 \\ \psi_2 \end{pmatrix}
+\]
+is first order in both time and space. This is the two-component \textbf{Weyl equation} for a massless particle (\cref{sec:kgd-massless}). On a plane wave $e^{i\vec{p}\cdot\vec{x}/\hbar}$, $\hat{\HH} = c\lvert\vec{p}\rvert\,(\hat{n}\cdot\vec{\sigma})$ with $\hat{n} = \vec{p}/\lvert\vec{p}\rvert$. That is, the energy is $c\lvert\vec{p}\rvert$ times the spin component along the motion, whose eigenvalues are $\pm1$ (\cref{sec:spin-other-axes}, and any axis by rotation). So $E = \pm c\lvert\vec{p}\rvert$, with the spin locked along or against the momentum. The spin component along the momentum is the \textbf{helicity} (\cref{sec:kgd-helicity}).
+
+A mass term needs one more matrix. The most general Hamiltonian linear in $\hat{\vec{p}}$ and in the rest energy, with constant coefficients (a free particle has no preferred place or time), is \[
+    i\hbar\partial_t\psi = \hat{\HH}_D\psi, \qquad \hat{\HH}_D = c\,\vec{\alpha}\cdot\hat{\vec{p}} + \beta mc^2
+\]
+The coefficients commute with $\hat{p}_i$ but not necessarily with each other, so we keep their order when squaring:
+\begin{align*}
+    \hat{\HH}_D^2 &= \left( c\alpha_i\hat{p}_i + \beta mc^2 \right)\left( c\alpha_j\hat{p}_j + \beta mc^2 \right) \\
+    &= c^2\alpha_i\alpha_j\hat{p}_i\hat{p}_j + mc^3\left( \alpha_i\beta + \beta\alpha_i \right)\hat{p}_i + \beta^2m^2c^4
+\end{align*}
+Since $\hat{p}_i\hat{p}_j$ is symmetric in $i,j$, only the symmetric part of $\alpha_i\alpha_j$ survives, \[
+    \alpha_i\alpha_j\hat{p}_i\hat{p}_j = \frac{1}{2}\{\alpha_i,\alpha_j\}\hat{p}_i\hat{p}_j \overset{!}{=} \delta_{ij}\hat{p}_i\hat{p}_j
+\]
+and $\hat{\HH}_D^2 = (c^2\hat{\vec{p}}^{\,2} + m^2c^4)I$ at every momentum requires
+\begin{equation}
+    \{\alpha_i, \alpha_j\} = 2\delta_{ij}I, \qquad \{\alpha_i, \beta\} = 0, \qquad \beta^2 = I
+    \label{eq:dirac-algebra}
+\end{equation}
+These are anticommutators because the cross terms have to cancel, not add. The Weyl equation is the solution without $\beta$: $\alpha_i = \sigma_i$ satisfies the first condition. Ordinary numbers cannot satisfy it, since $\alpha_i\alpha_j + \alpha_j\alpha_i = 2\alpha_i\alpha_j$ cannot vanish when $\alpha_i^2 = 1$, so the coefficients have to be matrices. And $2\times2$ matrices leave no room for $\beta$:
+\begin{itemize}
+    \item the matrices are Hermitian (so that $\hat{\HH}_D$ is), and the anticommutators make them traceless (\cref{sec:kg-dirac});
+    \item every traceless Hermitian $2\times2$ matrix is $\vec{a}\cdot\vec{\sigma}$ for a real vector $\vec{a}$, and
+    \[
+        \{\vec{a}\cdot\vec{\sigma}, \vec{b}\cdot\vec{\sigma}\} = a_ib_j\{\sigma_i, \sigma_j\} = 2(\vec{a}\cdot\vec{b})I
+    \]
+    \item so four mutually anticommuting matrices would need four mutually perpendicular vectors in three dimensions.
+\end{itemize}
+The smallest solution is $4\times4$, built from two copies of the Pauli matrices \cref{eq:dirac-representation}, so $\psi$ has four components.
+
+With matrices we get property (b) back. With $\alpha_i$ and $\beta$ Hermitian, $\rho = \psi^\dagger\psi = \sum_a\lvert\psi_a\rvert^2 \geq 0$ obeys $\partial_t\rho + \vec{\nabla}\cdot(c\,\psi^\dagger\vec{\alpha}\psi) = 0$ \cref{eq:dirac-current}. The Schrodinger derivation goes through because the equation again gives us $\partial_t\psi$. What does not go away is the negative branch, since $\hat{\HH}_D^2 = c^2\hat{\vec{p}}^{\,2} + m^2c^4$ still has both roots $E_\pm$. The four components carry two spin states for each sign of the energy (\cref{fig:dirac-rest}). The spin comes with $g_s = 2$ predicted, not assumed \cref{eq:pauli-equation}, and the negative branch leads to antiparticles. In other words, spin is not put in by hand here: it comes out of asking for a first-order covariant equation.
+
+The route ahead is \[
+    \begin{aligned}
+        \text{Hamiltonian mechanics} \;&\longrightarrow\; \text{canonical quantization} \;\longrightarrow\; \text{Schrodinger theory} \\
+        &\longrightarrow\; \text{Lorentz-covariant wave equations} \;\longrightarrow\; \text{quantum fields}
+    \end{aligned}
+\]
+and most of the tools from this section come back along the way (\cref{tab:nr-to-rqm}).
+
+\begin{table}[h]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{p{0.44\textwidth}|p{0.48\textwidth}}
+        Nonrelativistic tool & Where it returns \\
+        \hline
+        Substitutions \cref{eq:quantum-substitutions} & Klein--Gordon equation, Dirac Hamiltonian \cref{eq:dirac-hamiltonian} \\
+        Probability current \cref{eq:probability-current} & Signed Klein--Gordon current \cref{eq:kg-current}, positive Dirac density \cref{eq:dirac-current} \\
+        Matching at steps and barriers \cref{eq:step-amplitudes} & Relativistic potential step and the Klein paradox \\
+        Minimal coupling \cref{eq:minimal-coupling-qm} & Gauge-covariant wave equations, Pauli equation \cref{eq:pauli-equation} \\
+        Oscillator ladder operators \cref{eq:field-oscillators} & Creation and annihilation of particles and antiparticles \cref{eq:dirac-mode-expansion} \\
+        Ehrenfest theorem, $[\hat{A}, \hat{\HH}] = 0$ \cref{eq:ehrenfest-theorem} & Conserved $\hat{\vec{J}} = \hat{\vec{L}} + \hat{\vec{S}}$ for the Dirac Hamiltonian \cref{eq:dirac-total-j} \\
+        Pauli matrices, $(\vec{\sigma}\cdot\vec{p})^2 = \vec{p}^{\,2}$ & Dirac matrices \cref{eq:dirac-representation}, spinors \cref{eq:sigma-p-squared} \\
+        Spin along $\hat{n}$, $U_z(\varphi)U_y(\theta)\ket{+z}$ & Helicity eigenspinors \cref{eq:helicity-chi} \\
+        Spin rotations, $U(2\pi) = -I$ \cref{eq:spin-rotation-closed} & Lorentz transformation of spinors \cref{eq:spinor-transformation} \\
+        Adding angular momenta, $n\ell_j$ levels \cref{eq:LS-eigenvalue} & Dirac hydrogen, levels labelled by $n$ and $j$ \cref{eq:dirac-hydrogen}
+    \end{tabular}
+    \caption{Nonrelativistic tools and their relativistic counterparts.}
+    \label{tab:nr-to-rqm}
+\end{table}

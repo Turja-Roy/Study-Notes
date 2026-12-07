@@ -1,0 +1,244 @@
+\section{Equations of State}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Gases vs. Liquids vs. Solids  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Gases vs. Liquids vs. Solids}
+\textbf{Gas:} no fixed volume or shape; molecules are in motion (translational or rotational); interactions between molecules are generally weak; molecules are far apart. \\
+\textbf{Liquid:} fixed volume but no fixed shape; molecules can have translational and rotational degrees of motion; intermolecular interactions are stronger. \\
+\textbf{Solid:} definite shape and volume; molecules do not have translational or rotational degrees of freedom; bonded to neighboring atoms; however, can have vibrational motion about a fixed point.
+
+
+%%%%%%%%%%%%%%%%%%%
+%  Ideal Gas Law  %
+%%%%%%%%%%%%%%%%%%%
+
+\subsection{Ideal Gas Law}
+The ideal gas law is a fundamental equation that describes the behavior of an ideal gas. It is expressed as:
+\begin{equation}
+    PV = nRT
+\end{equation}
+where $P$ is pressure, $V$ is volume, $n$ is the number of moles of gas, $R = 8.314 \times 10^3$ J/(kmol$\cdot$K) is the ideal gas constant, and $T$ is the absolute temperature in Kelvin.
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}{0.3\textwidth}
+        \begin{tikzpicture}[scale=0.6]
+            \begin{axis}[
+                axis lines=left,
+                xlabel={V}, ylabel={P},
+                domain=0.5:2, samples=50,
+                xmin=0.3, ymin=0.3,
+                xtick=\empty, ytick=\empty,
+            ]
+            \addplot[blue, thick] {1/x} node[pos=0.8, above] {$T_1$};
+            \addplot[blue, thick] {2/x} node[pos=0.8, above] {$T_2$};
+            \node[blue, above] at (1.5,2.5) {$T_2 > T_1$};
+            \end{axis}
+        \end{tikzpicture}
+        \caption{$P = \frac{nRT}{V}$}
+    \end{subfigure}
+    \begin{subfigure}{0.3\textwidth}
+        \begin{tikzpicture}[scale=0.6]
+            \begin{axis}[
+                axis lines=left,
+                xlabel={T}, ylabel={P},
+                domain=0:2, samples=50,
+                xtick=\empty, ytick=\empty,
+            ]
+            \addplot[red, thick] {2*x} node[pos=0.8, above] {$V_1$};
+            \addplot[red, thick] {x} node[pos=0.8, above] {$V_2$};
+            \node[red, above] at (0.8,2.5) {$V_2 > V_1$};
+            \end{axis}
+        \end{tikzpicture}
+        \caption{$P = \frac{nRT}{V}$}
+    \end{subfigure}
+    \begin{subfigure}{0.3\textwidth}
+        \begin{tikzpicture}[scale=0.6]
+            \begin{axis}[
+                axis lines=left,
+                xlabel={T}, ylabel={V},
+                domain=0:2, samples=50,
+                xtick=\empty, ytick=\empty,
+            ]
+            \addplot[magenta, thick] {2*x} node[pos=0.8, above] {$P_1$};
+            \addplot[magenta, thick] {x} node[pos=0.8, above] {$P_2$};
+            \node[magenta, above] at (0.8,2.5) {$P_2 > P_1$};
+            \end{axis}
+        \end{tikzpicture}
+        \caption{$V = \frac{nRT}{P}$}
+    \end{subfigure}
+    \caption{Ideal Gas Law Relationships}
+    \label{fig:ideal-gas-law-relationships}
+\end{figure}
+
+\Example{Room size: $V = 6 \times 6 \times 3 = 108$ m$^3$ at room temperature and pressure.}{
+    \vspace{-0.5cm}
+    \begin{align*}
+        n &= \frac{PV}{RT} \\
+          &= \frac{(1.013 \times 10^5 \text{ Pa})(108 \text{ m}^3)}{(8.314 \text{ J/(mol K)})(298 \text{ K})} \\
+          &\approx \qty{4.42e3}{\mole} \\
+        \text{Total number of molecules} &= (\qty{4.42e3}{\mole})(\qty{6.02e23}{molecules/\mole}) \\ 
+                                         &\approx \qty{2.66 e 27}{molecules}
+    \end{align*}
+    Let's approximate each molecule is $N_2$ with diameter $\sigma = \qty{375 e -12}{\metre}$
+    \begin{align*}
+        V &= \frac{4}{3}\pi r^3 \\
+          &= \frac{4}{3}\pi \left( \frac{375}{2} \times 10^{-12} \text{ m} \right)^3 \approx \qty{2.76 e -29}{\metre^3} \\
+        \therefore \text{Total volume of molecules} &= (\qty{2.66 e 27}{molecules})(\qty{2.76 e -29}{\metre^3}) \\
+                                                    &\approx \qty{0.0734}{\metre^3}
+    \end{align*}
+    The molecules occupy only $\frac{0.0734}{108} \approx 7 \times 10^{-4}$ of the room's volume, i.e., a gas is mostly empty space.
+}
+
+The ideal gas law can also be expressed in terms of the specific volume $v = \frac{V}{n}$, which is the volume per mole of gas. This leads to the following form:
+\begin{align*}
+    PV &= nRT \\
+    P \left( \frac{V}{n} \right) &= RT
+\end{align*}
+\begin{equation}
+    \boxed{ Pv = RT }
+\end{equation}
+The $v$ is called the \textbf{intensive specific volume}.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Van der Waals Equation for Real gas  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Van der Waals Equation for Real Gases}
+At high $P$ and low $T$, Ideal gas behavior breaks down --- molecules start interacting. \\
+Interactions occur via dipole-dipole interactions (Van der Waals forces). These dipoles could be intrinsically structural, as in the case of bonding (e.g. water), or induced dipoles.
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \draw[fill=red] (0,0) circle (0.1); % Proton 1
+        \draw[fill=blue] (0.5,0) circle (0.05); % Electron 1
+        \draw[dashed] (0,0) circle (0.5); % Orbit 1
+        \draw[fill=red] (2,0) circle (0.1); % Proton 2
+        \draw[fill=blue] (2.5,0) circle (0.05); % Electron
+        \draw[dashed] (2,0) circle (0.5); % Orbit 2
+        \draw[thick,->] (3.5,0) -- (4.5,0); % Arrow
+        \draw[fill=red] (6.25,0) circle (0.1); % Proton 1
+        \draw[fill=blue] (5.5,0) circle (0.05); % Electron 1
+        \draw[dashed] (6,0) circle (0.5); % Orbit 1
+        \draw[fill=red] (7.1,0) circle (0.1); % Proton 2
+        \draw[fill=blue] (7.8,0) circle (0.05); % Electron 2
+        \draw[dashed] (7.3,0) circle (0.5); % Orbit 2
+    \end{tikzpicture}
+    \caption{Induced dipole--dipole (Van der Waals) interaction between two neighboring atoms.}
+    \label{fig:induced-dipole}
+\end{figure}
+
+We can also see the off-centering of $e^-$ cloud due to $e^- - e^-$ repulsion between the atoms.
+
+\begin{equation}
+    \left( P + \frac{a}{v^2} \right) \left( v - b \right) = RT
+    \label{eq:vanderwaals}
+\end{equation}
+
+Equation~\ref{eq:vanderwaals} is the Van der Waals equation of state for real gases, where $a$ and $b$ are constants that account for \textbf{intermolecular forces} and the \textbf{finite size of molecules}, respectively. The term $\frac{a}{v^2}$ corrects for the attractive forces between molecules, while the term $b$ corrects for the volume occupied by the gas molecules themselves.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Van-der-Waals.png}
+    \caption{Van der Waals isotherms. Below $T_c$, the unphysical loops (dashed) inside the two-phase region are replaced by horizontal lines of constant pressure where gas and liquid coexist.}
+    \label{fig:vanderwaals}
+\end{figure}
+
+\begin{itemize}
+    \item For $T > T_c$ compression yields an increase in $P$.
+    \item For $T < T_c$, $\displaystyle \dv{P}{v} > 0$ is non-physical, and the system will undergo a phase transition from gas to liquid.
+    \item $\displaystyle \dv{P}{v} = 0$ marks the local extrema of the isotherm. In practice, the liquid phase starts to form before these points, where the isotherm enters the gas-liquid coexistence region; there $P$ stays constant as $v$ decreases.
+\end{itemize}
+
+The coexistence of gas and liquid phases occurs below a \textbf{critical point} defined in terms of a critical temperature, critical pressure, and critical volume.
+
+At the critical point, the first and second derivatives of $P$ w.r.t. $v$ (at constant $T$) go to zero. That is, the slope is zero and the isotherm has an inflection point. \\[-0.1cm]
+
+\begin{align}
+    P &= \frac{RT}{v-b} - \frac{a}{v^2} \label{eq:vdw-P} \\
+    \left( \pdv{P}{v} \right)_T &= \pdv{}{v} \left[ RT (v-b)^{-1} - a v^{-2} \right] = 0 \nonumber \\
+    0 &= \frac{-RT}{(v-b)^2} + \frac{2a}{v^3} \label{eq:vdw-dpdv} \\
+    0 &= 2RT (v-b)^{-3} - 6av^{-4} \label{eq:vdw-d2pdv2}
+\end{align}
+
+From Equation~\ref{eq:vdw-dpdv}, we get
+\begin{equation}
+    T = \frac{2a (v-b)^2}{Rv^3}
+    \label{eq:vdw-T}
+\end{equation}
+Rewriting equations~\ref{eq:vdw-dpdv} and~\ref{eq:vdw-d2pdv2} as
+\[
+    \frac{RT}{(v-b)^2} = \frac{2a}{v^3} \qquad \text{and} \qquad \frac{2RT}{(v-b)^3} = \frac{6a}{v^4}
+\]
+and dividing the second by the first:
+\[
+    \frac{2}{v-b} = \frac{3}{v} \implies v_c = 3b
+\]
+Substituting $v_c$ into equation~\ref{eq:vdw-T} gives $T_c$, and then substituting $v_c$ and $T_c$ into equation~\ref{eq:vdw-P} gives $P_c$:
+\begin{equation}
+    \boxed{ P_c = \frac{a}{27b^2}, \qquad T_c = \frac{8a}{27Rb}, \qquad v_c = 3b }
+    \label{eq:vdw-critical}
+\end{equation}
+
+\Definition{Critical Opalescence}{
+    At the critical point, the substance experiences the phenomenon called \textbf{Critical Opalescence}, where the substance becomes milky and opaque due to large density fluctuations.
+    \begin{itemize}
+        \item Substance is no longer transparent to visible wavelength light 
+        \item Clusters of molecules form and disperse rapidly. The size of these clusters is comparable to the wavelength of visible light.
+    \end{itemize}
+}
+
+\Note{
+    At the critical point, the difference in Enthalpy (i.e., latent heat separating liquid and gas phases) vanishes. Meaning, there is no energy cost to go from liquid to gas phase and vice versa.
+}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Van-der-Waals-3d.png}
+    \caption{P-V-T diagram of Van der Waals equation of state.}
+    \label{fig:Van-der-Waals-3d}
+\end{figure}
+
+
+\subsection{Expansivity and Compressibility}
+
+The expansivity and compressibility are two quantities that can be experimentally measured. Once known, we can derive the equation of state for a system. \[ 
+    f(P,T,v) = 0
+\]
+can be written as \[ 
+    v = v(P,T)
+\]
+The total derivative would be
+\begin{equation}
+    \dd{v} = \left( \pdv{v}{T} \right)_P \dd{T} + \left( \pdv{v}{P} \right)_T \dd{P}
+    \label{eq:dv-total}
+\end{equation}
+We define the expansivity of the gas as the fractional change in volume w.r.t. temperature:
+\begin{equation}
+    \boxed{ \beta = \frac{1}{v} \left( \pdv{v}{T} \right)_P }
+    \label{eq:expansivity}
+\end{equation}
+Likewise, we also define a quantity called the compressibility of the gas as the fractional change in volume w.r.t. pressure:
+\begin{equation}
+    \boxed{ \kappa = - \frac{1}{v} \left( \pdv{v}{P} \right)_T }
+    \label{eq:compressibility}
+\end{equation}
+
+Finding $\beta$ and $\kappa$ for an ideal gas: \[ 
+    Pv = RT \implies v = \frac{RT}{P}
+\]
+\begin{align}
+    \beta &= \frac{1}{v} \left( \frac{R}{P} \right) = \frac{1}{T} \label{eq:beta-ideal-gas} \\
+    \kappa &= - \frac{1}{v} \left( -\frac{RT}{P^2} \right) = \frac{1}{P} \label{eq:kappa-ideal-gas}
+\end{align}
+
+Now substituting $\beta$ and $\kappa$ into equation~\ref{eq:dv-total} yields:
+\begin{equation}
+    \boxed{ \dd{v} = v \beta \dd{T} - v \kappa \dd{P} }
+\end{equation}
+That means, if $\beta$ and $\kappa$ can be experimentally determined, we can substitute into the expression above and integrate to find the equation of state for a substance.

@@ -1,0 +1,1494 @@
+\section{The Klein--Gordon and Dirac Equations}\label{sec:kg-dirac}
+
+\Cref{sec:nrqm-toward-rqm} ended with two attempts to combine quantum mechanics with the relativistic energy--momentum relation \cref{eq:energy-momentum}, \[
+    E^2 = \vec{p}^{\,2}c^2 + m^2c^4
+\]
+The first attempt gave a wave equation that is second order in time. The second asked for a Hamiltonian that is first order in momentum. In this section we work both out properly: what is conserved, whether it can be a probability, why matrices and spin show up, and what to do with the negative-energy solutions. The path is
+\[
+    \begin{aligned}
+        \text{invariant } p^\mu p_\mu \quad &\longrightarrow \quad \text{Klein--Gordon waves and charge current} \\
+        &\longrightarrow \quad \text{negative energies read as antiparticles} \\
+        &\longrightarrow \quad \text{matrix linearization, Dirac spinors and spin} \\
+        &\longrightarrow \quad \text{helicity, chirality and quantum fields}
+    \end{aligned}
+\]
+We already derived the scalar-field Euler--Lagrange equation and the phase-symmetry Noether current in \cref{sec:cft}, so here we use them and focus on what they mean for relativistic quantum states. The comparison with the Schrodinger current, the spin matrices, angular momentum addition and first quantization all come from \cref{sec:nrqm}.
+
+\subsubsection*{Conventions and Units}
+
+The conventions are those of \cref{sec:transformations,sec:cft}:
+\begin{align*}
+    x^\mu &= (ct, \vec{x}), & \eta_{\mu\nu} &= \operatorname{diag}(1,-1,-1,-1) \\
+    p^\mu &= (E/c, \vec{p}), & p_\mu &= (E/c, -\vec{p}) \\
+    \partial_\mu &= \left( \frac{1}{c}\partial_t, \vec{\nabla} \right), & \partial^\mu &= \left( \frac{1}{c}\partial_t, -\vec{\nabla} \right) \\
+    \Box &= \partial_\mu\partial^\mu = \frac{1}{c^2}\partial_t^2 - \nabla^2, & \mu &= \frac{mc}{\hbar}
+\end{align*}
+Repeated upper--lower indices are summed. A positive-energy plane wave has phase \[
+    e^{-ip_\mu x^\mu/\hbar} = e^{-i(Et - \vec{p}\cdot\vec{x})/\hbar}
+\]
+We keep $c$ and $\hbar$ through the Klein--Gordon part and the linearization of the Hamiltonian. From \cref{sec:kgd-gamma} on we set $c = \hbar = 1$ (except in the Pauli equation, where we restore them), so $p^\mu = (E, \vec{p})$, $x^0 = t$, $\mu = m$, $p\cdot x = Et - \vec{p}\cdot\vec{x}$, and the mass shell reads $E^2 = \vec{p}^{\,2} + m^2$. The letter $q$ is a particle's signed electric charge ($q = -e$ for the electron, with $e > 0$). $I_n$ is the $n\times n$ identity; a plain $I$ has whatever size the context needs.
+
+
+\subsection{Relativistic Energy and Momentum}
+
+For a particle of mass $m$, \cref{eq:four-velocity} and $p^\mu = mU^\mu$ give \[
+    p^\mu = \left( \gamma mc, \gamma m\vec{v} \right), \qquad E = \gamma mc^2, \qquad \vec{p} = \gamma m\vec{v}
+\]
+and since $U_\mu U^\mu = c^2$,
+\begin{align*}
+    p_\mu p^\mu = \frac{E^2}{c^2} - \vec{p}^{\,2} &= m^2U_\mu U^\mu = m^2c^2 \\
+    E^2 &= \vec{p}^{\,2}c^2 + m^2c^4
+\end{align*}
+which is \cref{eq:energy-momentum}. The left side is a Lorentz scalar, so this relation (the \textbf{mass shell}) holds in every inertial frame. As an equation for $E$ it has two roots,
+\begin{equation}
+    \boxed{ E_\pm(\vec{p}) = \pm\sqrt{\vec{p}^{\,2}c^2 + m^2c^4} }
+    \label{eq:energy-branches}
+\end{equation}
+A classical particle moving forward in time uses $E_+$ and just ignores $E_-$. A wave equation built from the \emph{squared} relation has no way to make that choice, so both branches will show up in its solutions (\cref{fig:mass-shell}).
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[scale=0.75]
+        \begin{axis}[
+            axis lines=middle,
+            xlabel={$\lvert\vec{p}\rvert c$}, ylabel={$E$},
+            xlabel style={at={(ticklabel* cs:1)}, anchor=west},
+            ylabel style={at={(ticklabel* cs:1)}, anchor=south},
+            xmin=-3.2, xmax=3.4,
+            ymin=-3.4, ymax=3.6,
+            xtick=\empty, ytick=\empty,
+            width=10cm, height=9cm,
+            clip=true]
+            \addplot[gray, dashed, domain=-3.2:3.2, samples=2] {x};
+            \addplot[gray, dashed, domain=-3.2:3.2, samples=2] {-x};
+            \addplot[blue!70!black, very thick, domain=-3:3, samples=80] {sqrt(x^2 + 1)};
+            \addplot[red!70!black, very thick, domain=-3:3, samples=80] {-sqrt(x^2 + 1)};
+            \node[blue!70!black] at (axis cs:-1.3,2.4) {$E_+$};
+            \node[red!70!black] at (axis cs:-1.3,-2.4) {$E_-$};
+            \node[anchor=north west, font=\small] at (axis cs:0.08,0.97) {$mc^2$};
+            \node[anchor=south west, font=\small] at (axis cs:0.08,-0.97) {$-mc^2$};
+            \addplot[black, thick, <->, >=latex] coordinates {(-0.45,-1) (-0.45,1)};
+            \node[anchor=east, font=\small, fill=white, inner sep=1pt] at (axis cs:-0.5,0.4) {$2mc^2$};
+            \addplot[black, thin, domain=0.6:2.4, samples=2] {sqrt(1.5^2 + 1) + 1.5/sqrt(1.5^2 + 1)*(x - 1.5)};
+            \addplot[only marks, mark=*, mark size=2pt, black] coordinates {(1.5,{sqrt(1.5^2 + 1)})};
+            \node[anchor=north west, font=\small] at (axis cs:1.6,1.6) {slope $v_g/c$};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{The mass shell $E^2 = \vec{p}^{\,2}c^2 + m^2c^4$. The two branches are separated by a gap $2mc^2$ and approach the light cone $E = \pm\lvert\vec{p}\rvert c$ (dashed) at large momentum. The slope of the upper branch is the group velocity \cref{eq:kg-group-velocity}, always below $c$.}
+    \label{fig:mass-shell}
+\end{figure}
+
+\Example{Nonrelativistic kinetic energy}{
+    Let $\lvert\vec{p}\rvert \ll mc$ and factor $mc^2$ out of the positive root:
+    \[
+        E_+ = mc^2\sqrt{1 + \frac{\vec{p}^{\,2}}{m^2c^2}}
+    \]
+    With $\sqrt{1+x} = 1 + \frac{1}{2}x - \frac{1}{8}x^2 + \cdots$ and $x = \vec{p}^{\,2}/m^2c^2$,
+    \begin{align*}
+        E_+ &\simeq mc^2\left( 1 + \frac{\vec{p}^{\,2}}{2m^2c^2} - \frac{\vec{p}^{\,4}}{8m^4c^4} + \cdots \right) \\
+            &= mc^2 + \frac{\vec{p}^{\,2}}{2m} - \frac{\vec{p}^{\,4}}{8m^3c^2} + \cdots
+    \end{align*}
+    With a fixed number of particles, $mc^2$ is a common phase $e^{-imc^2t/\hbar}$ and drops out of everything we can measure. The next term is the free Schrodinger Hamiltonian, and the $\vec{p}^{\,4}$ term tells us when that approximation starts to fail.
+}
+
+
+\subsection{The Klein--Gordon Equation}
+
+For a plane wave, differentiating gives \[
+    i\hbar\partial_t\phi = E\phi, \qquad -i\hbar\vec{\nabla}\phi = \vec{p}\phi
+\]
+which are the substitutions \cref{eq:quantum-substitutions}. Applying them to the mass shell,
+\begin{align*}
+    (i\hbar\partial_t)^2\phi &= \left[ c^2(-i\hbar\vec{\nabla})^2 + m^2c^4 \right]\phi \\
+    -\hbar^2\partial_t^2\phi &= \left[ -\hbar^2c^2\nabla^2 + m^2c^4 \right]\phi
+\end{align*}
+and dividing by $-\hbar^2c^2$, \[
+    \left( \frac{1}{c^2}\partial_t^2 - \nabla^2 + \frac{m^2c^2}{\hbar^2} \right)\phi = 0
+    \quad \iff \quad
+    (\Box + \mu^2)\phi = 0
+\]
+which is \cref{eq:klein-gordon}. The field $\phi$ is a Lorentz scalar, $\phi'(x') = \phi(x)$, and $\Box = \partial_\mu\partial^\mu$ is a contraction, so the equation has the same form in every inertial frame. It is second order in time, so the initial data are both $\phi(0,\vec{x})$ and $\partial_t\phi(0,\vec{x})$, not $\phi$ alone as in the Schrodinger equation.
+
+\subsubsection{Plane Waves and Group Velocity}
+
+Insert $\phi = Ae^{i(\vec{p}\cdot\vec{x} - Et)/\hbar}$. Each derivative brings down a factor, \[
+    \partial_t^2\phi = -\frac{E^2}{\hbar^2}\phi, \qquad \nabla^2\phi = -\frac{\vec{p}^{\,2}}{\hbar^2}\phi
+\]
+so \[
+    \left( -\frac{E^2}{\hbar^2c^2} + \frac{\vec{p}^{\,2}}{\hbar^2} + \frac{m^2c^2}{\hbar^2} \right)\phi = 0
+    \quad \implies \quad
+    E^2 = \vec{p}^{\,2}c^2 + m^2c^4
+\]
+and both branches $E_\pm$ of \cref{eq:energy-branches} solve the equation. A physical particle is a narrow packet of such waves. Just like the Schrodinger packet, it moves at the group velocity, which on the positive branch is
+\begin{equation}
+    \vec{v}_g = \vec{\nabla}_{\vec{p}}E_+ = \frac{c^2\vec{p}}{\sqrt{\vec{p}^{\,2}c^2 + m^2c^4}} = \frac{c^2\vec{p}}{E_+}
+    \label{eq:kg-group-velocity}
+\end{equation}
+Since $E_+ > \lvert\vec{p}\rvert c$ for $m > 0$, $\lvert\vec{v}_g\rvert < c$. The phase velocity $E_+/\lvert\vec{p}\rvert$ is larger than $c$, but it carries nothing; it is not how fast the packet moves.
+
+\Example{A wave packet near rest}{
+    In one dimension with $p \ll mc$, divide numerator and denominator by $mc^2$:
+    \[
+        v_g = \frac{c^2p}{\sqrt{p^2c^2 + m^2c^4}} = \frac{p/m}{\sqrt{1 + p^2/(m^2c^2)}}
+    \]
+    and expand $(1+x)^{-1/2} \simeq 1 - \frac{1}{2}x$:
+    \[
+        v_g \simeq \frac{p}{m}\left( 1 - \frac{p^2}{2m^2c^2} \right)
+    \]
+    The leading term is the familiar $p/m$ from the Schrodinger packet. The correction is negative and keeps the exact speed below $c$.
+}
+
+\subsubsection{The Conserved Current}
+
+The Schrodinger equation had a positive density $\lvert\psi\rvert^2$ with a current \cref{eq:probability-current}. To find the analogue here, write the Klein--Gordon equation for a complex solution and its complex conjugate: \[
+    \Box\phi + \mu^2\phi = 0, \qquad \Box\phi^* + \mu^2\phi^* = 0
+\]
+Multiply the first by $\phi^*$, the second by $\phi$, and subtract. The mass terms are identical and cancel:
+\begin{align*}
+    0 &= \phi^*\left( \Box\phi + \mu^2\phi \right) - \phi\left( \Box\phi^* + \mu^2\phi^* \right) \\
+      &= \phi^*\Box\phi - \phi\Box\phi^*
+\end{align*}
+To turn this into a divergence, use the product rule on each term:
+\begin{align*}
+    \partial_\mu\left( \phi^*\partial^\mu\phi \right) &= (\partial_\mu\phi^*)(\partial^\mu\phi) + \phi^*\Box\phi \\
+    \partial_\mu\left( \phi\,\partial^\mu\phi^* \right) &= (\partial_\mu\phi)(\partial^\mu\phi^*) + \phi\Box\phi^*
+\end{align*}
+The first terms on the right are equal, since in components each is $c^{-2}(\partial_t\phi^*)(\partial_t\phi) - \vec{\nabla}\phi^*\cdot\vec{\nabla}\phi$. Subtracting the two lines they cancel, leaving \[
+    0 = \phi^*\Box\phi - \phi\Box\phi^* = \partial_\mu\left( \phi^*\partial^\mu\phi - \phi\,\partial^\mu\phi^* \right)
+\]
+Any constant multiple of a conserved current is still conserved. We pick the normalization that reduces to the Schrodinger current at low speed (checked below):
+\begin{equation}
+    \boxed{ j^\mu_{KG} = \frac{i\hbar}{2m}\left( \phi^*\partial^\mu\phi - \phi\,\partial^\mu\phi^* \right), \qquad \partial_\mu j^\mu_{KG} = 0 }
+    \label{eq:kg-current}
+\end{equation}
+Write $j^\mu_{KG} = (c\rho_{KG}, \vec{j}_{KG})$. The time component uses $\partial^0 = c^{-1}\partial_t$, so $j^0_{KG} = c\rho_{KG}$ gives the density. The spatial components use $\partial^i = -\partial_i$, and the extra minus sign turns $i$ into $1/i$:
+\begin{equation}
+    \rho_{KG} = \frac{i\hbar}{2mc^2}\left( \phi^*\partial_t\phi - \phi\,\partial_t\phi^* \right), \qquad
+    \vec{j}_{KG} = \frac{\hbar}{2mi}\left( \phi^*\vec{\nabla}\phi - \phi\vec{\nabla}\phi^* \right), \qquad
+    \partial_t\rho_{KG} + \vec{\nabla}\cdot\vec{j}_{KG} = 0
+    \label{eq:kg-density-current}
+\end{equation}
+The spatial current is exactly \cref{eq:probability-current}. The density is not $\lvert\phi\rvert^2$; it has time derivatives in it, because the equation is second order in time. Integrating over a volume $V$ and using the divergence theorem, as in \cref{eq:current-conservation}, \[
+    \dv{}{t}\int_V \rho_{KG}\dd[3]{x} = -\int_V \vec{\nabla}\cdot\vec{j}_{KG}\dd[3]{x} = -\oint_{\partial V} \vec{j}_{KG}\cdot\dd{\vec{S}}
+\]
+so with no flux at infinity $Q = \int\rho_{KG}\dd[3]{x}$ is constant. But being conserved does not make $Q$ a probability. A probability density also has to be nonnegative.
+
+\Example{Both frequency signs in the current}{
+    For $\phi = Ae^{i(\vec{p}\cdot\vec{x} - Et)/\hbar}$ the derivatives are $\partial_t\phi = -\frac{iE}{\hbar}\phi$ and $\vec{\nabla}\phi = \frac{i\vec{p}}{\hbar}\phi$, so
+    \begin{align*}
+        \rho_{KG} &= \frac{i\hbar}{2mc^2}\left( -\frac{iE}{\hbar}\lvert A\rvert^2 - \frac{iE}{\hbar}\lvert A\rvert^2 \right) = \frac{E}{mc^2}\lvert A\rvert^2 \\
+        \vec{j}_{KG} &= \frac{\hbar}{2mi}\left( \frac{i\vec{p}}{\hbar}\lvert A\rvert^2 + \frac{i\vec{p}}{\hbar}\lvert A\rvert^2 \right) = \frac{\vec{p}}{m}\lvert A\rvert^2
+    \end{align*}
+    On the $E_+$ branch the density is positive; on the $E_-$ branch it is negative. The ratio
+    \[
+        \frac{\vec{j}_{KG}}{\rho_{KG}} = \frac{c^2\vec{p}}{E}
+    \]
+    is the group velocity \cref{eq:kg-group-velocity} of that branch, as it should be for a current. In a box of volume $V$, choosing $\lvert A\rvert^2 = mc^2/(E_+V)$ gives $Q = 1$ for a positive-frequency mode. No choice of $\lvert A\rvert^2 > 0$ can make a negative-frequency mode's density positive.
+}
+
+For the Dirac part we use natural units and drop the $1/2m$, which is just another constant multiple: \[
+    j^\mu = i\left( \phi^*\partial^\mu\phi - \phi\,\partial^\mu\phi^* \right) = 2m\,j^\mu_{KG} \qquad (c = \hbar = 1)
+\]
+For $\phi = Ne^{-ip\cdot x}$ we have $\partial^\mu\phi = -ip^\mu\phi$ and $\partial^\mu\phi^* = +ip^\mu\phi^*$, so \[
+    j^\mu = i\left( -ip^\mu - ip^\mu \right)\lvert N\rvert^2 = 2p^\mu\lvert N\rvert^2, \qquad \rho = 2E\lvert N\rvert^2, \qquad \vec{j} = 2\vec{p}\,\lvert N\rvert^2
+\]
+In this normalization a plane wave has ``$2E$ particles per unit volume''. The point is that $\rho$ is the time component of a four-vector, so it should scale like $E$: under a boost a box shrinks by $1/\gamma$, so a fixed number of particles in it has density $\propto \gamma = E/m$. We will use the same $2E$ normalization for Dirac spinors.
+
+\subsubsection{Nonrelativistic Limit}
+
+If the density can be negative, why did the Schrodinger probability work? Pull the rest-energy phase out of a positive-frequency solution, \[
+    \phi(t,\vec{x}) = e^{-imc^2t/\hbar}\chi(t,\vec{x})
+\]
+where $\chi$ varies slowly compared with $e^{-imc^2t/\hbar}$. The time derivatives are
+\begin{align*}
+    \partial_t\phi &= e^{-imc^2t/\hbar}\left( \partial_t\chi - \frac{imc^2}{\hbar}\chi \right) \\
+    \partial_t^2\phi &= e^{-imc^2t/\hbar}\left( \partial_t^2\chi - \frac{2imc^2}{\hbar}\partial_t\chi - \frac{m^2c^4}{\hbar^2}\chi \right)
+\end{align*}
+and the spatial one is just $\nabla^2\phi = e^{-imc^2t/\hbar}\nabla^2\chi$. Substitute all three into $(c^{-2}\partial_t^2 - \nabla^2 + m^2c^2/\hbar^2)\phi = 0$ and divide out the exponential:
+\begin{align*}
+    0 &= \frac{1}{c^2}\partial_t^2\chi - \frac{2im}{\hbar}\partial_t\chi - \cancel{\frac{m^2c^2}{\hbar^2}\chi} - \nabla^2\chi + \cancel{\frac{m^2c^2}{\hbar^2}\chi} \\
+      &= \frac{1}{c^2}\partial_t^2\chi - \frac{2im}{\hbar}\partial_t\chi - \nabla^2\chi
+\end{align*}
+The rest-mass terms cancel exactly. If $\lvert\hbar\partial_t\chi\rvert \ll mc^2\lvert\chi\rvert$, the first term is small compared with the second. Dropping it and multiplying by $-\hbar^2/2m$,
+\begin{equation}
+    i\hbar\partial_t\chi = -\frac{\hbar^2}{2m}\nabla^2\chi
+    \label{eq:kg-nr-limit}
+\end{equation}
+the free Schrodinger equation. For the current, the phase cancels between $\phi^*$ and $\phi$ in the spatial part, \[
+    \vec{j}_{KG} = \frac{\hbar}{2mi}\left( \chi^*\vec{\nabla}\chi - \chi\vec{\nabla}\chi^* \right)
+\]
+For the density, use the first time derivative above and its conjugate:
+\begin{align*}
+    \phi^*\partial_t\phi - \phi\,\partial_t\phi^*
+    &= \chi^*\left( \partial_t\chi - \frac{imc^2}{\hbar}\chi \right) - \chi\left( \partial_t\chi^* + \frac{imc^2}{\hbar}\chi^* \right) \\
+    &= \chi^*\partial_t\chi - \chi\,\partial_t\chi^* - \frac{2imc^2}{\hbar}\lvert\chi\rvert^2
+\end{align*}
+so, with $\frac{i\hbar}{2mc^2}\cdot\left( -\frac{2imc^2}{\hbar} \right) = 1$, \[
+    \rho_{KG} = \lvert\chi\rvert^2 + \underbrace{\frac{i\hbar}{2mc^2}\left( \chi^*\partial_t\chi - \chi\,\partial_t\chi^* \right)}_{\text{suppressed by } \hbar\partial_t/mc^2}
+\]
+So the usual probability density $\lvert\chi\rvert^2$ is the leading term for positive-frequency, low-energy solutions, but it is not exact for the full set of Klein--Gordon solutions. A conserved quantity need not be a probability. Since the sign of $\rho_{KG}$ follows the sign of the frequency, it is better to read the complex Klein--Gordon field as carrying a \emph{signed charge}.
+
+
+\subsection{The Complex Scalar Field}
+
+The current is conserved, but its density changes sign between the two frequency branches. So we treat $\phi$ as a complex \textbf{scalar field}: its phase carries a signed charge, and the field equation describes both branches at once. This viewpoint also tells us how to couple $\phi$ to electromagnetism. First we recover the free equation and current from a Lagrangian, then we let the phase rotation vary from point to point.
+
+\subsubsection{Phase Symmetry}
+
+Use $c = \hbar = 1$ in this subsubsection, as in \cref{sec:cft}, so $\mu = m$. Treat $\phi$ and $\phi^*$ as independent when varying the action, even though they are complex conjugates afterwards. The Lagrangian density is \cref{eq:complex-scalar-lagrangian}, \[
+    \LL_{KG} = (\partial_\mu\phi^*)(\partial^\mu\phi) - m^2\phi^*\phi
+\]
+For variation with respect to $\phi^*$, \[
+    \pdv{\LL_{KG}}{\phi^*} = -m^2\phi, \qquad \pdv{\LL_{KG}}{(\partial_\mu\phi^*)} = \partial^\mu\phi
+\]
+and the Euler--Lagrange equation \cref{eq:field-euler-lagrange} gives \[
+    \partial_\mu\left( \pdv{\LL_{KG}}{(\partial_\mu\phi^*)} \right) - \pdv{\LL_{KG}}{\phi^*} = \Box\phi + m^2\phi = 0
+\]
+the Klein--Gordon equation in natural units. Varying $\phi$ instead gives its conjugate.
+
+Now rotate the field by a constant phase, $\phi' = e^{i\theta}\phi$ and $\phi^{*\prime} = e^{-i\theta}\phi^*$. Because $\partial_\mu\theta = 0$, both terms of $\LL_{KG}$ are unchanged, e.g. \[
+    (\partial_\mu\phi^{*\prime})(\partial^\mu\phi') = e^{-i\theta}e^{i\theta}(\partial_\mu\phi^*)(\partial^\mu\phi) = (\partial_\mu\phi^*)(\partial^\mu\phi)
+\]
+For an infinitesimal phase, $\delta\phi = i\theta\phi$ and $\delta\phi^* = -i\theta\phi^*$. Noether's theorem then gives, after dividing out $\theta$, the current \cref{eq:u1-current}:
+\begin{align*}
+    j^\mu_N &= \pdv{\LL_{KG}}{(\partial_\mu\phi)}(i\phi) + \pdv{\LL_{KG}}{(\partial_\mu\phi^*)}(-i\phi^*) \\
+            &= (\partial^\mu\phi^*)(i\phi) + (\partial^\mu\phi)(-i\phi^*) \\
+            &= i\left( \phi\,\partial^\mu\phi^* - \phi^*\partial^\mu\phi \right)
+\end{align*}
+Comparing with \cref{eq:kg-current} at $\hbar = 1$, \[
+    j^\mu_N = -2m\,j^\mu_{KG}
+\]
+The overall sign and normalization only depend on which phase generator we call positive, so both express the same conservation law. ($j^\mu_{KG}$ was normalized to approach the Schrodinger number current for a positive-frequency field.) We can also check conservation directly on solutions, using $\Box\phi = -m^2\phi$ and $\Box\phi^* = -m^2\phi^*$:
+\begin{align*}
+    \partial_\mu j^\mu_N &= i\left( \cancel{\partial_\mu\phi\,\partial^\mu\phi^*} + \phi\Box\phi^* - \cancel{\partial_\mu\phi^*\partial^\mu\phi} - \phi^*\Box\phi \right) \\
+                         &= i\left[ \phi(-m^2\phi^*) - \phi^*(-m^2\phi) \right] = 0
+\end{align*}
+A charged complex field gives opposite electric charges to its two frequency sectors.
+
+\subsubsection{Local Phase and the Gauge Field}
+
+Restore $c$ and $\hbar$. If the phase is allowed to vary, $\phi' = e^{iq\Lambda(x)/\hbar}\phi$, the ordinary derivative picks up an extra term, \[
+    \partial_\mu\phi' = e^{iq\Lambda/\hbar}\left( \partial_\mu\phi + \frac{iq}{\hbar}(\partial_\mu\Lambda)\phi \right)
+\]
+so the kinetic term is no longer invariant. As shown in \cref{sec:cft}, the fix is the covariant derivative \cref{eq:covariant-derivative} together with the gauge transformation \cref{eq:gauge-transform}, \[
+    D_\mu = \partial_\mu + \frac{iq}{\hbar}A_\mu, \qquad A'_\mu = A_\mu - \partial_\mu\Lambda, \qquad A^\mu = (\Phi/c, \vec{A})
+\]
+under which $D'_\mu\phi' = e^{iq\Lambda/\hbar}D_\mu\phi$, i.e.\ the covariant derivative transforms like $\phi$ itself. In three-vector form the gauge transformation is $\vec{A} \to \vec{A} + \vec{\nabla}\Lambda$ and $\Phi \to \Phi - \partial_t\Lambda$.
+
+In practice the rule is $p_\mu \to i\hbar D_\mu$. With $\partial_0 = c^{-1}\partial_t$, $A_0 = \Phi/c$ and $A_i = -A^i$, \[
+    i\hbar D_0 = \frac{1}{c}\left( i\hbar\partial_t - q\Phi \right), \qquad
+    \text{spatial part: } -i\hbar\vec{\nabla} - q\vec{A}
+\]
+i.e.\ $E \to i\hbar\partial_t - q\Phi$ and $\vec{p} \to -i\hbar\vec{\nabla} - q\vec{A}$, the relativistic version of \cref{eq:minimal-coupling-qm}. Replacing the derivatives in the free equation gives the coupled Klein--Gordon equation
+\begin{equation}
+    \boxed{ \left( i\hbar\partial_t - q\Phi \right)^2\phi = \left[ c^2\left( -i\hbar\vec{\nabla} - q\vec{A} \right)^2 + m^2c^4 \right]\phi }
+    \label{eq:kg-coupled}
+\end{equation}
+The squares mean acting twice, not squaring numbers. With $K = i\hbar\partial_t - q\Phi$,
+\begin{align*}
+    K^2\phi &= \left( i\hbar\partial_t - q\Phi \right)\left( i\hbar\partial_t\phi - q\Phi\phi \right) \\
+            &= -\hbar^2\partial_t^2\phi - i\hbar q\,\partial_t(\Phi\phi) - i\hbar q\Phi\,\partial_t\phi + q^2\Phi^2\phi \\
+            &= -\hbar^2\partial_t^2\phi - i\hbar q(\partial_t\Phi)\phi - 2i\hbar q\Phi\,\partial_t\phi + q^2\Phi^2\phi
+\end{align*}
+We would lose the $\partial_t\Phi$ term if we treated $K^2$ as an ordinary square. The same care applies to a spatially varying $\vec{A}$, as in the one-dimensional example after \cref{eq:minimal-coupling-qm}.
+
+\subsubsection{Current in an Electromagnetic Field}
+
+The free current \cref{eq:kg-current} is not gauge invariant once $A_\mu \neq 0$, since $\partial^\mu\phi$ does not transform like $\phi$. Replacing $\partial^\mu$ by $D^\mu$,
+\begin{equation}
+    j^{\mu(q)}_{KG} = \frac{i\hbar}{2m}\left[ \phi^*D^\mu\phi - \phi\left( D^\mu\phi \right)^* \right]
+    \label{eq:kg-gauge-current}
+\end{equation}
+Both products are gauge invariant: $D^\mu\phi$ picks up the same phase as $\phi$, which cancels against the opposite phase of $\phi^*$. Expanding the covariant derivatives,
+\begin{align*}
+    \phi^*D^\mu\phi - \phi\left( D^\mu\phi \right)^*
+    &= \phi^*\left( \partial^\mu\phi + \frac{iq}{\hbar}A^\mu\phi \right) - \phi\left( \partial^\mu\phi^* - \frac{iq}{\hbar}A^\mu\phi^* \right) \\
+    &= \phi^*\partial^\mu\phi - \phi\,\partial^\mu\phi^* + \frac{2iq}{\hbar}A^\mu\lvert\phi\rvert^2
+\end{align*}
+so, multiplying by $i\hbar/2m$, \[
+    j^{\mu(q)}_{KG} = j^\mu_{KG} - \frac{q}{m}A^\mu\lvert\phi\rvert^2
+\]
+and with $A^0 = \Phi/c$,
+\begin{align*}
+    \rho^{(q)}_{KG} &= \frac{i\hbar}{2mc^2}\left( \phi^*\partial_t\phi - \phi\,\partial_t\phi^* \right) - \frac{q\Phi}{mc^2}\lvert\phi\rvert^2 \\
+    \vec{j}^{\,(q)}_{KG} &= \frac{\hbar}{2mi}\left( \phi^*\vec{\nabla}\phi - \phi\vec{\nabla}\phi^* \right) - \frac{q}{m}\vec{A}\lvert\phi\rvert^2
+\end{align*}
+The spatial part is the gauge-invariant Schrodinger current with mechanical momentum $\vec{p} - q\vec{A}$. To check conservation, note that for any $f, g$ carrying the same charge the product rule works with covariant derivatives, $\partial_\mu(f^*g) = (D_\mu f)^*g + f^*D_\mu g$, because the $A_\mu$ terms cancel. Then
+\begin{align*}
+    \partial_\mu\left[ \phi^*D^\mu\phi - \phi\left( D^\mu\phi \right)^* \right]
+    &= (D_\mu\phi)^*(D^\mu\phi) + \phi^*D_\mu D^\mu\phi - (D_\mu\phi)(D^\mu\phi)^* - \phi\left( D_\mu D^\mu\phi \right)^* \\
+    &= \phi^*D_\mu D^\mu\phi - \phi\left( D_\mu D^\mu\phi \right)^*
+\end{align*}
+since the first and third terms are the same contraction. The coupled equation is $D_\mu D^\mu\phi = -\mu^2\phi$, so what is left is $-\mu^2\lvert\phi\rvert^2 + \mu^2\lvert\phi\rvert^2 = 0$, and $\partial_\mu j^{\mu(q)}_{KG} = 0$. For a stationary mode in a region with constant $\Phi$ and $\vec{A} = 0$, the sign of the density is set by $E - q\Phi$, the energy measured from the electrostatic potential.
+
+\Example{A charged scalar in a constant-potential region}{
+    Let $q\Phi = V$ (constant) and $\vec{A} = 0$. Insert $\phi = Ae^{i(px - Et)/\hbar}$ into \cref{eq:kg-coupled}. Since $\Phi$ is constant, $(i\hbar\partial_t - V)\phi = (E - V)\phi$, so
+    \[
+        (E - V)^2 = p^2c^2 + m^2c^4, \qquad p^2 = \frac{(E - V)^2 - m^2c^4}{c^2}
+    \]
+    The free spectrum is just shifted by $V$. The current components are
+    \[
+        \rho^{(q)}_{KG} = \frac{E}{mc^2}\lvert A\rvert^2 - \frac{V}{mc^2}\lvert A\rvert^2 = \frac{E - V}{mc^2}\lvert A\rvert^2, \qquad
+        j^{x(q)}_{KG} = \frac{p}{m}\lvert A\rvert^2
+    \]
+    If $E - V < -mc^2$, $p$ is real (the wave propagates) but the density is negative. This is the algebra behind the antiparticle states that appear in relativistic potential-step problems (the Klein paradox). The sign of $p$ has to be chosen from the intended direction of charge flux; the sign of $E - V$ alone does not fix it.
+}
+
+In a quantized complex scalar field, the positive- and negative-frequency modes become annihilation operators for particles and creation operators for antiparticles. The conserved Noether charge counts particles minus antiparticles. A real scalar field has no independent phase to rotate, so it has no such signed $U(1)$ charge, and its quantum is its own antiparticle.
+
+
+\subsection{The Feynman--Stückelberg Interpretation}\label{sec:kgd-feynman}
+
+So the one-particle reading of the Klein--Gordon equation runs into two problems:
+\begin{enumerate}[label=(\arabic*)]
+    \item The equation has negative-energy solutions, and we cannot just throw them away: they are part of the full solution space, and an interaction can mix them in.
+    \item For an $E < 0$ plane wave the conserved density is negative ($\rho_{KG} = E\lvert A\rvert^2/mc^2 < 0$), so it cannot be a probability density in general.
+\end{enumerate}
+We already reinterpreted the current as a \emph{charge} current. Feynman and Stückelberg gave a picture for the negative-energy modes that goes with it. Look at the time dependence of a negative-energy mode: \[
+    e^{-iEt/\hbar} = e^{-i(-E)(-t)/\hbar}
+\]
+Flipping the sign of the energy is the same as flipping the direction of time. So a negative-energy particle going \emph{backward} in time can be read as a positive-energy \emph{antiparticle} going forward in time (\cref{fig:fs-arrow}). Including the spatial part of the phase, \[
+    e^{+i(Et - \vec{p}\cdot\vec{x})/\hbar} = e^{-i[(-E)t - (-\vec{p})\cdot\vec{x}]/\hbar}
+\]
+is a mode with energy $-E$ and momentum $-\vec{p}$, which we read as an antiparticle with energy $+E$ and momentum $+\vec{p}$. It also carries the opposite charge, which fits the negative $\rho_{KG}$: a negative charge density for a particle of charge $q$ is a positive density of antiparticles with charge $-q$.
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[>=latex]
+        \begin{scope}
+            \draw[->] (0,0) -- (0,3.2) node[above] {$t$};
+            \draw[->] (0,0) -- (2.6,0) node[right] {$x$};
+            \coordinate (A) at (1.9,2.7);
+            \coordinate (B) at (0.7,0.4);
+            \draw[very thick, red!70!black] (A) -- (B);
+            \draw[->, very thick, red!70!black] (A) -- ($(A)!0.55!(B)$);
+            \node[red!70!black, align=center, font=\small] at (1.9,1.3) {$e^-$\\$E < 0$};
+        \end{scope}
+        \node at (3.9,1.5) {$\Longleftrightarrow$};
+        \begin{scope}[xshift=5.2cm]
+            \draw[->] (0,0) -- (0,3.2) node[above] {$t$};
+            \draw[->] (0,0) -- (2.6,0) node[right] {$x$};
+            \coordinate (A) at (1.9,2.7);
+            \coordinate (B) at (0.7,0.4);
+            \draw[very thick, blue!70!black] (B) -- (A);
+            \draw[->, very thick, blue!70!black] (B) -- ($(B)!0.55!(A)$);
+            \node[blue!70!black, align=center, font=\small] at (1.9,1.3) {$e^+$\\$E > 0$};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{An electron with negative energy moving backward in time (left) describes the same thing as a positron with positive energy moving forward in time (right).}
+    \label{fig:fs-arrow}
+\end{figure}
+
+Two time orderings of an electron scattering twice off an external field show how this works (\cref{fig:fs-orderings}). In the first, the electron scatters at $t_1$, travels as an ordinary electron, and scatters again at $t_2$. In the second, the electron line between the two scatterings runs backward in time. Read forward in time, this is: at $t_1$ the field creates an $e^+e^-$ pair; the new electron leaves; at $t_2$ the positron meets the incoming electron and they annihilate. Both orderings contribute, so a relativistic calculation needs both frequency branches, and the number of particles present in the middle is not fixed.
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[>=latex]
+        \begin{scope}
+            \draw[->] (-0.2,-0.3) -- (-0.2,3.8) node[above] {$t$};
+            \draw[gray, dashed] (-0.2,1) -- (3.4,1) node[right, black, font=\small] {$t_1$};
+            \draw[gray, dashed] (-0.2,2.5) -- (3.4,2.5) node[right, black, font=\small] {$t_2$};
+            \fill[gray!25] (1,1) circle (0.22);
+            \fill[gray!25] (2.5,2.5) circle (0.22);
+            \draw[very thick] (0.3,-0.2) -- (1,1) -- (2.5,2.5) -- (3,3.6);
+            \draw[->, very thick] (0.3,-0.2) -- (0.65,0.4);
+            \draw[->, very thick] (1,1) -- (1.75,1.75);
+            \draw[->, very thick] (2.5,2.5) -- (2.75,3.05);
+            \node[font=\small, anchor=east] at (0.55,0.4) {$e^-$};
+            \node[font=\small, anchor=south east] at (1.7,1.8) {$e^-$};
+            \node[font=\small, anchor=east] at (2.7,3.2) {$e^-$};
+            \node[font=\small, align=center] at (1.5,-0.9) {intermediate electron};
+        \end{scope}
+        \begin{scope}[xshift=6cm]
+            \draw[->] (-0.2,-0.3) -- (-0.2,3.8) node[above] {$t$};
+            \draw[gray, dashed] (-0.2,1) -- (3.4,1) node[right, black, font=\small] {$t_1$};
+            \draw[gray, dashed] (-0.2,2.5) -- (3.4,2.5) node[right, black, font=\small] {$t_2$};
+            \fill[gray!25] (1,2.5) circle (0.22);
+            \fill[gray!25] (2.5,1) circle (0.22);
+            \draw[very thick] (0.3,-0.2) -- (1,2.5) -- (2.5,1) -- (3,3.6);
+            \draw[->, very thick] (0.3,-0.2) -- (0.65,1.15);
+            \draw[->, very thick] (1,2.5) -- (1.75,1.75);
+            \draw[->, very thick] (2.5,1) -- (2.75,2.3);
+            \node[font=\small, anchor=east] at (0.6,1.15) {$e^-$};
+            \node[font=\small, anchor=south west, align=left] at (1.8,1.8) {$e^+$};
+            \node[font=\small, anchor=west] at (2.8,2.3) {$e^-$};
+            \node[font=\small, align=center] at (1.5,-0.9) {pair created at $t_1$,\\ annihilated at $t_2$};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Two time orderings of the same process; the shaded circles are interaction regions. Right: the middle segment is an electron line running backward in time, which we read as a positron moving forward in time.}
+    \label{fig:fs-orderings}
+\end{figure}
+
+This is an interpretation of the modes and the arrows on the lines. It does not say that we ever observe a particle with negative energy. The precise version needs quantum fields, where the negative-frequency part of the field creates antiparticles (\cref{sec:kgd-antiparticles}). The same picture will carry over to the Dirac equation, which also has negative-frequency solutions.
+
+
+\subsection{Linearizing the Relativistic Hamiltonian}
+
+The Klein--Gordon equation is second order in time, so the field at one instant does not determine its future. Dirac wanted an equation that is first order in time, like the Schrodinger equation, while keeping the mass shell. The obvious choice is the positive square root, \[
+    \hat{\HH}_+ = \sqrt{c^2\hat{\vec{p}}^{\,2} + m^2c^4}
+\]
+but as an operator in position space this cannot be written with a finite number of derivatives. So instead try a Hamiltonian \emph{linear} in momentum,
+\[
+    i\hbar\partial_t\psi = \hat{\HH}\psi, \qquad \hat{\HH} = c\left( a_1\hat{p}_1 + a_2\hat{p}_2 + a_3\hat{p}_3 \right) + bmc^2
+\]
+or in coordinates, $i\hbar\partial_t\psi = \left( -i\hbar c\,a_1\partial_x - i\hbar c\,a_2\partial_y - i\hbar c\,a_3\partial_z + bmc^2 \right)\psi$. First suppose the coefficients are ordinary numbers. The square has to equal $c^2\vec{p}^{\,2} + m^2c^4$ for every momentum, and matching the coefficients of $p_i^2$, $p_ip_j$, $p_im$ and $m^2$ would require \[
+    a_i^2 = 1, \qquad a_ia_j + a_ja_i = 0 \ (i \neq j), \qquad a_ib + ba_i = 0, \qquad b^2 = 1
+\]
+For numbers, $a_ia_j + a_ja_i = 2a_ia_j$, and since $a_i^2 = 1$ no $a_i$ can vanish, so the first two conditions contradict each other. The mass term has the same problem: $b^2 = 1$ but $2a_ib = 0$. We need coefficients whose order matters, so that $a_ia_j$ and $a_ja_i$ can cancel without either being zero. Matrices can do this. They act on a multi-component wavefunction $\psi$, and the number of components will come out of the algebra instead of being assumed.
+
+The matrix version is the Dirac Hamiltonian,
+\begin{equation}
+    \boxed{ i\hbar\partial_t\psi = \hat{\HH}_D\psi, \qquad \hat{\HH}_D = c\sum_{i=1}^3 \alpha_i\hat{p}_i + \beta mc^2, \qquad \hat{p}_i = -i\hbar\partial_i }
+    \label{eq:dirac-hamiltonian}
+\end{equation}
+For a free particle the momenta commute with each other and with the constant matrices. Expanding $(A + B)^2 = A^2 + AB + BA + B^2$,
+\begin{align*}
+    \hat{\HH}_D^2 &= c^2\sum_{i,j} \alpha_i\alpha_j\hat{p}_i\hat{p}_j + mc^3\sum_i \left( \alpha_i\beta + \beta\alpha_i \right)\hat{p}_i + m^2c^4\beta^2 \\
+                  &= \frac{c^2}{2}\sum_{i,j} \{\alpha_i, \alpha_j\}\hat{p}_i\hat{p}_j + mc^3\sum_i \{\alpha_i, \beta\}\hat{p}_i + m^2c^4\beta^2
+\end{align*}
+The second line uses that $\hat{p}_i\hat{p}_j$ is symmetric in $i \leftrightarrow j$. Relabeling the dummy indices, \[
+    \sum_{i,j} \alpha_i\alpha_j\hat{p}_i\hat{p}_j = \sum_{i,j} \alpha_j\alpha_i\hat{p}_j\hat{p}_i = \sum_{i,j} \alpha_j\alpha_i\hat{p}_i\hat{p}_j
+    \quad \implies \quad
+    \sum_{i,j} \alpha_i\alpha_j\hat{p}_i\hat{p}_j = \frac{1}{2}\sum_{i,j} \left( \alpha_i\alpha_j + \alpha_j\alpha_i \right)\hat{p}_i\hat{p}_j
+\]
+For $\hat{\HH}_D^2 = (c^2\hat{\vec{p}}^{\,2} + m^2c^4)I$ at any momentum, the mixed $p_ip_j$ and $p_im$ terms must vanish and the $p_i^2$ and $m^2$ terms must have unit coefficient. This is \cref{eq:dirac-algebra}: \[
+    \{\alpha_i, \alpha_j\} = 2\delta_{ij}I, \qquad \{\alpha_i, \beta\} = 0, \qquad \beta^2 = I
+\]
+We also take the matrices Hermitian, $\alpha_i^\dagger = \alpha_i$ and $\beta^\dagger = \beta$, so that $\hat{\HH}_D$ is Hermitian (with the same boundary conditions as the Schrodinger momentum operator). Since $\hat{\HH}_D$ is time independent, applying $i\hbar\partial_t$ twice,
+\begin{align*}
+    -\hbar^2\partial_t^2\psi = (i\hbar\partial_t)^2\psi &= \hat{\HH}_D^2\psi \\
+                                                      &= \left( -\hbar^2c^2\nabla^2 + m^2c^4 \right)\psi
+\end{align*}
+so every component of $\psi$ obeys the Klein--Gordon equation. The converse is false: four arbitrary Klein--Gordon solutions need not satisfy the first-order Dirac equation.
+
+\subsubsection{Four Components}
+
+With only one spatial momentum, two-component columns would already work: $\alpha_1 = \sigma_1$ and $\beta = \sigma_3$ both square to $I_2$, and $\sigma_1\sigma_3 = -\sigma_3\sigma_1$. With three momenta plus a mass we need \emph{four} pairwise anticommuting Hermitian matrices $\alpha_1, \alpha_2, \alpha_3, \beta$.
+
+\textbf{The dimension is even.} Start from $\beta = \beta\,\alpha_i^2$ and move one $\alpha_i$ around with the trace's cyclic property, then anticommute it back past $\beta$:
+\[
+    \operatorname{tr}\beta = \operatorname{tr}\left( \alpha_i\alpha_i\beta \right) = \operatorname{tr}\left( \alpha_i\beta\alpha_i \right) = -\operatorname{tr}\left( \alpha_i\alpha_i\beta \right) = -\operatorname{tr}\beta
+    \quad \implies \quad
+    \operatorname{tr}\beta = 0
+\]
+Swapping the roles, $\alpha_i = \alpha_i\beta^2$ and moving one $\beta$ around gives
+\[
+    \operatorname{tr}\alpha_i = \operatorname{tr}(\beta^2\alpha_i) = \operatorname{tr}(\beta\alpha_i\beta) = -\operatorname{tr}(\alpha_i\beta^2) = -\operatorname{tr}\alpha_i
+    \quad \implies \quad
+    \operatorname{tr}\alpha_i = 0
+\]
+so every $\alpha_i$ is traceless too. A Hermitian matrix that squares to $I$ has eigenvalues $\pm1$, and zero trace needs equally many of each. So the dimension is even: one component is impossible, and the next candidate is two.
+
+\textbf{Two components fail.} Every traceless Hermitian $2\times2$ matrix can be written $M = \vec{a}\cdot\vec{\sigma}$ with a real three-vector $\vec{a}$. From $\sigma_i\sigma_j = \delta_{ij}I + i\epsilon_{ijk}\sigma_k$, the antisymmetric part drops out of the anticommutator: \[
+    \{\vec{a}\cdot\vec{\sigma}, \vec{b}\cdot\vec{\sigma}\} = a_ib_j\{\sigma_i, \sigma_j\} = 2a_ib_j\delta_{ij}I = 2(\vec{a}\cdot\vec{b})I_2
+\]
+Squaring to $I_2$ makes each $\vec{a}$ a unit vector, and anticommuting requires the vectors to be perpendicular. Three perpendicular unit vectors fit in three-dimensional space, but there is no fourth one for $\beta$. The next even dimension is four, and the construction below shows four is enough. (If $m = 0$ the $\beta$ term is gone, and the three Pauli matrices give a two-component \textbf{Weyl equation}; see \cref{sec:kgd-massless}.)
+
+\textbf{Dirac representation.} With the Pauli matrices \cref{eq:pauli-matrices}, $\sigma_1 = \sigma_x$, $\sigma_2 = \sigma_y$, $\sigma_3 = \sigma_z$ and $\{\sigma_i, \sigma_j\} = 2\delta_{ij}I_2$, choose the $2\times2$ blocks
+\begin{equation}
+    \boxed{ \alpha_i = \begin{pmatrix} 0 & \sigma_i \\ \sigma_i & 0 \end{pmatrix}, \qquad \beta = \begin{pmatrix} I_2 & 0 \\ 0 & -I_2 \end{pmatrix} }
+    \label{eq:dirac-representation}
+\end{equation}
+Multiplying blocks, \[
+    \alpha_i\beta = \begin{pmatrix} 0 & \sigma_i \\ \sigma_i & 0 \end{pmatrix}\begin{pmatrix} I_2 & 0 \\ 0 & -I_2 \end{pmatrix} = \begin{pmatrix} 0 & -\sigma_i \\ \sigma_i & 0 \end{pmatrix}, \qquad
+    \beta\alpha_i = \begin{pmatrix} I_2 & 0 \\ 0 & -I_2 \end{pmatrix}\begin{pmatrix} 0 & \sigma_i \\ \sigma_i & 0 \end{pmatrix} = \begin{pmatrix} 0 & \sigma_i \\ -\sigma_i & 0 \end{pmatrix}
+\]
+so $\{\alpha_i, \beta\} = 0$. Similarly \[
+    \alpha_i\alpha_j = \begin{pmatrix} \sigma_i\sigma_j & 0 \\ 0 & \sigma_i\sigma_j \end{pmatrix}
+    \quad \implies \quad
+    \{\alpha_i, \alpha_j\} = \begin{pmatrix} \{\sigma_i, \sigma_j\} & 0 \\ 0 & \{\sigma_i, \sigma_j\} \end{pmatrix} = 2\delta_{ij}I_4
+\]
+as required. The wavefunction is now a four-component column, a \textbf{Dirac spinor}, \[
+    \psi = \begin{pmatrix} \psi_1 \\ \psi_2 \\ \psi_3 \\ \psi_4 \end{pmatrix}
+\]
+The block structure makes the counting visible at rest. At $\vec{p} = 0$, $\hat{\HH}_D = \beta mc^2$: the upper two basis columns have energy $+mc^2$ and the lower two $-mc^2$, and within each pair the Pauli matrices distinguish two spin states (\cref{fig:dirac-rest}). So four components do \emph{not} mean four spin orientations. For each momentum there are two positive-energy and two negative-energy solutions, each with two spin states.
+
+The representation is a choice of basis for the spinor. Any other set of matrices $U\alpha_iU^\dagger$, $U\beta U^\dagger$ with $U$ unitary obeys the same algebra, and physical predictions do not change as long as states and operators are transformed together. We will meet a second useful choice, the Weyl representation, in \cref{sec:kgd-massless}.
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[>=latex]
+        \draw[->] (0,-2.2) -- (0,2.4) node[above] {$E$};
+        \draw[dashed, gray] (-0.2,0) -- (6.4,0);
+        \node[left] at (-0.1,0) {$0$};
+        \draw[very thick, blue!70!black] (1,1.5) -- (2.6,1.5);
+        \draw[very thick, blue!70!black] (3.6,1.5) -- (5.2,1.5);
+        \draw[very thick, red!70!black] (1,-1.5) -- (2.6,-1.5);
+        \draw[very thick, red!70!black] (3.6,-1.5) -- (5.2,-1.5);
+        \draw[->, thick] (1.8,1.6) -- (1.8,2.1);
+        \draw[->, thick] (4.4,2.1) -- (4.4,1.6);
+        \draw[->, thick] (1.8,-1.4) -- (1.8,-0.9);
+        \draw[->, thick] (4.4,-0.9) -- (4.4,-1.4);
+        \node[left] at (-0.1,1.5) {$+mc^2$};
+        \node[left] at (-0.1,-1.5) {$-mc^2$};
+        \node[right, align=left, font=\small] at (5.4,1.5) {upper components\\$\psi_1, \psi_2$};
+        \node[right, align=left, font=\small] at (5.4,-1.5) {lower components\\$\psi_3, \psi_4$};
+        \draw[<->, thick] (3.1,-1.4) -- (3.1,1.4);
+        \node[fill=white, inner sep=1.5pt, font=\small] at (3.1,0.5) {$2mc^2$};
+    \end{tikzpicture}
+    \caption{The four Dirac components at rest, where $\hat{\HH}_D = \beta mc^2$. Two energies times two spin states; the spin is distinguished by the Pauli matrices inside each $2\times2$ block.}
+    \label{fig:dirac-rest}
+\end{figure}
+
+
+\subsection{Gamma Matrices and Covariant Form}\label{sec:kgd-gamma}
+
+From here on set $c = \hbar = 1$. The Hamiltonian form \cref{eq:dirac-hamiltonian} treats time specially. To put time and space on the same footing, define
+\begin{equation}
+    \gamma^0 = \beta, \qquad \gamma^i = \beta\alpha_i = \begin{pmatrix} 0 & \sigma_i \\ -\sigma_i & 0 \end{pmatrix}
+    \label{eq:gamma-matrices}
+\end{equation}
+In natural units the Dirac equation reads $i\partial_t\psi = (-i\alpha_i\partial_i + \beta m)\psi$. Multiply by $\beta$ from the left and use $\beta^2 = I$:
+\begin{align*}
+    i\beta\partial_t\psi &= -i\beta\alpha_i\partial_i\psi + m\psi \\
+    0 &= \left( i\gamma^0\partial_0 + i\gamma^i\partial_i - m \right)\psi \\
+      &= \left( i\gamma^0\partial_t + i\gamma^1\partial_x + i\gamma^2\partial_y + i\gamma^3\partial_z - m \right)\psi
+\end{align*}
+With $\partial_\mu = (\partial_t, \vec{\nabla})$ the derivative terms combine into one contraction, and the free \textbf{Dirac equation} is
+\begin{equation}
+    \boxed{ \left( i\gamma^\mu\partial_\mu - m \right)\psi = 0 }
+    \label{eq:dirac-equation}
+\end{equation}
+The matrices act on the four spinor entries, and the index $\mu$ refers to spacetime components. The $\gamma^\mu$ are fixed matrices, the same in every frame, so ``$\gamma^\mu$'' is not a four-vector of numbers. Covariance comes from transforming the spinor along with the coordinates (\cref{eq:spinor-transformation} below).
+
+The three relations of \cref{eq:dirac-algebra} become relations among the $\gamma^\mu$:
+\begin{align*}
+    \{\gamma^0, \gamma^0\} &= 2\beta^2 = 2I \\
+    \{\gamma^0, \gamma^i\} &= \beta\beta\alpha_i + \beta\alpha_i\beta = \alpha_i - \beta\beta\alpha_i = \alpha_i - \alpha_i = 0 \\
+    \{\gamma^i, \gamma^j\} &= \beta\alpha_i\beta\alpha_j + \beta\alpha_j\beta\alpha_i = -\beta\beta\alpha_i\alpha_j - \beta\beta\alpha_j\alpha_i = -\{\alpha_i, \alpha_j\} = -2\delta_{ij}I
+\end{align*}
+using $\alpha_i\beta = -\beta\alpha_i$ to move $\beta$ to the left. Since $\eta^{00} = 1$, $\eta^{0i} = 0$ and $\eta^{ij} = -\delta_{ij}$, the three lines are one statement, the \textbf{Clifford algebra}:
+\begin{equation}
+    \boxed{ \{\gamma^\mu, \gamma^\nu\} = 2\eta^{\mu\nu}I }
+    \label{eq:clifford}
+\end{equation}
+The signature matters: $(\gamma^0)^2 = I$ but $(\gamma^i)^2 = \beta\alpha_i\beta\alpha_i = -\beta^2\alpha_i^2 = -I$ (no sum on $i$). For Hermiticity, \[
+    (\gamma^0)^\dagger = \beta^\dagger = \gamma^0, \qquad
+    (\gamma^i)^\dagger = (\beta\alpha_i)^\dagger = \alpha_i\beta = -\beta\alpha_i = -\gamma^i
+\]
+so $\gamma^0$ is Hermitian and the $\gamma^i$ are anti-Hermitian. Both cases fit in one line, \[
+    (\gamma^\mu)^\dagger = \gamma^0\gamma^\mu\gamma^0
+\]
+For $\mu = 0$ this is $\gamma^0\gamma^0\gamma^0 = \gamma^0$, and for $\mu = i$ it is $\gamma^0\gamma^i\gamma^0 = -\gamma^i\gamma^0\gamma^0 = -\gamma^i$.
+
+\subsubsection{Squaring the Dirac Operator}
+
+Act on \cref{eq:dirac-equation} from the left with $i\gamma^\nu\partial_\nu + m$. The gamma matrices are constant and partial derivatives commute, so
+\begin{align*}
+    0 &= \left( i\gamma^\nu\partial_\nu + m \right)\left( i\gamma^\mu\partial_\mu - m \right)\psi \\
+      &= \left( -\gamma^\nu\gamma^\mu\partial_\nu\partial_\mu - im\gamma^\mu\partial_\mu + im\gamma^\nu\partial_\nu - m^2 \right)\psi \\
+      &= \left( -\gamma^\nu\gamma^\mu\partial_\nu\partial_\mu - m^2 \right)\psi
+\end{align*}
+Since $\partial_\nu\partial_\mu$ is symmetric, only the symmetric part of $\gamma^\nu\gamma^\mu$ survives, and \cref{eq:clifford} gives \[
+    \gamma^\nu\gamma^\mu\partial_\nu\partial_\mu = \frac{1}{2}\{\gamma^\nu, \gamma^\mu\}\partial_\nu\partial_\mu = \eta^{\nu\mu}\partial_\nu\partial_\mu = \Box
+\]
+so \[
+    0 = -\left( \Box + m^2 \right)\psi
+\]
+The Dirac operator is a square root of the Klein--Gordon operator, $(i\gamma^\nu\partial_\nu + m)(i\gamma^\mu\partial_\mu - m) = -(\Box + m^2)$. This is the precise sense in which Dirac linearized the dispersion relation, and it is why every component of a free Dirac solution also solves the Klein--Gordon equation.
+
+\subsubsection{Lorentz Transformation of Spinors}
+
+A scalar transforms as $\phi'(x') = \phi(x)$. A Dirac spinor instead mixes its components: under $x' = \Lambda x$, \[
+    \psi'(x') = S(\Lambda)\psi(x)
+\]
+So, in the new frame, the Dirac equation is
+\begin{align*}
+    \left( i\gamma^\mu\partial'_\mu - m \right) \psi'(x') &= 0
+\intertext{using $\partial'_\mu = (\Lambda^{-1})_\mu^\nu \partial_\nu$:}
+    \left( i\gamma^\mu(\Lambda^{-1})_\mu^\nu \partial_\nu - m \right) S \psi &= 0 \\
+    \left( i\gamma^\mu S (\Lambda^{-1})_\mu^\nu \partial_\nu - m S \right) \psi &= 0 \\
+\intertext{Multiply by $S^{-1}$ from the left:}
+    \left( i S^{-1} \gamma^\mu S (\Lambda^{-1})_\mu^\nu \partial_\nu - m \right) \psi &= 0 \\
+    \left( i \gamma^\nu \partial_\nu - m \right) \psi &= 0
+\end{align*}
+with a $4\times4$ matrix $S(\Lambda)$. For \cref{eq:dirac-equation} to keep its form in the new frame, $S$ must satisfy
+\begin{equation}
+    S(\Lambda)^{-1}\gamma^\mu S(\Lambda) = \Lambda^\mu_\nu\gamma^\nu
+    \label{eq:spinor-transformation}
+\end{equation}
+with the same active/passive convention on both sides. So the four-component column is \emph{not} a spacetime four-vector: its index labels spinor entries, and $S(\Lambda)$ is not $\Lambda$. For an ordinary rotation the two Pauli spinors inside $\psi$ transform the same way, each block getting the spin rotation of \cref{eq:spin-rotation}. A rotation by $\theta$ about $z$ is \[
+    S_z(\theta) = \begin{pmatrix} e^{-i\theta\sigma_3/2} & 0 \\ 0 & e^{-i\theta\sigma_3/2} \end{pmatrix}
+\]
+For a spin-up component this is the phase $e^{-i\theta/2}$, so at $\theta = 2\pi$ the spinor changes sign, just as in \cref{eq:spin-rotation-closed}, while bilinears such as $\psi^\dagger\psi$ are unchanged. Boosts, unlike rotations, mix the upper and lower components.
+
+
+\subsection{The Dirac Current}
+
+Go back to the Hamiltonian form in natural units, $i\partial_t\psi = (-i\alpha_i\partial_i + \beta m)\psi$, i.e. \[
+    \partial_t\psi = -\alpha_i\partial_i\psi - im\beta\psi
+\]
+For a spinor, the conjugate we need is the Hermitian conjugate, $\psi^\dagger = (\psi^*)^{\mathsf{T}} = (\psi_1^*, \psi_2^*, \psi_3^*, \psi_4^*)$, a row. With $\alpha_i$ and $\beta$ Hermitian (and $(\alpha_i\partial_i\psi)^\dagger = (\partial_i\psi^\dagger)\alpha_i$), \[
+    \partial_t\psi^\dagger = -(\partial_i\psi^\dagger)\alpha_i + im\psi^\dagger\beta
+\]
+Now differentiate the candidate density $\psi^\dagger\psi$ with the product rule:
+\begin{align*}
+    \partial_t(\psi^\dagger\psi) &= (\partial_t\psi^\dagger)\psi + \psi^\dagger(\partial_t\psi) \\
+    &= -(\partial_i\psi^\dagger)\alpha_i\psi + \cancel{im\psi^\dagger\beta\psi} - \psi^\dagger\alpha_i\partial_i\psi - \cancel{im\psi^\dagger\beta\psi} \\
+    &= -\partial_i\left( \psi^\dagger\alpha_i\psi \right)
+\end{align*}
+The mass terms cancel, and the constant matrices pass through the derivatives. Hence
+\begin{equation}
+    \boxed{ \rho_D = \psi^\dagger\psi \geq 0, \qquad \vec{j}_D = \psi^\dagger\vec{\alpha}\psi, \qquad \partial_t\rho_D + \vec{\nabla}\cdot\vec{j}_D = 0 }
+    \label{eq:dirac-current}
+\end{equation}
+(with $c$ restored, $\vec{j}_D = c\psi^\dagger\vec{\alpha}\psi$). Unlike $\rho_{KG}$, this density is a sum of squared magnitudes, \[
+    \rho_D = \lvert\psi_1\rvert^2 + \lvert\psi_2\rvert^2 + \lvert\psi_3\rvert^2 + \lvert\psi_4\rvert^2 \geq 0
+\]
+at every point and for both frequency branches. If the current vanishes at infinity, the total is conserved, \[
+    \dv{}{t}\int\psi^\dagger\psi\dd[3]{x} = -\oint\vec{j}_D\cdot\dd{\vec{S}} = 0
+\]
+That is what lets us use $\rho_D$ as a one-particle probability density, as long as a one-particle description makes sense at all. Being first order in time is what got us here: the density needs no time derivatives.
+
+To write the current covariantly, define the \textbf{Dirac adjoint}
+\begin{equation}
+    \bar{\psi} = \psi^\dagger\gamma^0
+    \label{eq:dirac-adjoint}
+\end{equation}
+Since $\gamma^0\gamma^0 = I$ and $\gamma^0\gamma^i = \beta\beta\alpha_i = \alpha_i$, we have $\psi^\dagger\psi = \psi^\dagger\gamma^0\gamma^0\psi$ and $\psi^\dagger\alpha_i\psi = \psi^\dagger\gamma^0\gamma^i\psi$, so
+\begin{equation}
+    j^\mu_D = \bar{\psi}\gamma^\mu\psi = \left( \psi^\dagger\psi, \psi^\dagger\vec{\alpha}\psi \right)
+    \label{eq:dirac-covariant-current}
+\end{equation}
+Conservation can be checked without choosing a representation. Take the Hermitian conjugate of \cref{eq:dirac-equation}, $-i(\partial_\mu\psi^\dagger)\gamma^{\mu\dagger} - m\psi^\dagger = 0$, and multiply by $\gamma^0$ on the right. Since $\gamma^{\mu\dagger}\gamma^0 = \gamma^0\gamma^\mu\gamma^0\gamma^0 = \gamma^0\gamma^\mu$, this is the \textbf{adjoint equation}
+\begin{equation}
+    i(\partial_\mu\bar{\psi})\gamma^\mu + m\bar{\psi} = 0
+    \label{eq:dirac-adjoint-equation}
+\end{equation}
+Multiply the original equation by $\bar{\psi}$ on the left and the adjoint equation by $\psi$ on the right:
+\begin{align*}
+    i\bar{\psi}\gamma^\mu\partial_\mu\psi &= m\bar{\psi}\psi \\
+    i(\partial_\mu\bar{\psi})\gamma^\mu\psi &= -m\bar{\psi}\psi
+\end{align*}
+Adding, \[
+    i\partial_\mu\left( \bar{\psi}\gamma^\mu\psi \right) = m\bar{\psi}\psi - m\bar{\psi}\psi = 0
+\]
+Under a Lorentz transformation $j^\mu_D$ is a four-vector, so different observers measure different $j^0_D$, but its flux through a spacelike surface is the same conserved number. A positive density removes the Klein--Gordon density problem for a fixed one-particle wavefunction. It does \emph{not} remove the negative-energy solutions, or the possibility of particle creation; those still need the Feynman--Stückelberg reading and, eventually, fields.
+
+
+\subsection{Spin and Total Angular Momentum}\label{sec:kgd-spin}
+
+The extra components should carry spin (\cref{fig:dirac-rest}). To see this properly, ask which angular momentum the Dirac Hamiltonian conserves. By the Ehrenfest theorem \cref{eq:ehrenfest-theorem} with $\hbar = 1$, an operator $\hat{O}$ with no explicit time dependence obeys \[
+    \dv{\langle O\rangle}{t} = i\left\langle \left[ \hat{\HH}, \hat{O} \right] \right\rangle
+\]
+so $\hat{O}$ is conserved when it commutes with $\hat{\HH}$ (the Note after the Ehrenfest theorem in \cref{sec:nrqm}).
+
+\subsubsection{Orbital Angular Momentum}
+
+For the free nonrelativistic Hamiltonian $\hat{\HH}_{NR} = \hat{\vec{p}}^{\,2}/2m$, orbital angular momentum $\hat{\vec{L}} = \hat{\vec{r}}\times\hat{\vec{p}}$ is conserved. With $[\hat{x}_a, \hat{p}_j] = i\delta_{aj}$, \[
+    \left[ \hat{L}_i, \hat{p}_j \right] = \epsilon_{iab}\left[ \hat{x}_a\hat{p}_b, \hat{p}_j \right] = \epsilon_{iab}\left[ \hat{x}_a, \hat{p}_j \right]\hat{p}_b = i\epsilon_{ijb}\hat{p}_b
+\]
+so \[
+    \left[ \hat{L}_i, \hat{\vec{p}}^{\,2} \right] = \hat{p}_j\left[ \hat{L}_i, \hat{p}_j \right] + \left[ \hat{L}_i, \hat{p}_j \right]\hat{p}_j = i\epsilon_{ijk}\left( \hat{p}_j\hat{p}_k + \hat{p}_k\hat{p}_j \right) = 0
+\]
+(antisymmetric $\epsilon_{ijk}$ against symmetric $\hat{p}_j\hat{p}_k$ again). For the Dirac Hamiltonian it is different. The term $\beta m$ commutes with $\hat{\vec{L}}$, since $\beta$ is a constant matrix and $\hat{\vec{L}}$ acts on position. So \[
+    \left[ \hat{\HH}_D, \hat{\vec{L}} \right] = \left[ \vec{\alpha}\cdot\hat{\vec{p}}, \hat{\vec{r}}\times\hat{\vec{p}} \right]
+\]
+The $\alpha_i$ commute with $\hat{\vec{L}}$ too, so only $[\hat{p}_j, \hat{L}_i]$ matters. Do the $x$ component explicitly, using $[\hat{p}_y, y] = [\hat{p}_z, z] = -i$:
+\begin{align*}
+    \left[ \hat{\HH}_D, \hat{L}_x \right] &= \left[ \alpha_x\hat{p}_x + \alpha_y\hat{p}_y + \alpha_z\hat{p}_z,\ y\hat{p}_z - z\hat{p}_y \right] \\
+    &= \alpha_y\left[ \hat{p}_y, y \right]\hat{p}_z - \alpha_z\left[ \hat{p}_z, z \right]\hat{p}_y \\
+    &= -i\alpha_y\hat{p}_z + i\alpha_z\hat{p}_y = -i\left( \vec{\alpha}\times\hat{\vec{p}} \right)_x
+\end{align*}
+In general, $[\hat{\HH}_D, \hat{L}_i] = \alpha_j[\hat{p}_j, \hat{L}_i] = -i\epsilon_{ijk}\alpha_j\hat{p}_k$, so
+\begin{equation}
+    \left[ \hat{\HH}_D, \hat{\vec{L}} \right] = -i\,\vec{\alpha}\times\hat{\vec{p}}
+    \label{eq:dirac-L-commutator}
+\end{equation}
+Orbital angular momentum alone is \emph{not} conserved, even for a free particle with no potential at all.
+
+\subsubsection{The Spin Matrices}
+
+Since we know where the Pauli matrices sit in $\alpha_i$, try two copies of them on the diagonal:
+\begin{equation}
+    \hat{\vec{S}} = \frac{1}{2}\vec{\Sigma}, \qquad \Sigma_i = \begin{pmatrix} \sigma_i & 0 \\ 0 & \sigma_i \end{pmatrix}
+    \label{eq:dirac-spin}
+\end{equation}
+Explicitly, \[
+    \Sigma_x = \begin{pmatrix} 0 & 1 & 0 & 0 \\ 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 0 \end{pmatrix}, \qquad
+    \Sigma_y = \begin{pmatrix} 0 & -i & 0 & 0 \\ i & 0 & 0 & 0 \\ 0 & 0 & 0 & -i \\ 0 & 0 & i & 0 \end{pmatrix}, \qquad
+    \Sigma_z = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & -1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & -1 \end{pmatrix}
+\]
+These are block copies of $\sigma_i$, so they obey the same algebra, $[\hat{S}_i, \hat{S}_j] = i\epsilon_{ijk}\hat{S}_k$: $\hat{\vec{S}}$ is an angular momentum. Now commute with the pieces of $\hat{\HH}_D$. The block products are \[
+    \alpha_i\Sigma_j = \begin{pmatrix} 0 & \sigma_i\sigma_j \\ \sigma_i\sigma_j & 0 \end{pmatrix}, \qquad
+    \Sigma_j\alpha_i = \begin{pmatrix} 0 & \sigma_j\sigma_i \\ \sigma_j\sigma_i & 0 \end{pmatrix}
+    \quad \implies \quad
+    \left[ \alpha_i, \Sigma_j \right] = \begin{pmatrix} 0 & [\sigma_i, \sigma_j] \\ [\sigma_i, \sigma_j] & 0 \end{pmatrix}
+\]
+With $[\sigma_i, \sigma_j] = 2i\epsilon_{ijk}\sigma_k$, and since $\beta$ is $\pm I_2$ in each block,
+\begin{equation}
+    \left[ \alpha_i, \Sigma_j \right] = 2i\epsilon_{ijk}\alpha_k, \qquad \left[ \beta, \Sigma_j \right] = 0
+    \label{eq:alpha-sigma-commutator}
+\end{equation}
+For example $[\alpha_x, \Sigma_x] = 0$, $[\alpha_y, \Sigma_x] = -2i\alpha_z$ and $[\alpha_z, \Sigma_x] = 2i\alpha_y$. The momenta commute with the constant $\Sigma_j$, so
+\begin{align*}
+    \left[ \hat{\HH}_D, \Sigma_x \right] &= \left[ \alpha_y, \Sigma_x \right]\hat{p}_y + \left[ \alpha_z, \Sigma_x \right]\hat{p}_z = -2i\alpha_z\hat{p}_y + 2i\alpha_y\hat{p}_z = 2i\left( \vec{\alpha}\times\hat{\vec{p}} \right)_x
+\end{align*}
+and in general, $[\hat{\HH}_D, \Sigma_j] = 2i\epsilon_{ijk}\alpha_k\hat{p}_i = 2i(\vec{\alpha}\times\hat{\vec{p}})_j$. Dividing by two,
+\begin{equation}
+    \left[ \hat{\HH}_D, \hat{\vec{S}} \right] = +i\,\vec{\alpha}\times\hat{\vec{p}}
+    \label{eq:dirac-S-commutator}
+\end{equation}
+
+\subsubsection{Total Angular Momentum}
+
+Spin alone is not conserved either. But \cref{eq:dirac-L-commutator} and \cref{eq:dirac-S-commutator} are equal and opposite, so they cancel in the sum:
+\begin{equation}
+    \boxed{ \hat{\vec{J}} = \hat{\vec{L}} + \hat{\vec{S}}, \qquad \left[ \hat{\HH}_D, \hat{\vec{J}} \right] = -i\,\vec{\alpha}\times\hat{\vec{p}} + i\,\vec{\alpha}\times\hat{\vec{p}} = 0 }
+    \label{eq:dirac-total-j}
+\end{equation}
+This is how we know $\hat{\vec{S}}$ is the intrinsic angular momentum: it is the piece we must add to $\hat{\vec{L}}$ to get a conserved total. It is exactly the situation of \cref{sec:adding-angular-momenta}: $\hat{\vec{L}}$ and $\hat{\vec{S}}$ act on different factors (position and spinor index), $\hat{\vec{J}}$ obeys \cref{eq:total-angular-momentum}, and the energy eigenstates can be labelled by $j$ and $m_j$ but in general not by $m_\ell$ and $m_s$ separately. This is why the Dirac hydrogen levels are labelled by $j$ (\cref{sec:kgd-coulomb}).
+
+\subsubsection{Spin One-Half}
+
+Each $\Sigma_i^2 = I_4$, so \[
+    \hat{S}^2 = \frac{1}{4}\left( \Sigma_x^2 + \Sigma_y^2 + \Sigma_z^2 \right) = \frac{3}{4}I_4
+\]
+Comparing with the angular momentum eigenvalue $\hat{S}^2\psi = s(s+1)\psi$ \cref{eq:angular-eigenvalues}, \[
+    s(s+1) = \frac{3}{4} \quad \implies \quad s = \frac{1}{2}
+\]
+for \emph{every} solution. The Dirac equation describes spin-one-half particles, and we never had to add spin as a separate postulate. Compare \cref{sec:stern-gerlach}, where spin one-half had to be read off from two spots on a screen.
+
+\Example{Motion along $z$}{
+    Take a plane wave with $\vec{p} = p\hat{z}$, so $\hat{p}_x$ and $\hat{p}_y$ give zero on it. The $z$ components of \cref{eq:dirac-L-commutator,eq:dirac-S-commutator} are
+    \[
+        \left[ \hat{\HH}_D, \hat{S}_z \right] = i\left( \alpha_x\hat{p}_y - \alpha_y\hat{p}_x \right) = -\left[ \hat{\HH}_D, \hat{L}_z \right]
+    \]
+    and both vanish on this wave. So for motion along $z$, $\hat{S}_z$ is conserved on its own. The $x$ and $y$ components do not vanish: for instance $[\hat{\HH}_D, \hat{S}_x] = i(\alpha_y\hat{p}_z - \alpha_z\hat{p}_y) = i\alpha_yp$. The spin component \emph{along the momentum} is special, and for a general direction of motion it is the helicity (\cref{sec:kgd-helicity}).
+}
+
+
+\subsection{Free Dirac Particles}
+
+\subsubsection{From the Equation to a Matrix Equation}
+
+For a free particle take a plane wave, \[
+    \psi(x) = u(E, \vec{p})\,e^{-ip\cdot x} = u(E, \vec{p})\,e^{-i(Et - \vec{p}\cdot\vec{x})}
+\]
+The spinor $u$ is constant in spacetime, so the derivatives only act on the exponential: \[
+    \partial_t\psi = -iE\psi, \qquad \partial_i\psi = ip^i\psi \quad (\text{Cartesian components of } \vec{p})
+\]
+Then \[
+    i\gamma^\mu\partial_\mu\psi = i\gamma^0(-iE)\psi + i\gamma^i(ip^i)\psi = \left( \gamma^0E - \gamma^ip^i \right)\psi
+\]
+and the Dirac equation turns into a matrix equation for $u$,
+\begin{equation}
+    \left( \gamma^0E - \gamma^1p_x - \gamma^2p_y - \gamma^3p_z - m \right)u = 0
+    \quad \iff \quad
+    \left( \gamma^\mu p_\mu - m \right)u = 0
+    \label{eq:dirac-momentum-space}
+\end{equation}
+since $p_\mu = (E, -\vec{p})$. For now $E$ can have either sign; we have not picked a branch.
+
+\subsubsection{Solutions at Rest}
+
+At rest, $\vec{p} = 0$, and the equation is $E\gamma^0u = mu$: \[
+    E\begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & -1 & 0 \\ 0 & 0 & 0 & -1 \end{pmatrix}\begin{pmatrix} u_1 \\ u_2 \\ u_3 \\ u_4 \end{pmatrix} = m\begin{pmatrix} u_1 \\ u_2 \\ u_3 \\ u_4 \end{pmatrix}
+\]
+There are two positive-energy and two negative-energy solutions: \[
+    E = +m: \quad u_1 = N\begin{pmatrix} 1 \\ 0 \\ 0 \\ 0 \end{pmatrix}, \quad u_2 = N\begin{pmatrix} 0 \\ 1 \\ 0 \\ 0 \end{pmatrix}, \qquad\qquad
+    E = -m: \quad u_3 = N\begin{pmatrix} 0 \\ 0 \\ 1 \\ 0 \end{pmatrix}, \quad u_4 = N\begin{pmatrix} 0 \\ 0 \\ 0 \\ 1 \end{pmatrix}
+\]
+with time dependence \[
+    \psi_{1,2}(t) = u_{1,2}\,e^{-imt}, \qquad \psi_{3,4}(t) = u_{3,4}\,e^{+imt}
+\]
+They are orthogonal, and they are eigenvectors of $\hat{S}_z = \frac{1}{2}\Sigma_z = \frac{1}{2}\operatorname{diag}(1, -1, 1, -1)$: $u_1$ and $u_3$ have $S_z = +\frac{1}{2}$, $u_2$ and $u_4$ have $S_z = -\frac{1}{2}$. These are the two-energies-times-two-spins of \cref{fig:dirac-rest}. (For $u_3$ and $u_4$ these are the spin labels of the spinor itself; the physical spin of the antiparticle gets assigned later.)
+
+\subsubsection{Solutions at Nonzero Momentum}
+
+One way to get moving solutions is to boost the rest spinors. The other is to solve \cref{eq:dirac-momentum-space} directly, which is what we do. Split $u$ into two-component blocks and write out $\vec{\sigma}\cdot\vec{p}$: \[
+    u = \begin{pmatrix} u_A \\ u_B \end{pmatrix}, \qquad
+    \vec{\sigma}\cdot\vec{p} = \begin{pmatrix} p_z & p_x - ip_y \\ p_x + ip_y & -p_z \end{pmatrix}
+\]
+With \cref{eq:gamma-matrices}, $\gamma^0E = \operatorname{diag}(E, -E)$ in blocks and $-\gamma^ip^i = \begin{pmatrix} 0 & -\vec{\sigma}\cdot\vec{p} \\ \vec{\sigma}\cdot\vec{p} & 0 \end{pmatrix}$, so \[
+    \begin{pmatrix} (E - m)I_2 & -\vec{\sigma}\cdot\vec{p} \\ \vec{\sigma}\cdot\vec{p} & -(E + m)I_2 \end{pmatrix}\begin{pmatrix} u_A \\ u_B \end{pmatrix} = 0
+\]
+which is two coupled equations,
+\begin{equation}
+    (E - m)u_A = (\vec{\sigma}\cdot\vec{p})u_B, \qquad (E + m)u_B = (\vec{\sigma}\cdot\vec{p})u_A
+    \label{eq:dirac-block-equations}
+\end{equation}
+To check they are consistent, put the second into the first (multiply the first by $E + m$): \[
+    (E - m)(E + m)u_A = (\vec{\sigma}\cdot\vec{p})(E + m)u_B = (\vec{\sigma}\cdot\vec{p})^2u_A
+\]
+From $\sigma_i\sigma_j = \delta_{ij}I + i\epsilon_{ijk}\sigma_k$,
+\begin{equation}
+    (\vec{\sigma}\cdot\vec{p})^2 = \sum_{i,j}\sigma_i\sigma_jp_ip_j = \sum_i p_i^2I_2 + i\sum_{i,j,k}\epsilon_{ijk}p_ip_j\sigma_k = \vec{p}^{\,2}I_2
+    \label{eq:sigma-p-squared}
+\end{equation}
+where the last sum vanishes because $p_ip_j$ is symmetric in $i,j$ and $\epsilon_{ijk}$ is antisymmetric. So $(E^2 - m^2)u_A = \vec{p}^{\,2}u_A$, i.e.\ $E^2 = \vec{p}^{\,2} + m^2$ $\checkmark$. Now pick a branch. In each one we solve for the block whose denominator does not vanish at rest, so that the solutions go smoothly to the rest spinors.
+
+\textbf{Positive branch}, $E = +\sqrt{\vec{p}^{\,2} + m^2}$. Here $E + m \geq 2m$, so use $u_B = \frac{\vec{\sigma}\cdot\vec{p}}{E + m}u_A$ and choose $u_A = (1,0)^{\mathsf{T}}$ or $(0,1)^{\mathsf{T}}$:
+\begin{equation}\renewcommand{\arraystretch}{1.5}
+    u_1(E, \vec{p}) = N\begin{pmatrix} 1 \\ 0 \\ \dfrac{p_z}{E + m} \\ \dfrac{p_x + ip_y}{E + m} \end{pmatrix}, \qquad
+    u_2(E, \vec{p}) = N\begin{pmatrix} 0 \\ 1 \\ \dfrac{p_x - ip_y}{E + m} \\ \dfrac{-p_z}{E + m} \end{pmatrix}
+    \label{eq:dirac-u12}
+\end{equation}
+\textbf{Negative branch}, $E = -\sqrt{\vec{p}^{\,2} + m^2}$. Now $E + m = m - \lvert E\rvert$ vanishes at rest, while $E - m = -(\lvert E\rvert + m)$ never does. So use $u_A = \frac{\vec{\sigma}\cdot\vec{p}}{E - m}u_B$ and choose $u_B = (1,0)^{\mathsf{T}}$ or $(0,1)^{\mathsf{T}}$:
+\begin{equation}\renewcommand{\arraystretch}{1.5}
+    u_3(E, \vec{p}) = N\begin{pmatrix} \dfrac{p_z}{E - m} \\ \dfrac{p_x + ip_y}{E - m} \\ 1 \\ 0 \end{pmatrix}, \qquad
+    u_4(E, \vec{p}) = N\begin{pmatrix} \dfrac{p_x - ip_y}{E - m} \\ \dfrac{-p_z}{E - m} \\ 0 \\ 1 \end{pmatrix}
+    \label{eq:dirac-u34}
+\end{equation}
+As $\vec{p} \to 0$ all four reduce to the rest spinors. Choosing a basis for $u_A$ (or $u_B$) is just choosing two independent solutions. It does \emph{not} make the moving spinor an eigenstate of $\hat{S}_z$ in general, because $\vec{\sigma}\cdot\vec{p}$ mixes up and down in the other block.
+
+\subsubsection{Normalization}
+
+A general positive-energy spinor is $u_A = \xi$ with $\xi^\dagger\xi = 1$, plus the lower block it fixes:
+\begin{equation}\renewcommand{\arraystretch}{1.5}
+    \boxed{ u_s(\vec{p}) = N\begin{pmatrix} \xi_s \\ \dfrac{\vec{\sigma}\cdot\vec{p}}{E + m}\xi_s \end{pmatrix}, \qquad \xi_s^\dagger\xi_s = 1 }
+    \label{eq:dirac-u-spinor}
+\end{equation}
+($u_1$ and $u_2$ are $\xi = (1,0)^{\mathsf{T}}$ and $(0,1)^{\mathsf{T}}$). Using \cref{eq:sigma-p-squared} for the lower block,
+\begin{align*}
+    u_s^\dagger u_s &= \lvert N\rvert^2\left( 1 + \frac{\vec{p}^{\,2}}{(E + m)^2} \right) \\
+                    &= \lvert N\rvert^2\frac{(E + m)^2 + (E^2 - m^2)}{(E + m)^2} = \lvert N\rvert^2\frac{2E(E + m)}{(E + m)^2} = \lvert N\rvert^2\frac{2E}{E + m}
+\end{align*}
+Following the $2E$ convention from the Klein--Gordon current, choose \[
+    N = \sqrt{E + m} \quad \implies \quad u_r^\dagger u_s = 2E\,\delta_{rs}
+\]
+The $\delta_{rs}$ also needs $u_1^\dagger u_2 = 0$: \[
+    u_1^\dagger u_2 = \lvert N\rvert^2\left[ 0 + 0 + \frac{p_z(p_x - ip_y)}{(E + m)^2} + \frac{(p_x - ip_y)(-p_z)}{(E + m)^2} \right] = 0 \quad \checkmark
+\]
+This counts ``$2E$ particles per unit volume'' for a plane wave. It is not a unit-normalized wave packet; it is chosen because $\rho$ then transforms like the time component of a four-vector. (Some books use $N = \sqrt{(E + m)/2E}$ instead, so that $u^\dagger u = 1$; the physics is the same.) For a slow particle, $\lvert\vec{p}\rvert \ll m$, the lower block is smaller than the upper one by about $\lvert\vec{p}\rvert/2m$.
+
+\Example{Momentum and spin along $z$}{
+    Take $\vec{p} = p\hat{z}$ and $\xi = (1, 0)^{\mathsf{T}}$. Then $\vec{\sigma}\cdot\vec{p} = p\sigma_3$ and $\sigma_3\xi = \xi$, so \cref{eq:dirac-u-spinor} gives
+    \[
+        u_1(p\hat{z}) = \sqrt{E + m}\begin{pmatrix} 1 \\ 0 \\ p/(E + m) \\ 0 \end{pmatrix}
+    \]
+    Its density is $u^\dagger u = 2E$. For the current along $z$, $\alpha_3 = \begin{pmatrix} 0 & \sigma_3 \\ \sigma_3 & 0 \end{pmatrix}$ swaps the blocks, $\alpha_3u = (\sigma_3u_B, \sigma_3u_A)$, so
+    \[
+        j^3_D = u^\dagger\alpha_3u = u_A^\dagger\sigma_3u_B + u_B^\dagger\sigma_3u_A = (E + m)\cdot\frac{2p}{E + m} = 2p
+    \]
+    The ratio $j^3_D/\rho_D = p/E$ is the group velocity $\dv*{E}{p}$, the same as for the Klein--Gordon current (restoring $c$, $c^2p/E$), and $j^\mu = 2p^\mu$ matches the Klein--Gordon plane wave in the same normalization. Repeating with $\xi = (0,1)^{\mathsf{T}}$ flips the sign of the lower entry, but $\sigma_3\xi = -\xi$ flips it back in the current, so $j^3_D = 2p$ again. The spin orientation does not change the direction of propagation.
+}
+
+At rest the positive-energy spinors only have upper components, $u_{1,2}(0) = \sqrt{2m}\,(1,0,0,0)^{\mathsf{T}}$ and $\sqrt{2m}\,(0,1,0,0)^{\mathsf{T}}$. They are the two eigenstates of $\hat{S}_z = \frac{1}{2}\Sigma_z$ from \cref{eq:dirac-spin}: the spin-$\frac{1}{2}$ of \cref{sec:stern-gerlach}, now coming out of the equation instead of being put in.
+
+
+\subsection{Electromagnetic Coupling}\label{sec:kgd-em}
+
+\subsubsection{Minimal Coupling and the Dirac Lagrangian}
+
+Couple to electromagnetism the same way as for the scalar field: replace $\partial_\mu$ by the covariant derivative \cref{eq:covariant-derivative}, which in natural units is \[
+    D_\mu = \partial_\mu + iqA_\mu
+\]
+(often written $\partial_\mu \to \partial_\mu + ieA_\mu$; we keep the charge sign explicit as $q$). The coupled Dirac equation is
+\begin{equation}
+    \boxed{ \left[ i\gamma^\mu\left( \partial_\mu + iqA_\mu \right) - m \right]\psi = 0 }
+    \quad \iff \quad
+    \left( i\gamma^\mu\partial_\mu - q\gamma^\mu A_\mu - m \right)\psi = 0
+    \label{eq:dirac-coupled}
+\end{equation}
+To get the Hamiltonian form, write out $D_0 = \partial_t + iq\Phi$ and $D_i = \partial_i + iqA_i = \partial_i - iqA^i$:
+\[
+    i\gamma^0\left( \partial_t + iq\Phi \right)\psi + i\gamma^i\left( \partial_i - iqA^i \right)\psi - m\psi = 0
+\]
+Multiply by $\gamma^0$ from the left, using $\gamma^0\gamma^0 = I$ and $\gamma^0\gamma^i = \alpha_i$:
+\begin{align*}
+    i\partial_t\psi - q\Phi\psi + i\alpha_i\partial_i\psi + q\alpha_iA^i\psi - m\beta\psi &= 0 \\
+    i\partial_t\psi &= \left[ \vec{\alpha}\cdot\left( -i\vec{\nabla} - q\vec{A} \right) + \beta m + q\Phi \right]\psi
+\end{align*}
+This is \cref{eq:dirac-hamiltonian} with $\hat{\vec{p}} \to \hat{\vec{p}} - q\vec{A}$ and the potential energy $q\Phi$ added, the same rule as \cref{eq:minimal-coupling-qm}.
+
+The coupled equation also comes from a Lagrangian density, \[
+    \LL_D = \bar{\psi}\left( i\gamma^\mu D_\mu - m \right)\psi = \bar{\psi}\left( i\gamma^\mu\partial_\mu - m \right)\psi - q\bar{\psi}\gamma^\mu\psi\,A_\mu
+\]
+As with $\phi$ and $\phi^*$, treat $\psi$ and $\bar{\psi}$ as independent. $\LL_D$ has no $\partial_\mu\bar{\psi}$, so the Euler--Lagrange equation \cref{eq:field-euler-lagrange} for $\bar{\psi}$ is just \[
+    \pdv{\LL_D}{\bar{\psi}} = \left( i\gamma^\mu D_\mu - m \right)\psi = 0
+\]
+which is \cref{eq:dirac-coupled}. Varying $\psi$ instead, with $\pdv*{\LL_D}{(\partial_\mu\psi)} = i\bar{\psi}\gamma^\mu$ and $\pdv*{\LL_D}{\psi} = -\bar{\psi}(q\gamma^\mu A_\mu + m)$, \[
+    \partial_\mu\left( i\bar{\psi}\gamma^\mu \right) + \bar{\psi}\left( q\gamma^\mu A_\mu + m \right) = 0
+\]
+which at $A_\mu = 0$ is the adjoint equation \cref{eq:dirac-adjoint-equation}. Two more things can be read off $\LL_D$:
+\begin{itemize}
+    \item Under a global phase $\psi \to e^{i\theta}\psi$, $\bar{\psi} \to e^{-i\theta}\bar{\psi}$, $\LL_D$ is unchanged. With $\delta\psi = i\theta\psi$, the Noether current is $\pdv*{\LL_D}{(\partial_\mu\psi)}\,(i\psi) = i\bar{\psi}\gamma^\mu(i\psi) = -\bar{\psi}\gamma^\mu\psi$. Up to sign this is $j^\mu_D$ \cref{eq:dirac-covariant-current}, just like the scalar case \cref{eq:u1-current}.
+    \item The interaction term is $-q\bar{\psi}\gamma^\mu\psi\,A_\mu = -j^\mu_{\text{em}}A_\mu$ with $j^\mu_{\text{em}} = q\bar{\psi}\gamma^\mu\psi$, exactly the source term in \cref{eq:maxwell-lagrangian}. So the conserved Dirac current is the electric current the field sees. For the electron, $j^\mu_{\text{em}} = -e\bar{\psi}_e\gamma^\mu\psi_e$.
+\end{itemize}
+
+\subsubsection{An Electron in the Coulomb Field}\label{sec:kgd-coulomb}
+
+Take a static proton at the origin and an electron of charge $q = -e$. In rationalized natural units (Heaviside--Lorentz, $\epsilon_0 = 1$), \[
+    A^0 = \Phi = \frac{e}{4\pi r}, \qquad \vec{A} = 0, \qquad q\Phi = -\frac{e^2}{4\pi r} = -\frac{\alpha}{r}, \qquad \alpha = \frac{e^2}{4\pi} \approx \frac{1}{137}
+\]
+Here the plain $\alpha$ is the fine-structure constant (in SI, $\alpha = e^2/4\pi\epsilon_0\hbar c$), not the Dirac matrices $\vec{\alpha}$. Since $i\gamma^0D_0 = \gamma^0(i\partial_t - q\Phi)$, \cref{eq:dirac-coupled} becomes \[
+    \left[ \gamma^0\left( i\partial_t + \frac{\alpha}{r} \right) + i\sum_{i=1}^3\gamma^i\partial_i - m \right]\psi = 0
+\]
+and multiplying by $\gamma^0$ gives the Hamiltonian form
+\begin{equation}
+    i\partial_t\psi = \left( \vec{\alpha}\cdot\hat{\vec{p}} + \beta m - \frac{\alpha}{r} \right)\psi
+    \label{eq:dirac-coulomb}
+\end{equation}
+This is a central potential, so by \cref{eq:dirac-total-j} $\hat{J}^2$ and $\hat{J}_z$ still commute with $\hat{\HH}$ ($\alpha/r$ commutes with both $\hat{\vec{L}}$ and $\hat{\vec{S}}$), but $\hat{L}^2$ and $\hat{S}_z$ do not. Solving it exactly takes states of definite $j$ built from $\ell$ and $s = \frac{1}{2}$ with the Clebsch--Gordan coefficients of \cref{eq:cg-one-half}, plus a radial equation. We do not do that here; the result is
+\begin{equation}
+    E_{nj} = m\left[ 1 + \left( \frac{\alpha}{n - \left( j + \frac{1}{2} \right) + \sqrt{\left( j + \frac{1}{2} \right)^2 - \alpha^2}} \right)^2 \right]^{-1/2}
+    \label{eq:dirac-hydrogen}
+\end{equation}
+with $n = 1, 2, \dots$ and $j = \frac{1}{2}, \dots, n - \frac{1}{2}$. It depends only on $n$ and $j$, not on $\ell$. To see what is in it, expand in $\alpha$. With $\kappa = j + \frac{1}{2}$, $\sqrt{\kappa^2 - \alpha^2} \simeq \kappa - \frac{\alpha^2}{2\kappa}$, so the denominator is $n - \frac{\alpha^2}{2\kappa}$ and
+\begin{align*}
+    \left( \frac{\alpha}{n - \alpha^2/2\kappa} \right)^2 &\simeq \frac{\alpha^2}{n^2}\left( 1 + \frac{\alpha^2}{n\kappa} \right) \\
+    E_{nj} \simeq m\left[ 1 - \frac{1}{2}\frac{\alpha^2}{n^2}\left( 1 + \frac{\alpha^2}{n\kappa} \right) + \frac{3}{8}\frac{\alpha^4}{n^4} \right]
+    &= \underbrace{m}_{\text{rest}} \underbrace{- \frac{m\alpha^2}{2n^2}}_{\text{Bohr}} \underbrace{- \frac{m\alpha^4}{2n^4}\left( \frac{n}{j + \frac{1}{2}} - \frac{3}{4} \right)}_{\text{fine structure}}
+\end{align*}
+using $(1 + x)^{-1/2} \simeq 1 - \frac{1}{2}x + \frac{3}{8}x^2$. The second term is the Bohr spectrum $-13.6\ \text{eV}/n^2$. The third is the fine structure: the spin--orbit coupling \cref{eq:spin-orbit}, the $-\vec{p}^{\,4}/8m^3$ correction and the Darwin term, all at once and with no parameters put in by hand.
+
+\Example{Fine structure of $n = 2$}{
+    For $n = 2$ the allowed values are $j = \frac{1}{2}$ ($2s_{1/2}$ and $2p_{1/2}$) and $j = \frac{3}{2}$ ($2p_{3/2}$). The fine-structure term has $n/(j + \frac{1}{2}) = 2$ for $j = \frac{1}{2}$ and $1$ for $j = \frac{3}{2}$, so
+    \[
+        E(2p_{3/2}) - E(2p_{1/2}) = \frac{m\alpha^4}{2\cdot16}\left[ \left( 2 - \frac{3}{4} \right) - \left( 1 - \frac{3}{4} \right) \right] = \frac{m\alpha^4}{32}
+    \]
+    With $m = 0.511\ \text{MeV}$ and $\alpha^4 = (1/137.04)^4 \approx 2.84\times10^{-9}$,
+    \[
+        \Delta E \approx \frac{(5.11\times10^{5}\ \text{eV})(2.84\times10^{-9})}{32} \approx 4.5\times10^{-5}\ \text{eV}, \qquad \nu = \frac{\Delta E}{h} \approx 11\ \text{GHz}
+    \]
+    $2s_{1/2}$ and $2p_{1/2}$ have the same $n$ and $j$, so the Dirac equation makes them exactly degenerate, even though they have different $\ell$. Their small measured splitting (the Lamb shift, about $4.4\times10^{-6}\ \text{eV}$) comes from quantum electrodynamics.
+}
+
+\subsubsection{The Pauli Equation}
+
+Restore $c$ and $\hbar$ for this part. In an electromagnetic field, minimal coupling gives (as above) \[
+    \hat{\HH}_D = c\vec{\alpha}\cdot\hat{\vec{\pi}} + \beta mc^2 + q\Phi, \qquad \hat{\vec{\pi}} = -i\hbar\vec{\nabla} - q\vec{A}
+\]
+For static or slowly varying fields, take a stationary spinor $\psi = e^{-iEt/\hbar}\begin{pmatrix} \varphi \\ \chi \end{pmatrix}$ with $E = mc^2 + \epsilon$, where $\lvert\epsilon - q\Phi\rvert \ll mc^2$ (the nonrelativistic energy, measured from the rest energy). The two block equations are
+\begin{align*}
+    \left( E - q\Phi - mc^2 \right)\varphi &= c(\vec{\sigma}\cdot\hat{\vec{\pi}})\chi \\
+    \left( E - q\Phi + mc^2 \right)\chi &= c(\vec{\sigma}\cdot\hat{\vec{\pi}})\varphi
+\end{align*}
+In the second, $E - q\Phi + mc^2 = 2mc^2 + (\epsilon - q\Phi) \simeq 2mc^2$, so at leading order \[
+    \chi \simeq \frac{\vec{\sigma}\cdot\hat{\vec{\pi}}}{2mc}\varphi
+\]
+which is also why the lower components are small for a slow positive-energy particle. Put this into the first equation, where $E - mc^2 = \epsilon$: \[
+    \epsilon\varphi \simeq \left[ q\Phi + \frac{(\vec{\sigma}\cdot\hat{\vec{\pi}})^2}{2m} \right]\varphi
+\]
+Now \cref{eq:sigma-p-squared} does \emph{not} apply directly, because the components $\hat{\pi}_i$ do not commute: they contain the position-dependent $\vec{A}$. Acting on a test spinor $f$,
+\begin{align*}
+    \left[ \hat{\pi}_i, \hat{\pi}_j \right]f &= \left[ -i\hbar\partial_i - qA_i, -i\hbar\partial_j - qA_j \right]f \\
+    &= i\hbar q\left[ \partial_i(A_jf) - A_j\partial_if \right] - i\hbar q\left[ \partial_j(A_if) - A_i\partial_jf \right] \\
+    &= i\hbar q\left( \partial_iA_j - \partial_jA_i \right)f = i\hbar q\,\epsilon_{ijk}B_kf
+\end{align*}
+with $B_k = (\vec{\nabla}\times\vec{A})_k$. The derivatives acting on $f$ cancel between the two orderings, and $[\partial_i, \partial_j] = 0$, $[A_i, A_j] = 0$. Use the Pauli identity again. Its antisymmetric part now picks out the commutator, since $\epsilon_{ijk}\hat{\pi}_i\hat{\pi}_j = \frac{1}{2}\epsilon_{ijk}[\hat{\pi}_i, \hat{\pi}_j]$:
+\begin{align*}
+    (\vec{\sigma}\cdot\hat{\vec{\pi}})^2 &= \sigma_i\sigma_j\hat{\pi}_i\hat{\pi}_j = \hat{\pi}_i\hat{\pi}_i + i\epsilon_{ijk}\sigma_k\hat{\pi}_i\hat{\pi}_j \\
+    &= \hat{\vec{\pi}}^{\,2} + \frac{i}{2}\epsilon_{ijk}\sigma_k\left( i\hbar q\,\epsilon_{ijl}B_l \right) \\
+    &= \hat{\vec{\pi}}^{\,2} - \frac{\hbar q}{2}\left( 2\delta_{kl} \right)\sigma_kB_l = \hat{\vec{\pi}}^{\,2} - \hbar q\,\vec{\sigma}\cdot\vec{B}
+\end{align*}
+using $\epsilon_{ijk}\epsilon_{ijl} = 2\delta_{kl}$. So, to this order, the two-component upper spinor obeys the \textbf{Pauli equation}
+\begin{equation}
+    \boxed{ \epsilon\varphi = \left[ \frac{\left( -i\hbar\vec{\nabla} - q\vec{A} \right)^2}{2m} + q\Phi - \frac{q\hbar}{2m}\vec{\sigma}\cdot\vec{B} \right]\varphi }
+    \label{eq:pauli-equation}
+\end{equation}
+The first two terms are the minimally coupled Schrodinger Hamiltonian \cref{eq:minimal-coupling-qm}. The last one is a spin magnetic moment. With $\vec{S} = \frac{\hbar}{2}\vec{\sigma}$, \[
+    -\frac{q\hbar}{2m}\vec{\sigma}\cdot\vec{B} = -\frac{q}{m}\vec{S}\cdot\vec{B} = -\vec{\mu}_S\cdot\vec{B}, \qquad
+    \vec{\mu}_S = 2\cdot\frac{q}{2m}\vec{S}
+\]
+Compared with the orbital moment $\vec{\mu} = \frac{q}{2m}\vec{L}$ of \cref{eq:orbital-moment}, the spin moment has an extra factor $g_s = 2$. This is exactly the value \cref{eq:sg-g-factor} that the Stern--Gerlach experiment required and that nonrelativistic quantum mechanics had to put in by hand. Here it comes out of the Dirac equation.
+
+\Example{Spin splitting in a uniform magnetic field}{
+    Let $\vec{B} = B\hat{z}$ with $B > 0$ and keep only the spin term of \cref{eq:pauli-equation}. For $\sigma_3\xi_s = s\xi_s$ with $s = \pm1$,
+    \[
+        \Delta E_s = -\frac{q\hbar B}{2m}s
+    \]
+    For the electron $q = -e$, so
+    \[
+        \Delta E_\uparrow = +\frac{e\hbar B}{2m_e} = +\mu_BB, \qquad \Delta E_\downarrow = -\frac{e\hbar B}{2m_e} = -\mu_BB
+    \]
+    with $\mu_B$ the Bohr magneton \cref{eq:bohr-magneton}. The separation is $e\hbar B/m_e = 2\mu_BB$, twice what an orbital moment with $\Delta m_\ell = 1$ would give. Orbital motion in the uniform field adds Landau-level energies on top of this, which the spin term alone does not include.
+}
+
+
+\subsection{Antiparticles}\label{sec:kgd-antiparticles}
+
+Back to $c = \hbar = 1$. The Dirac equation fixed the density problem and gave us spin one-half, but its solutions still include the negative-frequency modes $u_3$ and $u_4$. Following \cref{sec:kgd-feynman}, we read them as positive-energy antiparticles. From now on \[
+    E \equiv +\sqrt{\vec{p}^{\,2} + m^2} > 0
+\]
+always, and $E$ and $\vec{p}$ are the physical energy and momentum of the particle or antiparticle.
+
+\subsubsection{Reinterpreting the Negative-Frequency Solutions}
+
+The particle wave is $u(E, \vec{p})e^{-ip\cdot x}$. A negative-frequency wave has phase \[
+    e^{+ip\cdot x} = e^{+i(Et - \vec{p}\cdot\vec{x})}
+\]
+which is the plane wave $e^{-i(E't - \vec{p}\,'\cdot\vec{x})}$ with $E' = -E$ and $\vec{p}\,' = -\vec{p}$. So the negative-branch spinors $u_{3,4}(E', \vec{p}\,')$ of \cref{eq:dirac-u34}, with their labels flipped, give the antiparticle spinors. We use the convention
+\begin{equation}
+    v_1(E, \vec{p}) = u_4(-E, -\vec{p}), \qquad v_2(E, \vec{p}) = u_3(-E, -\vec{p}), \qquad \psi_v(x) = v(E, \vec{p})\,e^{+ip\cdot x}
+    \label{eq:v-from-u}
+\end{equation}
+For example, put $E \to -E$ and $\vec{p} \to -\vec{p}$ into $u_4$ (written as a transposed row to save space):
+\begin{align*}
+    u_4(-E, -\vec{p}) &= N\left( \frac{-p_x + ip_y}{-E - m},\ \frac{p_z}{-E - m},\ 0,\ 1 \right)^{\mathsf{T}} \\
+                      &= N\left( \frac{p_x - ip_y}{E + m},\ \frac{-p_z}{E + m},\ 0,\ 1 \right)^{\mathsf{T}} = v_1(E, \vec{p})
+\end{align*}
+Now every denominator is $E + m > 0$. Why swap the subscripts ($u_4 \to v_1$, $u_3 \to v_2$)? In the Feynman--Stückelberg picture the antiparticle is the negative-energy mode running backward in time. Reversing time flips the momentum, and it flips angular momentum too ($\vec{L} = \vec{r}\times\vec{p}$ changes sign with $\vec{p}$, and spin does the same). So all three labels flip: $E \to -E$, $\vec{p} \to -\vec{p}$, $\vec{S} \to -\vec{S}$. The spinor $u_4$ has spin down ($\Sigma_z = -1$ at rest), so as an antiparticle it is spin \emph{up}, and we call it $v_1$. Likewise $u_3$ (spin up) becomes the spin-down antiparticle $v_2$.
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[>=latex]
+        \begin{scope}
+            \draw[->] (-0.3,-0.2) -- (-0.3,3.4) node[above] {\small time};
+            \coordinate (V) at (1.3,1.5);
+            \draw[very thick] (0.3,0) -- (V);
+            \draw[->, very thick] (0.3,0) -- ($(0.3,0)!0.55!(V)$);
+            \draw[very thick] (V) -- (2.3,0);
+            \draw[->, very thick] (V) -- ($(V)!0.55!(2.3,0)$);
+            \draw[thick, domain=0:1, samples=60, variable=\s] plot ({1.3 + 0.1*sin(\s*1800)}, {1.5 + 1.6*\s});
+            \node[font=\small, anchor=north] at (0.3,-0.05) {$e^-$, $E > 0$};
+            \node[font=\small, anchor=north] at (2.3,-0.05) {$e^-$, $E < 0$};
+            \node[font=\small, anchor=west] at (1.45,2.8) {$\gamma$};
+        \end{scope}
+        \node at (4.3,1.5) {$\Longleftrightarrow$};
+        \begin{scope}[xshift=5.6cm]
+            \draw[->] (-0.3,-0.2) -- (-0.3,3.4) node[above] {\small time};
+            \coordinate (V) at (1.3,1.5);
+            \draw[very thick] (0.3,0) -- (V);
+            \draw[->, very thick] (0.3,0) -- ($(0.3,0)!0.55!(V)$);
+            \draw[very thick] (V) -- (2.3,0);
+            \draw[->, very thick] (V) -- ($(V)!0.55!(2.3,0)$);
+            \draw[thick, domain=0:1, samples=60, variable=\s] plot ({1.3 + 0.1*sin(\s*1800)}, {1.5 + 1.6*\s});
+            \node[font=\small, anchor=north] at (0.3,-0.05) {$e^-$, $E > 0$};
+            \node[font=\small, anchor=north] at (2.3,-0.05) {$e^+$, $E > 0$};
+            \node[font=\small, anchor=west] at (1.45,2.8) {$\gamma$, $E_\gamma = 2E$};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Left: an electron emits a photon and drops into a negative-energy state that runs backward in time. Right: the same lines read forward in time, an electron and a positron annihilating. The positron's arrow points against its direction of motion in time. (Schematic: the energy bookkeeping $E_\gamma = 2E$ is only illustrative, since a free $e^+e^-$ pair cannot annihilate into a single photon and conserve momentum.)}
+    \label{fig:fs-annihilation}
+\end{figure}
+
+\subsubsection{The Equation for \texorpdfstring{$v$}{v}}
+
+Even though $E$ now labels a positive energy, the operator $i\partial_t$ on the negative-frequency mode gives \[
+    i\partial_t\psi_v = -E\psi_v
+\]
+Substituting $\psi_v = ve^{+ip\cdot x}$ into \cref{eq:dirac-equation}, $\partial_\mu \to +ip_\mu$, so \[
+    i\gamma^\mu(ip_\mu)v - mv = 0
+    \quad \iff \quad
+    \left( -\gamma^0E + \gamma^1p_x + \gamma^2p_y + \gamma^3p_z - m \right)v = 0
+\]
+and multiplying by $-1$,
+\begin{equation}
+    \boxed{ \left( \gamma^\mu p_\mu + m \right)v = 0 }
+    \label{eq:dirac-v-equation}
+\end{equation}
+Compare $(\gamma^\mu p_\mu - m)u = 0$: only the sign of $m$ changes. In blocks, $v = (v_A, v_B)^{\mathsf{T}}$, \[
+    \begin{pmatrix} (E + m)I_2 & -\vec{\sigma}\cdot\vec{p} \\ \vec{\sigma}\cdot\vec{p} & -(E - m)I_2 \end{pmatrix}\begin{pmatrix} v_A \\ v_B \end{pmatrix} = 0
+\]
+so \[
+    (E + m)v_A = (\vec{\sigma}\cdot\vec{p})v_B, \qquad (E - m)v_B = (\vec{\sigma}\cdot\vec{p})v_A
+\]
+Now the regular choice is $v_A = \frac{\vec{\sigma}\cdot\vec{p}}{E + m}v_B$ with $v_B$ free (the other form has $E - m$, which vanishes at rest). With $v_B = \eta$, $\eta^\dagger\eta = 1$:
+\begin{equation}\renewcommand{\arraystretch}{1.5}
+    \boxed{ v_s(\vec{p}) = N\begin{pmatrix} \dfrac{\vec{\sigma}\cdot\vec{p}}{E + m}\eta_s \\ \eta_s \end{pmatrix}, \qquad \eta_s^\dagger\eta_s = 1 }
+    \label{eq:dirac-v-spinor}
+\end{equation}
+$v_B = (0, 1)^{\mathsf{T}}$ gives $v_1$ and $v_B = (1, 0)^{\mathsf{T}}$ gives $v_2$, matching \cref{eq:v-from-u}. (Choosing $v_A$ free instead gives spinors with $E - m$ in the denominators. For $\vec{p} \neq 0$ they span the same two-dimensional space; they are not two extra antiparticle states.) The same normalization computation as for $u$ gives $v^\dagger v = \lvert N\rvert^2\cdot 2E/(E + m)$, so $N = \sqrt{E + m}$ gives $v_r^\dagger v_s = 2E\,\delta_{rs}$. The four standard modes are
+\begin{equation}\renewcommand{\arraystretch}{1.5}
+    \begin{aligned}
+        u_1 &= \sqrt{E + m}\begin{pmatrix} 1 \\ 0 \\ \dfrac{p_z}{E + m} \\ \dfrac{p_x + ip_y}{E + m} \end{pmatrix}, &
+        u_2 &= \sqrt{E + m}\begin{pmatrix} 0 \\ 1 \\ \dfrac{p_x - ip_y}{E + m} \\ \dfrac{-p_z}{E + m} \end{pmatrix}, \\[4pt]
+        v_1 &= \sqrt{E + m}\begin{pmatrix} \dfrac{p_x - ip_y}{E + m} \\ \dfrac{-p_z}{E + m} \\ 0 \\ 1 \end{pmatrix}, &
+        v_2 &= \sqrt{E + m}\begin{pmatrix} \dfrac{p_z}{E + m} \\ \dfrac{p_x + ip_y}{E + m} \\ 1 \\ 0 \end{pmatrix}
+    \end{aligned}
+    \label{eq:dirac-four-modes}
+\end{equation}
+with spacetime factors $e^{-ip\cdot x}$ for the $u$'s and $e^{+ip\cdot x}$ for the $v$'s.
+
+\subsubsection{Physical Labels of the \texorpdfstring{$v$}{v} Modes}
+
+Acting directly on $\psi_v = ve^{+ip\cdot x}$, \[
+    i\partial_t\psi_v = -E\psi_v, \qquad -i\vec{\nabla}\psi_v = -\vec{p}\,\psi_v
+\]
+so the ordinary operators give minus the physical labels. We can summarize the reinterpretation with ``antiparticle'' versions of the operators,
+\begin{equation}
+    \hat{\HH}^{(v)} = -i\partial_t, \qquad \hat{\vec{p}}^{(v)} = +i\vec{\nabla}, \qquad \hat{\vec{S}}^{(v)} = -\hat{\vec{S}}
+    \label{eq:antiparticle-labels}
+\end{equation}
+so that $\hat{\HH}^{(v)}\psi_v = E\psi_v$ and $\hat{\vec{p}}^{(v)}\psi_v = \vec{p}\,\psi_v$. The minus sign on the spin is the same flip we used to name $v_1$ and $v_2$: an antiparticle's physical spin is opposite to the spin eigenvalue of its $v$ spinor. These are bookkeeping rules for reading the $v$ coefficients. In quantum field theory one Hamiltonian, one momentum and one angular momentum act on particle and antiparticle states alike; $-\hat{\vec{S}}$ by itself is not a new set of spin generators (it does not even obey $[\hat{S}_i, \hat{S}_j] = i\epsilon_{ijk}\hat{S}_k$).
+
+\Example{The negative-frequency current}{
+    At rest $v_1(0) = \sqrt{2m}\,(0, 0, 0, 1)^{\mathsf{T}}$ and $\psi = v_1e^{+imt}$. From \cref{eq:dirac-current},
+    \[
+        \rho_D = \psi^\dagger\psi = 2m, \qquad
+        \vec{j}_D = \psi^\dagger\vec{\alpha}\psi = 0
+    \]
+    The current vanishes because $\alpha_i$ moves the lower block into the upper slot, which $\psi^\dagger$ does not overlap. The density is positive even though $i\partial_t\psi = -m\psi$. So a positive density only tells us the spinor has a well-defined norm. It does not make the Hamiltonian bounded below, and it is no reason to throw away the negative-frequency solutions. $\Sigma_z v_1 = -v_1$, so by \cref{eq:antiparticle-labels} this is a positron at rest with spin up.
+}
+
+\subsubsection{Field Interpretation}
+
+Peskin (\emph{Concepts of Elementary Particle Physics}, \S3.4) lists three properties of the free Dirac equation, all of which we have now shown:
+\begin{enumerate}[label=(\arabic*)]
+    \item Each free Dirac solution also satisfies the Klein--Gordon equation (\cref{sec:kgd-gamma}).
+    \item At rest there are two positive-frequency and two negative-frequency solutions.
+    \item A Dirac field has a conserved vector current, $\partial_\mu(\bar{\psi}\gamma^\mu\psi) = 0$.
+\end{enumerate}
+At the one-particle level the negative branch has no lower bound, so with generic interactions a particle could keep dropping to lower energy. Quantum field theory changes the reading. Put the field in a periodic box of volume $V$ so the momenta are discrete. The field \emph{operator} has the mode expansion
+\begin{equation}
+    \hat{\psi}(x) = \sum_{\vec{p},s}\frac{1}{\sqrt{2E_pV}}\left[ b_s(\vec{p})u_s(\vec{p})e^{-ip\cdot x} + d_s^\dagger(\vec{p})v_s(\vec{p})e^{+ip\cdot x} \right], \qquad p^0 = E_p > 0
+    \label{eq:dirac-mode-expansion}
+\end{equation}
+(the $1/\sqrt{2E_pV}$ undoes the $2E$ normalization of the spinors). The first term annihilates a particle; the second creates an antiparticle. For fermions each mode obeys an \emph{anticommutator}, $\{d_s, d_s^\dagger\} = 1$, i.e.\ $d_sd_s^\dagger = 1 - d_s^\dagger d_s$. The free Hamiltonian, before its constant vacuum term is removed, has the structure
+\begin{align*}
+    \hat{\HH} &= \sum_{\vec{p},s} E_p\left( b_s^\dagger b_s - d_sd_s^\dagger \right) \\
+              &= \sum_{\vec{p},s} E_p\left( b_s^\dagger b_s - 1 + d_s^\dagger d_s \right) \\
+              &= \sum_{\vec{p},s} E_p\left( b_s^\dagger b_s + d_s^\dagger d_s \right) - \sum_{\vec{p},s} E_p
+\end{align*}
+Setting the vacuum energy to zero removes the last constant. Then $b_s^\dagger$ and $d_s^\dagger$ \emph{both} create excitations with positive energy; the anticommutator is what turned the minus sign into a plus. The normal-ordered charge is \[
+    \hat{Q} = q\sum_{\vec{p},s}\left( b_s^\dagger b_s - d_s^\dagger d_s \right)
+\]
+so the two excitations have the same mass and opposite charge.
+
+Write $\ket{e^-(p,s)}$ and $\ket{e^+(p,s)}$ for one-electron and one-positron states, normalized like the spinors, $\ket{e^-(p,s)} = \sqrt{2E_pV}\,b_s^\dagger(\vec{p})\ket{0}$ and $\ket{e^+(p,s)} = \sqrt{2E_pV}\,d_s^\dagger(\vec{p})\ket{0}$. Only one term of \cref{eq:dirac-mode-expansion} survives in each matrix element, and the spinors are exactly the wavefunctions of these states ($a = 1, \dots, 4$ labels the spinor component):
+\begin{align*}
+    \bra{0}\hat{\psi}_a(x)\ket{e^-(p,s)} &= [u_s(\vec{p})]_a\,e^{-ip\cdot x}, &
+    \bra{e^-(p,s)}\hat{\psi}^\dagger_a(x)\ket{0} &= [u_s(\vec{p})]^*_a\,e^{+ip\cdot x} \\
+    \bra{0}\hat{\psi}^\dagger_a(x)\ket{e^+(p,s)} &= [v_s(\vec{p})]^*_a\,e^{-ip\cdot x}, &
+    \bra{e^+(p,s)}\hat{\psi}_a(x)\ket{0} &= [v_s(\vec{p})]_a\,e^{+ip\cdot x}
+\end{align*}
+So the same field $\hat{\psi}$ annihilates an electron \emph{and} creates a positron, and $\hat{\psi}^\dagger$ does the reverse. The current built from it is Hermitian: from $(\gamma^\mu)^\dagger = \gamma^0\gamma^\mu\gamma^0$, \[
+    (\gamma^0\gamma^\mu)^\dagger = (\gamma^\mu)^\dagger\gamma^0 = \gamma^0\gamma^\mu\gamma^0\gamma^0 = \gamma^0\gamma^\mu
+    \quad \implies \quad
+    \left( \psi^\dagger\gamma^0\gamma^\mu\psi \right)^\dagger = \psi^\dagger\gamma^0\gamma^\mu\psi
+\]
+so $j^\mu = \bar{\psi}\gamma^\mu\psi$ is Hermitian, with $j^0 = \psi^\dagger\psi$. It is sometimes called a covariant ``square'' of the field; strictly it is the vector bilinear, not the scalar $\bar{\psi}\psi$ (\cref{sec:kgd-bilinears}). This is only a preview of second quantization; the operator construction comes later in the course.
+
+\subsubsection{Charge Conjugation}
+
+The charge flip can also be seen in the wave equation itself. In the Dirac representation, $\gamma^0$, $\gamma^1$, $\gamma^3$ are real and $\gamma^2$ is imaginary (it contains $\sigma_2$). So $\gamma^{\mu*} = \gamma^\mu$ for $\mu \neq 2$ and $\gamma^{2*} = -\gamma^2$, and in both cases, by \cref{eq:clifford}, \[
+    \gamma^2\gamma^{\mu*} = -\gamma^\mu\gamma^2
+\]
+Take the complex conjugate of \cref{eq:dirac-coupled} written as $[\gamma^\mu(i\partial_\mu - qA_\mu) - m]\psi = 0$, and multiply by $i\gamma^2$ from the left:
+\begin{align*}
+    \left[ \gamma^{\mu*}\left( -i\partial_\mu - qA_\mu \right) - m \right]\psi^* &= 0 \\
+    i\gamma^2\left[ \gamma^{\mu*}\left( -i\partial_\mu - qA_\mu \right) - m \right]\psi^* &= \left[ -\gamma^\mu\left( -i\partial_\mu - qA_\mu \right) - m \right]i\gamma^2\psi^* \\
+    &= \left[ \gamma^\mu\left( i\partial_\mu + qA_\mu \right) - m \right]\psi^C = 0
+\end{align*}
+with
+\begin{equation}
+    \psi^C = i\gamma^2\psi^*
+    \label{eq:charge-conjugation}
+\end{equation}
+So $\psi^C$ obeys the same equation with $q \to -q$. This operation is \textbf{charge conjugation}: it turns a solution for a particle into a solution for the oppositely charged antiparticle, and it maps $e^{-ip\cdot x}$ into $e^{+ip\cdot x}$.
+
+\Example{$u_1$ goes to $v_1$}{
+    With $i\gamma^2 = \begin{pmatrix} 0 & i\sigma_2 \\ -i\sigma_2 & 0 \end{pmatrix}$ and $i\sigma_2 = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$, take $u_1$ from \cref{eq:dirac-four-modes}: $u_1^* = N\left( 1, 0, \frac{p_z}{E + m}, \frac{p_x - ip_y}{E + m} \right)^{\mathsf{T}}$. Then
+    \begin{align*}
+        \text{upper block:} &\quad i\sigma_2\begin{pmatrix} p_z/(E + m) \\ (p_x - ip_y)/(E + m) \end{pmatrix} = \begin{pmatrix} (p_x - ip_y)/(E + m) \\ -p_z/(E + m) \end{pmatrix} \\
+        \text{lower block:} &\quad -i\sigma_2\begin{pmatrix} 1 \\ 0 \end{pmatrix} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}
+    \end{align*}
+    so
+    \[
+        \left( u_1e^{-ip\cdot x} \right)^C = i\gamma^2u_1^*\,e^{+ip\cdot x} = v_1\,e^{+ip\cdot x}
+    \]
+    Charge conjugation takes a spin-up electron to $v_1$, which is exactly the spinor we labelled a spin-up positron. The same computation gives $i\gamma^2u_2^* = -v_2$, a spin-down positron (the overall sign is a phase). So the subscript swap in \cref{eq:v-from-u} is not arbitrary: it is what charge conjugation does.
+}
+
+The same structure showed up for the complex Klein--Gordon field, whose signed current counts particles minus antiparticles; a real Klein--Gordon field has a neutral quantum that is its own antiparticle. The Dirac field describes a charged particle like the electron, with a distinct, oppositely charged antiparticle, the positron. These are statements about field excitations: the classical wave equations alone do not supply creation and annihilation operators.
+
+
+\subsection{Helicity}\label{sec:kgd-helicity}
+
+\subsubsection{Spin Along the \texorpdfstring{$z$}{z} Axis}
+
+At rest, the spinors are eigenvectors of $\hat{S}_z = \frac{1}{2}\operatorname{diag}(\sigma_z, \sigma_z)$. For a generic momentum, $u_1, u_2, v_1, v_2$ in \cref{eq:dirac-four-modes} are not. But for $\vec{p} = (0, 0, p_z)$ they simplify (set $p_x = p_y = 0$ and write $k_z = p_z/(E + m)$): \[
+    u_1 = N\begin{pmatrix} 1 \\ 0 \\ k_z \\ 0 \end{pmatrix}, \quad
+    u_2 = N\begin{pmatrix} 0 \\ 1 \\ 0 \\ -k_z \end{pmatrix}, \quad
+    v_1 = N\begin{pmatrix} 0 \\ -k_z \\ 0 \\ 1 \end{pmatrix}, \quad
+    v_2 = N\begin{pmatrix} k_z \\ 0 \\ 1 \\ 0 \end{pmatrix}
+\]
+Each has its nonzero entries only in the slots where $\Sigma_z = \operatorname{diag}(1, -1, 1, -1)$ has one sign, so for either sign of $p_z$, \[
+    \hat{S}_zu_1 = +\tfrac{1}{2}u_1, \qquad \hat{S}_zu_2 = -\tfrac{1}{2}u_2, \qquad
+    \hat{S}_zv_1 = -\tfrac{1}{2}v_1, \qquad \hat{S}_zv_2 = +\tfrac{1}{2}v_2
+\]
+With $\hat{S}^{(v)}_z = -\hat{S}_z$, $v_1$ is a spin-up antiparticle and $v_2$ spin-down, consistent with the labels above. This works because $\hat{S}_z$ is conserved for motion along $z$ (the example in \cref{sec:kgd-spin}).
+
+\subsubsection{A Conserved Spin Projection}
+
+For a general direction, $\hat{S}_z$ does not commute with $\hat{\HH}_D$. The useful label for a free moving particle is the component of spin along its direction of motion, the \textbf{helicity}. For $\vec{p} \neq 0$ define
+\begin{equation}
+    \hat{h} = \frac{\hat{\vec{S}}\cdot\vec{p}}{\lvert\vec{p}\rvert} = \frac{\vec{\Sigma}\cdot\vec{p}}{2p}
+    = \frac{1}{2p}\begin{pmatrix} \vec{\sigma}\cdot\vec{p} & 0 \\ 0 & \vec{\sigma}\cdot\vec{p} \end{pmatrix}, \qquad p = \lvert\vec{p}\rvert
+    \label{eq:helicity}
+\end{equation}
+acting on a momentum eigenstate. (As an operator, $\vec{\Sigma}\cdot\hat{\vec{p}}/2\lvert\hat{\vec{p}}\rvert$, on states with no zero-momentum part.) It commutes with $\hat{\HH}_D$. The momentum commutes with $\hat{\HH}_D$, so only the spin commutator \cref{eq:dirac-S-commutator} matters: \[
+    \left[ \hat{\HH}_D, \vec{\Sigma}\cdot\hat{\vec{p}} \right] = \left[ \hat{\HH}_D, \Sigma_j \right]\hat{p}_j = 2i\left( \vec{\alpha}\times\hat{\vec{p}} \right)\cdot\hat{\vec{p}} = 2i\epsilon_{jkl}\alpha_k\hat{p}_l\hat{p}_j = 0
+\]
+since $\epsilon_{jkl}$ is antisymmetric in $j,l$ while $\hat{p}_l\hat{p}_j$ is symmetric. So we can pick simultaneous eigenstates of energy, momentum and helicity. In the $z$-axis case above, $\hat{h} = \operatorname{sign}(p_z)\hat{S}_z$.
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[>=latex]
+        \begin{scope}
+            \shade[ball color=gray!30] (0,0) circle (0.35);
+            \draw[->, very thick, blue!70!black] (0.4,0) -- (1.9,0) node[right] {$\vec{p}$};
+            \draw[->, very thick, red!70!black] (-0.1,0.45) -- (1.0,0.45) node[above] {$\vec{S}$};
+            \node[font=\small] at (0.7,-0.8) {$h = +\frac{1}{2}$ (right-handed)};
+        \end{scope}
+        \begin{scope}[xshift=5.2cm]
+            \shade[ball color=gray!30] (0,0) circle (0.35);
+            \draw[->, very thick, blue!70!black] (0.4,0) -- (1.9,0) node[right] {$\vec{p}$};
+            \draw[->, very thick, red!70!black] (1.0,0.45) -- (-0.1,0.45) node[above] {$\vec{S}$};
+            \node[font=\small] at (0.7,-0.8) {$h = -\frac{1}{2}$ (left-handed)};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Helicity: spin along the momentum is right-handed, spin against it left-handed. (The arrows only show the sign of the projection; the eigenvalues come from the spin operator.)}
+    \label{fig:helicity}
+\end{figure}
+
+$h = +\frac{1}{2}$ is called right-handed and $h = -\frac{1}{2}$ left-handed (\cref{fig:helicity}). Two things to keep in mind. First, helicity is undefined at $\vec{p} = 0$. Second, for a massive particle helicity depends on the frame: an observer moving faster than the particle sees its momentum reversed but its spin unchanged, so the helicity flips. Helicity is conserved in time in a fixed frame, but it is not Lorentz invariant unless $m = 0$. Later we will meet \emph{chirality}, which is a different label (\cref{sec:kgd-bilinears}).
+
+\subsubsection{Helicity Eigenvalues}
+
+Let $\hat{h}u = \lambda u$ with $u = (u_A, u_B)^{\mathsf{T}}$. Since $\hat{h}$ is block diagonal, \[
+    (\vec{\sigma}\cdot\vec{p})u_A = 2p\lambda\,u_A, \qquad (\vec{\sigma}\cdot\vec{p})u_B = 2p\lambda\,u_B
+\]
+Multiply the first equation by $\vec{\sigma}\cdot\vec{p}$ and use \cref{eq:sigma-p-squared}:
+\begin{align*}
+    (\vec{\sigma}\cdot\vec{p})^2u_A = p^2u_A &= 2p\lambda(\vec{\sigma}\cdot\vec{p})u_A \\
+                                            &= 4p^2\lambda^2u_A
+\end{align*}
+so for $p \neq 0$ and $u_A \neq 0$, \[
+    \lambda = \pm\frac{1}{2}
+\]
+The free Dirac equation then fixes the lower block, \[
+    u_B = \frac{\vec{\sigma}\cdot\vec{p}}{E + m}u_A = \frac{2\lambda p}{E + m}u_A
+\]
+so all we need is the two-component helicity problem for $u_A$.
+
+\subsubsection{Two-Component Eigenspinors}
+
+Write the momentum in spherical coordinates, \[
+    \vec{p} = p\left( \sin\theta\cos\varphi, \sin\theta\sin\varphi, \cos\theta \right)
+    \quad \implies \quad
+    \frac{\vec{\sigma}\cdot\vec{p}}{p} = \begin{pmatrix} \cos\theta & \sin\theta\,e^{-i\varphi} \\ \sin\theta\,e^{i\varphi} & -\cos\theta \end{pmatrix}
+\]
+With $u_A = (a, b)^{\mathsf{T}}$, the first row of $(\vec{\sigma}\cdot\vec{p})u_A = 2\lambda p\,u_A$ reads \[
+    (\cos\theta - 2\lambda)a + \sin\theta\,e^{-i\varphi}b = 0
+    \quad \implies \quad
+    \frac{b}{a} = \frac{2\lambda - \cos\theta}{\sin\theta}e^{i\varphi}
+\]
+For $\lambda = +\frac{1}{2}$, using the half-angle formulas $1 - \cos\theta = 2\sin^2\frac{\theta}{2}$ and $\sin\theta = 2\sin\frac{\theta}{2}\cos\frac{\theta}{2}$, \[
+    \frac{b}{a} = e^{i\varphi}\frac{1 - \cos\theta}{\sin\theta} = e^{i\varphi}\tan\frac{\theta}{2}
+\]
+and for $\lambda = -\frac{1}{2}$, $b/a = -e^{i\varphi}(1 + \cos\theta)/\sin\theta = -e^{i\varphi}\cot\frac{\theta}{2}$. With $C = \cos\frac{\theta}{2}$ and $S = \sin\frac{\theta}{2}$, the normalized eigenspinors are
+\begin{equation}
+    \chi_+ = \begin{pmatrix} C \\ S\,e^{i\varphi} \end{pmatrix}, \qquad
+    \chi_- = \begin{pmatrix} -S \\ C\,e^{i\varphi} \end{pmatrix}
+    \label{eq:helicity-chi}
+\end{equation}
+They satisfy \[
+    (\vec{\sigma}\cdot\vec{p})\chi_\pm = \pm p\,\chi_\pm, \qquad \chi_\pm^\dagger\chi_\pm = C^2 + S^2 = 1, \qquad \chi_+^\dagger\chi_- = -CS + SC = 0
+\]
+We have seen $\chi_+$ before: it is the spin-up-along-$\hat{n}$ spinor of \cref{sec:spin-other-axes}, i.e.\ $U_z(\varphi)U_y(\theta)\ket{+z}$ from \cref{sec:spin-rotations} up to a phase. And $\chi_-$ is $\ket{-z}$ rotated the same way: $U_y(\theta)(0, 1)^{\mathsf{T}} = (-S, C)^{\mathsf{T}}$, then $U_z(\varphi)$ gives $e^{-i\varphi/2}(-S, Ce^{i\varphi})^{\mathsf{T}}$. So helicity eigenstates are just spin up and down along $\hat{p}$. The explicit forms also work at the poles $\theta = 0, \pi$, where the ratio $b/a$ is not a good coordinate. Overall phases are a convention.
+
+\subsubsection{Four-Component Helicity Spinors}
+
+Define \[
+    k = \frac{p}{E + m}, \qquad N = \sqrt{E + m}
+\]
+Then, with $u_B = 2\lambda k\,u_A$, the particle helicity spinors are \[
+    u_\uparrow = N\begin{pmatrix} \chi_+ \\ k\chi_+ \end{pmatrix} = N\begin{pmatrix} C \\ Se^{i\varphi} \\ kC \\ kSe^{i\varphi} \end{pmatrix}, \qquad
+    u_\downarrow = N\begin{pmatrix} \chi_- \\ -k\chi_- \end{pmatrix} = N\begin{pmatrix} -S \\ Ce^{i\varphi} \\ kS \\ -kCe^{i\varphi} \end{pmatrix}
+\]
+with $\hat{h}u_\uparrow = +\frac{1}{2}u_\uparrow$ and $\hat{h}u_\downarrow = -\frac{1}{2}u_\downarrow$. For the antiparticles, the $v$ equation gives $v_A = \frac{\vec{\sigma}\cdot\vec{p}}{E + m}v_B$. With $v_B = \chi_\mp$, $v_A = \mp k\chi_\mp$, and with the physical labels \cref{eq:antiparticle-labels}, \[
+    v_\uparrow = N\begin{pmatrix} -k\chi_- \\ \chi_- \end{pmatrix} = N\begin{pmatrix} kS \\ -kCe^{i\varphi} \\ -S \\ Ce^{i\varphi} \end{pmatrix}, \qquad
+    v_\downarrow = N\begin{pmatrix} k\chi_+ \\ \chi_+ \end{pmatrix} = N\begin{pmatrix} kC \\ kSe^{i\varphi} \\ C \\ Se^{i\varphi} \end{pmatrix}
+\]
+The spinors themselves have $\hat{h}v_\uparrow = -\frac{1}{2}v_\uparrow$ and $\hat{h}v_\downarrow = +\frac{1}{2}v_\downarrow$. With $\hat{h}^{(v)} = -\hat{h}$, their physical helicities are $+\frac{1}{2}$ and $-\frac{1}{2}$.
+
+For $E \gg m$, $k = p/(E + m) \to 1$. Then the upper and lower blocks have equal size, and their relative sign is fixed by the helicity: $u_\uparrow \to N(\chi_+, \chi_+)$, $u_\downarrow \to N(\chi_-, -\chi_-)$. This will turn out to mean helicity and chirality agree at high energy (\cref{sec:kgd-bilinears}). (Thomson, \emph{Modern Particle Physics}, \S4.8 discusses helicity further.)
+
+
+\subsection{Massless Fermions}\label{sec:kgd-massless}
+
+\subsubsection{Two-Component Equations}
+
+For a massive particle we needed four matrices, $\alpha_1, \alpha_2, \alpha_3, \beta$. If $m = 0$, then $\hat{\HH}_D = \vec{\alpha}\cdot\hat{\vec{p}}$ and $\beta$ never shows up. We only need \[
+    \{\alpha_i, \alpha_j\} = 2\delta_{ij}I, \qquad \alpha_i^\dagger = \alpha_i
+\]
+and $2\times2$ matrices can do this, with either $\alpha_i = +\sigma_i$ or $\alpha_i = -\sigma_i$. That gives two \textbf{Weyl equations} (we met the $+$ one in \cref{sec:nrqm-toward-rqm}):
+\begin{equation}
+    i\partial_t\chi = -\vec{\sigma}\cdot\hat{\vec{p}}\,\chi, \qquad i\partial_t\phi = +\vec{\sigma}\cdot\hat{\vec{p}}\,\phi
+    \label{eq:weyl-equations}
+\end{equation}
+Squaring either one on a plane wave gives $E^2 = p^2$ by \cref{eq:sigma-p-squared}, so each has both positive- and negative-frequency solutions. The sign in front of $\vec{\sigma}\cdot\hat{\vec{p}}$ does not pick the sign of the energy; it picks a chiral sector.
+
+\subsubsection{Helicity of a Weyl Particle}
+
+Take the $\chi$ equation. A positive-frequency wave with $E = p > 0$ has \[
+    E\chi = -(\vec{\sigma}\cdot\vec{p})\chi
+    \quad \implies \quad
+    (\vec{\sigma}\cdot\vec{p})\chi = -p\chi
+    \quad \implies \quad
+    \hat{h}\chi = \frac{\vec{\sigma}\cdot\vec{p}}{2p}\chi = -\frac{1}{2}\chi
+\]
+So the particle described by $\chi$ is always left-handed. For the negative-frequency wave, label the physical antiparticle by $E > 0$ and $\vec{p}$, so the operators give $-E$ and $-\vec{p}$. Its coefficient $\eta$ obeys \[
+    -E\eta = -\vec{\sigma}\cdot(-\vec{p})\,\eta
+    \quad \implies \quad
+    (\vec{\sigma}\cdot\vec{p})\eta = -p\eta
+\]
+The spinor has $\hat{h} = -\frac{1}{2}$, and the physical antiparticle spin is opposite, so the antiparticle has helicity $+\frac{1}{2}$. Repeating for $\phi$ flips both. For massless neutrinos, the two sectors describe
+\begin{align*}
+    \chi&: \quad \nu_L \text{ and } \bar{\nu}_R \\
+    \phi&: \quad \nu_R \text{ and } \bar{\nu}_L
+\end{align*}
+where $L$ and $R$ are the physical helicities (Halzen and Martin, \emph{Quarks and Leptons}, \S5.7, has more on this).
+
+A single Weyl sector is not closed under parity. Parity reverses the momentum, $\vec{p} \to -\vec{p}$, but leaves spin alone, since spin is an axial vector like $\vec{L} = \vec{r}\times\vec{p}$ (both $\vec{r}$ and $\vec{p}$ flip). So parity flips the helicity and swaps $\nu_L \leftrightarrow \nu_R$. A theory with only $\chi$ is therefore not parity invariant. This is the parity violation of the weak interaction: the Wu experiment (1957) saw it in nuclear $\beta$ decay, and Goldhaber et al.\ (1958) measured the neutrino to be left-handed.
+
+\subsubsection{The Weyl Representation}
+
+Put both sectors in one four-component spinor, \[
+    \psi_W = \begin{pmatrix} \chi \\ \phi \end{pmatrix}
+\]
+The matrices that make the Dirac equation do this are the \textbf{Weyl} (or chiral) \textbf{representation}:
+\begin{equation}
+    \alpha_i = \begin{pmatrix} -\sigma_i & 0 \\ 0 & \sigma_i \end{pmatrix}, \qquad
+    \beta = \gamma^0 = \begin{pmatrix} 0 & I_2 \\ I_2 & 0 \end{pmatrix}, \qquad
+    \gamma^i = \beta\alpha_i = \begin{pmatrix} 0 & \sigma_i \\ -\sigma_i & 0 \end{pmatrix}
+    \label{eq:weyl-representation}
+\end{equation}
+These satisfy the same algebra \cref{eq:dirac-algebra}; for example \[
+    \{\gamma^0, \gamma^i\} = \begin{pmatrix} -\sigma_i & 0 \\ 0 & \sigma_i \end{pmatrix} + \begin{pmatrix} \sigma_i & 0 \\ 0 & -\sigma_i \end{pmatrix} = 0
+\]
+Now write out $i\partial_t\psi_W = (\vec{\alpha}\cdot\hat{\vec{p}} + \beta m)\psi_W$ in blocks:
+\begin{align*}
+    i\partial_t\chi &= -\vec{\sigma}\cdot\hat{\vec{p}}\,\chi + m\phi \\
+    i\partial_t\phi &= +\vec{\sigma}\cdot\hat{\vec{p}}\,\phi + m\chi
+\end{align*}
+For $m = 0$ the two blocks decouple into the two Weyl equations \cref{eq:weyl-equations}. For $m \neq 0$ the mass is exactly what couples them: a massive Dirac particle is a left-handed and a right-handed Weyl spinor tied together by $m$.
+
+The two representations are related by a unitary change of spinor basis, so either one gives the same physics. The Dirac representation is convenient near rest (upper components are large), and the Weyl representation is convenient at high energy or for $m = 0$.
+
+\subsubsection{The Matrix \texorpdfstring{$\gamma^5$}{γ5}}
+
+Define
+\begin{equation}
+    \gamma^5 = i\gamma^0\gamma^1\gamma^2\gamma^3
+    \label{eq:gamma5}
+\end{equation}
+In the Weyl representation, multiply in pairs. Using $\sigma_2\sigma_3 = i\sigma_1$ and $\sigma_1^2 = I$,
+\begin{align*}
+    \gamma^0\gamma^1 &= \begin{pmatrix} 0 & I \\ I & 0 \end{pmatrix}\begin{pmatrix} 0 & \sigma_1 \\ -\sigma_1 & 0 \end{pmatrix} = \begin{pmatrix} -\sigma_1 & 0 \\ 0 & \sigma_1 \end{pmatrix} \\
+    \gamma^2\gamma^3 &= \begin{pmatrix} 0 & \sigma_2 \\ -\sigma_2 & 0 \end{pmatrix}\begin{pmatrix} 0 & \sigma_3 \\ -\sigma_3 & 0 \end{pmatrix} = \begin{pmatrix} -\sigma_2\sigma_3 & 0 \\ 0 & -\sigma_2\sigma_3 \end{pmatrix} = \begin{pmatrix} -i\sigma_1 & 0 \\ 0 & -i\sigma_1 \end{pmatrix} \\
+    \gamma^5 &= i\begin{pmatrix} -\sigma_1(-i\sigma_1) & 0 \\ 0 & \sigma_1(-i\sigma_1) \end{pmatrix} = i\begin{pmatrix} iI & 0 \\ 0 & -iI \end{pmatrix} = \begin{pmatrix} -I_2 & 0 \\ 0 & I_2 \end{pmatrix}
+\end{align*}
+So in the Weyl representation $\gamma^5$ is diagonal and just tells the two sectors apart: $\gamma^5 = -1$ on $\chi$ and $+1$ on $\phi$. (The same product in the Dirac representation gives $\gamma^5 = \begin{pmatrix} 0 & I_2 \\ I_2 & 0 \end{pmatrix}$.) Its properties do not depend on the representation:
+\[
+    (\gamma^5)^2 = I_4, \qquad (\gamma^5)^\dagger = \gamma^5, \qquad \{\gamma^5, \gamma^\mu\} = 0
+\]
+The anticommutator follows from \cref{eq:clifford}: moving $\gamma^\mu$ through $\gamma^0\gamma^1\gamma^2\gamma^3$, it anticommutes with the three factors that are different from it and commutes with the one that equals it, for a total sign $(-1)^3 = -1$.
+
+
+\subsection{Bilinear Covariants and the Weak Current}\label{sec:kgd-bilinears}
+
+\subsubsection{Five Kinds of Bilinear}
+
+Expressions $\bar{\psi}\Gamma\psi$, with $\Gamma$ a $4\times4$ matrix, give quantities with definite Lorentz transformation properties. Under a Lorentz transformation $\psi \to S\psi$, and for proper Lorentz transformations one can show $S^\dagger\gamma^0 = \gamma^0S^{-1}$, so $\bar{\psi} = \psi^\dagger\gamma^0 \to \psi^\dagger S^\dagger\gamma^0 = \bar{\psi}S^{-1}$. Then \[
+    \bar{\psi}\psi \to \bar{\psi}S^{-1}S\psi = \bar{\psi}\psi, \qquad
+    \bar{\psi}\gamma^\mu\psi \to \bar{\psi}S^{-1}\gamma^\mu S\psi = \Lambda^\mu{}_\nu\,\bar{\psi}\gamma^\nu\psi
+\]
+by \cref{eq:spinor-transformation}. The first is a scalar and the second a four-vector. This is the reason the adjoint has a $\gamma^0$ in it: $\psi^\dagger\psi$ alone is not invariant (it is $j^0$). The full list is:
+\begin{table}[h]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{l|l|c}
+        Type & Bilinear & Independent components \\
+        \hline
+        Scalar & $\bar{\psi}\psi$ & 1 \\
+        Vector & $\bar{\psi}\gamma^\mu\psi$ & 4 \\
+        Tensor & $\bar{\psi}\sigma^{\mu\nu}\psi$ & 6 \\
+        Axial vector & $\bar{\psi}\gamma^\mu\gamma^5\psi$ & 4 \\
+        Pseudoscalar & $\bar{\psi}\gamma^5\psi$ & 1
+    \end{tabular}
+    \caption{The five bilinear covariants, with $\sigma^{\mu\nu} = \frac{i}{2}[\gamma^\mu, \gamma^\nu]$.}
+    \label{tab:bilinears}
+\end{table}
+
+\noindent $\sigma^{\mu\nu}$ is antisymmetric, so it has $\binom{4}{2} = 6$ independent components. The counts add up to $1 + 4 + 6 + 4 + 1 = 16$, which is the number of independent complex $4\times4$ matrices. That is not a coincidence. The 16 matrices are all the distinct products of gammas: $I$, then $\gamma^\mu$, then $\gamma^\mu\gamma^\nu$ with $\mu < \nu$, then triple products (each one is $\propto\gamma^\mu\gamma^5$), then $\gamma^0\gamma^1\gamma^2\gamma^3 \propto \gamma^5$. There are $\binom{4}{0}, \binom{4}{1}, \binom{4}{2}, \binom{4}{3}, \binom{4}{4} = 1, 4, 6, 4, 1$ of them. Under parity the pseudoscalar and axial vector pick up an extra sign compared with the scalar and vector, which is where the names come from. One more detail: $(\bar{\psi}\gamma^5\psi)^\dagger = \psi^\dagger\gamma^5\gamma^0\psi = -\bar{\psi}\gamma^5\psi$, so the Hermitian pseudoscalar is usually written $i\bar{\psi}\gamma^5\psi$.
+
+\subsubsection{Chiral Projectors and \texorpdfstring{$V - A$}{V - A}}
+
+The electromagnetic current of the electron is a pure vector, \[
+    j^\mu_{\text{em}} = -e\bar{\psi}_e\gamma^\mu\psi_e, \qquad e > 0
+\]
+The charged weak current that turns a neutrino into an electron is different. Up to the overall coupling constant it is
+\begin{equation}
+    J^\mu = \bar{\psi}_e\gamma^\mu\frac{1 - \gamma^5}{2}\psi_\nu = \frac{1}{2}\left( \bar{\psi}_e\gamma^\mu\psi_\nu - \bar{\psi}_e\gamma^\mu\gamma^5\psi_\nu \right)
+    \label{eq:weak-current}
+\end{equation}
+a vector minus an axial vector, the \textbf{$V - A$} structure. (Since $\gamma^5\gamma^\mu = -\gamma^\mu\gamma^5$, the order matters; we keep $\gamma^\mu\gamma^5$ throughout.) The combination $\frac{1}{2}(1 \mp \gamma^5)$ is a projector. Define
+\begin{equation}
+    P_L = \frac{1 - \gamma^5}{2}, \qquad P_R = \frac{1 + \gamma^5}{2}
+    \label{eq:chiral-projectors}
+\end{equation}
+Using $(\gamma^5)^2 = I$, \[
+    P_L^2 = \frac{1 - 2\gamma^5 + (\gamma^5)^2}{4} = \frac{1 - \gamma^5}{2} = P_L, \qquad
+    P_LP_R = \frac{1 - (\gamma^5)^2}{4} = 0, \qquad
+    P_L + P_R = I_4
+\]
+and $P_R^2 = P_R$ the same way. In the Weyl representation they just pick out the two sectors: \[
+    P_L = \begin{pmatrix} I_2 & 0 \\ 0 & 0 \end{pmatrix}, \qquad P_R = \begin{pmatrix} 0 & 0 \\ 0 & I_2 \end{pmatrix}, \qquad
+    P_L\begin{pmatrix} \chi \\ \phi \end{pmatrix} = \begin{pmatrix} \chi \\ 0 \end{pmatrix}
+\]
+$\psi_L = P_L\psi$ and $\psi_R = P_R\psi$ are the left- and right-\textbf{chiral} parts of $\psi$. So the weak current only sees the left-chiral neutrino field, which for $m = 0$ contains left-handed neutrinos and right-handed antineutrinos.
+
+In fact it only sees the left-chiral part of the electron too. Since $\gamma^5$ anticommutes with $\gamma^0$, \[
+    \overline{P_L\psi} = \psi^\dagger P_L\gamma^0 = \psi^\dagger\gamma^0P_R = \bar{\psi}P_R, \qquad
+    \gamma^\mu P_L = P_R\gamma^\mu
+\]
+so, using $P_L = P_L^2$,
+\[
+    \bar{\psi}_e\gamma^\mu P_L\psi_\nu = \bar{\psi}_e\gamma^\mu P_LP_L\psi_\nu = \bar{\psi}_eP_R\gamma^\mu P_L\psi_\nu = \overline{\psi_{e,L}}\,\gamma^\mu\,\psi_{\nu,L}
+\]
+Parity swaps left and right, so a current with only left-chiral fields has no right-chiral partner and violates parity maximally. The mass term is different: \[
+    \bar{\psi}\psi = \bar{\psi}(P_L + P_R)\psi = \bar{\psi}P_LP_L\psi + \bar{\psi}P_RP_R\psi = \overline{\psi_R}\,\psi_L + \overline{\psi_L}\,\psi_R
+\]
+it always connects $L$ to $R$, the same coupling we saw in the Weyl-representation block equations.
+
+Neutrinos are not exactly massless, though, so this two-component picture is an idealization. For massive fermions chirality ($\gamma^5$) and helicity ($\hat{h}$) are different things. $\gamma^5$ does not commute with $\beta m$, so chirality is not conserved; helicity is conserved but frame dependent. They agree only in the limit $E \gg m$.
+
+\Example{How much left chirality is in a right-handed electron?}{
+    In the Dirac representation $\gamma^5 = \begin{pmatrix} 0 & I \\ I & 0 \end{pmatrix}$, so $P_L = \frac{1}{2}\begin{pmatrix} I & -I \\ -I & I \end{pmatrix}$. Apply it to the helicity spinor $u_\uparrow = N(\chi_+, k\chi_+)$ from \cref{sec:kgd-helicity}:
+    \[
+        P_Lu_\uparrow = \frac{N}{2}\begin{pmatrix} \chi_+ - k\chi_+ \\ -\chi_+ + k\chi_+ \end{pmatrix} = \frac{N(1 - k)}{2}\begin{pmatrix} \chi_+ \\ -\chi_+ \end{pmatrix}
+    \]
+    Its squared norm, as a fraction of $u_\uparrow^\dagger u_\uparrow = 2E$, is
+    \[
+        f_L = \frac{\lvert N\rvert^2(1 - k)^2\cdot 2/4}{2E} = \frac{(E + m)(1 - k)^2}{4E}, \qquad 1 - k = \frac{E + m - p}{E + m}
+    \]
+    To simplify, use $(E + m)^2 - p^2 = 2m(E + m)$, so $E + m - p = \frac{2m(E + m)}{E + m + p}$ and
+    \[
+        f_L = \frac{m^2(E + m)}{E(E + m + p)^2}
+    \]
+    Two checks: at rest ($p = 0$, $E = m$), $f_L = \frac{m^2\cdot 2m}{m\cdot 4m^2} = \frac{1}{2}$, an equal mix of both chiralities, as it must be since helicity means nothing at rest. For $E \gg m$, $E + m + p \simeq 2E$ and
+    \[
+        f_L \simeq \frac{m^2}{4E^2} = \left( \frac{m}{2E} \right)^2
+    \]
+    For a $10\ \text{GeV}$ electron this is $(0.511\times10^{-3}/20)^2 \approx 7\times10^{-10}$. So a fast right-handed electron is almost purely right-chiral, and the $V - A$ current barely couples to it. The suppression goes like $(m/E)^2$, which is why it matters most for light particles.
+}
+
+
+\subsection{Klein--Gordon and Dirac Compared}
+
+\begin{table}[h]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{p{0.22\textwidth}|p{0.3\textwidth}|p{0.38\textwidth}}
+        & Complex Klein--Gordon field & Dirac field \\
+        \hline
+        Spin & $0$ & $\frac{1}{2}$ ($\hat{S}^2 = \frac{3}{4}$); only $\hat{\vec{J}} = \hat{\vec{L}} + \hat{\vec{S}}$ conserved \\
+        Wave equation & $(\Box + m^2)\phi = 0$ & $(i\gamma^\mu\partial_\mu - m)\psi = 0$ \\
+        Time derivative & Second order & First order \\
+        Initial data & $\phi$ and $\partial_t\phi$ & $\psi$ \\
+        Conserved density & Signed on the full solution space & $\psi^\dagger\psi \geq 0$ \\
+        Plane-wave normalization & $j^\mu = 2p^\mu\lvert N\rvert^2$ & $u^\dagger u = v^\dagger v = 2E$ \\
+        Negative frequency & Present & Present ($v$ spinors) \\
+        Antiparticle & Opposite-charge sector & $\psi^C = i\gamma^2\psi^*$ \\
+        Massless limit & --- & Two Weyl equations, fixed helicity \\
+        Field interpretation & Two charge sectors & Two spin states per charge sector
+    \end{tabular}
+    \caption{The two relativistic wave equations side by side (natural units).}
+    \label{tab:kg-vs-dirac}
+\end{table}
+
+Both equations are needed to compute relativistic wave propagation, spinor states and currents. Their negative-frequency sectors are also the sign that the complete relativistic theory is a theory of fields, with a variable number of particles.
