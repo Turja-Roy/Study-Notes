@@ -1,0 +1,35 @@
+# LaTeX / latexmk build files
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.nav
+*.snm
+*.vrb
+*.synctex.gz
+*.synctex(busy)
+*.xdv
+*.dvi
+_minted*/
+tmp/
+
+# Editor / OS junk
+*~
+*.swp
+.*.swp
+*.xopp~
+*.xopp
+.DS_Store
+.vscode/
+.idea/
+
+# Textbooks (named "Author - Title.pdf")
+* - *.pdf
