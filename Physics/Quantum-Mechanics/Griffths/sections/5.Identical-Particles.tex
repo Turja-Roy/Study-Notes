@@ -1,0 +1,1067 @@
+\section{Identical Particles}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Two-Particle Systems  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Two-Particle Systems}
+
+For a single particle, $\Psi(\vec{r},t)$ is a function of the spatial coordinates $\vec{r}$ and the time $t$ (ignoring spin for now). The state of a \textbf{two-particle system} is a function of the coordinates of particle one ($\vec{r}_1$), the coordinates of particle two ($\vec{r}_2$), and the time:
+\[
+    \Psi(\vec{r}_1, \vec{r}_2, t)
+\]
+Its time evolution is determined (as always) by the Schrodinger equation,
+\[
+    i\hbar \pdv{\Psi}{t} = \hat{\HH} \Psi
+\]
+where $\hat{\HH}$ is the Hamiltonian for the whole system:
+\begin{equation}
+    \hat{\HH} = -\frac{\hbar^2}{2m_1} \nabla_1^2 - \frac{\hbar^2}{2m_2} \nabla_2^2 + V(\vec{r}_1, \vec{r}_2, t)
+\end{equation}
+The subscript on $\nabla$ indicates differentiation with respect to the coordinates of particle 1 or particle 2. The statistical interpretation carries over in the obvious way:
+\[
+    \lvert \Psi(\vec{r}_1, \vec{r}_2, t) \rvert^2 \dd[3]{\vec{r}_1} \dd[3]{\vec{r}_2}
+\]
+is the probability of finding particle 1 in the volume $\dd[3]{\vec{r}_1}$ \emph{and} particle 2 in the volume $\dd[3]{\vec{r}_2}$. So $\Psi$ must be normalized:
+\[
+    \int \lvert \Psi(\vec{r}_1, \vec{r}_2, t) \rvert^2 \dd[3]{\vec{r}_1} \dd[3]{\vec{r}_2} = 1
+\]
+For time-independent potentials we obtain a complete set of stationary states,
+\[
+    \Psi(\vec{r}_1, \vec{r}_2, t) = \psi(\vec{r}_1, \vec{r}_2) e^{-iEt/\hbar}
+\]
+where the spatial wave function $\psi$ satisfies the time-independent Schrodinger equation
+\begin{equation}
+    \boxed{ -\frac{\hbar^2}{2m_1} \nabla_1^2 \psi - \frac{\hbar^2}{2m_2} \nabla_2^2 \psi + V \psi = E \psi }
+    \label{eq:tise_two_particle}
+\end{equation}
+and $E$ is the \emph{total} energy of the system. In general, solving \cref{eq:tise_two_particle} is difficult, but two special cases can be reduced to one-particle problems.
+
+\subsubsection*{1. Noninteracting Particles}
+
+Suppose the particles do not interact with one another, but each is subject to some external force. In that case
+\[
+    V(\vec{r}_1, \vec{r}_2) = V_1(\vec{r}_1) + V_2(\vec{r}_2)
+\]
+and \cref{eq:tise_two_particle} can be solved by separation of variables:
+\begin{equation}
+    \psi(\vec{r}_1, \vec{r}_2) = \psi_a(\vec{r}_1) \, \psi_b(\vec{r}_2)
+    \label{eq:two_particle_product}
+\end{equation}
+Substituting into \cref{eq:tise_two_particle}, dividing by $\psi(\vec{r}_1, \vec{r}_2)$, and collecting the terms in $\vec{r}_1$ alone and in $\vec{r}_2$ alone, we find that $\psi_a(\vec{r}_1)$ and $\psi_b(\vec{r}_2)$ each satisfy the one-particle Schrodinger equation:
+\begin{align*}
+    -\frac{\hbar^2}{2m_1} \nabla_1^2 \psi_a(\vec{r}_1) + V_1(\vec{r}_1) \psi_a(\vec{r}_1) &= E_a \psi_a(\vec{r}_1) \\
+    -\frac{\hbar^2}{2m_2} \nabla_2^2 \psi_b(\vec{r}_2) + V_2(\vec{r}_2) \psi_b(\vec{r}_2) &= E_b \psi_b(\vec{r}_2)
+\end{align*}
+with $E = E_a + E_b$. In this case the two-particle wave function is a simple product of one-particle wave functions,
+\[
+    \Psi(\vec{r}_1, \vec{r}_2, t) = \psi_a(\vec{r}_1) \psi_b(\vec{r}_2) e^{-i(E_a + E_b)t/\hbar} = \left( \psi_a(\vec{r}_1) e^{-iE_at/\hbar} \right) \left( \psi_b(\vec{r}_2) e^{-iE_bt/\hbar} \right) = \Psi_a(\vec{r}_1, t) \, \Psi_b(\vec{r}_2, t)
+\]
+and it makes sense to say that particle 1 is in state $a$, and particle 2 is in state $b$. But any linear combination of such solutions still satisfies the (time-dependent) Schrodinger equation, for instance
+\[
+    \Psi(\vec{r}_1, \vec{r}_2, t) = \frac{3}{5} \Psi_a(\vec{r}_1, t) \Psi_b(\vec{r}_2, t) + \frac{4}{5} \Psi_c(\vec{r}_1, t) \Psi_d(\vec{r}_2, t)
+\]
+If you measured the energy of particle 1, you might get $E_a$ (with probability $(3/5)^2 = 9/25$), in which case the energy of particle 2 is definitely $E_b$; or you might get $E_c$ (probability $16/25$), in which case the energy of particle 2 is $E_d$. In this case the state of particle 1 depends on the state of particle 2, and vice versa: the two particles are \textbf{entangled}.
+
+\Definition{Entangled State}{
+    A two-particle state is \textbf{entangled} if it cannot be written as a product of single-particle states.
+}
+
+We have seen this before: two spin-1/2 particles in the singlet configuration, \cref{eq:triplet_singlet},
+\[
+    \ket{0 \, 0} = \frac{1}{\sqrt{2}} \left( \uparrow\downarrow - \downarrow\uparrow \right)
+\]
+is entangled (this is the state of the EPR paradox in Ch.~1).
+
+\subsubsection*{2. Central Potentials}
+
+Suppose instead that the particles interact \emph{only} with one another, via a potential that depends only on their separation:
+\[
+    V(\vec{r}_1, \vec{r}_2) \to V(\lvert \vec{r}_1 - \vec{r}_2 \rvert)
+\]
+The hydrogen atom would be an example, if you include the motion of the proton. In this case the two-body problem reduces to an equivalent one-body problem, just as it does in classical mechanics.
+
+\Example{Reduced Mass (Griffiths Problem 5.1)}{
+    A typical interaction potential depends only on the vector displacement $\vec{r} \equiv \vec{r}_1 - \vec{r}_2$ between the two particles: $V(\vec{r}_1, \vec{r}_2) \to V(\vec{r})$. In that case the Schrodinger equation separates, if we change variables from $\vec{r}_1, \vec{r}_2$ to $\vec{r}$ and the \textbf{center of mass}
+    \[
+        \vec{R} \equiv \frac{m_1 \vec{r}_1 + m_2 \vec{r}_2}{m_1 + m_2}
+    \]
+
+    \textbf{(a)} Show that $\vec{r}_1 = \vec{R} + (\mu/m_1)\vec{r}$, $\vec{r}_2 = \vec{R} - (\mu/m_2)\vec{r}$, and $\grad_1 = (\mu/m_2)\grad_R + \grad_r$, $\grad_2 = (\mu/m_1)\grad_R - \grad_r$, where
+    \begin{equation}
+        \boxed{ \mu \equiv \frac{m_1 m_2}{m_1 + m_2} } \qquad \left( \frac{1}{\mu} = \frac{1}{m_1} + \frac{1}{m_2} \right)
+        \label{eq:reduced_mass}
+    \end{equation}
+    is the \textbf{reduced mass} of the system.
+
+    Substitute $\vec{r}_2 = \vec{r}_1 - \vec{r}$ into the definition of $\vec{R}$:
+    \[
+        (m_1 + m_2) \vec{R} = m_1 \vec{r}_1 + m_2 (\vec{r}_1 - \vec{r}) = (m_1 + m_2) \vec{r}_1 - m_2 \vec{r} \implies \vec{r}_1 = \vec{R} + \frac{m_2}{m_1 + m_2} \vec{r} = \vec{R} + \frac{\mu}{m_1} \vec{r}
+    \]
+    Likewise with $\vec{r}_1 = \vec{r}_2 + \vec{r}$:
+    \[
+        (m_1 + m_2) \vec{R} = (m_1 + m_2) \vec{r}_2 + m_1 \vec{r} \implies \vec{r}_2 = \vec{R} - \frac{m_1}{m_1 + m_2} \vec{r} = \vec{R} - \frac{\mu}{m_2} \vec{r}
+    \]
+    For the gradients, let $\vec{R} = (X, Y, Z)$ and $\vec{r} = (x, y, z)$. By the chain rule,
+    \[
+        (\grad_1)_x = \pdv{}{x_1} = \pdv{X}{x_1} \pdv{}{X} + \pdv{x}{x_1} \pdv{}{x} = \left( \frac{m_1}{m_1 + m_2} \right) \pdv{}{X} + (1) \pdv{}{x} = \frac{\mu}{m_2} (\grad_R)_x + (\grad_r)_x
+    \]
+    \[
+        (\grad_2)_x = \pdv{}{x_2} = \pdv{X}{x_2} \pdv{}{X} + \pdv{x}{x_2} \pdv{}{x} = \left( \frac{m_2}{m_1 + m_2} \right) \pdv{}{X} - (1) \pdv{}{x} = \frac{\mu}{m_1} (\grad_R)_x - (\grad_r)_x
+    \]
+    and the same for $y$ and $z$. So
+    \[
+        \boxed{ \grad_1 = \frac{\mu}{m_2} \grad_R + \grad_r, \qquad \grad_2 = \frac{\mu}{m_1} \grad_R - \grad_r }
+    \]
+
+    \textbf{(b)} Show that the time-independent Schrodinger equation becomes
+    \[
+        -\frac{\hbar^2}{2(m_1 + m_2)} \nabla_R^2 \psi - \frac{\hbar^2}{2\mu} \nabla_r^2 \psi + V(\vec{r}) \psi = E \psi
+    \]
+    Apply $\grad_1$ twice:
+    \[
+        \nabla_1^2 \psi = \grad_1 \cdot (\grad_1 \psi) = \left( \frac{\mu}{m_2} \right)^2 \nabla_R^2 \psi + 2 \frac{\mu}{m_2} \left( \grad_r \cdot \grad_R \right) \psi + \nabla_r^2 \psi
+    \]
+    and likewise
+    \[
+        \nabla_2^2 \psi = \left( \frac{\mu}{m_1} \right)^2 \nabla_R^2 \psi - 2 \frac{\mu}{m_1} \left( \grad_r \cdot \grad_R \right) \psi + \nabla_r^2 \psi
+    \]
+    Then
+    \begin{align*}
+        \hat{\HH} \psi &= -\frac{\hbar^2}{2m_1} \nabla_1^2 \psi - \frac{\hbar^2}{2m_2} \nabla_2^2 \psi + V(\vec{r}) \psi \\
+                       &= -\frac{\hbar^2}{2} \left[ \left( \frac{\mu^2}{m_1 m_2^2} + \frac{\mu^2}{m_2 m_1^2} \right) \nabla_R^2 + \left( \frac{1}{m_1} + \frac{1}{m_2} \right) \nabla_r^2 \right] \psi \\
+                       &\qquad - \frac{\hbar^2}{2} \underbrace{ \left( \frac{2\mu}{m_1 m_2} - \frac{2\mu}{m_2 m_1} \right) }_{0} \left( \grad_r \cdot \grad_R \right) \psi + V(\vec{r}) \psi
+    \end{align*}
+    The cross terms cancel, $\frac{1}{m_1} + \frac{1}{m_2} = \frac{1}{\mu}$, and
+    \[
+        \frac{\mu^2}{m_1 m_2} \left( \frac{1}{m_2} + \frac{1}{m_1} \right) = \frac{\mu}{m_1 m_2} = \frac{1}{m_1 + m_2}
+    \]
+    So
+    \[
+        -\frac{\hbar^2}{2(m_1 + m_2)} \nabla_R^2 \psi - \frac{\hbar^2}{2\mu} \nabla_r^2 \psi + V(\vec{r}) \psi = E \psi \qquad \checkmark
+    \]
+
+    \textbf{(c)} Separate the variables, $\psi(\vec{R}, \vec{r}) = \psi_R(\vec{R}) \, \psi_r(\vec{r})$. Substituting and dividing by $\psi_R \psi_r$:
+    \[
+        \underbrace{ \left[ -\frac{\hbar^2}{2(m_1 + m_2)} \frac{1}{\psi_R} \nabla_R^2 \psi_R \right] }_{\vec{R} \text{ only: } E_R} + \underbrace{ \left[ -\frac{\hbar^2}{2\mu} \frac{1}{\psi_r} \nabla_r^2 \psi_r + V(\vec{r}) \right] }_{\vec{r} \text{ only: } E_r} = E
+    \]
+    \begin{gather}
+        \boxed{ -\frac{\hbar^2}{2(m_1 + m_2)} \nabla^2 \psi_R = E_R \psi_R } \\
+        \boxed{ -\frac{\hbar^2}{2\mu} \nabla^2 \psi_r + V(\vec{r}) \psi_r = E_r \psi_r }
+    \end{gather}
+    with $E_R + E_r = E$. The center of mass moves like a free particle of mass $m_1 + m_2$, and the relative motion is that of a single particle with the reduced mass $\mu$, subject to the potential $V$.
+}
+
+\Note{
+    For hydrogen this means the electron mass $m$ in the Bohr formula (\cref{eq:bohr_formula}) should really be the reduced mass $\mu = m_p m_e / (m_p + m_e)$. Since $m_p \approx 1836 \, m_e$, the correction is about 1 part in 2000, but it is measurable spectroscopically (it is how deuterium was discovered).
+}
+
+\subsubsection{Bosons and Fermions}
+
+In classical mechanics identical particles can always be told apart, at least in principle: paint one red and one blue, or just follow their trajectories. In Q.M. you cannot: there is no trajectory, and there is no way to paint an electron. \textbf{Identical particles are indistinguishable}.
+
+Consider two identical particles moving in one dimension. The configuration (particle 1 at $x_1$, particle 2 at $x_2$) and the configuration (particle 2 at $x_1$, particle 1 at $x_2$) cannot be distinguished, so physically the probability of finding these two configurations must be the same:
+\[
+    \lvert \psi(x_1, x_2) \rvert^2 = \lvert \psi(x_2, x_1) \rvert^2 \qquad \text{(exchange symmetry)}
+\]
+The product wave function, \cref{eq:two_particle_product}, does not respect this: it says particle 1 is in state $a$ and particle 2 is in state $b$, and you can't tell. Quantum mechanically, we simply construct a wave function that is \emph{noncommittal} as to which particle is in which state. There are actually two ways to do it:
+\begin{equation}
+    \boxed{ \psi_\pm(\vec{r}_1, \vec{r}_2) = A \left[ \psi_a(\vec{r}_1) \psi_b(\vec{r}_2) \pm \psi_b(\vec{r}_1) \psi_a(\vec{r}_2) \right] }
+    \label{eq:symmetrized}
+\end{equation}
+Thus the theory admits two kinds of identical particles: \textbf{bosons}, for which we use the plus sign, and \textbf{fermions}, for which we use the minus sign:
+\begin{itemize}
+    \item \textbf{Bosons} (integer spin): photons, $\pi$ and $K$ mesons, \dots
+    \[
+        \psi_+(\vec{r}_1, \vec{r}_2) = A \left[ \psi_a(\vec{r}_1) \psi_b(\vec{r}_2) + \psi_b(\vec{r}_1) \psi_a(\vec{r}_2) \right] \qquad \text{symmetric: } \psi_+(\vec{r}_2, \vec{r}_1) = +\psi_+(\vec{r}_1, \vec{r}_2)
+    \]
+    \item \textbf{Fermions} (half-integer spin): electrons, protons, neutrons, \dots
+    \[
+        \psi_-(\vec{r}_1, \vec{r}_2) = A \left[ \psi_a(\vec{r}_1) \psi_b(\vec{r}_2) - \psi_b(\vec{r}_1) \psi_a(\vec{r}_2) \right] \qquad \text{antisymmetric: } \psi_-(\vec{r}_2, \vec{r}_1) = -\psi_-(\vec{r}_1, \vec{r}_2)
+    \]
+\end{itemize}
+This connection between \textbf{spin and statistics} can be proved in relativistic Q.M.; in nonrelativistic theory it is taken as an axiom. If $\psi_a$ and $\psi_b$ are orthonormal, $A = 1/\sqrt{2}$ (Griffiths Problem 5.4).
+
+It follows, in particular, that two identical fermions (for example, two electrons) cannot occupy the same state. For if $\psi_a = \psi_b$, then
+\[
+    \psi_-(\vec{r}_1, \vec{r}_2) = A \left[ \psi_a(\vec{r}_1) \psi_a(\vec{r}_2) - \psi_a(\vec{r}_1) \psi_a(\vec{r}_2) \right] = 0
+\]
+and we are left with no wave function at all. This is the famous \textbf{Pauli exclusion principle}:
+
+\Theorem{Pauli Exclusion Principle}{
+    Two identical fermions cannot occupy the same quantum state.
+}
+
+It is not a weird ad hoc assumption applying only to electrons, but a consequence of the rules for constructing two-particle wave functions, applying to all identical fermions. (We are still leaving out spin, which we will have to include eventually; for now, assume the particles are in the same spin state.)
+
+\Example{Two Particles in the Infinite Square Well (Griffiths Example 5.1)}{
+    Suppose we have two noninteracting particles, both of mass $m$, in the infinite square well. From \cref{eq:inf-sq-well-E_n,eq:inf-sq-well-psi_n}, the one-particle states are
+    \[
+        \psi_n(x) = \sqrt{\frac{2}{a}} \sin \left( \frac{n\pi}{a} x \right), \qquad E_n = n^2 K, \qquad K \equiv \frac{\pi^2\hbar^2}{2ma^2}
+    \]
+
+    \textbf{Distinguishable particles.} With number 1 in state $n_1$ and number 2 in state $n_2$, the wave function is a simple product:
+    \[
+        \psi_{n_1 n_2}(x_1, x_2) = \psi_{n_1}(x_1) \psi_{n_2}(x_2), \qquad E_{n_1 n_2} = \left( n_1^2 + n_2^2 \right) K
+    \]
+    The ground state is
+    \[
+        \psi_{11} = \frac{2}{a} \sin \left( \frac{\pi x_1}{a} \right) \sin \left( \frac{\pi x_2}{a} \right), \qquad E_{11} = 2K
+    \]
+    The first excited state is doubly degenerate:
+    \begin{align*}
+        \psi_{12} &= \frac{2}{a} \sin \left( \frac{\pi x_1}{a} \right) \sin \left( \frac{2\pi x_2}{a} \right), \qquad E_{12} = 5K \\
+        \psi_{21} &= \frac{2}{a} \sin \left( \frac{2\pi x_1}{a} \right) \sin \left( \frac{\pi x_2}{a} \right), \qquad E_{21} = 5K
+    \end{align*}
+    and so on.
+
+    \textbf{Identical bosons.} The ground state is unchanged, but the first excited state is \emph{nondegenerate}:
+    \[
+        \psi_+ = \frac{\sqrt{2}}{a} \left[ \sin \left( \frac{\pi x_1}{a} \right) \sin \left( \frac{2\pi x_2}{a} \right) + \sin \left( \frac{2\pi x_1}{a} \right) \sin \left( \frac{\pi x_2}{a} \right) \right], \qquad E_+ = 5K
+    \]
+
+    \textbf{Identical fermions.} There is \emph{no} state with energy $2K$; the ground state is
+    \[
+        \psi_- = \frac{\sqrt{2}}{a} \left[ \sin \left( \frac{\pi x_1}{a} \right) \sin \left( \frac{2\pi x_2}{a} \right) - \sin \left( \frac{2\pi x_1}{a} \right) \sin \left( \frac{\pi x_2}{a} \right) \right], \qquad E_- = 5K
+    \]
+}
+
+\subsubsection{Exchange Forces}
+
+To see what the symmetrization requirement, \cref{eq:symmetrized}, actually does, work out a simple one-dimensional example. Suppose one particle is in state $\psi_a(x)$, and the other in state $\psi_b(x)$, and these two states are orthonormal. The three cases:
+\begin{align*}
+    \text{distinguishable:} \quad \psi(x_1, x_2) &= \psi_a(x_1) \psi_b(x_2) \\
+    \text{identical bosons/fermions:} \quad \psi_\pm(x_1, x_2) &= \frac{1}{\sqrt{2}} \left[ \psi_a(x_1) \psi_b(x_2) \pm \psi_b(x_1) \psi_a(x_2) \right]
+\end{align*}
+Calculate the expectation value of the square of the separation distance between the two particles,
+\[
+    \left\langle (x_1 - x_2)^2 \right\rangle = \left\langle x_1^2 \right\rangle + \left\langle x_2^2 \right\rangle - 2 \langle x_1 x_2 \rangle
+\]
+
+\textbf{Case 1: Distinguishable particles.}
+\begin{gather*}
+    \left\langle x_1^2 \right\rangle = \int x_1^2 \lvert \psi_a(x_1) \rvert^2 \dd{x_1} \int \lvert \psi_b(x_2) \rvert^2 \dd{x_2} = \left\langle x^2 \right\rangle_a, \qquad \left\langle x_2^2 \right\rangle = \left\langle x^2 \right\rangle_b \\
+    \langle x_1 x_2 \rangle = \int x_1 \lvert \psi_a(x_1) \rvert^2 \dd{x_1} \int x_2 \lvert \psi_b(x_2) \rvert^2 \dd{x_2} = \langle x \rangle_a \langle x \rangle_b
+\end{gather*}
+where $\langle x^2 \rangle_a$ is the expectation value of $x^2$ in the one-particle state $\psi_a$, and so on. So
+\begin{equation}
+    \left\langle (x_1 - x_2)^2 \right\rangle_d = \left\langle x^2 \right\rangle_a + \left\langle x^2 \right\rangle_b - 2 \langle x \rangle_a \langle x \rangle_b
+    \label{eq:separation_d}
+\end{equation}
+(the same answer if particle 1 had been in $\psi_b$ and particle 2 in $\psi_a$).
+
+\textbf{Case 2: Identical particles.} Now there are four terms in each integral:
+\begin{align*}
+    \left\langle x_1^2 \right\rangle = \frac{1}{2} \bigg[ &\int x_1^2 \lvert \psi_a(x_1) \rvert^2 \dd{x_1} \int \lvert \psi_b(x_2) \rvert^2 \dd{x_2} + \int x_1^2 \lvert \psi_b(x_1) \rvert^2 \dd{x_1} \int \lvert \psi_a(x_2) \rvert^2 \dd{x_2} \\
+    &\pm \int x_1^2 \psi_a(x_1)^* \psi_b(x_1) \dd{x_1} \underbrace{ \int \psi_b(x_2)^* \psi_a(x_2) \dd{x_2} }_{0} \\
+    &\pm \int x_1^2 \psi_b(x_1)^* \psi_a(x_1) \dd{x_1} \underbrace{ \int \psi_a(x_2)^* \psi_b(x_2) \dd{x_2} }_{0} \bigg] = \frac{1}{2} \left( \left\langle x^2 \right\rangle_a + \left\langle x^2 \right\rangle_b \right)
+\end{align*}
+Similarly $\left\langle x_2^2 \right\rangle = \frac{1}{2} \left( \left\langle x^2 \right\rangle_b + \left\langle x^2 \right\rangle_a \right)$ (naturally, $\langle x_2^2 \rangle = \langle x_1^2 \rangle$, since you can't tell them apart). But the cross terms in $\langle x_1 x_2 \rangle$ do \emph{not} vanish:
+\begin{align*}
+    \langle x_1 x_2 \rangle &= \frac{1}{2} \bigg[ \langle x \rangle_a \langle x \rangle_b + \langle x \rangle_b \langle x \rangle_a \pm \int x_1 \psi_a(x_1)^* \psi_b(x_1) \dd{x_1} \int x_2 \psi_b(x_2)^* \psi_a(x_2) \dd{x_2} \\
+                            &\qquad \pm \int x_1 \psi_b(x_1)^* \psi_a(x_1) \dd{x_1} \int x_2 \psi_a(x_2)^* \psi_b(x_2) \dd{x_2} \bigg] \\
+                            &= \frac{1}{2} \left( \langle x \rangle_a \langle x \rangle_b + \langle x \rangle_b \langle x \rangle_a \pm \langle x \rangle_{ab} \langle x \rangle_{ba} \pm \langle x \rangle_{ba} \langle x \rangle_{ab} \right) = \langle x \rangle_a \langle x \rangle_b \pm \lvert \langle x \rangle_{ab} \rvert^2
+\end{align*}
+where
+\begin{equation}
+    \langle x \rangle_{ab} \equiv \int x \, \psi_a(x)^* \psi_b(x) \dd{x}
+    \label{eq:overlap_integral}
+\end{equation}
+Thus
+\[
+    \left\langle (x_1 - x_2)^2 \right\rangle_\pm = \left\langle x^2 \right\rangle_a + \left\langle x^2 \right\rangle_b - 2 \langle x \rangle_a \langle x \rangle_b \mp 2 \lvert \langle x \rangle_{ab} \rvert^2
+\]
+Comparing with \cref{eq:separation_d}, the difference resides in the final term:
+\begin{equation}
+    \boxed{ \left\langle (\Delta x)^2 \right\rangle_\pm = \left\langle (\Delta x)^2 \right\rangle_d \mp 2 \lvert \langle x \rangle_{ab} \rvert^2 }
+\end{equation}
+\textbf{Identical bosons} (upper sign) tend to be somewhat \emph{closer together}, and \textbf{identical fermions} (lower sign) somewhat \emph{farther apart}, than distinguishable particles in the same two states.
+
+Notice that $\langle x \rangle_{ab}$ vanishes unless the two wave functions actually overlap: if $\psi_a(x)$ is zero wherever $\psi_b(x)$ is nonzero, \cref{eq:overlap_integral} is zero. So if $\psi_a$ represents an electron in an atom in Chicago and $\psi_b$ an electron in an atom in Seattle, it makes no difference whether you antisymmetrize the wave function or not. In practice, it's okay to pretend that electrons with non-overlapping wave functions are distinguishable.
+
+When the wave functions of identical particles \emph{do} overlap, the system behaves as though there were a ``force of attraction'' between identical bosons, pulling them closer together, and a ``force of repulsion'' between identical fermions, pushing them apart. It is called an \textbf{exchange force}, although it is not really a force at all: no physical agency is pushing on the particles. It is a purely geometrical consequence of the symmetrization requirement, with no classical counterpart. (A more physical picture follows once we include spin.)
+
+\subsubsection{Spin}
+
+The complete state of an electron includes not only its position wave function, but also a spinor describing the orientation of its spin:
+\[
+    \Psi_T = \psi(\vec{r}) \, \chi
+\]
+When we put together the two-particle state,
+\begin{equation}
+    \Psi_T = \psi(\vec{r}_1, \vec{r}_2) \, \chi(1, 2)
+\end{equation}
+($\chi(1,2)$ is the combined spin state of the two electrons), it is the whole works, not just the spatial part, that has to be antisymmetric with respect to exchange of coordinates \emph{and} spin:
+\begin{equation}
+    \boxed{ \psi(\vec{r}_1, \vec{r}_2) \chi(1, 2) = -\psi(\vec{r}_2, \vec{r}_1) \chi(2, 1) }
+    \label{eq:fermion_total_antisymmetric}
+\end{equation}
+Look back at the composite spin states, \cref{eq:triplet_singlet}: the three triplet states ($s = 1$) are all \emph{symmetric} under $1 \leftrightarrow 2$, and the singlet ($s = 0$) is \emph{antisymmetric}:
+\[
+    \chi_T(1,2) = \chi_T(2,1), \qquad \chi_S(1,2) = -\chi_S(2,1)
+\]
+So the singlet must be joined with a symmetric spatial function, and the triplet with an antisymmetric spatial function. The Pauli principle actually allows two electrons in the same position state, as long as their spins are in the singlet configuration (but not in the same position state \emph{and} the same spin state, say both spin up).
+
+\Example{Two Free Electrons}{
+    What is the wave function of two noninteracting free electrons moving in 3-space? The Hamiltonian
+    \[
+        \hat{\HH}(1,2) = \frac{p_1^2}{2m} + \frac{p_2^2}{2m}
+    \]
+    has the product eigenfunctions (free-particle plane waves, \cref{sec:free_particle})
+    \[
+        \varphi_{\vec{k}_1}(\vec{r}_1) \varphi_{\vec{k}_2}(\vec{r}_2) = \frac{1}{(2\pi)^3} e^{i\vec{k}_1 \cdot \vec{r}_1} e^{i\vec{k}_2 \cdot \vec{r}_2}, \qquad E_{\vec{k}_1 \vec{k}_2} = \frac{\hbar^2}{2m} \left( k_1^2 + k_2^2 \right)
+    \]
+    The same energy characterizes the exchanged state,
+    \[
+        \varphi_{\vec{k}_1}(\vec{r}_2) \varphi_{\vec{k}_2}(\vec{r}_1) = \frac{1}{(2\pi)^3} e^{i\vec{k}_1 \cdot \vec{r}_2} e^{i\vec{k}_2 \cdot \vec{r}_1}
+    \]
+    From these degenerate states form the symmetric and antisymmetric spatial wave functions:
+    \begin{align*}
+        \varphi_S(\vec{r}_1, \vec{r}_2) &= \frac{1}{\sqrt{2}} \left[ \varphi_{\vec{k}_1}(\vec{r}_1) \varphi_{\vec{k}_2}(\vec{r}_2) + \varphi_{\vec{k}_1}(\vec{r}_2) \varphi_{\vec{k}_2}(\vec{r}_1) \right] \\
+        \varphi_A(\vec{r}_1, \vec{r}_2) &= \frac{1}{\sqrt{2}} \left[ \varphi_{\vec{k}_1}(\vec{r}_1) \varphi_{\vec{k}_2}(\vec{r}_2) - \varphi_{\vec{k}_1}(\vec{r}_2) \varphi_{\vec{k}_2}(\vec{r}_1) \right]
+    \end{align*}
+    Since $\hat{\HH}(1,2)$ does not contain spin, it commutes with all spin operators, and any product of a spatial eigenfunction and a spin state is still an eigenfunction. But the electrons are fermions, so by \cref{eq:fermion_total_antisymmetric} the total wave function must be antisymmetric. That leaves four states:
+    \begin{align*}
+        &\varphi_A(\vec{r}_1, \vec{r}_2) \begin{cases} \uparrow\uparrow \\ \frac{1}{\sqrt{2}} \left( \uparrow\downarrow + \downarrow\uparrow \right) \\ \downarrow\downarrow \end{cases} &&\text{antisymmetric space} \times \text{symmetric spin (triplet)} \\
+        &\varphi_S(\vec{r}_1, \vec{r}_2) \; \frac{1}{\sqrt{2}} \left( \uparrow\downarrow - \downarrow\uparrow \right) &&\text{symmetric space} \times \text{antisymmetric spin (singlet)}
+    \end{align*}
+    each an antisymmetric total wave function.
+}
+
+\subsubsection*{Exchange Degeneracy and Exchange Energy}
+
+Consider a two-electron system with noninteracting electrons,
+\[
+    \hat{\HH}(1,2) = \left[ -\frac{\hbar^2}{2m} \nabla_1^2 + V_1 \right] + \left[ -\frac{\hbar^2}{2m} \nabla_2^2 + V_2 \right] = \hat{\HH}(1) + \hat{\HH}(2)
+\]
+with one-particle eigenstates $\hat{\HH}(1) \psi_n(1) = E_n \psi_n(1)$, $\hat{\HH}(2) \psi_{n'}(2) = E_{n'} \psi_{n'}(2)$. Exactly as for the free electrons, the four antisymmetric wave functions (one singlet, three triplet) are \textbf{degenerate} eigenfunctions of $\hat{\HH}(1,2)$:
+\[
+    \hat{\HH}(1,2) \Psi_A = \left( E_n + E_{n'} \right) \Psi_A
+\]
+This is the \textbf{exchange degeneracy}.
+\begin{itemize}
+    \item In the $s = 0$ (singlet) state the spatial wave function is \emph{symmetric}, so the electrons can come very close together.
+    \item In the $s = 1$ (triplet) states the spatial wave function is \emph{antisymmetric}, and it goes to zero when the electrons physically approach each other ($\varphi_A(\vec{r}, \vec{r}) = 0$).
+\end{itemize}
+This is what was previously called the exchange force; it has its origin in the symmetry requirements. Now introduce the electron--electron interaction
+\[
+    V' = \frac{e^2}{4\pi\epsilon_0} \frac{1}{\lvert \vec{r}_1 - \vec{r}_2 \rvert}
+\]
+which does not depend on spin. It \emph{partially} removes the exchange degeneracy (\cref{fig:exchange_energy}): the electrons are closer together in the singlet state, so the (positive) electron--electron repulsion is larger, and the singlet lies \emph{above} the triplet. The splitting between them is called the \textbf{exchange energy}. So the spins influence the energy through the symmetry of the wave function, even though the Hamiltonian contains no spin at all.
+
+\begin{figure}[htpb]
+    \centering
+    \begin{tikzpicture}[scale=1.2]
+        \draw[thick] (0,0) -- (2.5,0);
+        \node[left] at (0,0) {$E_n + E_{n'}$};
+        \node[below, font=\small, align=center] at (1.25,-0.1) {4-fold degenerate};
+        \draw[dashed] (2.5,0) -- (4,1.6);
+        \draw[dashed] (2.5,0) -- (4,0.8);
+        \draw[thick] (4,1.6) -- (6.5,1.6) node[right] {singlet ($s = 0$)};
+        \draw[thick] (4,0.8) -- (6.5,0.8) node[right, align=left] {triplet ($s = 1$, 3-fold degenerate)};
+        \draw[<->] (5.25,0.85) -- (5.25,1.55);
+        \node[right, font=\small] at (5.3,1.2) {exchange energy};
+        \node[font=\small] at (1.25,1.2) {$V' = 0$};
+        \node[font=\small] at (5.25,-0.4) {$V' \neq 0$};
+    \end{tikzpicture}
+    \caption{The electron--electron repulsion partially removes the exchange degeneracy: the singlet (symmetric space, electrons closer together) is pushed above the triplet.}
+    \label{fig:exchange_energy}
+\end{figure}
+
+\Example{Spin and the Infinite Square Well (Griffiths Problem 5.9)}{
+    In Griffiths Example 5.1 we ignored spin. Redo it for \textbf{(a)} particles of spin 1/2 and \textbf{(b)} particles of spin 1: construct the four lowest-energy configurations, and specify their energies and degeneracies. Use the notation $\psi_{n_1 n_2} \ket{s \, m}$, with $\psi_{n_1 n_2} = \psi_{n_1}(x_1) \psi_{n_2}(x_2)$.
+
+    \textbf{(a) Spin 1/2.} \emph{Distinguishable particles:} any of the four spin states $\ket{0 \, 0}$, $\ket{1 \, 1}$, $\ket{1 \, 0}$, $\ket{1 \, (-1)}$ goes with any spatial state.
+    \begin{itemize}
+        \item Ground state: $\psi_{11} \ket{s \, m}$; $E = 2K$, degeneracy 4.
+        \item 1st excited: $\psi_{12} \ket{s \, m}$ or $\psi_{21} \ket{s \, m}$; $E = 5K$, degeneracy 8.
+        \item 2nd excited: $\psi_{22} \ket{s \, m}$; $E = 8K$, degeneracy 4.
+        \item 3rd excited: $\psi_{13} \ket{s \, m}$ or $\psi_{31} \ket{s \, m}$; $E = 10K$, degeneracy 8.
+    \end{itemize}
+    \emph{Identical fermions:} the Pauli principle applies. Symmetric space goes with the (antisymmetric) singlet, antisymmetric space with the (symmetric) triplet:
+    \begin{itemize}
+        \item Ground state: $\psi_{11} \ket{0 \, 0}$; $E = 2K$, degeneracy 1.
+        \item 1st excited: $\tfrac{1}{\sqrt{2}} \left( \psi_{12} + \psi_{21} \right) \ket{0 \, 0}$ or $\tfrac{1}{\sqrt{2}} \left( \psi_{12} - \psi_{21} \right) \ket{1 \, m}$; $E = 5K$, degeneracy 4.
+        \item 2nd excited: $\psi_{22} \ket{0 \, 0}$; $E = 8K$, degeneracy 1.
+        \item 3rd excited: $\tfrac{1}{\sqrt{2}} \left( \psi_{13} + \psi_{31} \right) \ket{0 \, 0}$ or $\tfrac{1}{\sqrt{2}} \left( \psi_{13} - \psi_{31} \right) \ket{1 \, m}$; $E = 10K$, degeneracy 4.
+    \end{itemize}
+    (with $m = 1, 0, -1$). Notice the ground state now \emph{does} have energy $2K$: both particles in $\psi_1$, spins in the singlet.
+
+    \textbf{(b) Spin 1.} First work out the spin-1 analogs of the singlet and triplet. Combining $s_1 = 1$ and $s_2 = 1$ gives $s = 2, 1, 0$ ($3 \times 3 = 5 + 3 + 1$). From the $1 \times 1$ Clebsch--Gordan table, writing $\ket{m_1 \, m_2}$ for $\ket{1 \, m_1} \ket{1 \, m_2}$:
+    \begin{align*}
+        &s = 2 \text{ (quintuplet)} \begin{cases}
+            \ket{2 \, 2} = \ket{1 \, 1} \\
+            \ket{2 \, 1} = \frac{1}{\sqrt{2}} \left( \ket{1 \, 0} + \ket{0 \, 1} \right) \\
+            \ket{2 \, 0} = \frac{1}{\sqrt{6}} \left( \ket{1 \, (-1)} + 2\ket{0 \, 0} + \ket{(-1) \, 1} \right) \\
+            \ket{2 \, (-1)} = \frac{1}{\sqrt{2}} \left( \ket{0 \, (-1)} + \ket{(-1) \, 0} \right) \\
+            \ket{2 \, (-2)} = \ket{(-1) \, (-1)}
+        \end{cases} &&\text{all symmetric} \\
+        &s = 1 \text{ (triplet)} \begin{cases}
+            \ket{1 \, 1} = \frac{1}{\sqrt{2}} \left( \ket{1 \, 0} - \ket{0 \, 1} \right) \\
+            \ket{1 \, 0} = \frac{1}{\sqrt{2}} \left( \ket{1 \, (-1)} - \ket{(-1) \, 1} \right) \\
+            \ket{1 \, (-1)} = \frac{1}{\sqrt{2}} \left( \ket{0 \, (-1)} - \ket{(-1) \, 0} \right)
+        \end{cases} &&\text{all antisymmetric} \\
+        &s = 0 \text{ (singlet)} \quad \ket{0 \, 0} = \frac{1}{\sqrt{3}} \left( \ket{1 \, (-1)} - \ket{0 \, 0} + \ket{(-1) \, 1} \right) &&\text{symmetric}
+    \end{align*}
+    So for spin 1 there are six symmetric spin states (quintuplet + singlet) and three antisymmetric ones (triplet), the reverse of the spin-1/2 pattern.
+
+    \emph{Distinguishable particles:} any of the nine spin states goes with any spatial state: energies $2K$, $5K$, $8K$, $10K$ with degeneracies $9$, $18$, $9$, $18$.
+
+    \emph{Identical bosons:} the total wave function must be \emph{symmetric}, so symmetric space goes with the quintuplet or singlet, antisymmetric space with the triplet:
+    \begin{itemize}
+        \item Ground state: $\psi_{11} \ket{s \, m}$ with $s = 2$ or $0$; $E = 2K$, degeneracy 6.
+        \item 1st excited: $\tfrac{1}{\sqrt{2}} \left( \psi_{12} + \psi_{21} \right) \ket{s \, m}$ with $s = 2$ or $0$, or $\tfrac{1}{\sqrt{2}} \left( \psi_{12} - \psi_{21} \right) \ket{1 \, m}$; $E = 5K$, degeneracy 9.
+        \item 2nd excited: $\psi_{22} \ket{s \, m}$ with $s = 2$ or $0$; $E = 8K$, degeneracy 6.
+        \item 3rd excited: $\tfrac{1}{\sqrt{2}} \left( \psi_{13} + \psi_{31} \right) \ket{s \, m}$ with $s = 2$ or $0$, or $\tfrac{1}{\sqrt{2}} \left( \psi_{13} - \psi_{31} \right) \ket{1 \, m}$; $E = 10K$, degeneracy 9.
+    \end{itemize}
+}
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{c|cc|cc}
+        & \multicolumn{2}{c|}{spin 1/2} & \multicolumn{2}{c}{spin 1} \\
+        $E/K$ & distinguishable & identical & distinguishable & identical \\
+        \hline
+        2 & 4 & 1 & 9 & 6 \\
+        5 & 8 & 4 & 18 & 9 \\
+        8 & 4 & 1 & 9 & 6 \\
+        10 & 8 & 4 & 18 & 9
+    \end{tabular}
+\end{center}
+
+\Example{Two Particles in a Harmonic Oscillator}{
+    Find the energy levels and wave functions of the ground state and first excited state for a system of two noninteracting identical particles moving in a common external harmonic oscillator potential, for \textbf{(a)} two spin-1 particles with no orbital angular momentum, and \textbf{(b)} two spin-1/2 fermions.
+
+    For noninteracting identical particles $\hat{\HH} = \hat{\HH}_1 + \hat{\HH}_2$, with
+    \[
+        \hat{\HH}_j = -\frac{\hbar^2}{2m} \dv[2]{}{x_j} + \frac{1}{2} m\omega^2 x_j^2, \qquad j = 1, 2
+    \]
+    so $E_{n_1 n_2} = E_{n_1} + E_{n_2}$, with $E_{n_j} = \left( n_j + \frac{1}{2} \right) \hbar\omega$ (\cref{eq:ho_poly_energy_levels}). The symmetric and antisymmetric spatial wave functions are
+    \[
+        \psi_{S,A}(x_1, x_2) = \frac{1}{\sqrt{2}} \left[ \psi_{n_1}(x_1) \psi_{n_2}(x_2) \pm \psi_{n_1}(x_2) \psi_{n_2}(x_1) \right]
+    \]
+    with the oscillator wave functions (\cref{eq:ho_poly_eigenfunctions})
+    \[
+        \psi_0(x) = \frac{1}{\sqrt{\sqrt{\pi} \, x_0}} \exp \left( -\frac{x^2}{2x_0^2} \right), \qquad \psi_1(x) = \sqrt{\frac{2}{\sqrt{\pi} \, x_0^3}} \, x \exp \left( -\frac{x^2}{2x_0^2} \right), \qquad x_0 \equiv \sqrt{\frac{\hbar}{m\omega}}
+    \]
+
+    \textbf{(a) Two spin-1 bosons.} The total wave function must be symmetric, so the space and spin parts must be both symmetric ($\psi_S \chi_s$) or both antisymmetric ($\psi_A \chi_a$). From the previous example, $\chi_s$ is any of the six states $\ket{2 \, m}$, $\ket{0 \, 0}$, and $\chi_a$ any of the three states $\ket{1 \, m}$.
+
+    The \emph{ground state} has both particles in $n_1 = n_2 = 0$, with
+    \[
+        E^{(0)} = E_0 + E_0 = \frac{1}{2}\hbar\omega + \frac{1}{2}\hbar\omega = \hbar\omega
+    \]
+    Since $\psi_A$ vanishes for $n_1 = n_2$, the ground state wave function reduces to
+    \[
+        \Psi_0(x_1, s_1; x_2, s_2) = \psi_0(x_1) \psi_0(x_2) \chi_s(s_1, s_2) = \frac{1}{\sqrt{\pi} \, x_0} \exp \left( -\frac{x_1^2 + x_2^2}{2x_0^2} \right) \chi_s(s_1, s_2)
+    \]
+    It is \textbf{sixfold degenerate}, since there are six symmetric $\chi_s$.
+
+    In the \emph{first excited state} one particle occupies $n = 0$ and the other $n = 1$ (two configurations), with
+    \[
+        E^{(1)} = E_0 + E_1 = \frac{1}{2}\hbar\omega + \frac{3}{2}\hbar\omega = 2\hbar\omega
+    \]
+    \begin{align*}
+        \Psi_1 &= \frac{1}{\sqrt{2}} \left[ \psi_0(x_1) \psi_1(x_2) + \psi_0(x_2) \psi_1(x_1) \right] \chi_s(s_1, s_2) \\
+        \text{or} \quad \Psi_1 &= \frac{1}{\sqrt{2}} \left[ \psi_0(x_1) \psi_1(x_2) - \psi_0(x_2) \psi_1(x_1) \right] \chi_a(s_1, s_2)
+    \end{align*}
+    It is \textbf{ninefold degenerate}: six $\chi_s$ plus three $\chi_a$.
+
+    \textbf{(b) Two spin-1/2 fermions.} The total wave function must be antisymmetric, so space and spin must have \emph{opposite} symmetries: $\psi_S \chi_{\text{singlet}}$ or $\psi_A \chi_{\text{triplet}}$.
+
+    The \emph{ground state} again has $n_1 = n_2 = 0$, $E^{(0)} = \hbar\omega$, and since $\psi_A$ vanishes, the spins must be in the singlet:
+    \[
+        \Psi_0(x_1, s_1; x_2, s_2) = \frac{1}{\sqrt{\pi} \, x_0} \exp \left( -\frac{x_1^2 + x_2^2}{2x_0^2} \right) \chi_{\text{singlet}}(s_1, s_2)
+    \]
+    It is \textbf{nondegenerate}: there is only one antisymmetric spin state.
+
+    The \emph{first excited state} has $E^{(1)} = 2\hbar\omega$, with
+    \begin{align*}
+        \Psi_1 &= \frac{1}{\sqrt{2}} \left[ \psi_0(x_1) \psi_1(x_2) + \psi_0(x_2) \psi_1(x_1) \right] \chi_{\text{singlet}} \\
+        \text{or} \quad \Psi_1 &= \frac{1}{\sqrt{2}} \left[ \psi_0(x_1) \psi_1(x_2) - \psi_0(x_2) \psi_1(x_1) \right] \chi_{\text{triplet}}
+    \end{align*}
+    It is \textbf{fourfold degenerate}: one singlet plus three triplet states.
+}
+
+\subsubsection{Generalized Symmetrization Principle}
+
+So far we assumed the particles are noninteracting, spin and position are decoupled, and the potential is time-independent. But the symmetrization requirement is much more general. Define the \textbf{exchange operator} $\hat{P}$, which interchanges the two particles:
+\begin{equation}
+    \hat{P} \ket{(1,2)} = \ket{(2,1)}
+\end{equation}
+$\hat{P}$ switches the particles ($1 \leftrightarrow 2$): this means exchanging their positions, their spins, and any other properties they might possess. Applying it twice gets you back where you started,
+\[
+    \hat{P} \hat{P} \ket{(1,2)} = \hat{P} \ket{(2,1)} = \ket{(1,2)} \implies \hat{P}^2 = 1
+\]
+So if $\hat{P} \ket{(1,2)} = \lambda \ket{(1,2)}$, then $\hat{P}^2 \ket{(1,2)} = \lambda^2 \ket{(1,2)} = \ket{(1,2)}$, i.e.\ $\lambda^2 = 1 \implies \lambda = \pm 1$. $\hat{P}$ has two eigenvalues:
+\begin{align*}
+    \hat{P} \ket{(1,2)} &= \ket{(2,1)} = +\ket{(1,2)} &&\text{symmetric, } \lambda = +1 \\
+    \hat{P} \ket{(1,2)} &= \ket{(2,1)} = -\ket{(1,2)} &&\text{antisymmetric, } \lambda = -1
+\end{align*}
+
+If the two particles are identical, the Hamiltonian must treat them the same, with respect to spin as well as position: $m_1 = m_2$ and $V(\vec{r}_1, \vec{r}_2, t) = V(\vec{r}_2, \vec{r}_1, t)$, i.e.
+\[
+    \hat{\HH}(\vec{r}_1, \vec{S}_1; \vec{r}_2, \vec{S}_2) = \hat{\HH}(\vec{r}_2, \vec{S}_2; \vec{r}_1, \vec{S}_1)
+\]
+Owing to this exchange symmetry, $\hat{P}$ and $\hat{\HH}$ are \textbf{compatible observables},
+\begin{equation}
+    [\hat{P}, \hat{\HH}] = 0
+\end{equation}
+and hence, by \cref{eq:d_expectation},
+\[
+    \dv{\langle \hat{P} \rangle}{t} = 0
+\]
+Particle exchange symmetry is a \textbf{constant of the motion}: if the system starts out symmetric ($\langle \hat{P} \rangle = 1$) or antisymmetric ($\langle \hat{P} \rangle = -1$), it stays that way forever. Also, since $\hat{P}$ commutes with $\hat{\HH}$, we can find simultaneous eigenstates of both.
+
+The \textbf{symmetrization axiom} says that for identical particles the state is not merely allowed, but \emph{required} to satisfy
+\begin{equation}
+    \boxed{ \ket{(1,2)} = \pm \ket{(2,1)} }
+    \label{eq:symmetrization_axiom}
+\end{equation}
+Particles characterized by the eigenvalue $+1$ of $\hat{P}$ are \textbf{bosons}, with symmetric wave functions; particles characterized by the eigenvalue $-1$ are \textbf{fermions}, with antisymmetric wave functions. If you have $n$ identical particles, of course, the state must be symmetric or antisymmetric under the interchange of \emph{any} two:
+\begin{equation}
+    \ket{(1, 2, \dots, i, \dots, j, \dots, n)} = \pm \ket{(1, 2, \dots, j, \dots, i, \dots, n)}
+\end{equation}
+This is the general statement, of which \cref{eq:symmetrized} is a special case.
+
+\Note{
+    $[\hat{P}, \hat{\HH}] = 0$ does \emph{not} force the symmetrization requirement: a system of two distinguishable particles (an electron and a positron, say) can have a symmetric Hamiltonian with no requirement that the state be symmetric or antisymmetric. That identical particles \emph{must} occupy symmetric or antisymmetric states is a new fundamental law, on a par with the Schrodinger equation and the statistical interpretation.
+}
+
+\subsubsection*{$N$ Fermions in a Potential Well}
+
+Take $N$ fermions that do not interact with each other, but do interact with a potential:
+\[
+    \hat{\HH} = \sum_{i=1}^{N} \hat{\HH}_i, \qquad \hat{\HH}_i = \frac{\hat{p}_i^2}{2m} + V(x_i)
+\]
+The one-particle eigenvalue equation is
+\[
+    \hat{\HH}_k \, u_{E_k \sigma_k}(x_k) = E_k \, u_{E_k \sigma_k}(x_k)
+\]
+where $\sigma_k$ is the spin quantum number (for $s = 1/2$ there are two possible values of $\sigma_k$). For the $N$-particle Hamiltonian, $\hat{\HH} u_E(1, 2, \dots, N) = E \, u_E(1, 2, \dots, N)$ is solved by the product
+\begin{equation}
+    u_E(1, 2, \dots, N) = u_{E_1}(x_1) \, u_{E_2}(x_2) \cdots u_{E_N}(x_N), \qquad E = E_1 + E_2 + \cdots + E_N
+    \label{eq:N_product}
+\end{equation}
+where the labels $\sigma_i$ are suppressed for ease. How do we antisymmetrize \cref{eq:N_product}? For $N$ particles, use the \textbf{Slater determinant}:
+\begin{equation}
+    \boxed{ u^{(A)}(1, 2, \dots, N) = \frac{1}{\sqrt{N!}} \begin{vmatrix}
+        u_{E_1}(x_1) & u_{E_1}(x_2) & \cdots & u_{E_1}(x_N) \\
+        u_{E_2}(x_1) & u_{E_2}(x_2) & \cdots & u_{E_2}(x_N) \\
+        \vdots & \vdots & \ddots & \vdots \\
+        u_{E_N}(x_1) & u_{E_N}(x_2) & \cdots & u_{E_N}(x_N)
+    \end{vmatrix} }
+    \label{eq:slater}
+\end{equation}
+(with the $\sigma_k$ that goes with each $E_k$ suppressed). Exchanging two particles swaps two columns, which flips the sign of a determinant, so $u^{(A)}$ is automatically antisymmetric. For $N = 2$ it reproduces $\psi_-$ of \cref{eq:symmetrized}. The determinant vanishes if two rows are equal ($E_1 = E_2$ and $\sigma_1 = \sigma_2$: Pauli exclusion), and if two columns are equal ($x_1 = x_2$ with the same spin). Thus the fermions behave as if there is an effective interaction that keeps them apart. (For a completely symmetric boson state, use the \textbf{permanent}: same as the determinant, but without the minus signs.)
+
+\Example{Ground State of $N$ Particles in an Infinite Well}{
+    Find the ground state energy of $N$ noninteracting particles in a one-dimensional infinite square well of width $b$.
+
+    For one particle (\cref{eq:inf-sq-well-E_n,eq:inf-sq-well-psi_n}),
+    \[
+        u_n(x) = \sqrt{\frac{2}{b}} \sin \left( \frac{n\pi x}{b} \right), \qquad E_n = \frac{\pi^2\hbar^2 n^2}{2mb^2}, \qquad n = 1, 2, 3, \dots
+    \]
+
+    \textbf{$N$ bosons.} The ground state has all the particles in the $n = 1$ state:
+    \[
+        E = \underbrace{ \frac{\hbar^2\pi^2}{2mb^2} + \cdots + \frac{\hbar^2\pi^2}{2mb^2} }_{N} = N \frac{\hbar^2\pi^2}{2mb^2}
+    \]
+
+    \textbf{$N$ spin-1/2 fermions.} Only two can go into each state, with opposite spin, so $N/2$ states are filled:
+    \[
+        E = 2 \sum_{n=1}^{N/2} \frac{\hbar^2\pi^2 n^2}{2mb^2} \approx \frac{\pi^2\hbar^2}{mb^2} \frac{N^3}{24}, \qquad \left( \sum_{n=1}^{N/2} n^2 \approx \int_{1}^{N/2} n^2 \dd{n} \approx \frac{1}{3} \left( \frac{N}{2} \right)^3 \right)
+    \]
+    for large $N$. The highest level filled is $n = N/2$; its energy is the \textbf{Fermi energy},
+    \begin{equation}
+        \boxed{ E_F = \frac{\pi^2\hbar^2}{2mb^2} \left( \frac{N}{2} \right)^2 = \frac{\hbar^2\pi^2 N^2}{8mb^2} }
+    \end{equation}
+    The energy per particle,
+    \[
+        \frac{E}{N} = \frac{\hbar^2\pi^2}{24mb^2} N^2 = \frac{1}{3} E_F
+    \]
+    grows as $N^2$, whereas for bosons it stays fixed at $E_1$. Turned around: for a given energy, the number of bosons filling the well is $\propto E$, but the number of fermions is only $\propto E^{1/3}$ (\cref{fig:bosons_fermions_well}).
+}
+
+\begin{figure}[htpb]
+    \centering
+    \begin{tikzpicture}[yscale=0.35]
+        % bosons
+        \draw[very thick] (0,17) -- (0,0) -- (3,0) -- (3,17);
+        \foreach \n in {1,2,3,4} \draw[gray] (0,\n*\n) -- (3,\n*\n);
+        \foreach \x in {0.35,0.7,1.05,1.4,1.75,2.1,2.45} \fill[blue] (\x,1) circle (0.09 and 0.26);
+        \node[below] at (1.5,-0.5) {bosons};
+        % fermions
+        \begin{scope}[xshift=5.5cm]
+            \draw[very thick] (0,17) -- (0,0) -- (3,0) -- (3,17);
+            \foreach \n in {1,2,3,4} {
+                \draw[gray] (0,\n*\n) -- (3,\n*\n);
+                \node[right, font=\small] at (3,\n*\n) {$n = \n$};
+            }
+            \foreach \n in {1,2,3} {
+                \draw[->, red, thick] (1.1,\n*\n-0.7) -- (1.1,\n*\n+1.3);
+                \draw[<-, red, thick] (1.9,\n*\n-0.7) -- (1.9,\n*\n+1.3);
+            }
+            \draw[->, red, thick] (1.1,16-0.7) -- (1.1,16+1.3);
+            \draw[dashed] (-0.5,16) -- (0,16);
+            \node[left] at (-0.5,16) {$E_F$};
+            \node[below] at (1.5,-0.5) {fermions (spin 1/2)};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Ground state of seven noninteracting particles in an infinite square well (levels $E_n \propto n^2$). Bosons all pile into $n = 1$; spin-1/2 fermions fill the levels two at a time (one up, one down), up to the Fermi energy.}
+    \label{fig:bosons_fermions_well}
+\end{figure}
+
+\Example{24 Electrons in a Cubical Box}{
+    What is the lowest energy of a set of 24 (noninteracting) electrons in a cubical box of side $L$? What would it be in the absence of the exclusion principle?
+
+    From the three-dimensional box (\cref{fig:cubical_box}),
+    \[
+        E = \frac{\hbar^2\pi^2}{2mL^2} \left( n_1^2 + n_2^2 + n_3^2 \right), \qquad n_1, n_2, n_3 = 1, 2, 3, \dots
+    \]
+    Measure the energy in units of $\hbar^2\pi^2/2mL^2$, so it is just $n_1^2 + n_2^2 + n_3^2$. Each spatial state holds two electrons (spin up and down):
+    \begin{center}
+        \renewcommand{\arraystretch}{1.3}
+        \begin{tabular}{c|c|c}
+            $(n_1, n_2, n_3)$ & $E$ & electrons \\
+            \hline
+            $(1,1,1)$ & 3 & 2 \\
+            $(2,1,1), (1,2,1), (1,1,2)$ & 6 & $3 \times 2 = 6$ \\
+            $(2,2,1), (2,1,2), (1,2,2)$ & 9 & $3 \times 2 = 6$ \\
+            $(3,1,1), (1,3,1), (1,1,3)$ & 11 & $3 \times 2 = 6$ \\
+            $(2,2,2)$ & 12 & 2 \\
+            $(3,2,1)$ and its 5 permutations & 14 & 12
+        \end{tabular}
+    \end{center}
+    The levels $3, 6, 9, 11, 12$ hold $22$ electrons; the remaining 2 go into the $E = 14$ level. The total energy is
+    \[
+        (2 \times 3) + (6 \times 6) + (6 \times 9) + (6 \times 11) + (2 \times 12) + (2 \times 14) = \boxed{ 214 \, \frac{\hbar^2\pi^2}{2mL^2} }
+    \]
+    In the absence of the exclusion principle, all of the electrons would go into the state with energy 3, for a total of $24 \times 3 = 72 \, \frac{\hbar^2\pi^2}{2mL^2}$.
+}
+
+%%%%%%%%%%%%%%%
+%  Atoms  %
+%%%%%%%%%%%%%%%
+
+\subsection{Atoms}
+
+A neutral atom, of atomic number $Z$, consists of a heavy nucleus, with electric charge $Ze$, surrounded by $Z$ electrons (mass $m$ and charge $-e$). Treating the nucleus as stationary, the Hamiltonian for this system is
+\begin{equation}
+    \hat{\HH} = \sum_{j=1}^{Z} \left\{ -\frac{\hbar^2}{2m} \nabla_j^2 - \left( \frac{1}{4\pi\epsilon_0} \right) \frac{Ze^2}{r_j} \right\} + \frac{1}{2} \left( \frac{1}{4\pi\epsilon_0} \right) \sum_{j \neq k}^{Z} \frac{e^2}{\lvert \vec{r}_j - \vec{r}_k \rvert}
+    \label{eq:atom_hamiltonian}
+\end{equation}
+The term in curly brackets is the kinetic plus potential energy of the $j$th electron in the electric field of the nucleus; the second sum (over all $j$ and $k$ except $j = k$) is the potential energy of the mutual repulsion of the electrons (the $1/2$ corrects for counting each pair twice). The problem is to solve $\hat{\HH}\psi = E\psi$ for $\psi(\vec{r}_1, \vec{r}_2, \dots, \vec{r}_Z)$, which must be antisymmetric overall.
+
+Unfortunately this cannot be solved exactly, except for $Z = 1$ (hydrogen). In practice one resorts to elaborate approximation methods; for now we sketch qualitative features of the solutions obtained by \emph{neglecting the electron repulsion term altogether}.
+
+\subsubsection{Helium}
+
+After hydrogen, the simplest atom is helium ($Z = 2$):
+\begin{equation}
+    \hat{\HH} = \left\{ -\frac{\hbar^2}{2m} \nabla_1^2 - \frac{1}{4\pi\epsilon_0} \frac{2e^2}{r_1} \right\} + \left\{ -\frac{\hbar^2}{2m} \nabla_2^2 - \frac{1}{4\pi\epsilon_0} \frac{2e^2}{r_2} \right\} + \frac{1}{4\pi\epsilon_0} \frac{e^2}{\lvert \vec{r}_1 - \vec{r}_2 \rvert}
+    \label{eq:helium_hamiltonian}
+\end{equation}
+It consists of two hydrogenic Hamiltonians (nuclear charge $2e$), one for each electron, together with a final term describing the repulsion of the two electrons. It is this last term that causes all the trouble. If we simply ignore it, the Schrodinger equation separates, and the solutions are products of hydrogen-like wave functions,
+\[
+    \psi(\vec{r}_1, \vec{r}_2) = \psi_{nlm}(\vec{r}_1) \, \psi_{n'l'm'}(\vec{r}_2)
+\]
+only with half the Bohr radius and four times the Bohr energies (hydrogen-like atoms, $a \to a/Z$ and $E_n \to Z^2 E_n$). The total energy would be
+\[
+    E = 4 \left( E_n + E_{n'} \right), \qquad E_n = -\frac{13.6}{n^2} \text{ eV}
+\]
+
+\Example{Two-Electron Atoms}{
+    Neglecting the interaction between the electrons, find the energy levels and wave functions of the three lowest states of a two-electron atom: the helium atom ($Z = 2$), the singly ionized Li$^+$ ion ($Z = 3$), the doubly ionized Be$^{2+}$ ion ($Z = 4$), and so on.
+
+    Neglecting $V_{12} = \frac{e^2}{4\pi\epsilon_0} \frac{1}{\lvert \vec{r}_1 - \vec{r}_2 \rvert}$ (and spin--orbit coupling), each electron moves independently in the Coulomb field of the $Ze$ nucleus:
+    \[
+        \hat{\HH} = \hat{\HH}_0^{(1)} + \hat{\HH}_0^{(2)} = \left( -\frac{\hbar^2}{2\mu} \nabla_1^2 - \frac{1}{4\pi\epsilon_0} \frac{Ze^2}{r_1} \right) + \left( -\frac{\hbar^2}{2\mu} \nabla_2^2 - \frac{1}{4\pi\epsilon_0} \frac{Ze^2}{r_2} \right)
+    \]
+    where $\mu = Mm_e/(M + m_e)$ is the reduced mass (\cref{eq:reduced_mass}; $M$ is the nuclear mass, and for an infinitely heavy nucleus $\mu \to m_e$). Then
+    \[
+        \left[ \hat{\HH}_0^{(1)} + \hat{\HH}_0^{(2)} \right] \Psi(\vec{r}_1, \vec{s}_1; \vec{r}_2, \vec{s}_2) = E_{n_1 n_2} \Psi(\vec{r}_1, \vec{s}_1; \vec{r}_2, \vec{s}_2)
+    \]
+    \[
+        E_{n_1 n_2} = E_{n_1}^{(0)} + E_{n_2}^{(0)} = -Z^2 \left( 13.6 \text{ eV} \right) \left( \frac{1}{n_1^2} + \frac{1}{n_2^2} \right)
+    \]
+    and $\Psi = \psi(\vec{r}_1, \vec{r}_2) \chi(\vec{s}_1, \vec{s}_2)$ has to be antisymmetric since we have two fermions:
+    \[
+        \Psi = \frac{1}{\sqrt{2}} \left[ \phi_{n_1 l_1 m_1}(\vec{r}_1) \phi_{n_2 l_2 m_2}(\vec{r}_2) - \phi_{n_2 l_2 m_2}(\vec{r}_1) \phi_{n_1 l_1 m_1}(\vec{r}_2) \right] \chi_{\text{triplet}}(\vec{s}_1, \vec{s}_2)
+    \]
+    or
+    \[
+        \Psi = \frac{1}{\sqrt{2}} \left[ \phi_{n_1 l_1 m_1}(\vec{r}_1) \phi_{n_2 l_2 m_2}(\vec{r}_2) + \phi_{n_2 l_2 m_2}(\vec{r}_1) \phi_{n_1 l_1 m_1}(\vec{r}_2) \right] \chi_{\text{singlet}}(\vec{s}_1, \vec{s}_2)
+    \]
+    (if both electrons are in the same orbital, the symmetric combination is just $\phi(\vec{r}_1)\phi(\vec{r}_2)$).
+
+    \textbf{Ground state.} Both electrons in $\ket{n \, l \, m} = \ket{1 \, 0 \, 0}$ ($n_1 = n_2 = 1$):
+    \[
+        E^{(0)} = E_{11} = 2E_1^{(0)} = -2Z^2 \left( 13.6 \text{ eV} \right) = -27.2 Z^2 \text{ eV}
+    \]
+    The space part is symmetric, so the spins must be in the singlet:
+    \[
+        \Psi_0 = \phi_{100}(\vec{r}_1) \phi_{100}(\vec{r}_2) \chi_{\text{singlet}}(\vec{s}_1, \vec{s}_2), \qquad \phi_{100}(r) = R_{10}(r) Y_0^0(\theta, \phi) = \frac{1}{\sqrt{\pi}} \left( \frac{Z}{a} \right)^{3/2} e^{-Zr/a}
+    \]
+
+    \textbf{First excited state.} One electron in $\ket{1 \, 0 \, 0}$, the other in $\ket{2 \, 0 \, 0}$ (either $n_1 = 1, n_2 = 2$ or $n_1 = 2, n_2 = 1$):
+    \[
+        E^{(1)} = E_{12} = E_1^{(0)} + E_2^{(0)} = -Z^2 \left( 13.6 \text{ eV} \right) \left( 1 + \frac{1}{4} \right) = -\frac{5}{4} \times 13.6 \, Z^2 \text{ eV} = -17.0 Z^2 \text{ eV}
+    \]
+    \[
+        \Psi_1 = \frac{1}{\sqrt{2}} \left[ \phi_{100}(\vec{r}_1) \phi_{200}(\vec{r}_2) \mp \phi_{200}(\vec{r}_1) \phi_{100}(\vec{r}_2) \right] \chi_{\text{triplet/singlet}}
+    \]
+    with
+    \[
+        \phi_{200}(r) = R_{20}(r) Y_0^0(\theta, \phi) = \frac{1}{\sqrt{8\pi}} \left( \frac{Z}{a} \right)^{3/2} \left( 1 - \frac{Zr}{2a} \right) e^{-Zr/2a}
+    \]
+    (Without $V_{12}$, the orbitals $\phi_{21m}$ have the same energy, so this level is actually much more degenerate.)
+
+    \textbf{Second excited state.} Both electrons in $\ket{2 \, 0 \, 0}$ ($n_1 = n_2 = 2$):
+    \[
+        E^{(2)} = E_{22} = 2E_2^{(0)} = -\frac{1}{2} \times 13.6 \, Z^2 \text{ eV} = -6.8 Z^2 \text{ eV}, \qquad \Psi_2 = \phi_{200}(\vec{r}_1) \phi_{200}(\vec{r}_2) \chi_{\text{singlet}}
+    \]
+
+    These results are not expected to be accurate, since we neglected the Coulomb interaction between the electrons. For helium,
+    \[
+        E^{(0)} = -27.2 (2)^2 \text{ eV} = -108.8 \text{ eV}, \qquad E^{(0)}_{\text{exp}} = -78.95 \text{ eV}
+    \]
+    The theoretical value is $37.8\%$ lower than the experimental value.
+}
+
+\Note{
+    The ``second excited state'' above is not really a bound state of helium. Its energy, $-6.8 \times 4 = -27.2$ eV, is above that of He$^+$ in its ground state plus a free electron ($-54.4$ eV). If you put both electrons in excited states, one immediately drops to the ground state, releasing enough energy to knock the other into the continuum ($E > 0$). So the bound excited states of helium have one electron in the hydrogenic ground state and the other excited: $\psi_{nlm} \psi_{100}$.
+}
+
+The ground state is $\psi_{100}(\vec{r}_1)\psi_{100}(\vec{r}_2)$, with $a \to a/2$ (\cref{eq:hydrogen_ground}):
+\begin{equation}
+    \psi_0(\vec{r}_1, \vec{r}_2) = \frac{8}{\pi a^3} e^{-2(r_1 + r_2)/a}, \qquad E_0 = 8 \left( -13.6 \text{ eV} \right) = -109 \text{ eV}
+    \label{eq:helium_ground}
+\end{equation}
+Because $\psi_0$ is symmetric, the spin state is the singlet, with the spins ``oppositely aligned''. The actual ground state of helium is indeed a singlet, but the experimental energy is $-78.975$ eV, so the agreement is not very good. This is hardly surprising, since we ignored electron--electron repulsion, which is certainly not a small contribution. It is positive, which is comforting: it brings the total energy up from $-109$ to $-79$ eV. In fact, a first estimate (Griffiths Problem 5.15) is to average the repulsion over $\psi_0$:
+\[
+    \left\langle \frac{1}{\lvert \vec{r}_1 - \vec{r}_2 \rvert} \right\rangle = \frac{5}{4a} \implies V_{ee} \approx \frac{e^2}{4\pi\epsilon_0} \frac{5}{4a} = \frac{5}{4} \left( 27.2 \text{ eV} \right) = 34 \text{ eV}
+\]
+so $E_0 \approx -109 + 34 = -75$ eV, much closer to experiment.
+
+\textbf{Parahelium and orthohelium.} The excited states $\psi_{nlm}\psi_{100}$ come in both symmetric and antisymmetric spatial combinations, in the usual way (\cref{eq:symmetrized}):
+\begin{itemize}
+    \item symmetric space $\times$ singlet spin: \textbf{parahelium},
+    \item antisymmetric space $\times$ triplet spin: \textbf{orthohelium}.
+\end{itemize}
+The ground state is necessarily parahelium; the excited states come in both forms. Because the symmetric spatial state brings the electrons closer together (\emph{exchange forces}), we expect a higher interaction energy in parahelium, and indeed it is experimentally confirmed that parahelium states have somewhat higher energy than their orthohelium counterparts: exactly the exchange-energy splitting of \cref{fig:exchange_energy}.
+
+\subsubsection{The Periodic Table}
+
+The ground state electron configurations for heavier atoms can be pieced together in much the same way. To first approximation (ignoring their mutual repulsion) the individual electrons occupy one-particle hydrogenic states $(n, l, m)$, called \textbf{orbitals}, in the Coulomb potential of a nucleus with charge $Ze$. If electrons were bosons (or distinguishable particles) they would all shake down to the ground state $(1, 0, 0)$, and chemistry would be very dull indeed. But electrons are identical fermions, so only two can occupy any given orbital (one spin up, one spin down; more precisely, in the singlet configuration). There are $n^2$ hydrogenic wave functions for a given $n$ (\cref{eq:hydrogen_degeneracy}), so the $n$th shell can accommodate $2n^2$ electrons: 2, 8, 18, 32, \dots Qualitatively, the horizontal rows of the Periodic Table correspond to filling out each shell (if this were the whole story, the rows would have lengths 2, 8, 18, 32, 50, \dots, instead of 2, 8, 8, 18, 18, \dots; electron--electron repulsion throws the counting off).
+
+\textbf{Screening.} With helium the $n = 1$ shell is filled, so lithium ($Z = 3$) puts its third electron into $n = 2$. Without electron--electron interactions, $l = 0$ and $l = 1$ have the same energy. But angular momentum tends to throw the electron outward, and the farther out it gets, the more effectively the inner electrons \textbf{screen} the nucleus (the innermost electron ``sees'' the full nuclear charge $Ze$, the outermost one an effective charge hardly greater than $e$). So within a given shell, the state with lowest energy is $l = 0$, and the energy increases with $l$. Thus:
+\begin{itemize}
+    \item Lithium's third electron occupies $(2, 0, 0)$; beryllium ($Z = 4$) fits its fourth there too (opposite spin); boron ($Z = 5$) has to use $l = 1$.
+    \item At neon ($Z = 10$) the $n = 2$ shell is filled. Then sodium and magnesium fill $n = 3$, $l = 0$, and aluminum through argon fill $n = 3$, $l = 1$.
+    \item After argon there ``should'' be 10 atoms with $n = 3$, $l = 2$; but by now screening is so strong that potassium ($Z = 19$) and calcium ($Z = 20$) choose $n = 4$, $l = 0$ instead. Then scandium through zinc drop back to fill $n = 3$, $l = 2$, followed by gallium through krypton with $n = 4$, $l = 1$, and so on.
+\end{itemize}
+
+\textbf{Spectroscopic notation.} For reasons known best to nineteenth-century spectroscopists,
+\[
+    l = 0 \to s \text{ (sharp)}, \quad l = 1 \to p \text{ (principal)}, \quad l = 2 \to d \text{ (diffuse)}, \quad l = 3 \to f \text{ (fundamental)}
+\]
+continuing alphabetically after that ($g$, $h$, $i$, skip $j$, $k$, \dots). The state of an electron is written $nl$, with $n$ the number and $l$ the letter, and an exponent gives the number of electrons in that state. So
+\[
+    (1s)^2 (2s)^2 (2p)^2
+\]
+says there are two electrons in $(1,0,0)$, two in $(2,0,0)$, and two in some combination of $(2,1,1)$, $(2,1,0)$, $(2,1,-1)$: this happens to be the ground state of carbon. (The shells are also nicknamed $K$ ($n = 1$), $L$ ($n = 2$), $M$ ($n = 3$), \dots)
+
+In carbon there are two electrons with $l = 1$, so the total orbital angular momentum quantum number $L$ (capital, since it refers to the total) could be 2, 1, or 0. The two $(1s)$ electrons are locked in the singlet (total spin zero), and so are the two $(2s)$ electrons, but the two $(2p)$ electrons could be singlet or triplet, so the total spin $S$ could be 1 or 0. The grand total $J$ (orbital plus spin) could then be 3, 2, 1, or 0. The result is recorded as the \textbf{term symbol}
+\begin{equation}
+    {}^{2S+1}L_J
+\end{equation}
+(with $S$ and $J$ the numbers and $L$ the capital letter). The ground state of carbon is ${}^3P_0$: total spin 1 (hence the 3), total orbital angular momentum 1 (hence the $P$), and grand total angular momentum zero (hence the 0).
+
+Which totals actually occur in the ground state is decided by \textbf{Hund's rules} (Griffiths Problem 5.18):
+\begin{enumerate}
+    \item Consistent with the Pauli principle, the state with the highest total spin $S$ has the lowest energy (higher $S$ $\to$ more symmetric spin $\to$ more antisymmetric space $\to$ electrons farther apart).
+    \item For a given spin, the state with the highest total orbital angular momentum $L$, consistent with overall antisymmetrization, has the lowest energy.
+    \item If a subshell $(n, l)$ is no more than half filled, the lowest level has $J = \lvert L - S \rvert$; if it is more than half filled, $J = L + S$ has the lowest energy.
+\end{enumerate}
+
+\begin{table}[htpb]
+    \centering
+    \renewcommand{\arraystretch}{1.15}
+    \small
+    \begin{tabular}{rll|rll}
+        $Z$ & Element & Configuration & $Z$ & Element & Configuration \\
+        \hline
+        1 & H & $(1s)$ \hfill ${}^2S_{1/2}$ & 19 & K & $(\text{Ar})(4s)$ \hfill ${}^2S_{1/2}$ \\
+        2 & He & $(1s)^2$ \hfill ${}^1S_0$ & 20 & Ca & $(\text{Ar})(4s)^2$ \hfill ${}^1S_0$ \\
+        3 & Li & $(\text{He})(2s)$ \hfill ${}^2S_{1/2}$ & 21 & Sc & $(\text{Ar})(4s)^2(3d)$ \hfill ${}^2D_{3/2}$ \\
+        4 & Be & $(\text{He})(2s)^2$ \hfill ${}^1S_0$ & 22 & Ti & $(\text{Ar})(4s)^2(3d)^2$ \hfill ${}^3F_2$ \\
+        5 & B & $(\text{He})(2s)^2(2p)$ \hfill ${}^2P_{1/2}$ & 23 & V & $(\text{Ar})(4s)^2(3d)^3$ \hfill ${}^4F_{3/2}$ \\
+        6 & C & $(\text{He})(2s)^2(2p)^2$ \hfill ${}^3P_0$ & 24 & Cr & $(\text{Ar})(4s)(3d)^5$ \hfill ${}^7S_3$ \\
+        7 & N & $(\text{He})(2s)^2(2p)^3$ \hfill ${}^4S_{3/2}$ & 25 & Mn & $(\text{Ar})(4s)^2(3d)^5$ \hfill ${}^6S_{5/2}$ \\
+        8 & O & $(\text{He})(2s)^2(2p)^4$ \hfill ${}^3P_2$ & 26 & Fe & $(\text{Ar})(4s)^2(3d)^6$ \hfill ${}^5D_4$ \\
+        9 & F & $(\text{He})(2s)^2(2p)^5$ \hfill ${}^2P_{3/2}$ & 27 & Co & $(\text{Ar})(4s)^2(3d)^7$ \hfill ${}^4F_{9/2}$ \\
+        10 & Ne & $(\text{He})(2s)^2(2p)^6$ \hfill ${}^1S_0$ & 28 & Ni & $(\text{Ar})(4s)^2(3d)^8$ \hfill ${}^3F_4$ \\
+        11 & Na & $(\text{Ne})(3s)$ \hfill ${}^2S_{1/2}$ & 29 & Cu & $(\text{Ar})(4s)(3d)^{10}$ \hfill ${}^2S_{1/2}$ \\
+        12 & Mg & $(\text{Ne})(3s)^2$ \hfill ${}^1S_0$ & 30 & Zn & $(\text{Ar})(4s)^2(3d)^{10}$ \hfill ${}^1S_0$ \\
+        13 & Al & $(\text{Ne})(3s)^2(3p)$ \hfill ${}^2P_{1/2}$ & 31 & Ga & $(\text{Ar})(4s)^2(3d)^{10}(4p)$ \hfill ${}^2P_{1/2}$ \\
+        14 & Si & $(\text{Ne})(3s)^2(3p)^2$ \hfill ${}^3P_0$ & 32 & Ge & $(\text{Ar})(4s)^2(3d)^{10}(4p)^2$ \hfill ${}^3P_0$ \\
+        15 & P & $(\text{Ne})(3s)^2(3p)^3$ \hfill ${}^4S_{3/2}$ & 33 & As & $(\text{Ar})(4s)^2(3d)^{10}(4p)^3$ \hfill ${}^4S_{3/2}$ \\
+        16 & S & $(\text{Ne})(3s)^2(3p)^4$ \hfill ${}^3P_2$ & 34 & Se & $(\text{Ar})(4s)^2(3d)^{10}(4p)^4$ \hfill ${}^3P_2$ \\
+        17 & Cl & $(\text{Ne})(3s)^2(3p)^5$ \hfill ${}^2P_{3/2}$ & 35 & Br & $(\text{Ar})(4s)^2(3d)^{10}(4p)^5$ \hfill ${}^2P_{3/2}$ \\
+        18 & Ar & $(\text{Ne})(3s)^2(3p)^6$ \hfill ${}^1S_0$ & 36 & Kr & $(\text{Ar})(4s)^2(3d)^{10}(4p)^6$ \hfill ${}^1S_0$
+    \end{tabular}
+    \caption{Ground-state electron configurations and term symbols for the first four rows of the Periodic Table (Griffiths Table 5.1).}
+    \label{tab:periodic_table}
+\end{table}
+
+\Example{Carbon and Hund's Rules (Griffiths Problems 5.17, 5.18)}{
+    Why is the ground state of carbon, $(\text{He})(2s)^2(2p)^2$, ${}^3P_0$ and not ${}^1D_2$ (say)?
+
+    Only the two $(2p)$ electrons matter. \textbf{Rule 1}: the highest spin wins, so $S = 1$ (triplet). The triplet spin state is symmetric, so the spatial state of the two $p$ electrons must be \emph{antisymmetric}. \textbf{Rule 2}: highest possible $L$. Combining $l_1 = l_2 = 1$ gives $L = 2, 1, 0$. Look at the top of the $L = 2$ ladder: $M_L = 2$ requires both electrons in $m = 1$, $\ket{1 \, 1}\ket{1 \, 1}$, which is \emph{symmetric}, so the whole $L = 2$ multiplet is symmetric and not allowed with $S = 1$. The top of the $L = 1$ ladder is $\frac{1}{\sqrt{2}}(\ket{1 \, 1}\ket{1 \, 0} - \ket{1 \, 0}\ket{1 \, 1})$, antisymmetric: allowed. So $L = 1$ ($P$). \textbf{Rule 3}: the $2p$ subshell holds up to 6 electrons and has only 2, so it is less than half filled: $J = \lvert L - S \rvert = 0$. Hence ${}^3P_0$, as in \cref{tab:periodic_table}.
+}
+
+%%%%%%%%%%%%%%
+%  Solids  %
+%%%%%%%%%%%%%%
+
+\subsection{Solids}
+
+In the solid state, a few of the loosely-bound outermost valence electrons in each atom become detached, and roam around throughout the material, subject to the combined potential of the entire crystal lattice rather than the Coulomb field of a specific ``parent'' nucleus. Two extremely primitive models:
+\begin{enumerate}
+    \item the \textbf{electron gas} theory of Sommerfeld, which ignores all forces except the confining boundaries (free particles in a box);
+    \item \textbf{Bloch's theory}, which introduces a periodic potential for the regularly spaced, positively charged nuclei (but still ignores electron--electron repulsion).
+\end{enumerate}
+Already these reveal the critical role of the Pauli exclusion principle in accounting for ``solidity'', and the electrical properties of conductors, semiconductors, and insulators.
+
+\subsubsection{The Free Electron Gas}
+
+Suppose the object is a rectangular solid with dimensions $l_x$, $l_y$, $l_z$, and an electron inside experiences no forces at all, except at the impenetrable walls:
+\[
+    V(x,y,z) = \begin{cases}
+        0, & 0 < x < l_x, \; 0 < y < l_y, \; 0 < z < l_z \\
+        \infty, & \text{otherwise}
+    \end{cases}
+\]
+This is the three-dimensional box again (Griffiths Problem 4.2), now with unequal sides. The Schrodinger equation $-\frac{\hbar^2}{2m}\laplacian\psi = E\psi$ separates in Cartesian coordinates, $\psi = X(x)Y(y)Z(z)$, with $E = E_x + E_y + E_z$. Letting
+\[
+    k_x \equiv \frac{\sqrt{2mE_x}}{\hbar}, \qquad k_y \equiv \frac{\sqrt{2mE_y}}{\hbar}, \qquad k_z \equiv \frac{\sqrt{2mE_z}}{\hbar}
+\]
+the general solutions are $X(x) = A_x \sin(k_x x) + B_x \cos(k_x x)$, etc. The boundary conditions $X(0) = Y(0) = Z(0) = 0$ give $B_x = B_y = B_z = 0$, and $X(l_x) = Y(l_y) = Z(l_z) = 0$ give
+\[
+    k_x l_x = n_x \pi, \qquad k_y l_y = n_y \pi, \qquad k_z l_z = n_z \pi, \qquad n_x, n_y, n_z = 1, 2, 3, \dots
+\]
+The normalized wave functions and allowed energies are
+\begin{equation}
+    \psi_{n_x n_y n_z} = \sqrt{\frac{8}{l_x l_y l_z}} \sin \left( \frac{n_x \pi}{l_x} x \right) \sin \left( \frac{n_y \pi}{l_y} y \right) \sin \left( \frac{n_z \pi}{l_z} z \right)
+\end{equation}
+\begin{equation}
+    E_{n_x n_y n_z} = \frac{\hbar^2\pi^2}{2m} \left( \frac{n_x^2}{l_x^2} + \frac{n_y^2}{l_y^2} + \frac{n_z^2}{l_z^2} \right) = \frac{\hbar^2 k^2}{2m}
+\end{equation}
+where $k$ is the magnitude of the wave vector $\vec{k} \equiv (k_x, k_y, k_z)$.
+
+\textbf{$k$-space.} Imagine a three-dimensional space with axes $k_x$, $k_y$, $k_z$, and planes drawn in at $k_x = \pi/l_x, 2\pi/l_x, 3\pi/l_x, \dots$, and likewise for $k_y$ and $k_z$. Each intersection point represents a distinct (one-particle) stationary state, and each block in this grid, hence each state, occupies a volume
+\begin{equation}
+    \frac{\pi^3}{l_x l_y l_z} = \frac{\pi^3}{V}
+\end{equation}
+of ``$k$-space'', where $V \equiv l_x l_y l_z$ is the volume of the object. Suppose the sample contains $N$ atoms, each contributing $d$ free electrons ($N$ is of order Avogadro's number, $d$ is 1, 2, or 3 typically). If electrons were bosons they would all settle down to $\psi_{111}$. But electrons are identical fermions, so only two of them can occupy any given state. They fill up one octant of a sphere in $k$-space, whose radius $k_F$ is fixed by the fact that each pair of electrons requires a volume $\pi^3/V$:
+\[
+    \frac{1}{8} \left( \frac{4}{3} \pi k_F^3 \right) = \frac{Nd}{2} \left( \frac{\pi^3}{V} \right)
+\]
+Thus
+\begin{equation}
+    \boxed{ k_F = \left( 3\rho\pi^2 \right)^{1/3} }, \qquad \rho \equiv \frac{Nd}{V}
+\end{equation}
+where $\rho$ is the free electron density (number of free electrons per unit volume). The boundary separating occupied and unoccupied states in $k$-space is the \textbf{Fermi surface}, and the corresponding energy is the \textbf{Fermi energy}:
+\begin{equation}
+    \boxed{ E_F = \frac{\hbar^2}{2m} \left( 3\rho\pi^2 \right)^{2/3} }
+    \label{eq:fermi_energy}
+\end{equation}
+
+\textbf{Total energy.} A shell of thickness $\dd{k}$ (one octant) contains a volume $\frac{1}{8}(4\pi k^2) \dd{k}$, so the number of electron states in the shell is
+\[
+    \frac{2 \left[ (1/2) \pi k^2 \dd{k} \right]}{\pi^3/V} = \frac{V}{\pi^2} k^2 \dd{k}
+\]
+Each carries energy $\hbar^2 k^2/2m$, so the energy of the shell is
+\[
+    \dd{E} = \frac{\hbar^2 k^2}{2m} \frac{V}{\pi^2} k^2 \dd{k}
+\]
+and the total energy of all the filled states is
+\begin{equation}
+    E_{\text{tot}} = \frac{\hbar^2 V}{2\pi^2 m} \int_{0}^{k_F} k^4 \dd{k} = \frac{\hbar^2 k_F^5 V}{10\pi^2 m} = \frac{\hbar^2 \left( 3\pi^2 Nd \right)^{5/3}}{10\pi^2 m} V^{-2/3}
+\end{equation}
+
+\textbf{Degeneracy pressure.} This quantum mechanical energy plays a role rather like the internal thermal energy of an ordinary gas: it exerts a pressure on the walls. If the box expands by $\dd{V}$, the total energy decreases,
+\[
+    \dd{E_{\text{tot}}} = -\frac{2}{3} \frac{\hbar^2 \left( 3\pi^2 Nd \right)^{5/3}}{10\pi^2 m} V^{-5/3} \dd{V} = -\frac{2}{3} E_{\text{tot}} \frac{\dd{V}}{V}
+\]
+and this shows up as work done on the outside ($\dd{W} = P \dd{V}$) by the quantum pressure $P$:
+\begin{equation}
+    \boxed{ P = \frac{2}{3} \frac{E_{\text{tot}}}{V} = \frac{2}{3} \frac{\hbar^2 k_F^5}{10\pi^2 m} = \frac{\left( 3\pi^2 \right)^{2/3} \hbar^2}{5m} \rho^{5/3} }
+\end{equation}
+Here is a partial answer to why a cold solid object doesn't simply collapse: there is a stabilizing internal pressure that has nothing to do with electron--electron repulsion (ignored) or thermal motion (excluded), but is strictly quantum mechanical, deriving from the antisymmetrization requirement for identical fermions. It is called \textbf{degeneracy pressure} (``exclusion pressure'' might be a better term). These results hold for containers of any shape, as long as the number of particles is very large.
+
+\Example{Free Electrons in Copper (Griffiths Problems 5.20, 5.21)}{
+    \textbf{Average energy.} Since $V \propto k_F^{-3}$ for fixed $Nd$, write $Nd = V k_F^3/3\pi^2$. Then
+    \[
+        \frac{E_{\text{tot}}}{Nd} = \frac{\hbar^2 k_F^5 V}{10\pi^2 m} \cdot \frac{3\pi^2}{V k_F^3} = \frac{3}{5} \frac{\hbar^2 k_F^2}{2m} = \boxed{ \frac{3}{5} E_F }
+    \]
+
+    \textbf{Copper.} The density of copper is $8.96$ g/cm$^3$ and its atomic weight is $63.5$ g/mole. With $d = 1$,
+    \[
+        \rho = \frac{8.96}{63.5} \times 6.02 \times 10^{23} \text{ cm}^{-3} = 8.50 \times 10^{28} \text{ m}^{-3}
+    \]
+    and \cref{eq:fermi_energy} gives
+    \[
+        E_F = \frac{\left( 1.055 \times 10^{-34} \right)^2}{2 \left( 9.109 \times 10^{-31} \right)} \left( 3\pi^2 \times 8.50 \times 10^{28} \right)^{2/3} = 1.13 \times 10^{-18} \text{ J} = 7.04 \text{ eV}
+    \]
+    The corresponding velocity, $E_F = \frac{1}{2}mv^2$, is $v = 1.57 \times 10^6$ m/s, about $c/200$, so the electrons are nonrelativistic. The \textbf{Fermi temperature} $T_F = E_F/k_B = 8.2 \times 10^4$ K is far above the melting point of copper (1356 K), so solid copper is always ``cold'': most electrons are in the lowest accessible states. The degeneracy pressure is
+    \[
+        P = \frac{\left( 3\pi^2 \right)^{2/3} \hbar^2}{5m} \rho^{5/3} = 3.84 \times 10^{10} \text{ N/m}^2
+    \]
+}
+
+\subsubsection{Band Structure}
+
+Now improve on the free electron model by including the forces exerted on the electrons by the regularly spaced, positively charged, essentially stationary nuclei. The qualitative behavior of solids is dictated to a remarkable degree by the mere fact that this potential is \textbf{periodic}; its actual shape matters only for the finer details. A periodic potential repeats itself after some fixed distance $a$:
+\begin{equation}
+    V(x + a) = V(x)
+\end{equation}
+
+\Theorem{Bloch's Theorem}{
+    For a periodic potential, the solutions to the Schrodinger equation
+    \[
+        -\frac{\hbar^2}{2m} \dv[2]{\psi}{x} + V(x) \psi = E\psi
+    \]
+    can be taken to satisfy
+    \begin{equation}
+        \psi(x + a) = e^{iqa} \psi(x)
+        \label{eq:bloch}
+    \end{equation}
+    for some constant $q$ (independent of $x$, though it may depend on $E$).
+}
+
+We'll see in a moment that $q$ is real, so although $\psi(x)$ itself is not periodic, $\lvert \psi(x) \rvert^2$ is: $\lvert \psi(x + a) \rvert^2 = \lvert \psi(x) \rvert^2$, as one would expect.
+
+No real solid goes on forever, and the edges spoil the periodicity. But for a macroscopic crystal with $\sim 10^{23}$ atoms, edge effects can hardly influence the electrons deep inside. So wrap the $x$ axis around in a circle, connecting it onto its tail after a large number $N$ of periods:
+\[
+    \psi(x + Na) = \psi(x)
+\]
+From \cref{eq:bloch}, $e^{iNqa}\psi(x) = \psi(x)$, so $e^{iNqa} = 1$, $Nqa = 2\pi n$:
+\begin{equation}
+    q = \frac{2\pi n}{Na}, \qquad n = 0, \pm 1, \pm 2, \dots
+    \label{eq:bloch_q}
+\end{equation}
+In particular, $q$ is real. The virtue of Bloch's theorem is that we need only solve the Schrodinger equation within a single cell (say $0 \leq x < a$); recursive application of \cref{eq:bloch} generates the solution everywhere else.
+
+\textbf{The Dirac comb.} Take the simplest possible model, a string of evenly spaced delta-function spikes (\cref{fig:dirac_comb}):
+\begin{equation}
+    V(x) = \alpha \sum_{j=0}^{N-1} \delta(x - ja)
+\end{equation}
+(with the $x$ axis wrapped around, so the $N$th spike actually appears at $x = -a$).
+
+\begin{figure}[htpb]
+    \centering
+    \begin{tikzpicture}[scale=1.1]
+        \draw[->] (-3,0) -- (7,0) node[right] {$x$};
+        \draw[->] (0,-0.3) -- (0,2.2) node[above] {$V(x)$};
+        \foreach \x/\l in {-2/{-2a},-1/{-a},0/{0},1/{a},2/{2a},3/{3a},4/{4a},5/{5a},6/{6a}} {
+            \draw[->, very thick, blue] (\x,0) -- (\x,1.8);
+            \node[below, font=\small] at (\x,-0.05) {$\l$};
+        }
+    \end{tikzpicture}
+    \caption{The Dirac comb: evenly spaced delta-function spikes of strength $\alpha$.}
+    \label{fig:dirac_comb}
+\end{figure}
+
+In the region $0 < x < a$ the potential is zero, so
+\[
+    -\frac{\hbar^2}{2m} \dv[2]{\psi}{x} = E\psi \implies \dv[2]{\psi}{x} = -k^2 \psi, \qquad k \equiv \frac{\sqrt{2mE}}{\hbar}
+\]
+The general solution is
+\begin{equation}
+    \psi(x) = A \sin(kx) + B \cos(kx), \qquad (0 < x < a)
+\end{equation}
+By Bloch's theorem, the wave function in the cell immediately to the left of the origin is
+\[
+    \psi(x) = e^{-iqa} \left\{ A \sin[k(x + a)] + B \cos[k(x + a)] \right\}, \qquad (-a < x < 0)
+\]
+At $x = 0$, $\psi$ must be continuous:
+\begin{equation}
+    B = e^{-iqa} \left[ A \sin(ka) + B \cos(ka) \right]
+    \label{eq:comb_continuity}
+\end{equation}
+and its derivative jumps by an amount proportional to the strength of the delta function. This is \cref{eq:delta_jump} with the sign of $\alpha$ switched, since these are spikes instead of wells,
+\[
+    \Delta \left( \dv{\psi}{x} \right) = +\frac{2m\alpha}{\hbar^2} \psi(0)
+\]
+so
+\begin{equation}
+    kA - e^{-iqa} k \left[ A \cos(ka) - B \sin(ka) \right] = \frac{2m\alpha}{\hbar^2} B
+    \label{eq:comb_jump}
+\end{equation}
+Solving \cref{eq:comb_continuity} for $A \sin(ka)$:
+\[
+    A \sin(ka) = \left[ e^{iqa} - \cos(ka) \right] B
+\]
+Multiply \cref{eq:comb_jump} by $\sin(ka)$, substitute, and cancel $kB$:
+\[
+    \left[ e^{iqa} - \cos(ka) \right] \left[ 1 - e^{-iqa} \cos(ka) \right] + e^{-iqa} \sin^2(ka) = \frac{2m\alpha}{\hbar^2 k} \sin(ka)
+\]
+The left side expands to $e^{iqa} - 2\cos(ka) + e^{-iqa} = 2\cos(qa) - 2\cos(ka)$, so
+\begin{equation}
+    \boxed{ \cos(qa) = \cos(ka) + \frac{m\alpha}{\hbar^2 k} \sin(ka) }
+    \label{eq:dirac_comb}
+\end{equation}
+This is the fundamental result, from which all else follows. It determines the possible values of $k$, and hence the allowed energies. To simplify, let
+\[
+    z \equiv ka, \qquad \beta \equiv \frac{m\alpha a}{\hbar^2}
+\]
+so the right side of \cref{eq:dirac_comb} is
+\begin{equation}
+    f(z) \equiv \cos(z) + \beta \frac{\sin(z)}{z}
+\end{equation}
+The constant $\beta$ is a dimensionless measure of the ``strength'' of the delta functions.
+
+\begin{figure}[htpb]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines = middle,
+            xlabel = $z$, ylabel = $f(z)$,
+            xmin = 0, xmax = 13.2,
+            ymin = -3, ymax = 3.5,
+            xtick = {3.1416, 6.2832, 9.4248, 12.566},
+            xticklabels = {$\pi$, $2\pi$, $3\pi$, $4\pi$},
+            ytick = {-1, 1},
+            width = 0.85\textwidth, height = 0.45\textwidth,
+            restrict y to domain = -4:4,
+            ]
+            \addplot[blue, thick, domain=0.05:13, samples=400] {cos(deg(x)) + 10*sin(deg(x))/x};
+            \draw[dashed, gray] (axis cs:0,1) -- (axis cs:13.2,1);
+            \draw[dashed, gray] (axis cs:0,-1) -- (axis cs:13.2,-1);
+            \draw[red, line width=3pt] (axis cs:2.6277,0) -- (axis cs:3.1416,0);
+            \draw[red, line width=3pt] (axis cs:5.3073,0) -- (axis cs:6.2832,0);
+            \draw[red, line width=3pt] (axis cs:8.0671,0) -- (axis cs:9.4248,0);
+            \draw[red, line width=3pt] (axis cs:10.9087,0) -- (axis cs:12.566,0);
+        \end{axis}
+    \end{tikzpicture}
+    \caption{$f(z)$ for $\beta = 10$. Wherever $\lvert f(z) \rvert > 1$, \cref{eq:dirac_comb} has no solution: these are the forbidden gaps. The allowed bands (red) lie where $-1 \leq f(z) \leq 1$; each ends at $z = n\pi$.}
+    \label{fig:bands}
+\end{figure}
+
+The important thing (\cref{fig:bands}) is that $f(z)$ strays outside the range $(-1, +1)$, and in such regions there is no hope of solving \cref{eq:dirac_comb}, since $\lvert \cos(qa) \rvert \leq 1$. These \textbf{gaps} represent forbidden energies; they are separated by \textbf{bands} of allowed energies. Within a band virtually any energy is allowed: by \cref{eq:bloch_q}, $qa = 2\pi n/N$, with $N$ huge. Drawing $N$ horizontal lines at $\cos(2\pi n/N)$, from $+1$ ($n = 0$) down to $-1$ ($n = N/2$) and back almost to $+1$ ($n = N - 1$, after which $e^{iqa}$ recycles), each intersection with $f(z)$ gives an allowed energy. So there are $N$ states in each band, so closely spaced that they form an essentially continuous band.
+
+\textbf{Conductors, insulators, semiconductors.} So far we put only one electron in the potential. In practice there are $Nd$ of them. By the Pauli principle only two electrons can occupy a given spatial state, so
+\begin{itemize}
+    \item $d = 1$: they half fill the first band;
+    \item $d = 2$: they completely fill the first band;
+    \item $d = 3$: they half fill the second band, and so on.
+\end{itemize}
+(In three dimensions and with more realistic potentials the band structure is more complicated, but allowed bands separated by forbidden gaps persist: band structure is the signature of a periodic potential.)
+\begin{itemize}
+    \item If the topmost band is only \emph{partly} filled, it takes very little energy to excite an electron to the next allowed level: a \textbf{conductor} (metal).
+    \item If the top band is \emph{completely} filled, it takes a relatively large energy to excite an electron, since it has to jump across the forbidden gap: an \textbf{insulator}.
+    \item If the gap is narrow and the temperature sufficiently high, random thermal energy can knock an electron over the hump: a \textbf{semiconductor} (silicon, germanium). Its conductivity can be controlled by \textbf{doping}: adding a few atoms of larger or smaller $d$ puts some ``extra'' electrons into the next band, or creates \textbf{holes} in the previously filled one.
+\end{itemize}
+In the free electron model all solids would be metals, since there are no large gaps in its spectrum. It takes band theory to account for the extraordinary range of electrical conductivities exhibited by the solids in nature.
